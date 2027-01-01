@@ -8,6 +8,10 @@
 
 The volume of large balls detects the geometry of a noncompact soliton far from its center.
 
+### The three-dimensional Bryant soliton
+
+[Pavel Deecalov’s formalization](../ricci-flow/theorems.md#steady-bryant) identifies a complete, nonflat, spatially noncollapsed steady gradient soliton in dimension three with the Bryant model, up to scale and diffeomorphism.
+
 ### The asymptotic volume ratio of a shrinker
 
 **Complete Lean formalization**

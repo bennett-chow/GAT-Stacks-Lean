@@ -4,6 +4,8 @@
 
 In three dimensions the Ricci tensor determines the full curvature tensor. When the Ricci eigenvalues become equal at a point, all sectional curvatures there agree.
 
+[Hamilton–Ivey pinching](../theorems.md#ivey-bound) · [Canonical neighborhoods](../theorems.md#smooth-neighborhoods) · [Surgery](../theorems.md#long-surgery) · [Finite extinction](../theorems.md#simply-connected-extinction) · [Poincaré by the Morgan–Tian route](../theorems.md#poincare-morgan-tian)
+
 ## Hamilton’s three-manifold theorem
 
 Suppose a closed connected smooth three-manifold admits a metric of strictly positive Ricci curvature. It admits a metric of constant positive sectional curvature and is diffeomorphic to a quotient of the round three-sphere by a finite group of isometries acting freely.

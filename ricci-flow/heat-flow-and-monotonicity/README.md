@@ -12,6 +12,8 @@ The results below compare metric flows and describe limits under concentration a
 
 [GitHub repository](../../projects/BamlerCompactness/README.md) · [Paper](https://arxiv.org/abs/2008.09298v2) · [Results in Lean](../../declarations.md) · [Proof guide](#the-distance-between-metric-flows) · [Verify locally](../../projects/BamlerCompactness/README.md#verify-locally)
 
+[Hamilton’s matrix inequality](../theorems.md#matrix-estimate) · [Stationary entropy](../theorems.md#entropy-equality) · [Reduced volume](../theorems.md#reduced-monotonicity) · [Noncollapsing](../theorems.md#volume-control) · [Peng Lu’s formalization of Perelman’s pseudolocality theorem](../../projects/Pseudolocality/README.md)
+
 ## The distance between metric flows
 
 The $\mathbb F$-distance allows a small exceptional set of times. Choose a set $J$ of times that neither comparison may discard. With the same $J$, two comparisons can be joined along their common middle flow. Distance zero means there is a measure-preserving isometry respecting the kernels on a common set of full measure containing $J$.

@@ -4,6 +4,8 @@
 
 On a surface, $\operatorname{Ric}=(R/2)g$, where $R$ is scalar curvature. Thus unnormalized Ricci flow satisfies $\partial_t g=-Rg$. At each point the metric changes by a scalar factor, which can vary from point to point.
 
+[Uniformization of the simply connected cover](../theorems.md#three-models) uses complex analysis. The following curvature estimates concern the Ricci flow proof.
+
 ## The Hamilton–Chow convergence theorem
 
 Let $g_0$ be a smooth metric on a closed connected oriented surface $\Sigma$, and let $r$ be its average scalar curvature. The area-normalized Ricci flow

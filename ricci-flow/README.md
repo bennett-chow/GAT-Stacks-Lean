@@ -18,6 +18,8 @@ On a closed manifold of positive dimension, every smooth initial metric gives a 
 
 [Short-time existence in Lean](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Flow/RicciFlow/ShortTime/Existence.lean#L22-L41) · [Verify locally](checking.md#differentialgeometry)
 
+[Hamilton’s extension theorem in every dimension](theorems.md#bounded-curvature) · [Interior estimates](theorems.md#inner-ball) · [Smooth compactness](theorems.md#smooth-compactness) · [More theorems in Lean](theorems.md)
+
 ## [Surfaces](surfaces/README.md)
 
 The integral of scalar curvature is constant under unnormalized flow. It determines how fast the area changes and supplies the scale for comparing the metrics at different times.
