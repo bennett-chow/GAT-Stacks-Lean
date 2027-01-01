@@ -197,6 +197,23 @@ Take the Serre partner to be the bundle of homomorphisms into the canonical line
 - [`finrank_sections_sub_eq_degree`](https://github.com/tarab-ai/geomlib/blob/ec3ec0b687a92836b23a3ae8128fc96bdc8e4a6b128c46ff1703e8ba39f1ef5d/Geomlib/Hodge/LineBundle.lean#L640) in `LineBundle.lean`
 - [`finrank_cohomologyOne`](https://github.com/tarab-ai/geomlib/blob/ec3ec0b687a92836b23a3ae8128fc96bdc8e4a6b128c46ff1703e8ba39f1ef5d/Geomlib/Hodge/SerreDuality.lean#L580) in `SerreDuality.lean`
 
+## Fourier coefficients
+
+<a name="lean-fourier-uniqueness"></a>
+
+### [Fourier coefficients on a real torus](https://ricciflow.org/threetheorems/complex-geometry/foundations/fourier-uniqueness.html#fourier-uniqueness)
+
+**Selected results formalized in Lean**
+
+Mathlib · David Loeffler
+
+The Fourier series of a square-integrable function converges in mean square. Passing from a continuous function to its square-integrable class preserves its coefficients. The reading proves uniform convergence for the stated averages.
+
+[GitHub repository](https://github.com/leanprover-community/mathlib4/tree/a62ec20e90380ba17a25f5695b933b08b582db6b) · [Results in Lean](https://github.com/leanprover-community/mathlib4/blob/a62ec20e90380ba17a25f5695b933b08b582db6b/Mathlib/Analysis/Fourier/AddCircleMulti.lean#L288) · [Verify locally](#verify-locally) · [Code credits](https://ricciflow.org/acknowledgments/#mathlib-readings) · [Return to the reading](https://ricciflow.org/threetheorems/complex-geometry/foundations/fourier-uniqueness.html#lean-fourier-uniqueness)
+
+- [`hasSum_mFourier_series_L2`](https://github.com/leanprover-community/mathlib4/blob/a62ec20e90380ba17a25f5695b933b08b582db6b/Mathlib/Analysis/Fourier/AddCircleMulti.lean#L288) in `AddCircleMulti.lean`
+- [`mFourierCoeff_toLp`](https://github.com/leanprover-community/mathlib4/blob/a62ec20e90380ba17a25f5695b933b08b582db6b/Mathlib/Analysis/Fourier/AddCircleMulti.lean#L314) in `AddCircleMulti.lean`
+
 ## Earlier work
 
 We credit the authors named in the linked Mathlib modules and the contributors who ported and maintained them. Each link fixes the source revision.
@@ -227,6 +244,7 @@ lake build +Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 lake build +Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 lake build +Mathlib.NumberTheory.ModularForms.Discriminant
 lake build +Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+lake build +Mathlib.Analysis.Fourier.AddCircleMulti
 ```
 
 ### Forms

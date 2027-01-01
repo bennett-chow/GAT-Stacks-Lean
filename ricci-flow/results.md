@@ -264,6 +264,23 @@ For a closed connected flow with its evolving heat kernel, a curvature bound on 
 
 - [`exists_continuous_entropy_small_scale_of_dimension`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/846d224ca8169c2bec0afbc5000ed096e340b6f0/projects/BamlerI/RicciFlow/Bamler/Regularity/EntropyScaleModels.lean#L46) in `EntropyScaleModels.lean`
 
+## Rigidity of hyperbolic pieces
+
+<a name="lean-rigidity"></a>
+
+### [Mostow–Prasad rigidity](https://ricciflow.org/threetheorems/foundations/hyperbolic-model-rigidity/core-isometry.html#rigidity)
+
+**Selected results formalized in Lean**
+
+The DifferentialGeometry contributors, including Yuan Liao and Ziyang Qin
+
+The Lean theorem takes a homotopy equivalence of complete finite-volume hyperbolic three-manifolds with the same curvature to a unique isometry in its homotopy class. The reading obtains the homotopy equivalence from the compact cores.
+
+[GitHub repository](https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f) · [Results in Lean](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Hyperbolic/MostowPrasadRigidity.lean#L47) · [Verify locally](#verify-locally) · [Code credits](https://ricciflow.org/acknowledgments/#geometry-readings) · [Return to the reading](https://ricciflow.org/threetheorems/foundations/hyperbolic-model-rigidity/core-isometry.html#lean-rigidity)
+
+- [`mostow_prasad`](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Hyperbolic/MostowPrasadRigidity.lean#L47) in `MostowPrasadRigidity.lean`
+- [`mostow_prasad_rigidity`](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Hyperbolic/MostowRigidity.lean#L399) in `MostowRigidity.lean`
+
 ## Earlier work
 
 See the [DifferentialGeometry contributors](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/CITATION.cff) and [source notices](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/NOTICE). The library builds on Mathlib. The source links identify the precise revision.
@@ -290,6 +307,8 @@ lake build +DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompactSl
 lake build +DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
 lake build +DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 lake build +DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceGaugeLimitRoundMetric
+lake build +DifferentialGeometry.Geometry.Hyperbolic.MostowPrasadRigidity
+lake build +DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
 ```
 
 ### BamlerI
