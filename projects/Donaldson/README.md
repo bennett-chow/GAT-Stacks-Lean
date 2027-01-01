@@ -2,12 +2,15 @@
 
 # Donaldson diagonalization
 
-**Selected results formalized in Lean**  
+**Complete Lean formalization**
+
 Bennett Chow and Ayush Khaitan
 
-For a closed oriented simply connected smooth four-manifold with definite form, the project assembles diagonalization from the analytic estimates. Ayush Khaitan supplied the smooth Gårding estimate.
+Let a closed oriented simply connected smooth four-manifold have definite intersection form. In some integral basis the form is the identity or its negative. Ayush Khaitan supplied the smooth Gårding estimate. The proof in Stacks also treats the case of a nontrivial fundamental group.
 
-[Read the Lean source](IndexTheory/Index/S02aAyush.lean#L31)
+[GitHub repository](https://github.com/bennett-chow/GAT-Stacks-Lean/tree/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Donaldson) · [Theorem in Lean](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Donaldson/IndexTheory/Index/S02aAyush.lean#L31-L32) · [Proof guide](https://ricciflow.org/threetheorems/gauge-theory/donaldson/#lean-proof) · [Statement in Stacks](https://ricciflow.org/threetheorems/gauge-theory/donaldson/#lean-simply-connected)
+
+The [formal statement](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Donaldson/IndexTheory/Donaldson/Targets.lean#L38-L45) uses an integral fundamental class and the [intersection form](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Donaldson/IndexTheory/Donaldson/IntegralForm.lean#L39-L50). The Seiberg–Witten argument leads to Elkies’s lattice theorem. The [final analytic step](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Donaldson/IndexTheory/Index/S02aAyush.lean#L19-L32) uses Ayush Khaitan’s estimate. The project reports a check of the simply connected theorem with only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Earlier work
 

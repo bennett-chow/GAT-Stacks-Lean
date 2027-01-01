@@ -1,6 +1,6 @@
 # GAT Stacks · Lean formalizations
 
-Browse [calculations from readings and figures](readings/README.md), find a result by subject or [look up a Lean declaration](declarations.md). The [directory of The Geometry, Analysis, and Topology Stacks Project](https://ricciflow.org/sitemap/) leads to the mathematical readings.
+Browse [complete Lean formalizations](https://ricciflow.org/threetheorems/lean-proofs/complete.html), follow [calculations from readings and figures](readings/README.md), find a result by subject or [look up a Lean declaration](declarations.md). The [directory of The Geometry, Analysis, and Topology Stacks Project](https://ricciflow.org/sitemap/) leads to the mathematical readings.
 
 [Acknowledgments and Contributors](https://ricciflow.org/acknowledgments/) · [Who contributed which code?](projects/CREDITS.md) · [Suggest a correction](https://github.com/bennett-chow/GAT-Stacks-Lean/issues)
 

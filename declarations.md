@@ -2,6 +2,22 @@
 
 # Lean declarations by name
 
+## Curvature, volume and intersection forms
+
+[`DifferentialGeometry.Geometry.Riemannian.BonnetMyers.bonnet_myers_diameter_le_of_complete_metric`](https://github.com/qinz1yang/differential-geometry/blob/10ddf1ae376ca4679fbeca5631e37de9f1a32342/DifferentialGeometry/Geometry/Comparison/BonnetMyers/Diameter.lean#L577-L602) · [Bonnet–Myers](https://ricciflow.org/threetheorems/lean-proofs/complete.html#bonnet-myers)
+
+[`DifferentialGeometry.Geometry.Riemannian.BonnetMyers.bonnet_myers_compactSpace_of_complete_metric`](https://github.com/qinz1yang/differential-geometry/blob/10ddf1ae376ca4679fbeca5631e37de9f1a32342/DifferentialGeometry/Geometry/Comparison/BonnetMyers/Compactness.lean#L146-L157) · [Bonnet–Myers](https://ricciflow.org/threetheorems/lean-proofs/complete.html#bonnet-myers)
+
+[`DifferentialGeometry.Geometry.Riemannian.BonnetMyers.bonnet_myers_finite_fundamentalGroup_of_complete_metric`](https://github.com/qinz1yang/differential-geometry/blob/10ddf1ae376ca4679fbeca5631e37de9f1a32342/DifferentialGeometry/Geometry/Comparison/BonnetMyers/FundamentalGroup.lean#L165-L181) · [Bonnet–Myers](https://ricciflow.org/threetheorems/lean-proofs/complete.html#bonnet-myers)
+
+[`RicciFlow.VolumeDichotomy.cohnVossenSurface`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/CohnVossen/RicciFlow/VolumeDichotomy/CohnVossen.lean#L272-L279) · [Cohn–Vossen for positive curvature](https://ricciflow.org/threetheorems/lean-proofs/complete.html#cohn-vossen)
+
+[`DifferentialGeometry.SmoothRiemannianMetric.isInfranilManifold_iff_almostFlat_metrics`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/AlmostFlat/RicciFlow/Geometry/Metric/GromovRuhAllDimensions.lean#L80-L92) · [The Gromov–Ruh equivalence](https://ricciflow.org/threetheorems/lean-proofs/complete.html#gromov-ruh)
+
+[`IndexTheory.Index.S02aAyush.donaldsonGoal`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Donaldson/IndexTheory/Index/S02aAyush.lean#L31-L32) · [Donaldson’s theorem under simple connectivity](https://ricciflow.org/threetheorems/lean-proofs/complete.html#donaldson)
+
+[`RicciFlow.VolumeDichotomy.exists_modifiedVolume_limit_and_ballVolumeRatioLimit`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/AVR/RicciFlow/VolumeDichotomy/ChowLuYangAVR.lean#L133-L155) · [Existence of the ball-volume limit in dimension four](https://ricciflow.org/threetheorems/lean-proofs/complete.html#volume-ratio)
+
 ## Index theorems
 
 [`IndexTheory.B08.productNeckAPS`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/Forms/IndexTheory/Geometry/CompactProductNeckAPS.lean#L48-L117) · [Compact APS theorem](geometric-analysis/README.md#index-theorems-in-dimension-four)

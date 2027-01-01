@@ -13,7 +13,7 @@ Yuan Liao
 
 Every compact Hausdorff topological three-manifold without boundary admits a smooth structure on its given topology. The formalization follows Moise’s work on geometric topology.
 
-[GitHub repository](https://github.com/qinz1yang/differential-geometry/tree/fd2f07fba4c6c102ba626c59153ad98da8f0d442) · [Theorem in Lean](https://github.com/qinz1yang/differential-geometry/blob/fd2f07fba4c6c102ba626c59153ad98da8f0d442/DifferentialGeometry/Topology/PiecewiseLinear/Moise352Producer.lean#L33)
+[GitHub repository](https://github.com/qinz1yang/differential-geometry/tree/fd2f07fba4c6c102ba626c59153ad98da8f0d442) · [Theorem in Lean](https://github.com/qinz1yang/differential-geometry/blob/fd2f07fba4c6c102ba626c59153ad98da8f0d442/DifferentialGeometry/Topology/PiecewiseLinear/Moise352Producer.lean#L33) · [Statement in Stacks](https://ricciflow.org/threetheorems/lean-proofs/complete.html#moise)
 
 ### Early work on the Moise theorem
 

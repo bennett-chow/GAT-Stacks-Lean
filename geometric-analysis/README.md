@@ -6,6 +6,8 @@
 
 A signed count of harmonic forms gives the Euler characteristic when the signs come from degree. For the signature, the signs on middle-dimensional forms come from the Hodge star. On a manifold with boundary one must also account for the boundary data.
 
+The [eight complete Lean formalizations](https://ricciflow.org/threetheorems/lean-proofs/complete.html#index-theorems) give three Euler formulas, three signature formulas, the eta invariant of a spherical space form and the spinᶜ Dirac index. Ayush Khaitan formalized the first seven with supporting code by Bennett Chow and earlier contributors. Bennett Chow formalized the last with code by Ayush Khaitan and a port from the Tau Ceti contributors.
+
 **Selected results formalized in Lean**
 
 Ayush Khaitan and Bennett Chow

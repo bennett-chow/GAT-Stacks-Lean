@@ -2,12 +2,15 @@
 
 # The asymptotic volume ratio of a shrinker
 
-**Selected results formalized in Lean**  
-Bennett Chow and Peng Lu
+**Complete Lean formalization**
 
-For a complete connected four-dimensional gradient shrinking Ricci soliton in the stated normalization, the normalized ball volumes have a limit. This is the volume ratio of Chow, Lu and Yang.
+Bennett Chow and Peng Lu (volume dichotomy project)
 
-[Read the Lean source](RicciFlow/VolumeDichotomy/ChowLuYangAVR.lean)
+On a complete connected noncompact four-dimensional gradient shrinking Ricci soliton in the stated normalization, the volume of a ball divided by the fourth power of its radius has a finite limit independent of the center. Stacks divides this limit by the volume of the Euclidean unit ball. This is the existence theorem of Bennett Chow, Peng Lu and Bo Yang. The positivity criterion is a separate result.
+
+[GitHub repository](https://github.com/bennett-chow/GAT-Stacks-Lean/tree/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/AVR) · [Paper](https://arxiv.org/pdf/1101.3563#page=2) · [Theorem in Lean](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/AVR/RicciFlow/VolumeDichotomy/ChowLuYangAVR.lean#L133-L155) · [Proof guide](https://ricciflow.org/threetheorems/foundations/ricci-solitons/asymptotic-volume.html#proof) · [Statement in Stacks](https://ricciflow.org/threetheorems/foundations/ricci-solitons/asymptotic-volume.html#lean-four-dimensional-limit)
+
+The [hypotheses](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/AVR/RicciFlow/VolumeDichotomy/Geometry.lean#L38-L45) include noncompactness. The [volume convention](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/AVR/RicciFlow/VolumeDichotomy/AVR.lean#L27-L31) omits the Euclidean unit-ball factor. The theorem relates this limit to the limiting modified volume, then gives it for every center. The [source hashes](SHA256SUMS) identify the file used in the project’s kernel check.
 
 ## Earlier work
 

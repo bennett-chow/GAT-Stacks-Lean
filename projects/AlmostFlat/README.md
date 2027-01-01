@@ -2,12 +2,15 @@
 
 # The Gromov–Ruh almost flat manifolds theorem
 
-**Selected results formalized in Lean**  
+**Complete Lean formalization**
+
 Bennett Chow, with supporting code by Hongzhou Lin and Sébastien Gouëzel
 
-If the sectional curvature of a closed connected manifold is bounded in absolute value by K and K times the squared diameter is sufficiently small in its dimension, the manifold is diffeomorphic to an infranilmanifold.
+A nonempty closed connected smooth manifold is diffeomorphic to an infranilmanifold if and only if it admits almost flat metrics for every positive tolerance. In one direction it suffices to take one metric below the threshold for the dimension. In the other, the same affine quotient supplies metrics for all tolerances.
 
-[Read the Lean source](RicciFlow/Geometry/Metric/GromovRuhAllDimensions.lean#L60)
+[GitHub repository](https://github.com/bennett-chow/GAT-Stacks-Lean/tree/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/AlmostFlat) · [Theorem in Lean](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/AlmostFlat/RicciFlow/Geometry/Metric/GromovRuhAllDimensions.lean#L80-L92) · [Proof guide](https://ricciflow.org/threetheorems/riemannian-geometry/collapsing-geometry/almost-flat/lean/#equivalence) · [Verify locally](https://ricciflow.org/threetheorems/riemannian-geometry/collapsing-geometry/almost-flat/lean/#run) · [Statement in Stacks](https://ricciflow.org/threetheorems/riemannian-geometry/collapsing-geometry/almost-flat/#converse)
+
+The [one-metric classification](RicciFlow/Geometry/Metric/GromovRuhAllDimensions.lean#L60) gives the dimension-dependent threshold. The [formal proof guide](https://ricciflow.org/threetheorems/riemannian-geometry/collapsing-geometry/almost-flat/lean/#scope) distinguishes the equivalence from the additional assertions in the written proof.
 
 ## Earlier work
 

@@ -28,12 +28,13 @@ The intersection form of a smooth four-manifold constrains the elliptic operator
 
 ### Donaldson diagonalization
 
-**Selected results formalized in Lean**  
+**Complete Lean formalization**
+
 Bennett Chow and Ayush Khaitan
 
-For a closed oriented simply connected smooth four-manifold with definite form, the project assembles diagonalization from the analytic estimates. Ayush Khaitan supplied the smooth Gårding estimate.
+Let a closed oriented simply connected smooth four-manifold have definite intersection form. In some integral basis the form is the identity or its negative. Ayush Khaitan supplied the smooth Gårding estimate. The proof in Stacks also treats the case of a nontrivial fundamental group.
 
-[GitHub repository](../projects/Donaldson/README.md) · [Source in Lean](../projects/Donaldson/IndexTheory/Index/S02aAyush.lean#L31) · [Earlier work](../projects/Donaldson/README.md#earlier-work)
+[GitHub repository](https://github.com/bennett-chow/GAT-Stacks-Lean/tree/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Donaldson) · [Theorem in Lean](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Donaldson/IndexTheory/Index/S02aAyush.lean#L31-L32) · [Proof guide](https://ricciflow.org/threetheorems/gauge-theory/donaldson/#lean-proof) · [Statement in Stacks](https://ricciflow.org/threetheorems/gauge-theory/donaldson/#lean-simply-connected) · [Earlier work](../projects/Donaldson/README.md#earlier-work)
 
 ### The smooth Gårding estimate
 

@@ -2,12 +2,17 @@
 
 # Total curvature of a positively curved surface
 
-**Selected results formalized in Lean**  
-Bennett Chow and Peng Lu
+**Complete Lean formalization**
 
-A complete connected noncompact surface with strictly positive Gaussian curvature has total Gaussian curvature at most 2π. The result concerns the whole surface.
+Bennett Chow and Peng Lu (volume dichotomy project)
 
-[Read the Lean source](RicciFlow/VolumeDichotomy/CohnVossen.lean#L272)
+A complete connected noncompact smooth surface without boundary and with strictly positive Gaussian curvature has total Gaussian curvature at most 2π. The formal proof bounds the integral of scalar curvature by 4π. On a surface scalar curvature is twice Gaussian curvature. This is the strictly positive case of the Cohn–Vossen inequality. The general statement in Stacks permits changes of sign.
+
+[GitHub repository](https://github.com/bennett-chow/GAT-Stacks-Lean/tree/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/CohnVossen) · [Theorem in Lean](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/CohnVossen/RicciFlow/VolumeDichotomy/CohnVossen.lean#L272-L279) · [Proof guide](https://ricciflow.org/threetheorems/riemannian-geometry/foundations/gauss-bonnet/cohn-vossen.html#positive-proof) · [Statement in Stacks](https://ricciflow.org/threetheorems/riemannian-geometry/foundations/gauss-bonnet/cohn-vossen.html#positive-curvature)
+
+The [formal statement](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/CohnVossen/RicciFlow/VolumeDichotomy/PublishedCohnVossen.lean#L28-L39) measures the mass of scalar curvature on the entire surface. The proof puts each compact subset inside a totally convex disk. Gauss–Bonnet gives the bound on such disks, and positivity lets the bound pass to the entire surface.
+
+The project records an official elaboration and kernel replay of the theorem on Lean 4.35.0-rc3. It reports only the axioms `Classical.choice`, `Quot.sound` and `propext`. The hashes of the [statement](RicciFlow/VolumeDichotomy/PublishedCohnVossen.lean) and [proof](RicciFlow/VolumeDichotomy/CohnVossen.lean) in [this edition](SHA256SUMS) agree with that record.
 
 ## Earlier work
 

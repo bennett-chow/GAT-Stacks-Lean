@@ -4,6 +4,8 @@
 
 The [guide](../../ricci-flow/heat-flow-and-monotonicity/README.md) explains the distance between metric flows, subsequential limits and the recovery of lengths. This source selection contains the 140 modules cited by the Stacks readings on metric flows and their 1,409 additional local imports. The original Lean namespaces and directory structure are preserved.
 
+For two complete Lean formalizations, see [compactness of the controlled class](https://ricciflow.org/threetheorems/lean-proofs/complete.html#bamler-class) and its [application to pointed super Ricci flows](https://ricciflow.org/threetheorems/lean-proofs/complete.html#bamler-smooth). Bennett Chow formalized these results of Richard Bamler with code by Peng Lu and Ayush Khaitan and [adaptations from DifferentialGeometry](https://github.com/bennett-chow/GAT-Stacks-Lean/tree/b6fdeb9677b592ace8ab6b5326919875d6039758/projects/BamlerCompactness#credits). The smooth application retains a prescribed finite set of observation times.
+
 ## Earlier work
 
 The [adaptation record](NOTICE) pairs proofs in this edition with the original DifferentialGeometry declarations and describes the changes. Ayush Khaitan and Bennett Chow contributed the [continuity argument for closed time slices](lean/RicciFlow/Bamler/MetricFlow/ClosedSliceContinuity.lean).

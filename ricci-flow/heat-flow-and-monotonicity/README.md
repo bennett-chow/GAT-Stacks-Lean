@@ -36,6 +36,8 @@ Adding a terminal point and preserving concentration are different questions. Fo
 
 ## Compactness
 
+For two complete Lean formalizations, see [compactness of the controlled class](https://ricciflow.org/threetheorems/lean-proofs/complete.html#bamler-class) and its [application to pointed super Ricci flows](https://ricciflow.org/threetheorems/lean-proofs/complete.html#bamler-smooth). Bennett Chow formalized these results of Richard Bamler with code by Peng Lu and Ayush Khaitan and [adaptations from DifferentialGeometry](https://github.com/bennett-chow/GAT-Stacks-Lean/tree/b6fdeb9677b592ace8ab6b5326919875d6039758/projects/BamlerCompactness#credits). The smooth application retains a prescribed finite set of observation times.
+
 The first compactness theorem controls measured slices. To compare flows at several times one must also keep the kernels relating those slices. For pointed super Ricci flows, the heat kernel gives the mark. For general conjugate densities the theorem asks for a variance bound at the left endpoint.
 
 - [Compactness of measured slices](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/11dc2fca2459837a8d0c3ee76b85ae8939c61541/projects/BamlerCompactness/lean/RicciFlow/Bamler/Compactness/Compactness.lean#L68-L72)
