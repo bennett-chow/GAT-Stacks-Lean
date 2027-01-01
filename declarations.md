@@ -20,6 +20,34 @@
 
 [`IndexTheory.chernGaussBonnet_compact_domain_curvature`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/Forms/IndexTheory/Geometry/CompactChernGaussBonnet.lean#L132-L152) · [Euler with boundary](geometric-analysis/README.md#index-theorems-in-dimension-four)
 
+## Signature eta invariants
+
+[Calculations by Peng Lu](projects/EtaSignature/README.md) · [Contributors](projects/EtaSignature/CONTRIBUTORS.md) · [Signature at infinity](https://ricciflow.org/threetheorems/geometric-analysis/index-theorems/signature-end.html#eta-calculations)
+
+[`RicciFlow.EtaSignature.etaEvenReal_binaryIcosahedral`](projects/EtaSignature/RicciFlow/EtaSignature/BinaryIcosahedral.lean#L63-L77)
+
+[`RicciFlow.EtaSignature.etaEvenReal_binaryOctahedral`](projects/EtaSignature/RicciFlow/EtaSignature/BinaryOctahedral.lean#L72-L86)
+
+[`RicciFlow.EtaSignature.etaEvenReal_binaryTetrahedral`](projects/EtaSignature/RicciFlow/EtaSignature/BinaryTetrahedral.lean#L60-L74)
+
+[`RicciFlow.EtaSignature.etaEvenReal_eq_rationalEta`](projects/EtaSignature/RicciFlow/EtaSignature/UniversalEta.lean#L33-L37)
+
+[`RicciFlow.EtaSignature.etaEvenReal_evaluated_lens_seven_two`](projects/EtaSignature/RicciFlow/EtaSignature/UniversalExamples.lean#L161-L172)
+
+[`RicciFlow.EtaSignature.etaEvenReal_evaluated_quaternion_two`](projects/EtaSignature/RicciFlow/EtaSignature/QuaternionExamples.lean#L40-L53)
+
+[`RicciFlow.EtaSignature.etaEvenReal_lens_eq_dedekindSum`](projects/EtaSignature/RicciFlow/EtaSignature/LensEta.lean#L29-L38)
+
+[`RicciFlow.EtaSignature.etaEvenReal_rational`](projects/EtaSignature/RicciFlow/EtaSignature/Rationality.lean#L45-L51)
+
+[`RicciFlow.EtaSignature.etaEvenReal_tetrahedralCyclicProduct_eq_evaluator`](projects/EtaSignature/RicciFlow/EtaSignature/TetrahedralCyclicProductSpectral.lean#L18-L29)
+
+[`RicciFlow.EtaSignature.exists_rational_eta_values`](projects/EtaSignature/RicciFlow/EtaSignature/Rationality.lean#L24-L41)
+
+[`RicciFlow.EtaSignature.rationalEta_eq_cotangentDefect`](projects/EtaSignature/RicciFlow/EtaSignature/CyclicEvaluation.lean#L41-L63)
+
+[`RicciFlow.EtaSignature.reducedEtaEvenReal_evaluated_quaternion_two`](projects/EtaSignature/RicciFlow/EtaSignature/QuaternionExamples.lean#L56-L69)
+
 ## Metric flows
 
 The twenty declarations in the [metric flow guide](ricci-flow/heat-flow-and-monotonicity/README.md) are listed here by full name. Select a name for the exact source and a title for the mathematical argument.

@@ -33,6 +33,16 @@ For a closed four-manifold the signature of the cup pairing is one third of the 
 
 The [spinᶜ Dirac index](../gauge-theory/README.md#spinᶜ-dirac-index) uses the signature and has its own project.
 
+### [Signature eta invariants of spherical space forms](../projects/EtaSignature/README.md)
+
+**Selected results formalized in Lean**
+
+Peng Lu, building on the lens-space calculation by Bennett Chow and the spectral theorem formalized by Ayush Khaitan.
+
+For the right action of the quaternion group of order eight the unreduced eta invariant is 3/4. Grouping the rotations by the cyclic subgroups they generate gives a rational evaluation for general free finite actions when the oriented weights are supplied.
+
+[GitHub repository](../projects/EtaSignature) · [Results in Lean](../declarations.md#signature-eta-invariants) · [Proof guide](https://ricciflow.org/threetheorems/geometric-analysis/index-theorems/signature-end.html#eta-calculations)
+
 ### Source credits
 
 The seven Forms theorem files come from revision `dfcd54f12fe96ceabdc1c1e4a336f7662ede4258` of IndexTheory. Ayush Khaitan contributed the seven theorem files and Bennett Chow contributed supporting code. The SpinC project includes code by both authors. Bennett Chow contributed the integral index theorem file at `1e3d52bee7b706c1837b2b17510d2269b178a252`. The public copies reproduce the Stacks Lean 4.35.0-rc3 editions, including their [compatibility changes and original checksums](../projects/IndexTheory/README.md).
