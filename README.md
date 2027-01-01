@@ -1,29 +1,29 @@
 # GAT Stacks · Lean formalizations
 
-This repository brings together Lean formalizations used in [The Geometry, Analysis, and Topology Stacks Project](https://ricciflow.org/). The [Stacks directory](https://ricciflow.org/sitemap/) gives the mathematical reading order. The links below open the original Lean projects at the cited results.
+Find a result by subject or [look up a Lean declaration](declarations.md). The [directory of The Geometry, Analysis, and Topology Stacks Project](https://ricciflow.org/sitemap/) leads to the mathematical readings.
 
-## Kähler–Ricci Flow
+## [Kähler–Ricci Flow](kahler-ricci-flow/README.md)
 
 ### The heat equation proof in the Ricci-flat case
 
-Let $g_0$ be a Kähler metric with exact Ricci form on a nonempty compact connected Kähler manifold of positive complex dimension. The Kähler–Ricci flow starting at $g_0$ exists for all positive time and converges smoothly to the unique Ricci-flat Kähler metric in the initial Kähler class.
+If the initial Ricci form is exact, the Kähler class stays fixed. [The Calabi–Yau theorem by Kähler–Ricci flow](kahler-ricci-flow/README.md#the-heat-equation-proof-in-the-ricci-flat-case) identifies the unique Ricci-flat metric in that class on a compact connected Kähler manifold of positive complex dimension.
 
-**Complete Lean formalization of the Calabi–Yau theorem with exact Ricci form**
+## [Ricci Flow](ricci-flow/README.md)
 
-Bennett Chow formalized the proof by Bennett Chow and Yuan Liao. Peng Lu contributed results in analysis, heat equations and geometry.
+Ricci curvature determines how the metric changes. Start with [short-time existence](ricci-flow/README.md#basic-theory-of-ricci-flow), or follow an example.
 
-[GitHub repository](https://github.com/bennett-chow/calabi-yau-by-kahler-ricci-flow) · [Paper](https://arxiv.org/abs/2611.12800) · [Theorem in Lean](https://github.com/bennett-chow/calabi-yau-by-kahler-ricci-flow/blob/a96e3d00238324dc94b911f120d7979ff71061b7/RicciFlow/Geometry/Flow/RicciFlow/ShermanWeinkoveAssembly.lean#L141-L144) · [Proof guide](https://github.com/bennett-chow/calabi-yau-by-kahler-ricci-flow#follow-the-argument) · [Verify locally](https://github.com/bennett-chow/calabi-yau-by-kahler-ricci-flow#build-and-inspect-the-proof)
+### [Surfaces](ricci-flow/surfaces/README.md)
 
-## Ricci Flow
+The integral of scalar curvature determines the rate of area loss. [Evolution of area under Ricci flow](ricci-flow/surfaces/README.md#evolution-of-area) leads to the lifetime question and [estimates for positive curvature](ricci-flow/surfaces/README.md#approach-to-round-curvature).
 
-### Surfaces
+### [Three-manifolds](ricci-flow/three-manifolds/README.md)
 
-**Evolution of area under Ricci flow**
+[Hamilton’s theorem](ricci-flow/three-manifolds/README.md#hamiltons-three-manifold-theorem) produces a metric of constant positive sectional curvature from one of positive Ricci curvature.
 
-Let $g(t)$ be an unnormalized Ricci flow on a closed surface $\Sigma$. Write $A(t)$ for its area and $R$ for its scalar curvature. The rate of change of area is the negative of the integral of $R$ over the surface. This integral stays constant, so
+### [Heat flow and monotonicity](ricci-flow/heat-flow-and-monotonicity/README.md)
 
-$$
-A(t) = A(0) - t \int_{\Sigma} R(\cdot,0)\,d\mu_{g(0)}.
-$$
+How can flows converge if a limit has singularities? Compare probability measures on earlier time slices. See [the distance between metric flows](ricci-flow/heat-flow-and-monotonicity/README.md#the-distance-between-metric-flows) and the [public Lean project](projects/BamlerCompactness/README.md).
 
-[Ziyang Qin’s DifferentialGeometry library](https://github.com/qinz1yang/differential-geometry) · [Conservation of total scalar curvature in Lean](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Flow/RicciFlow/DimensionTwo/EquivariantRoundMetricNormalization.lean#L71-L74) · [Area formula in Lean](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Flow/RicciFlow/DimensionTwo/EquivariantRoundMetricNormalization.lean#L90-L94)
+---
+
+The subject guides link to the original projects and pinned sources. Each project retains its own imports, versions, credits and terms. See [how we publish a formalization](CONTRIBUTING.md).
