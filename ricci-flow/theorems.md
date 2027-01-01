@@ -4,7 +4,7 @@
 
 Where does a curvature bound enter the proof? It can control derivatives, prevent a singularity or give smooth convergence after passage to a subsequence. Each link below opens the corresponding declaration in the authors’ source at a fixed revision. The scope described here comes from the statements and project records.
 
-[Local theory](#local-theory) · [Surfaces](#surfaces) · [Limits and three-manifolds](#limits-and-three-manifolds) · [Harnack and monotonicity](#harnack-and-monotonicity) · [Verify locally](#verify-locally) · [Contributors](#contributors)
+[Local theory](#local-theory) · [Surfaces](#surfaces) · [Limits and three-manifolds](#limits-and-three-manifolds) · [Sphere theorem](#sphere-pinching) · [Harnack and monotonicity](#harnack-and-monotonicity) · [Verify locally](#verify-locally) · [Contributors](#contributors)
 
 ## Local theory
 
@@ -331,6 +331,27 @@ The time derivative of each transported vector cancels one of the two Ricci term
 lake build TauCeti.Geometry.RicciFlow.Transport
 ```
 
+<a name="sphere-pinching"></a>
+
+## The differentiable sphere theorem
+
+**Complete Lean formalization of the globally pinched case**
+
+NEAR AI with DeepSeek V4 · Submitted by Alexander Skidanov
+
+Suppose a closed simply connected Riemannian manifold has dimension at least two. If the sectional curvature of every plane satisfies $1<K\leq 4$, the manifold is diffeomorphic to the standard sphere. The Lean statement takes a smooth torsion-free metric connection as input.
+
+The constants 1 and 4 work simultaneously over the entire manifold. Simon Brendle and Richard Schoen’s [Theorem 1](https://arxiv.org/abs/0705.0766) allows the scale to vary from point to point in dimensions at least four. At each point the largest sectional curvature must be less than four times the smallest and the latter must be positive. Their conclusion also covers manifolds with nontrivial fundamental group.
+
+In dimension two the formal proof uses Reeb’s theorem. In dimension at least three, the classical sphere argument supplies a threshold for how close the curvatures must be to one another. Ricci flow produces a metric satisfying that stronger pinching condition. The last step applies the classical result to this metric.
+
+[GitHub repository](https://github.com/SkidanovAlex/leaneval-deepseek/tree/896822d055dbaee35de1ca04cf46c2bf203000c9/sphere_theorem_differentiable) · [Paper](https://arxiv.org/abs/0705.0766) · [Theorem in Lean](https://github.com/SkidanovAlex/leaneval-deepseek/blob/896822d055dbaee35de1ca04cf46c2bf203000c9/sphere_theorem_differentiable/Submission.lean#L47) · [Verify locally](#check-sphere) · [Code credits](#credits-sphere) · [Reading](https://ricciflow.org/threetheorems/riemannian-geometry/ricci-flow/high-dimensional/#lean-sphere-pinching) · [Lean guide](https://ricciflow.org/threetheorems/lean-proofs/#source-sphere-pinching)
+
+- Theorem in Lean · [`Submission.differentiable_sphere_theorem`](https://github.com/SkidanovAlex/leaneval-deepseek/blob/896822d055dbaee35de1ca04cf46c2bf203000c9/sphere_theorem_differentiable/Submission.lean#L47)
+- Curvature hypothesis · [`LeanEval.Geometry.SphereTheorem.QuarterPinched`](https://github.com/leanprover/lean-eval/blob/0e093293afbe96be91504ae6e44947876d3fc84e/generated/sphere_theorem_differentiable/ChallengeDeps.lean#L57-L65)
+- Flow argument · [`Work.Diff.L.flow_end_conn`](https://github.com/SkidanovAlex/leaneval-deepseek/blob/896822d055dbaee35de1ca04cf46c2bf203000c9/sphere_theorem_differentiable/Submission/Work/Diff/L/flow_end_conn.lean#L259)
+- Final step · [`Work.Diff.Glue.main_of_contracts`](https://github.com/SkidanovAlex/leaneval-deepseek/blob/896822d055dbaee35de1ca04cf46c2bf203000c9/sphere_theorem_differentiable/Submission/Work/Diff/Glue/main_of_contracts.lean#L37)
+
 ## Harnack and monotonicity
 
 <a name="matrix-estimate"></a>
@@ -475,6 +496,18 @@ Use [Tau Ceti v4.38.0-rc2](https://github.com/TauCetiProject/TauCeti/tree/234714
 
 Use [the Bamler project](../projects/Bamler/README.md) with Lean 4.35.0-rc3 and the manifest supplied there. From the project directory run `lake build RicciFlow.Bamler.Spacetime.InteriorManifold`. The [file list and hashes](../projects/Bamler/SHA256SUMS) identify this edition.
 
+<a name="check-sphere"></a>
+
+### Checking the differentiable sphere theorem
+
+This proof needs both a [Lean Eval workspace](https://github.com/leanprover/lean-eval/tree/0e093293afbe96be91504ae6e44947876d3fc84e) and the [solver’s files](https://github.com/SkidanovAlex/leaneval-deepseek/tree/896822d055dbaee35de1ca04cf46c2bf203000c9/sphere_theorem_differentiable). The submission imports `ChallengeDeps`, supplied by the workspace. Use [Lean Eval’s instructions](https://github.com/leanprover/lean-eval/blob/0e093293afbe96be91504ae6e44947876d3fc84e/README.md#L167-L295) for the comparator, independent kernel and sandbox tools.
+
+1. In a clean checkout of Lean Eval at `0e093293afbe96be91504ae6e44947876d3fc84e`, use its pinned Lean 4.35.0-rc3. Run `lake exe lean-eval start-problem sphere_theorem_differentiable`.
+2. In the new workspace use the dependencies pinned by [the original project file](https://github.com/leanprover/lean-eval/blob/0e093293afbe96be91504ae6e44947876d3fc84e/generated/sphere_theorem_differentiable/lakefile.toml). Copy only `Submission.lean` and the `Submission/` directory from the linked solver’s folder. Keep the generated challenge, its dependencies, the solution bridge and configuration unchanged.
+3. Run `lake test` in the workspace with the Lean Eval tools installed. Compare with the [acceptance record](https://github.com/leanprover/lean-eval-submissions/blob/5a3a13b7df346936ef5c16dd0d6b7e8557893091/results/skidanovalex.json#L1602-L1623).
+
+The [submitted folder](https://github.com/SkidanovAlex/leaneval-deepseek/tree/bf424267ef509f2d956f1c423e1566f89c7acb9f/sphere_theorem_differentiable) and [public edition](https://github.com/SkidanovAlex/leaneval-deepseek/tree/896822d055dbaee35de1ca04cf46c2bf203000c9/sphere_theorem_differentiable) share Git tree `47679105cc8633a4ebe5758b7fd4e63a7c23cba8`. This comparison identifies the source. Lean Eval performed the recorded verification.
+
 ## Contributors
 
 We thank the Lean and Mathlib communities for the proof assistant, the mathematical library and their maintenance. The links above point to the authors’ projects. Each project retains its own credits, licenses and verification records.
@@ -516,6 +549,12 @@ Will (Ziang) Li designed and formalized the proof with assistance from Claude. [
 ### Tau Ceti
 
 The [Tau Ceti project](https://github.com/TauCetiProject/TauCeti/tree/234714a1a489a8e5fb9e014c0882eb7973da31ee) describes its AI-assisted workflow. The two modules credit Axel Delaval, Zhiyuan Zhang and Leheng Chen. See the records for [normalization](https://github.com/TauCetiProject/TauCeti/pull/58747) and [transport](https://github.com/TauCetiProject/TauCeti/pull/44371). They cite Peter Topping for the change of time, Cook and Kotschwar for transport, and the FrenzyMath projects for formalization references. The cited files use Mathlib and earlier Tau Ceti modules.
+
+<a name="credits-sphere"></a>
+
+### Differentiable sphere theorem
+
+We thank Simon Brendle and Richard Schoen for the mathematics and the NEAR AI team for the formalization with DeepSeek V4. Alexander Skidanov [submitted the proof](https://github.com/leanprover/lean-eval-submissions/issues/1936). Kim Morrison submitted [the problem to Lean Eval](https://lean-lang.org/eval/problems/sphere_theorem_differentiable/). We thank the Lean Eval authors and maintainers for the [statement](https://github.com/leanprover/lean-eval/blob/0e093293afbe96be91504ae6e44947876d3fc84e/generated/sphere_theorem_differentiable/Challenge.lean#L16-L25), [curvature definitions](https://github.com/leanprover/lean-eval/blob/0e093293afbe96be91504ae6e44947876d3fc84e/generated/sphere_theorem_differentiable/ChallengeDeps.lean#L57-L65) and verification infrastructure, and the Lean and Mathlib communities for the underlying libraries. See the public edition’s [notices](https://github.com/SkidanovAlex/leaneval-deepseek/blob/896822d055dbaee35de1ca04cf46c2bf203000c9/NOTICE) and [license](https://github.com/SkidanovAlex/leaneval-deepseek/blob/896822d055dbaee35de1ca04cf46c2bf203000c9/LICENSE).
 
 <a name="credits-gat-stacks-lean"></a>
 

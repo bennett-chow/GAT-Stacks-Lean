@@ -117,6 +117,10 @@
 - [`TauCeti.Manifold.exists_short_time_smooth_ricci_flow`](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlowsMinMax/RicciDeTurck.lean#L26) · [Recovering Ricci flow from the DeTurck equation](ricci-flow/theorems.md#deturck-pullback)
 - [`TauCeti.Manifold.isSmoothRicciFlowOn_pullback_of_ricciDeTurck`](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlowsMinMax/DeTurckPullback.lean#L965) · [Recovering Ricci flow from the DeTurck equation](ricci-flow/theorems.md#deturck-pullback)
 - [`TauCeti.exists_ricciTransport_Icc`](https://github.com/TauCetiProject/TauCeti/blob/234714a1a489a8e5fb9e014c0882eb7973da31ee/TauCeti/Geometry/RicciFlow/Transport.lean#L110) · [Transport in time at a fixed point](ricci-flow/theorems.md#time-transport)
+- [`Submission.differentiable_sphere_theorem`](https://github.com/SkidanovAlex/leaneval-deepseek/blob/896822d055dbaee35de1ca04cf46c2bf203000c9/sphere_theorem_differentiable/Submission.lean#L47) · [Differentiable sphere theorem](ricci-flow/theorems.md#sphere-pinching)
+- [`LeanEval.Geometry.SphereTheorem.QuarterPinched`](https://github.com/leanprover/lean-eval/blob/0e093293afbe96be91504ae6e44947876d3fc84e/generated/sphere_theorem_differentiable/ChallengeDeps.lean#L57-L65) · [Differentiable sphere theorem](ricci-flow/theorems.md#sphere-pinching)
+- [`Work.Diff.L.flow_end_conn`](https://github.com/SkidanovAlex/leaneval-deepseek/blob/896822d055dbaee35de1ca04cf46c2bf203000c9/sphere_theorem_differentiable/Submission/Work/Diff/L/flow_end_conn.lean#L259) · [Differentiable sphere theorem](ricci-flow/theorems.md#sphere-pinching)
+- [`Work.Diff.Glue.main_of_contracts`](https://github.com/SkidanovAlex/leaneval-deepseek/blob/896822d055dbaee35de1ca04cf46c2bf203000c9/sphere_theorem_differentiable/Submission/Work/Diff/Glue/main_of_contracts.lean#L37) · [Differentiable sphere theorem](ricci-flow/theorems.md#sphere-pinching)
 
 ## Perelman pseudolocality
 

@@ -38,6 +38,8 @@ Hamilton’s theorem takes a closed connected three-manifold admitting a metric 
 
 A uniform curvature bound on compact time intervals and a uniform positive lower bound for the injectivity radius at the basepoints at time zero give smooth subsequential convergence for complete connected pointed Ricci flows of fixed positive dimension on a common open interval containing zero. For limits that can be singular, see [metric flows](heat-flow-and-monotonicity/README.md).
 
+When all sectional curvatures lie in the same interval $(1,4]$, the [differentiable sphere theorem](theorems.md#sphere-pinching) identifies a closed simply connected manifold of dimension at least two up to diffeomorphism.
+
 [Hamilton’s compactness theorem in Lean](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Flow/RicciFlow/Compactness/Limits/Hamilton.lean#L31-L48) · [Verify locally](checking.md#differentialgeometry)
 
 ## [Heat flow and monotonicity](heat-flow-and-monotonicity/README.md)
