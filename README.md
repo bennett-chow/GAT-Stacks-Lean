@@ -10,6 +10,10 @@ We value generous attribution. Each project gives credit for the mathematics, it
 
 On a Kähler manifold the curvature of the anticanonical line bundle recovers the Ricci form. [Read the connection calculation](projects/Anticanonical/README.md).
 
+## [Discrete Conformal Geometry](discrete-conformal-geometry/README.md)
+
+[Lengths and angles](discrete-conformal-geometry/results.md) · The cosine law, circumradius, Heron’s area formula and hyperbolic distance.
+
 ## [Gauge Theory](gauge-theory/README.md)
 
 The intersection form of a smooth four-manifold constrains the elliptic operators it can carry. [Lean sources](gauge-theory/README.md#lean-sources).

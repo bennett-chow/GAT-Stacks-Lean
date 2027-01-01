@@ -2,6 +2,8 @@
 
 # Ricci Solitons
 
+[Results in Lean](results.md) · Shrinking solitons.
+
 ## Lean sources
 
 The volume of large balls detects the geometry of a noncompact soliton far from its center.

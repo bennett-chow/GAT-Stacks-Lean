@@ -2,6 +2,8 @@
 
 # Riemannian Geometry
 
+[Results in Lean](results.md) · Free spaces and tensor products, Alternating maps and differential forms, The scalar Poisson equation.
+
 ## Lean sources
 
 Curvature bounds control both global topology and the size of singular sets in limits.

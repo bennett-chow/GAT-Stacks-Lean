@@ -2,6 +2,8 @@
 
 # Complex Geometry
 
+[Results in Lean](results.md) · Holomorphic functions, Modular forms, The Green operator, Compact Riemann surfaces.
+
 Taking the determinant of the holomorphic tangent bundle produces a line bundle. Its curvature records the trace of the original curvature.
 
 ## Curvature of the anticanonical connection

@@ -2,6 +2,8 @@
 
 # Lower-Dimensional Geometric Topology
 
+[Results in Lean](results.md) · Triangulations.
+
 ## Lean sources
 
 A topological manifold need not come equipped with a smooth structure. The dimension matters to the existence question.

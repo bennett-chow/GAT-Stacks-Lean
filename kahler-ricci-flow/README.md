@@ -2,6 +2,8 @@
 
 # Kähler–Ricci Flow
 
+[Results in Lean](results.md) · Kähler metrics under the flow.
+
 The Kähler class changes by the cohomology class of the negative Ricci form. If the form is exact, the flow stays in the initial class.
 
 ## The heat equation proof in the Ricci-flat case

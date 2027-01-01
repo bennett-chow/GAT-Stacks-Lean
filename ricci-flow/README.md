@@ -2,6 +2,8 @@
 
 # Ricci Flow
 
+[Results in Lean](results.md) · Existence, uniqueness and extension, Surfaces, Heat kernels and pointed entropy.
+
 Hamilton’s equation evolves a Riemannian metric $g(t)$ by its Ricci curvature,
 
 $$
