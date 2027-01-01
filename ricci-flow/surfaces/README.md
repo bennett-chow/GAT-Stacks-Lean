@@ -1,4 +1,4 @@
-[GAT Stacks Lean](../../README.md) · [Ricci Flow](../README.md) · [Surfaces in Stacks](https://ricciflow.org/sitemap/#flow-surfaces)
+[GAT Stacks Lean](../../README.md) · [Ricci Flow](../README.md) · [Surfaces in Stacks](https://ricciflow.org/sitemap/#flow-surfaces) · [Acknowledgments](https://ricciflow.org/acknowledgments/#geometry)
 
 # Surfaces
 

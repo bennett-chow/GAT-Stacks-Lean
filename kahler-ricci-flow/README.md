@@ -1,4 +1,4 @@
-[GAT Stacks Lean](../README.md) · [Kähler–Ricci Flow in Stacks](https://ricciflow.org/sitemap/#kahler-ricci-flow)
+[GAT Stacks Lean](../README.md) · [Kähler–Ricci Flow in Stacks](https://ricciflow.org/sitemap/#kahler-ricci-flow) · [Acknowledgments](https://ricciflow.org/acknowledgments/#analysis)
 
 # Kähler–Ricci Flow
 
@@ -27,7 +27,7 @@ The estimates concern the distance on approach to the singular time. Identifying
 
 Yuan Liao formalized [weak compactness](../projects/MMP/RicciFlow/Analysis/Sobolev/ScalarH1WeakCompactness.lean) and [strong recovery](../projects/MMP/RicciFlow/Analysis/Sobolev/ScalarH1StrongRecovery.lean) in the scalar Sobolev space H¹.
 
-[GitHub repository](../projects/MMP/README.md) · [Source in Lean](../projects/MMP/RicciFlow/Analysis/Parabolic/MovingMass/Proof/OriginalNativeProofCorrespondence.lean)
+[GitHub repository](../projects/MMP/README.md) · [Source in Lean](../projects/MMP/RicciFlow/Analysis/Parabolic/MovingMass/Proof/OriginalNativeProofCorrespondence.lean) · [Earlier work](../projects/MMP/README.md#earlier-work)
 
 ### Moving mass and the heat equation
 
@@ -36,7 +36,7 @@ Bennett Chow, Peng Lu, Yuan Liao and Ayush Khaitan
 
 The moving-mass argument gathers the estimates along the incoming flow. The passage to a metric across the transition requires additional identifications.
 
-[GitHub repository](../projects/MMPEarly/README.md) · [Source in Lean](../projects/MMPEarly/RicciFlow/Analysis/Parabolic/MovingMass/Proof/OriginalNativeProofCorrespondence.lean)
+[GitHub repository](../projects/MMPEarly/README.md) · [Source in Lean](../projects/MMPEarly/RicciFlow/Analysis/Parabolic/MovingMass/Proof/OriginalNativeProofCorrespondence.lean) · [Earlier work](../projects/MMPEarly/README.md#earlier-work)
 
 ### Recovery of terminal distances
 
@@ -45,7 +45,7 @@ Bennett Chow and the RicciFlow contributors
 
 The scalar comparison bounds the derivative of a distance under the specified recovery estimates. An application has to furnish these estimates.
 
-[GitHub repository](../projects/MMPFinal/README.md) · [Source in Lean](../projects/MMPFinal/RicciFlow/AnalyticMMP/TerminalMetric/ScalarRecovery.lean)
+[GitHub repository](../projects/MMPFinal/README.md) · [Source in Lean](../projects/MMPFinal/RicciFlow/AnalyticMMP/TerminalMetric/ScalarRecovery.lean) · [Earlier work](../projects/MMPFinal/README.md#earlier-work)
 
 [Source credits and versions](../projects/CREDITS.md)
 
@@ -58,4 +58,4 @@ For the prescribed interpolation in complex dimension at least two, the source f
 
 Yuan Liao formalized [weak compactness](../projects/Incoming/RicciFlow/Analysis/Sobolev/ScalarH1WeakCompactness.lean) in the scalar Sobolev space H¹.
 
-[GitHub repository](../projects/Incoming/README.md) · [Source in Lean](../projects/Incoming/FixedIncoming.lean#L88)
+[GitHub repository](../projects/Incoming/README.md) · [Source in Lean](../projects/Incoming/FixedIncoming.lean#L88) · [Earlier work](../projects/Incoming/README.md#earlier-work)

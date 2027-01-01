@@ -11,6 +11,12 @@ The library develops Bamler’s compactness argument for super Ricci flows. The 
 
 The [guided compactness edition](../BamlerCompactness) retains the selection used by the reading and its verification records.
 
+## Earlier work
+
+The [adaptation record](NOTICE) pairs proofs in this edition with the original DifferentialGeometry declarations and describes the changes. Ayush Khaitan and Bennett Chow contributed the [continuity argument for closed time slices](RicciFlow/Bamler/MetricFlow/ClosedSliceContinuity.lean).
+
+[DifferentialGeometry source notices](https://github.com/qinz1yang/differential-geometry/blob/fd2f07fba4c6c102ba626c59153ad98da8f0d442/NOTICE) · [Related work](../CREDITS.md#heat-flow-and-metric-limits) · [Acknowledgments and Contributors](https://ricciflow.org/acknowledgments/)
+
 ## Source edition
 
 The recorded toolchain is [leanprover/lean4:v4.35.0-rc3](lean-toolchain). The [Lake manifest](lake-manifest.json) gives the dependency versions. The [source hashes](SHA256SUMS) identify this copy. The [publication record](COMMENT-CHANGES.tsv) identifies comment or notice changes. See the [scope and credits](../CREDITS.md) for upstream work and licensing. This publication adds no new proof verification.

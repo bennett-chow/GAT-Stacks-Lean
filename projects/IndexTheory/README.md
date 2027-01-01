@@ -104,6 +104,12 @@ IndexTheory.SpinCIndex.spinC_dirac_index_intersection4
     lake build IndexTheory.SpinCIndex.Integral.Index4
     lake env lean Check-spin.lean
 
+## Earlier work
+
+The [free module argument](SpinC/IndexTheory/Donaldson/PIDFree.lean) is a port of the Tau Ceti contributors’ [proof over a principal ideal domain](https://github.com/TauCetiProject/TauCeti/blob/ded517d0610ae42f20b0103a868c49b4a7f6c6f3/TauCeti/LinearAlgebra/FreeModule/PID.lean). Through DifferentialGeometry, this edition imports [homology code](Forms/IndexTheory/Topology/LefschetzDualityFour.lean#L3) from the CanonicalTopology project of Ayush Khaitan and its contributors and [DeGiorgi modules](SpinC/IndexTheory/Index/HermitianSectionH1.lean#L3) from Scott Armstrong and Julia Kempe’s project.
+
+[DifferentialGeometry source notices](https://github.com/qinz1yang/differential-geometry/blob/7db0890ae8b8a4803caf7d81b52bf70c072591c5/NOTICE) · [Related work](../CREDITS.md#topology-and-index-theory) · [Acknowledgments and Contributors](https://ricciflow.org/acknowledgments/)
+
 ## Source notices
 
 SpinC/IndexTheory/Donaldson/PIDFree.lean contains a port from Tau Ceti. Its original attribution and modification notice are preserved below and in the source. The applicable license is included in SpinC/LICENSE.

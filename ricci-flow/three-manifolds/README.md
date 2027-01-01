@@ -1,4 +1,4 @@
-[GAT Stacks Lean](../../README.md) · [Ricci Flow](../README.md) · [Three-manifolds in Stacks](https://ricciflow.org/sitemap/#flow-three-manifolds)
+[GAT Stacks Lean](../../README.md) · [Ricci Flow](../README.md) · [Three-manifolds in Stacks](https://ricciflow.org/sitemap/#flow-three-manifolds) · [Acknowledgments](https://ricciflow.org/acknowledgments/#geometry)
 
 # Three-manifolds
 
@@ -12,6 +12,8 @@ Suppose a closed connected smooth three-manifold admits a metric of strictly pos
 Bennett Chow, Yuan Liao and Ziyang Qin
 
 [GitHub repository](https://github.com/qinz1yang/differential-geometry/tree/8bd406e35c33a200e9b88895cf11ee8429194e15) · [Paper](https://arxiv.org/abs/2608.21502) · [Theorem in Lean](https://github.com/qinz1yang/differential-geometry/blob/8bd406e35c33a200e9b88895cf11ee8429194e15/DifferentialGeometry/Geometry/Flow/RicciFlow/DimensionThree/PositiveRicci/Hamilton.lean#L29-L43) · [Proof guide](#the-blow-up-proof) · [Verify locally](https://github.com/qinz1yang/differential-geometry/tree/8bd406e35c33a200e9b88895cf11ee8429194e15#verification)
+
+Chow, Liao and Qin [thank Jack McCarthy](https://arxiv.org/pdf/2608.21502v1#page=67) for earlier work on tensors and bundles and Scott Armstrong and Julia Kempe for Euclidean Sobolev theory.
 
 ### The blow-up proof
 

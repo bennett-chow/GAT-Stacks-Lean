@@ -4,6 +4,12 @@
 
 The [guide](../../ricci-flow/heat-flow-and-monotonicity/README.md) explains the distance between metric flows, subsequential limits and the recovery of lengths. This source selection contains the 140 modules cited by the Stacks readings on metric flows and their 1,409 additional local imports. The original Lean namespaces and directory structure are preserved.
 
+## Earlier work
+
+The [adaptation record](NOTICE) pairs proofs in this edition with the original DifferentialGeometry declarations and describes the changes. Ayush Khaitan and Bennett Chow contributed the [continuity argument for closed time slices](lean/RicciFlow/Bamler/MetricFlow/ClosedSliceContinuity.lean).
+
+[DifferentialGeometry source notices](https://github.com/qinz1yang/differential-geometry/blob/fd2f07fba4c6c102ba626c59153ad98da8f0d442/NOTICE) · [Related work](../CREDITS.md#heat-flow-and-metric-limits) · [Acknowledgments and Contributors](https://ricciflow.org/acknowledgments/)
+
 ## Credits
 
 Bennett Chow, Peng Lu and Ayush Khaitan contributed Lean code. The headers identify the authors and any Codex or Claude assistance for each file. The mathematical source is Richard H. Bamler, [*Compactness Theory of the Space of Super Ricci Flows*](https://arxiv.org/abs/2008.09298v2), especially §§5, 7 and 8. The guides distinguish the published, preprint and qualified statements.

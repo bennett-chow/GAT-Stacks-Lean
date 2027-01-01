@@ -11,6 +11,12 @@ Yuan Liao formalized [weak compactness](RicciFlow/Analysis/Sobolev/ScalarH1WeakC
 
 [Read the Lean source](FixedIncoming.lean#L88)
 
+## Earlier work
+
+The [potential estimates](RicciFlow/Analysis/Complex/FCapacityPotentialEstimates.lean#L68-L80) adapt the second derivative test from DifferentialGeometry and five results on quotient charts from the Tau Ceti contributors.
+
+[DifferentialGeometry source notices](https://github.com/qinz1yang/differential-geometry/blob/10ddf1ae376ca4679fbeca5631e37de9f1a32342/NOTICE) · [Related work](../CREDITS.md#sobolev-spaces-and-harmonic-maps) · [Acknowledgments and Contributors](https://ricciflow.org/acknowledgments/)
+
 ## Sources and scope
 
 Peng Lu developed the incoming and outgoing estimates in this edition, building on the joint work of Bennett Chow and Peng Lu. The supporting libraries include contributions by Yuan Liao, Ayush Khaitan and the Ricci Flow Stacks Project contributors. The definition linked above states the target. The proof still requires the geometric identifications and the estimates across the transition.

@@ -1,4 +1,4 @@
-[GAT Stacks Lean](../README.md) · [Lower-Dimensional Geometric Topology in Stacks](https://ricciflow.org/sitemap/#lower-dimensional-geometric-topology)
+[GAT Stacks Lean](../README.md) · [Lower-Dimensional Geometric Topology in Stacks](https://ricciflow.org/sitemap/#lower-dimensional-geometric-topology) · [Acknowledgments](https://ricciflow.org/acknowledgments/#indices)
 
 # Lower-Dimensional Geometric Topology
 
@@ -22,7 +22,7 @@ Bennett Chow and the DifferentialGeometry contributors
 
 These supporting modules concern convex sets, piecewise linear maps and topology. Yuan Liao carried out the subsequent formalization of the smoothability theorem for compact three-manifolds without boundary.
 
-[GitHub repository](../projects/EarlyMoise/README.md) · [Source in Lean](../projects/EarlyMoise/DifferentialGeometry/Analysis/Convex/Polyhedral.lean)
+[GitHub repository](../projects/EarlyMoise/README.md) · [Source in Lean](../projects/EarlyMoise/DifferentialGeometry/Analysis/Convex/Polyhedral.lean) · [Earlier work](../projects/EarlyMoise/README.md#earlier-work)
 
 ### An early Poincaré statement
 
@@ -31,7 +31,7 @@ Bennett Chow, with Claude assistance
 
 The proposed conclusion is a homeomorphism with the three-sphere. This file leaves the proof unfinished. See the separate completed Hamilton–Perelman formalization.
 
-[GitHub repository](../projects/PCSetup/README.md) · [Source in Lean](../projects/PCSetup/PCLean/Main/Poincare.lean)
+[GitHub repository](../projects/PCSetup/README.md) · [Source in Lean](../projects/PCSetup/PCLean/Main/Poincare.lean) · [Earlier work](../projects/PCSetup/README.md#earlier-work)
 
 ### Smoothability and intersection forms
 
@@ -40,6 +40,6 @@ Bennett Chow and Peng Lu, with supporting code by the DifferentialGeometry and T
 
 Assuming Donaldson diagonalization and the spin 11/8 conjecture, a smoothing of a closed simply connected topological four-manifold forces its intersection form onto the given list. The full converse remains open here.
 
-[GitHub repository](../projects/Smoothability/README.md) · [Source in Lean](../projects/Smoothability/Continuation/AdmissibleIntersectionForms/Classification.lean#L44)
+[GitHub repository](../projects/Smoothability/README.md) · [Source in Lean](../projects/Smoothability/Continuation/AdmissibleIntersectionForms/Classification.lean#L44) · [Earlier work](../projects/Smoothability/README.md#earlier-work)
 
 [Source credits and versions](../projects/CREDITS.md)

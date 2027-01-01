@@ -1,4 +1,4 @@
-[GAT Stacks Lean](../README.md) · [Minimal Submanifolds in Stacks](https://ricciflow.org/sitemap/#minimal-submanifolds)
+[GAT Stacks Lean](../README.md) · [Minimal Submanifolds in Stacks](https://ricciflow.org/sitemap/#minimal-submanifolds) · [Acknowledgments](https://ricciflow.org/acknowledgments/#geometry)
 
 # Minimal Submanifolds
 

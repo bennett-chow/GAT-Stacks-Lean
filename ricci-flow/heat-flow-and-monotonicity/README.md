@@ -1,4 +1,4 @@
-[GAT Stacks Lean](../../README.md) · [Ricci Flow](../README.md) · [Heat flow and monotonicity in Stacks](https://ricciflow.org/sitemap/#flow-heat)
+[GAT Stacks Lean](../../README.md) · [Ricci Flow](../README.md) · [Heat flow and monotonicity in Stacks](https://ricciflow.org/sitemap/#flow-heat) · [Acknowledgments](https://ricciflow.org/acknowledgments/#flow)
 
 # Heat flow and monotonicity
 

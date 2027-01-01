@@ -11,6 +11,14 @@ Assuming Donaldson diagonalization and the spin 11/8 conjecture, a smoothing of 
 
 For an even intersection form, [Rokhlin’s obstruction](Continuation/SmoothRokhlin/Atlas.lean#L14) gives divisibility of the signature by 16.
 
+## Earlier work
+
+The signature calculations use [tensor fibers](Continuation/SignatureTensorFibers/TensorFibers.lean) by Yuan Liao and Jack McCarthy and [exterior algebra](Continuation/DeterminantComparison/Tensor/Exterior/Basic.lean) by Yury Kudryashov. Through DifferentialGeometry, this edition imports [homology code](Continuation/DeterminantComparison/Topology/RealDualCohomology.lean#L1) from the CanonicalTopology project of Ayush Khaitan and its contributors.
+
+The Tau Ceti contributors also supply [Riemannian manifold definitions](Continuation/DiracCurvatureIntegral/BochnerCoordinates.lean#L5).
+
+[Related work](../CREDITS.md#topology-and-index-theory) · [Acknowledgments and Contributors](https://ricciflow.org/acknowledgments/)
+
 ## Source edition
 
 The recorded toolchain is [leanprover/lean4:v4.36.0-rc1](lean-toolchain). The [Lake manifest](lake-manifest.json) gives the dependency versions. The [source hashes](SHA256SUMS) identify this copy. The [publication record](COMMENT-CHANGES.tsv) identifies comment or notice changes. See the [scope and credits](../CREDITS.md) for upstream work and licensing. This publication adds no new proof verification.

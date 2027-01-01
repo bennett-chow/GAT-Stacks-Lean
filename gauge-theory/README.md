@@ -1,4 +1,4 @@
-[GAT Stacks Lean](../README.md) · [Gauge Theory in Stacks](https://ricciflow.org/sitemap/#gauge-theory)
+[GAT Stacks Lean](../README.md) · [Gauge Theory in Stacks](https://ricciflow.org/sitemap/#gauge-theory) · [Acknowledgments](https://ricciflow.org/acknowledgments/#indices)
 
 # Gauge Theory
 
@@ -18,7 +18,7 @@ Since $k$ is integral, $Q(c,c)$ and $\sigma$ agree modulo eight. The [signature 
 
 Bennett Chow, with code by Ayush Khaitan and a [port from the Tau Ceti contributors](../projects/IndexTheory/SpinC/IndexTheory/Donaldson/PIDFree.lean)
 
-[GitHub repository](../projects/IndexTheory/SpinC) · [Theorem in Lean](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/SpinC/IndexTheory/SpinCIndex/Integral/Index4.lean#L70-L87) · [Verify locally](../projects/IndexTheory/README.md)
+[GitHub repository](../projects/IndexTheory/SpinC) · [Theorem in Lean](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/SpinC/IndexTheory/SpinCIndex/Integral/Index4.lean#L70-L87) · [Verify locally](../projects/IndexTheory/README.md) · [Earlier work](../projects/IndexTheory/README.md#earlier-work)
 
 Use the SpinC project for the integral theorem. The [source credits](../geometric-analysis/README.md#source-credits) describe both editions.
 
@@ -33,7 +33,7 @@ Bennett Chow and Ayush Khaitan
 
 For a closed oriented simply connected smooth four-manifold with definite form, the project assembles diagonalization from the analytic estimates. Ayush Khaitan supplied the smooth Gårding estimate.
 
-[GitHub repository](../projects/Donaldson/README.md) · [Source in Lean](../projects/Donaldson/IndexTheory/Index/S02aAyush.lean#L31)
+[GitHub repository](../projects/Donaldson/README.md) · [Source in Lean](../projects/Donaldson/IndexTheory/Index/S02aAyush.lean#L31) · [Earlier work](../projects/Donaldson/README.md#earlier-work)
 
 ### The smooth Gårding estimate
 
@@ -42,7 +42,7 @@ Ayush Khaitan and Bennett Chow
 
 An estimate on smooth sections is the starting point for passage to the completed spaces in the diagonalization argument.
 
-[GitHub repository](../projects/Diagonal/README.md) · [Source in Lean](../projects/Diagonal/IndexTheory/Index.lean)
+[GitHub repository](../projects/Diagonal/README.md) · [Source in Lean](../projects/Diagonal/IndexTheory/Index.lean) · [Earlier work](../projects/Diagonal/README.md#earlier-work)
 
 ### Fredholm orientation
 
@@ -51,7 +51,7 @@ IndexTheory contributors
 
 The kernel and cokernel of a Fredholm operator determine a real determinant line. The source develops the orientation data needed for families.
 
-[GitHub repository](../projects/Orientation/README.md) · [Source in Lean](../projects/Orientation/IndexTheory/FredholmOrientation.lean)
+[GitHub repository](../projects/Orientation/README.md) · [Source in Lean](../projects/Orientation/IndexTheory/FredholmOrientation.lean) · [Earlier work](../projects/Orientation/README.md#earlier-work)
 
 ### The spinᶜ Dirac index in dimension four
 
@@ -60,7 +60,7 @@ Bennett Chow and Ayush Khaitan
 
 For a closed oriented spinᶜ four-manifold the intersection form, determinant class and signature determine the index. Keep this development separate from the selected eight-result edition.
 
-[GitHub repository](../projects/Dirac/README.md) · [Source in Lean](../projects/Dirac/IndexTheory/SpinCIndex/Integral/Index4.lean)
+[GitHub repository](../projects/Dirac/README.md) · [Source in Lean](../projects/Dirac/IndexTheory/SpinCIndex/Integral/Index4.lean) · [Earlier work](../projects/Dirac/README.md#earlier-work)
 
 [Source credits and versions](../projects/CREDITS.md)
 
@@ -71,4 +71,4 @@ IndexTheory contributors, including Bennett Chow and Ayush Khaitan
 
 The first Chern class of the determinant line is unchanged under the specified refinement of the covering. The source uses naturality of the Euler class to compare the two constructions.
 
-[GitHub repository](../projects/Determinant/README.md) · [Source in Lean](../projects/Determinant/SpinCIndex/CanonicalDeterminant/SpinCDeterminantIntegralRefinement4.lean#L42)
+[GitHub repository](../projects/Determinant/README.md) · [Source in Lean](../projects/Determinant/SpinCIndex/CanonicalDeterminant/SpinCDeterminantIntegralRefinement4.lean#L42) · [Earlier work](../projects/Determinant/README.md#earlier-work)

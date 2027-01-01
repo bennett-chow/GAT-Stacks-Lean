@@ -1,4 +1,4 @@
-[GAT Stacks Lean](../README.md) · [Geometric Analysis in Stacks](https://ricciflow.org/sitemap/#geometric-analysis)
+[GAT Stacks Lean](../README.md) · [Geometric Analysis in Stacks](https://ricciflow.org/sitemap/#geometric-analysis) · [Acknowledgments](https://ricciflow.org/acknowledgments/#analysis)
 
 # Geometric Analysis
 
@@ -12,7 +12,7 @@ Ayush Khaitan and Bennett Chow
 
 The Forms project gives the Euler and signature formulas under the geometric hypotheses in the linked declarations. The application must identify the relevant boundary, end and orientation conventions.
 
-[GitHub repository](../projects/IndexTheory/Forms) · [Results in Lean](../declarations.md#index-theorems) · [Proof guide](#cherngaussbonnet) · [Verify locally](../projects/IndexTheory/README.md)
+[GitHub repository](../projects/IndexTheory/Forms) · [Results in Lean](../declarations.md#index-theorems) · [Proof guide](#cherngaussbonnet) · [Verify locally](../projects/IndexTheory/README.md) · [Earlier work](../projects/IndexTheory/README.md#earlier-work)
 
 ### Chern–Gauss–Bonnet
 
@@ -62,7 +62,7 @@ HarmonicMaps contributors, with Codex and Claude assistance
 
 For stationary maps in the Euclidean setting, the project gives countable rectifiability of the classical strata. The general Riemannian and minimizing-map results require further work.
 
-[GitHub repository](../projects/HarmonicMaps/README.md) · [Source in Lean](../projects/HarmonicMaps/HarmonicMaps/QuantitativeStratification/EuclideanStratumTheorems.lean#L264)
+[GitHub repository](../projects/HarmonicMaps/README.md) · [Source in Lean](../projects/HarmonicMaps/HarmonicMaps/QuantitativeStratification/EuclideanStratumTheorems.lean#L264) · [Earlier work](../projects/HarmonicMaps/README.md#earlier-work)
 
 ### Cubical estimates for harmonic maps
 
@@ -71,7 +71,7 @@ HarmonicMaps contributors, with Claude assistance
 
 The faces of small cubes organize the local estimates. This earlier development concerns the approach to Theorem 5.5 of Chow, Jiang and Naber. The full theorem remains open in this edition.
 
-[GitHub repository](../projects/MapEstimates/README.md) · [Source in Lean](../projects/MapEstimates/HarmonicMaps/Geometry/CubicalFaces.lean)
+[GitHub repository](../projects/MapEstimates/README.md) · [Source in Lean](../projects/MapEstimates/HarmonicMaps/Geometry/CubicalFaces.lean) · [Earlier work](../projects/MapEstimates/README.md#earlier-work)
 
 ### Heat-kernel tensors
 
@@ -80,7 +80,7 @@ Bennett Chow and Peng Lu, with code by Scott Armstrong
 
 Moving the pole of the heat kernel gives a curve of probability measures. The source computes its infinitesimal Wasserstein speed under the stated regularity hypotheses. The stochastic transport application remains separate.
 
-[GitHub repository](../projects/RicciResearch/README.md) · [Source in Lean](../projects/RicciResearch/RicciFlow/HeatTensors/RicciWassersteinSpeed.lean)
+[GitHub repository](../projects/RicciResearch/README.md) · [Source in Lean](../projects/RicciResearch/RicciFlow/HeatTensors/RicciWassersteinSpeed.lean) · [Earlier work](../projects/RicciResearch/README.md#earlier-work)
 
 ### Hodge decomposition and index formulas
 
@@ -89,7 +89,7 @@ Ayush Khaitan and Bennett Chow
 
 On a compact Riemannian manifold without boundary a smooth form splits into harmonic, exact and coexact parts. This library also contains the four-dimensional Euler and signature formulas.
 
-[GitHub repository](../projects/Forms/README.md) · [Source in Lean](../projects/Forms/IndexTheory/Hodge/SmoothHodgeTheorem.lean)
+[GitHub repository](../projects/Forms/README.md) · [Source in Lean](../projects/Forms/IndexTheory/Hodge/SmoothHodgeTheorem.lean) · [Earlier work](../projects/Forms/README.md#earlier-work)
 
 ### Euler characteristic and curvature
 
@@ -98,7 +98,7 @@ IndexTheory contributors, including Ayush Khaitan and Bennett Chow
 
 The closed formula expresses the Euler characteristic as a curvature integral. Applying such a formula on a noncompact end requires control of the boundary contribution.
 
-[GitHub repository](../projects/Cone/README.md) · [Source in Lean](../projects/Cone/IndexTheory/Geometry/ClosedChernGaussBonnet.lean)
+[GitHub repository](../projects/Cone/README.md) · [Source in Lean](../projects/Cone/IndexTheory/Geometry/ClosedChernGaussBonnet.lean) · [Earlier work](../projects/Cone/README.md#earlier-work)
 
 ### Foundations for index calculations
 
@@ -107,6 +107,6 @@ IndexTheory contributors
 
 This early outline records the ingredients of the index problem. Use the separate index editions for the assembled results.
 
-[GitHub repository](../projects/Index/README.md) · [Source in Lean](../projects/Index/IndexTheory/Skeleton.lean)
+[GitHub repository](../projects/Index/README.md) · [Source in Lean](../projects/Index/IndexTheory/Skeleton.lean) · [Earlier work](../projects/Index/README.md#earlier-work)
 
 [Source credits and versions](../projects/CREDITS.md)

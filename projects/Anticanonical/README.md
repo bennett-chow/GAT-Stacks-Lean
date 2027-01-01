@@ -9,6 +9,12 @@ For a Hermitian metric with parallel complex structure, the induced Levi–Civit
 
 [Read the Lean source](RicciFlow/Geometry/Kahler/AnticanonicalRicciForm.lean#L101)
 
+## Earlier work
+
+This edition draws on the DifferentialGeometry contributors’ work on [connection forms](RicciFlow/Geometry/Connection/TangentFrameCurvature.lean#L1).
+
+[DifferentialGeometry source notices](https://github.com/qinz1yang/differential-geometry/blob/10ddf1ae376ca4679fbeca5631e37de9f1a32342/NOTICE) · [Related work](../CREDITS.md#differentialgeometry-and-its-sources) · [Acknowledgments and Contributors](https://ricciflow.org/acknowledgments/)
+
 ## Sources and scope
 
 The calculation first identifies the action on the determinant line with the trace of tangent curvature. The Ricci-form formula then gives the scalar action.

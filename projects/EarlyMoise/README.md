@@ -18,6 +18,12 @@ Every compact Hausdorff topological three-manifold without boundary admits a smo
 
 [GitHub repository](https://github.com/qinz1yang/differential-geometry/tree/fd2f07fba4c6c102ba626c59153ad98da8f0d442) · [Theorem in Lean](https://github.com/qinz1yang/differential-geometry/blob/fd2f07fba4c6c102ba626c59153ad98da8f0d442/DifferentialGeometry/Topology/PiecewiseLinear/Moise352Producer.lean#L33)
 
+## Earlier work
+
+This edition draws on the Mathlib contributors’ work on [convexity](DifferentialGeometry/Analysis/Convex/Polyhedral.lean#L1).
+
+[Related work](../CREDITS.md#topology-and-index-theory) · [Acknowledgments and Contributors](https://ricciflow.org/acknowledgments/)
+
 ## Source edition
 
 The recorded toolchain is [leanprover/lean4:v4.33.1](lean-toolchain). The early selection lacks a dependency lock and is intended for reading. The [source hashes](SHA256SUMS) identify this copy. See the [scope and credits](../CREDITS.md) for upstream work and licensing. This publication adds no new proof verification.

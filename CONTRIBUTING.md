@@ -2,6 +2,14 @@
 
 Start with the mathematical result. State its hypotheses, conclusion and exact role in the written proof. For a calculation, give the formula that the reader has to supply. For a conditional result, identify who establishes the hypotheses.
 
+## Generous attribution
+
+Ask whose work made this particular proof possible. Give a name, a contribution and a link beside the result. Trace substantial adaptations through intermediate libraries to the original source. Distinguish the proof, its formalization, a port and a library import. Credit collective work in the form its authors request. Include support for figures and small calculations.
+
+Use the source revision, its own acknowledgments, notices and contributor accounts. A repeated header, repository owner or commit alone cannot settle authorship. Ask about uncertain roles before assigning them. Keep private information private. Preserve notices, licenses, historical editions and verification records.
+
+Check the result in the subject reading and the central Lean guide, then follow the links to the project and the original implementation. Update the [shared credits](projects/CREDITS.md) and [Acknowledgments and Contributors](https://ricciflow.org/acknowledgments/) when a new contribution or a correction belongs there. To suggest a public correction, [identify the passage and source](https://github.com/bennett-chow/GAT-Stacks-Lean/issues).
+
 ## Credit and source
 
 1. Identify the source revision, theorem names, imports, toolchain, dependency lock and existing verification records. Keep versions and alternative proofs distinct.

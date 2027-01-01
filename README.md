@@ -2,6 +2,10 @@
 
 Browse [calculations from readings and figures](readings/README.md), find a result by subject or [look up a Lean declaration](declarations.md). The [directory of The Geometry, Analysis, and Topology Stacks Project](https://ricciflow.org/sitemap/) leads to the mathematical readings.
 
+[Acknowledgments and Contributors](https://ricciflow.org/acknowledgments/) · [Who contributed which code?](projects/CREDITS.md) · [Suggest a correction](https://github.com/bennett-chow/GAT-Stacks-Lean/issues)
+
+We value generous attribution. Each project gives credit for the mathematics, its formalization and the earlier code we build on. We are grateful to everyone who helps us trace and correct these credits.
+
 ## [Complex Geometry](complex-geometry/README.md)
 
 On a Kähler manifold the curvature of the anticanonical line bundle recovers the Ricci form. [Read the connection calculation](projects/Anticanonical/README.md).
