@@ -24,6 +24,8 @@ For positive initial curvature, the estimate below gives uniform convergence of 
 
 [GitHub repository](https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f) · [Results in Lean](https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Flow/RicciFlow/DimensionTwo) · [Proof guide](#evolution-of-area) · [Proof guide](#evolution-of-area) · [Proof guide](#evolution-of-area) · [Verify locally](../checking.md#surfaces)
 
+[Normalizing the flow](../theorems.md#normalized-clock) · [Scalar curvature estimates for all three signs of the average](../theorems.md#surface-bounds)
+
 ## Evolution of area
 
 Let $A(t)$ be the area for the **unnormalized** flow. The rate of change of area is the negative of the total scalar curvature. On a closed surface this integral is constant. Writing $C=\int_\Sigma R(\cdot,0)\,d\mu_{g_0}$, we obtain

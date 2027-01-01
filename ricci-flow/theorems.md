@@ -8,6 +8,26 @@ Where does a curvature bound enter the proof? It can control derivatives, preven
 
 ## Local theory
 
+<a name="deturck-pullback"></a>
+
+### Recovering Ricci flow from the DeTurck equation
+
+**Theorem in Lean** · The Formal Papers Authors · PaperLib
+
+On a closed manifold, pulling a smooth Ricci–DeTurck solution back along the flow of the negative DeTurck field cancels the Lie derivative. The initial metric stays fixed under the pullback at time zero.
+
+The pullback theorem takes the parabolic solution as input. The short-time existence proof combines it with a construction of that solution. The uniqueness argument in the reading is separate. The module uses the TauCeti namespace in PaperLib.
+
+[GitHub repository](https://github.com/google-deepmind/formal-papers/tree/8391c739c56881e15eedc60678b787bd7d558f9f) · [Theorem in Lean](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlowsMinMax/DeTurckPullback.lean#L965) · [Verify locally](#check-paperlib) · [Code credits](#credits-paperlib) · [Reading](https://ricciflow.org/threetheorems/riemannian-geometry/ricci-flow/basic/short-time-existence-and-uniqueness.html#lean-deturck-pullback) · [Lean guide](https://ricciflow.org/threetheorems/lean-proofs/#source-deturck-pullback)
+
+- Pullback · [`TauCeti.Manifold.isSmoothRicciFlowOn_pullback_of_ricciDeTurck`](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlowsMinMax/DeTurckPullback.lean#L965)
+- DeTurck existence · [`TauCeti.Manifold.exists_short_time_smooth_ricciDeTurck`](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlowsMinMax/DeTurckExistence.lean#L592)
+- Short-time solution · [`TauCeti.Manifold.exists_short_time_smooth_ricci_flow`](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlowsMinMax/RicciDeTurck.lean#L26)
+
+```sh
+lake build PaperLib.Geometry.GeometricFlowsMinMax.DeTurckPullback
+```
+
 <a name="tensor-preservation"></a>
 
 ### Hamilton’s weak tensor maximum principle
@@ -100,6 +120,44 @@ lake build DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Nonco
 ```
 
 ## Surfaces
+
+<a name="normalized-clock"></a>
+
+### Changing the clock to normalize volume
+
+**Theorem in Lean** · Tau Ceti · Axel Delaval, Zhiyuan Zhang and Leheng Chen
+
+On a nonempty closed manifold, rescale a smooth flow on an open time interval and use the new time variable. The rescaled family satisfies the volume-normalized Ricci flow equation.
+
+The positive scale factor determines a strictly increasing clock. Compose the rescaled metric with the inverse clock on its image. On a surface, preservation of area and Gauss–Bonnet identify the mean scalar curvature with the constant in the reading. The change of time alone gives no convergence.
+
+[GitHub repository](https://github.com/TauCetiProject/TauCeti/tree/234714a1a489a8e5fb9e014c0882eb7973da31ee) · [Theorem in Lean](https://github.com/TauCetiProject/TauCeti/blob/234714a1a489a8e5fb9e014c0882eb7973da31ee/TauCeti/Geometry/RicciFlow/Volume/Normalization.lean#L134) · [Verify locally](#check-tau-ceti) · [Code credits](#credits-tau-ceti) · [Reading](https://ricciflow.org/threetheorems/riemannian-geometry/ricci-flow/surfaces/topics/equivalence.html#lean-normalized-clock) · [Lean guide](https://ricciflow.org/threetheorems/lean-proofs/#source-normalized-clock)
+
+- Change of time · [`TauCeti.IsRicciFlowOn.isVolumeNormalizedRicciFlowOn_volumeNormalizedFamily`](https://github.com/TauCetiProject/TauCeti/blob/234714a1a489a8e5fb9e014c0882eb7973da31ee/TauCeti/Geometry/RicciFlow/Volume/Normalization.lean#L134)
+
+```sh
+lake build TauCeti.Geometry.RicciFlow.Volume.Normalization
+```
+
+<a name="surface-bounds"></a>
+
+### Scalar curvature under normalized surface flow
+
+**Selected results formalized in Lean** · The Formal Papers Authors · PaperLib
+
+On a closed connected surface, assume a smooth normalized flow. For negative average curvature the scalar curvature approaches its average exponentially if the flow continues for all time. At zero average the estimate gives a uniform bound. For positive average it gives control on each finite interval.
+
+The constants depend only on the initial metric. For positive average the lower bound in the Lean statement can become more negative as time increases. It is weaker than the decaying lower bound in Chow and Knopf, The Ricci Flow: An Introduction, Chapter 5, Proposition 5.18. The proof uses the curvature potential and the Bochner formula. PaperLib separately assumes a form of the Hamilton–Chow convergence theorem. The estimates here do not give smooth convergence of the metrics.
+
+[GitHub repository](https://github.com/google-deepmind/formal-papers/tree/8391c739c56881e15eedc60678b787bd7d558f9f) · [Theorem in Lean](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlow/SurfaceRicciFlow.lean#L717) · [Verify locally](#check-paperlib) · [Code credits](#credits-paperlib) · [Reading](https://ricciflow.org/threetheorems/riemannian-geometry/ricci-flow/surfaces/topics/upper-bound.html#lean-surface-bounds) · [Lean guide](https://ricciflow.org/threetheorems/lean-proofs/#source-surface-bounds)
+
+- Curvature bounds · [`PaperLib.Manifold.chowKnopf_surface_normalizedRicciFlow_scalarCurvature_bounds`](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlow/SurfaceRicciFlow.lean#L717)
+- All positive times · [`PaperLib.Manifold.IsSmoothNormalizedRicciFlowOn.exists_surface_scalarCurvature_bounds_Ici`](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlow/SurfaceRicciFlow.lean#L801)
+- Finite interval · [`PaperLib.Manifold.IsSmoothNormalizedRicciFlowOn.exists_surface_scalarCurvature_bounds_Ico`](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlow/SurfaceRicciFlow.lean#L825)
+
+```sh
+lake build PaperLib.Geometry.GeometricFlow.SurfaceRicciFlow
+```
 
 <a name="three-models"></a>
 
@@ -240,6 +298,39 @@ The proof assembles the Hamilton–Perelman argument following Morgan and Tian, 
 - Smooth theorem · [`PoincareMT.smoothPoincareSkeleton`](https://github.com/frenzymath/PoincareConjecture/blob/62db01af9388dc1d9b56b66d6674f4c09b2318a2/PoincareLib/Topology/Manifold/Poincare.lean#L23)
 - Topological statement · [`PoincareMT.TopologicalPoincare`](https://github.com/frenzymath/PoincareConjecture/blob/62db01af9388dc1d9b56b66d6674f4c09b2318a2/PoincareLib/Topology/Manifold/Poincare/Statement.lean#L31)
 
+<a name="interior-charts"></a>
+
+### Interior charts for a Ricci flow spacetime
+
+**Selected results formalized in Lean** · Bennett Chow and Peng Lu, with supporting code by Ayush Khaitan
+
+Given a spacetime atlas, restrict to interior times and a fixed spatial dimension. The restricted charts are open embeddings and cover that part of the spacetime. This construction assumes an atlas and gives no dimension bound for the singular set.
+
+Start with a chart at an interior time. Restrict its time interval to its interior and take the image in the fixed-dimensional part. These maps give the charts in the Lean construction. The existence of the regular part in a limit and its smooth structure are separate issues.
+
+[GitHub repository](https://github.com/bennett-chow/GAT-Stacks-Lean/tree/0419fbbb8445c8fea0a2ad78d80f56e381193842/projects/Bamler) · [Paper](https://arxiv.org/abs/2009.03243) · [Theorem in Lean](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/0419fbbb8445c8fea0a2ad78d80f56e381193842/projects/Bamler/RicciFlow/Bamler/Spacetime/InteriorManifold.lean#L72) · [Verify locally](#check-gat-stacks-lean) · [Code credits](#credits-gat-stacks-lean) · [Reading](https://ricciflow.org/threetheorems/riemannian-geometry/ricci-flow/high-dimensional/singular-limits.html#lean-interior-charts) · [Lean guide](https://ricciflow.org/threetheorems/lean-proofs/#source-interior-charts)
+
+- Open embeddings · [`RicciFlow.Geometry.RicciFlowSpacetime.InteriorManifold.isOpenEmbedding_ofChart`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/0419fbbb8445c8fea0a2ad78d80f56e381193842/projects/Bamler/RicciFlow/Bamler/Spacetime/InteriorManifold.lean#L72)
+- Covering by charts · [`RicciFlow.Geometry.RicciFlowSpacetime.InteriorManifold.exists_eq_ofChart`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/0419fbbb8445c8fea0a2ad78d80f56e381193842/projects/Bamler/RicciFlow/Bamler/Spacetime/InteriorManifold.lean#L91)
+
+<a name="time-transport"></a>
+
+### Transport in time at a fixed point
+
+**Theorem in Lean** · Tau Ceti · Axel Delaval, Zhiyuan Zhang and Leheng Chen
+
+The Ricci evolution of the inner product gives a family of linear isometries starting at the identity. The proof constructs the maps at one spatial point at a time.
+
+The time derivative of each transported vector cancels one of the two Ricci terms from the changing metric. This construction assumes continuously differentiable inner products in time at the chosen point. It makes no claim of smooth dependence on the point. Preserving the holonomy group requires the curvature argument that follows.
+
+[GitHub repository](https://github.com/TauCetiProject/TauCeti/tree/234714a1a489a8e5fb9e014c0882eb7973da31ee) · [Theorem in Lean](https://github.com/TauCetiProject/TauCeti/blob/234714a1a489a8e5fb9e014c0882eb7973da31ee/TauCeti/Geometry/RicciFlow/Transport.lean#L110) · [Verify locally](#check-tau-ceti) · [Code credits](#credits-tau-ceti) · [Reading](https://ricciflow.org/threetheorems/foundations/ricci-flow-uniqueness/holonomy.html#lean-time-transport) · [Lean guide](https://ricciflow.org/threetheorems/lean-proofs/#source-time-transport)
+
+- Transport in time · [`TauCeti.exists_ricciTransport_Icc`](https://github.com/TauCetiProject/TauCeti/blob/234714a1a489a8e5fb9e014c0882eb7973da31ee/TauCeti/Geometry/RicciFlow/Transport.lean#L110)
+
+```sh
+lake build TauCeti.Geometry.RicciFlow.Transport
+```
+
 ## Harnack and monotonicity
 
 <a name="matrix-estimate"></a>
@@ -360,6 +451,30 @@ Use [RiemannDynamics](https://github.com/will1491/RiemannDynamics/tree/b3fa37cc0
 
 Use [Deecalov’s project](https://github.com/deecalov/bryant-soliton-lean/tree/ad79f5384ec03252132e5002d2eac556f2a3932b) and follow [Reproduce the theorem](https://github.com/deecalov/bryant-soliton-lean/blob/ad79f5384ec03252132e5002d2eac556f2a3932b/README.md#reproduce-the-theorem). For the geometry proof use Lean 4.33.1 and `python scripts/build_model_comparison.py --classification`. The root toolchain belongs to a separate project.
 
+<a name="check-paperlib"></a>
+
+### Checking PaperLib
+
+`8391c739c56881e15eedc60678b787bd7d558f9f`
+
+Use [PaperLib](https://github.com/google-deepmind/formal-papers/tree/8391c739c56881e15eedc60678b787bd7d558f9f) with Lean 4.37.0. See the [project instructions](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/README.md#quickstart) for the cache and builds. Inspect the axioms of the chosen declaration. The project marks certain literature inputs as assumptions. A successful build can include those assumptions.
+
+<a name="check-tau-ceti"></a>
+
+### Checking Tau Ceti
+
+`234714a1a489a8e5fb9e014c0882eb7973da31ee`
+
+Use [Tau Ceti v4.38.0-rc2](https://github.com/TauCetiProject/TauCeti/tree/234714a1a489a8e5fb9e014c0882eb7973da31ee) with the matching toolchain. See [Building one module](https://github.com/TauCetiProject/TauCeti/blob/234714a1a489a8e5fb9e014c0882eb7973da31ee/README.md#building-one-module) in this version. The release used by PaperLib differs from this one.
+
+<a name="check-gat-stacks-lean"></a>
+
+### Checking GAT Stacks Lean
+
+`0419fbbb8445c8fea0a2ad78d80f56e381193842`
+
+Use [the Bamler project](../projects/Bamler/README.md) with Lean 4.35.0-rc3 and the manifest supplied there. From the project directory run `lake build RicciFlow.Bamler.Spacetime.InteriorManifold`. The [file list and hashes](../projects/Bamler/SHA256SUMS) identify this edition.
+
 ## Contributors
 
 We thank the Lean and Mathlib communities for the proof assistant, the mathematical library and their maintenance. The links above point to the authors’ projects. Each project retains its own credits, licenses and verification records.
@@ -389,5 +504,23 @@ Will (Ziang) Li designed and formalized the proof with assistance from Claude. [
 ### Bryant soliton
 
 [Pavel Deecalov](https://github.com/deecalov/bryant-soliton-lean/blob/ad79f5384ec03252132e5002d2eac556f2a3932b/NOTICE) formalized the three-dimensional model and uniqueness result of [Simon Brendle](https://arxiv.org/abs/1202.1264). The [geometry workspace](https://github.com/deecalov/bryant-soliton-lean/blob/ad79f5384ec03252132e5002d2eac556f2a3932b/workspace.json) uses [DifferentialGeometry](https://github.com/qinz1yang/differential-geometry/tree/7a48598d35109aa99d1cc678e2724c213cdf4ff3) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The [numerical tables](https://github.com/deecalov/bryant-soliton-lean/blob/ad79f5384ec03252132e5002d2eac556f2a3932b/README.md#what-the-numerical-evidence-covers) have their own evidence and scope.
+
+<a name="credits-paperlib"></a>
+
+### PaperLib
+
+[The Formal Papers Authors](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/README.md#citing) describe PaperLib as AI-generated. It uses Mathlib and a [pinned Tau Ceti release](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/lake-manifest.json). The surface argument is due to Hamilton and Chow. The [module notes](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlow/SurfaceRicciFlow.lean#L13-L53) cite Bennett Chow and Dan Knopf’s exposition and [Jia-Yong Wu, Er-Min Wang and Yu Zheng](https://arxiv.org/abs/0912.4775). The [proof of the estimates](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlow/SurfaceRicciFlow.lean#L717) is separate from the [assumed convergence statement](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlow/SurfaceRicciFlow.lean#L859). See the [project’s explanation of these assumptions](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/README.md#L7-L15).
+
+<a name="credits-tau-ceti"></a>
+
+### Tau Ceti
+
+The [Tau Ceti project](https://github.com/TauCetiProject/TauCeti/tree/234714a1a489a8e5fb9e014c0882eb7973da31ee) describes its AI-assisted workflow. The two modules credit Axel Delaval, Zhiyuan Zhang and Leheng Chen. See the records for [normalization](https://github.com/TauCetiProject/TauCeti/pull/58747) and [transport](https://github.com/TauCetiProject/TauCeti/pull/44371). They cite Peter Topping for the change of time, Cook and Kotschwar for transport, and the FrenzyMath projects for formalization references. The cited files use Mathlib and earlier Tau Ceti modules.
+
+<a name="credits-gat-stacks-lean"></a>
+
+### GAT Stacks Lean
+
+Bennett Chow and Peng Lu developed the [project on regular points](../projects/Bamler/README.md) with supporting code by Ayush Khaitan. The interior chart construction credits Bennett Chow with assistance from Codex. See [Earlier work](../projects/Bamler/README.md#earlier-work) for the closed-slice continuity argument by Khaitan and Chow, Peng Lu’s adaptation of Jonathan Ho’s Prékopa–Leindler proof and the De Giorgi imports in the wider project.
 
 [Return to Ricci Flow](README.md) · [Suggest an addition or a correction](https://github.com/bennett-chow/GAT-Stacks-Lean/issues)

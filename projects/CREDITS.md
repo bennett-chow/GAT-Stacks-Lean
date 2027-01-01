@@ -2,7 +2,7 @@
 
 Each directory contains a separate source selection. Versions can share modules. Their imports and dependency revisions belong together. The theorem links in the subject guides refer to the individual editions. The original authors retain their rights. Inclusion here grants no new license.
 
-The [credits for Ricci flow theorems](../ricci-flow/theorems.md#contributors) identify the contributions of the DifferentialGeometry and PoincareLib teams, Will (Ziang) Li and Pavel Deecalov, with links to earlier code and source revisions.
+The [credits for Ricci flow theorems](../ricci-flow/theorems.md#contributors) identify the contributions of the DifferentialGeometry, PoincareLib, PaperLib and Tau Ceti teams, Will (Ziang) Li, Pavel Deecalov and the Stacks contributors, with links to earlier code and source revisions.
 
 [Acknowledgments and Contributors](https://ricciflow.org/acknowledgments/) · [Project guides](../README.md) · [Suggest a correction](https://github.com/bennett-chow/GAT-Stacks-Lean/issues)
 

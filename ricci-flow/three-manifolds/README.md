@@ -24,3 +24,7 @@ Magnify the solution at successive curvature maxima so the scalar curvature at e
 The final declaration `hamilton_positive_ricci` applies the classification of manifolds of constant positive sectional curvature to this new metric. Convergence of the volume-normalized flow starting at the given metric is a separate assertion.
 
 See [Hamilton, *Three-manifolds with positive Ricci curvature*, Theorem 1.1](https://doi.org/10.4310/jdg/1214436922) and Bennett Chow and Dan Knopf, *The Ricci Flow: An Introduction*, Chapter 6 (`chapter6.tex`, `Ham3ManTheorem`).
+
+### The volume-normalized solution
+
+From the initial metric the [normalized-flow theorem](https://ricciflow.org/threetheorems/hamilton/lean/normalized-round-convergence.html#classical-flow) gives a unique classical solution at every finite time and exponential convergence to a round metric. The rate can be chosen independently of the order of the spatial derivative. See the [Lean source by the Stacks contributors](https://ricciflow.org/threetheorems/hamilton/lean/NormalizedRoundConvergence.lean) and [the proof guide](https://ricciflow.org/threetheorems/hamilton/lean/proof-guide.html#normalized).

@@ -20,6 +20,8 @@ On a closed manifold of positive dimension, every smooth initial metric gives a 
 
 [Hamilton’s extension theorem in every dimension](theorems.md#bounded-curvature) · [Interior estimates](theorems.md#inner-ball) · [Smooth compactness](theorems.md#smooth-compactness) · [More theorems in Lean](theorems.md)
 
+[The DeTurck pullback](theorems.md#deturck-pullback) · [Interior spacetime charts](theorems.md#interior-charts) · [Transport at a fixed point](theorems.md#time-transport)
+
 ## [Surfaces](surfaces/README.md)
 
 The integral of scalar curvature is constant under unnormalized flow. It determines how fast the area changes and supplies the scale for comparing the metrics at different times.
@@ -56,7 +58,7 @@ The research readings ask, among other questions, when the geometry at one time 
 
 ---
 
-The surface, existence, compactness and uniqueness links cite DifferentialGeometry. See the [library’s contributors](checking.md#surfaces) and the individual project pages for credits. The metric flow project has [separate credits and source notices](../projects/BamlerCompactness/README.md#credits).
+The first links on surfaces, existence, compactness and uniqueness use DifferentialGeometry. The [theorem guides](theorems.md#contributors) also credit the authors of other formalizations, including those in PoincareLib, PaperLib and Tau Ceti. See the [library’s contributors](checking.md#surfaces) and the individual project pages for credits. The metric flow project has [separate credits and source notices](../projects/BamlerCompactness/README.md#credits).
 
 [Find a declaration by Lean name](../declarations.md) · [Source versions and local checks](checking.md)
 
