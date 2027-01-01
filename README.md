@@ -2,6 +2,14 @@
 
 Find a result by subject or [look up a Lean declaration](declarations.md). The [directory of The Geometry, Analysis, and Topology Stacks Project](https://ricciflow.org/sitemap/) leads to the mathematical readings.
 
+## [Gauge Theory](gauge-theory/README.md)
+
+The [spinᶜ Dirac index](gauge-theory/README.md#spinᶜ-dirac-index) relates the dimension difference of two kernels to the intersection form of an oriented four-manifold.
+
+## [Geometric Analysis](geometric-analysis/README.md)
+
+How can a local curvature integral count a global topological invariant? Follow the [Euler and signature formulas](geometric-analysis/README.md) from a closed four-manifold to a boundary or an end.
+
 ## [Kähler–Ricci Flow](kahler-ricci-flow/README.md)
 
 ### The heat equation proof in the Ricci-flat case

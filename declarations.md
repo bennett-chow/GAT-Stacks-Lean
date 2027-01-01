@@ -1,6 +1,26 @@
 [GAT Stacks Lean](README.md) · [Ricci Flow](ricci-flow/README.md) · [Source versions and checks](projects/BamlerCompactness/README.md)
 
-# Metric flows by Lean name
+# Lean declarations by name
+
+## Index theorems
+
+[`IndexTheory.B08.productNeckAPS`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/Forms/IndexTheory/Geometry/CompactProductNeckAPS.lean#L48-L117) · [Compact APS theorem](geometric-analysis/README.md#index-theorems-in-dimension-four)
+
+[`IndexTheory.DeRham.singularCupPairing_signature_eq_third_integral_pontryaginForm_of_isSingularFundamentalClass`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/Forms/IndexTheory/DeRham/SingularFundamentalSignature.lean#L17-L25) · [Hirzebruch signature](geometric-analysis/README.md#index-theorems-in-dimension-four)
+
+[`IndexTheory.SpinCIndex.spinC_dirac_index_intersection4`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/SpinC/IndexTheory/SpinCIndex/Integral/Index4.lean#L70-L87) · [Spinᶜ Dirac index](gauge-theory/README.md#spinᶜ-dirac-index)
+
+[`IndexTheory.TwoSidedEta.etaEven_eq_cotangentDefect_rho`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/Forms/IndexTheory/Geometry/TwoSidedEtaEven.lean#L430-L460) · [Spherical eta](geometric-analysis/README.md#index-theorems-in-dimension-four)
+
+[`IndexTheory.aleSignatureFormula`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/Forms/IndexTheory/Geometry/ALESignatureFormula.lean#L45-L73) · [Signature at infinity](geometric-analysis/README.md#index-theorems-in-dimension-four)
+
+[`IndexTheory.chernGaussBonnet_ale_finite_ends_curvature`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/Forms/IndexTheory/Geometry/FiniteALEChernGaussBonnet.lean#L120-L149) · [Euler at infinity](geometric-analysis/README.md#index-theorems-in-dimension-four)
+
+[`IndexTheory.chernGaussBonnet_closed_curvature`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/Forms/IndexTheory/Geometry/ClosedChernGaussBonnet.lean#L55-L62) · [Closed Euler formula](geometric-analysis/README.md#index-theorems-in-dimension-four)
+
+[`IndexTheory.chernGaussBonnet_compact_domain_curvature`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/Forms/IndexTheory/Geometry/CompactChernGaussBonnet.lean#L132-L152) · [Euler with boundary](geometric-analysis/README.md#index-theorems-in-dimension-four)
+
+## Metric flows
 
 The twenty declarations in the [metric flow guide](ricci-flow/heat-flow-and-monotonicity/README.md) are listed here by full name. Select a name for the exact source and a title for the mathematical argument.
 
