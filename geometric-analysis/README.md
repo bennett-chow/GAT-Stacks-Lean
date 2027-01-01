@@ -86,6 +86,16 @@ Moving the pole of the heat kernel gives a curve of probability measures. The so
 
 ### Hodge decomposition and index formulas
 
+**Complete Lean formalization**
+
+Ayush Khaitan, with supporting code from the IndexTheory and DifferentialGeometry contributors
+
+On a compact smooth Riemannian manifold without boundary, each real de Rham class has a unique smooth harmonic representative. The proof constructs the Green operator. The decomposition of complex forms by type on a Kähler manifold is a separate step.
+
+[GitHub repository](https://github.com/bennett-chow/GAT-Stacks-Lean/tree/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Forms) · [Theorem in Lean](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Forms/IndexTheory/Hodge/SmoothHodgeTheorem.lean#L163-L170) · [Proof guide](https://ricciflow.org/threetheorems/complex-geometry/kahler-geometry/hodge-theory.html#green-proof) · [Positive degrees](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Forms/IndexTheory/Hodge/SmoothHodgeTheorem.lean#L22-L28) · [Degree zero](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Forms/IndexTheory/Hodge/SmoothHodgeTheorem.lean#L32-L37) · [Earlier work](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Forms/README.md#earlier-work)
+
+**Related results**
+
 **Selected results formalized in Lean**  
 Ayush Khaitan and Bennett Chow
 

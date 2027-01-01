@@ -18,6 +18,10 @@
 
 [`RicciFlow.VolumeDichotomy.exists_modifiedVolume_limit_and_ballVolumeRatioLimit`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/AVR/RicciFlow/VolumeDichotomy/ChowLuYangAVR.lean#L133-L155) · [Existence of the ball-volume limit in dimension four](https://ricciflow.org/threetheorems/lean-proofs/complete.html#volume-ratio)
 
+## Harmonic representatives
+
+[`IndexTheory.existsUnique_harmonicForm_representative`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/ac4d56a7302456810d0f792b8e7d81609f13709f/projects/Forms/IndexTheory/Hodge/SmoothHodgeTheorem.lean#L163-L170) · [The real Hodge–de Rham theorem](https://ricciflow.org/threetheorems/lean-proofs/complete.html#hodge)
+
 ## Index theorems
 
 [`IndexTheory.B08.productNeckAPS`](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/Forms/IndexTheory/Geometry/CompactProductNeckAPS.lean#L48-L117) · [Compact APS theorem](geometric-analysis/README.md#index-theorems-in-dimension-four)
