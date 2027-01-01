@@ -1,0 +1,14 @@
+--- a/IndexTheory/Analysis/TimeDependentFormL2.lean
++++ b/IndexTheory/Analysis/TimeDependentFormL2.lean
+@@ -134,6 +134,11 @@
+   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
+   [ChartedSpace H M] [IsManifold I ∞ M]
+ 
++private local instance alternatingFormFiberFiniteDimensional (k : ℕ) (x : M) :
++    FiniteDimensional ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :=
++  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
++    (Module.finBasis ℝ (TangentSpace I x))).finiteDimensional_of_finite
++
+ omit [FiniteDimensional ℝ E] in
+ private theorem form_sub_apply {k : ℕ} (α β : DifferentialForm I M k) (x : M) :
+     (α - β) x = α x - β x := by

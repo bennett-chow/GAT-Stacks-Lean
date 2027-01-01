@@ -1,0 +1,10 @@
+--- a/IndexTheory/Analysis/TwoFormHeatAdjointContinuity.lean
++++ b/IndexTheory/Analysis/TwoFormHeatAdjointContinuity.lean
+@@ -5,6 +5,7 @@
+ 
+ /-! # Spatial continuity of the adjoint of heat evaluation -/
+ noncomputable section
++attribute [local instance] DifferentialGeometry.Geometry.Curvature.twoFormFiniteDimensional
+ open Bundle Manifold DifferentialGeometry
+ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+ open scoped Manifold ContDiff Topology RealInnerProductSpace InnerProductSpace Bundle

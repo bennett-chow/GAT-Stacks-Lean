@@ -1,0 +1,4 @@
+import IndexTheory.Geometry.CompactChernGaussBonnet
+
+#check @IndexTheory.chernGaussBonnet_compact_domain_curvature
+#print axioms IndexTheory.chernGaussBonnet_compact_domain_curvature

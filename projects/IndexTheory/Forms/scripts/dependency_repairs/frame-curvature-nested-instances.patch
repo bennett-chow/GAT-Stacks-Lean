@@ -1,0 +1,17 @@
+--- a/DifferentialGeometry/Geometry/Curvature/RoughLaplacian/CurvatureOperator/FrameIndependentOperator.lean
++++ b/DifferentialGeometry/Geometry/Curvature/RoughLaplacian/CurvatureOperator/FrameIndependentOperator.lean
+@@ -43,6 +43,14 @@
+     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 m
+   letI : NormedAddCommGroup (TensorRSSpace 0 m I y) :=
+     tensorRSRiemannianNormedAddCommGroup 0 m y
++  let : NormedSpace ℝ (TensorRSSpace 0 m I y) := inferInstance
++  let : NormedAddCommGroup (TensorRSSpace 0 m I y →L[ℝ] TensorRSSpace 0 m I y) :=
++    inferInstance
++  let : NormedSpace ℝ (TensorRSSpace 0 m I y →L[ℝ] TensorRSSpace 0 m I y) :=
++    inferInstance
++  let : NormedAddCommGroup
++      (TangentSpace I y →L[ℝ] TensorRSSpace 0 m I y →L[ℝ] TensorRSSpace 0 m I y) :=
++    inferInstance
+   LinearMap.toContinuousLinearMap
+     { toFun := fun X => (riemannOp (tensorCov (I := I) g 0 m) y X v).comp
+         ((covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W y))

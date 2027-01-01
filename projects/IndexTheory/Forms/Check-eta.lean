@@ -1,0 +1,4 @@
+import IndexTheory.Geometry.TwoSidedEtaEven
+
+#check @IndexTheory.TwoSidedEta.etaEven_eq_cotangentDefect_rho
+#print axioms IndexTheory.TwoSidedEta.etaEven_eq_cotangentDefect_rho

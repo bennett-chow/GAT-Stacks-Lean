@@ -1,0 +1,18 @@
+--- a/IndexTheory/Analysis/OneFormHeatKernel.lean
++++ b/IndexTheory/Analysis/OneFormHeatKernel.lean
+@@ -542,6 +542,7 @@
+ 
+ 
+ section PortOneFormHeatKernelSpectral
++attribute [local instance] oneFormFiberFiniteDimensional_fmd
+ open Bundle Manifold DifferentialGeometry Module.End
+ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+ open scoped Manifold ContDiff RealInnerProductSpace InnerProductSpace
+@@ -752,6 +753,7 @@
+ 
+ 
+ section PortOneFormHeatKernelTimeRegularity
++attribute [local instance] oneFormFiberFiniteDimensional_fmd
+ open Bundle Manifold DifferentialGeometry Module.End
+ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+ open scoped Manifold ContDiff Topology InnerProductSpace

@@ -1,0 +1,15 @@
+--- a/DifferentialGeometry/Geometry/Curvature/CurvatureOperator/Bounds/Uniform/OperatorNorm.lean
++++ b/DifferentialGeometry/Geometry/Curvature/CurvatureOperator/Bounds/Uniform/OperatorNorm.lean
+@@ -130,6 +130,12 @@
+                 chartRiemannTensor (I := I) g α i j k l (extChartAt I α x)) •
+           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
+   classical
++  let : NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x) := inferInstance
++  let : NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x) := inferInstance
++  let : NormedAddCommGroup
++      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) := inferInstance
++  let : NormedSpace ℝ
++      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) := inferInstance
+   set eα : Fin (Module.finrank ℝ E) → TangentSpace I x :=
+     fun i => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x with heα_def
+   set a : Fin (Module.finrank ℝ E) → ℝ :=

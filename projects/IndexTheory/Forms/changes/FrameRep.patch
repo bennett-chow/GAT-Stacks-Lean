@@ -1,0 +1,19 @@
+--- a/IndexTheory/EllReg/FrameRep.lean
++++ b/IndexTheory/EllReg/FrameRep.lean
+@@ -241,14 +241,14 @@
+   let cf : Fin (Module.finrank ℝ (E [⋀^Fin m]→L[ℝ] ℝ)) → (E [⋀^Fin m]→L[ℝ] ℝ) →L[ℝ] ℝ :=
+     fun i => LinearMap.toContinuousLinearMap ((fibreBasis m E).coord i)
+   let Cc : ℝ := ∑ i, ‖cf i‖
+-  have hCc : 0 ≤ Cc := Finset.sum_nonneg (fun i _ => norm_nonneg _)
++  have hCc : 0 ≤ Cc := Finset.sum_nonneg (fun i _ => ContinuousLinearMap.opNorm_nonneg (cf i))
+   have hcf : ∀ i v, |(fibreBasis m E).repr v i| ≤ Cc * ‖v‖ := by
+     intro i v
+     have h1 : |(fibreBasis m E).repr v i| ≤ ‖cf i‖ * ‖v‖ := by
+       have := (cf i).le_opNorm v
+       rwa [Real.norm_eq_abs] at this
+     refine h1.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
+-    exact Finset.single_le_sum (f := fun i => ‖cf i‖) (fun i _ => norm_nonneg _) (Finset.mem_univ i)
++    exact Finset.single_le_sum (f := fun i => ‖cf i‖) (fun i _ => ContinuousLinearMap.opNorm_nonneg (cf i)) (Finset.mem_univ i)
+   -- frame upper bounds
+   have hB : ∀ i, ∃ B : ℝ, ∀ x ∈ K₀, Φ (fibreBasis m E i, x) ≤ B := by
+     intro i

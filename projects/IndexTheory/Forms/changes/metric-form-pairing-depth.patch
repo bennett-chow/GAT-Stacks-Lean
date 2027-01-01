@@ -1,0 +1,10 @@
+--- a/IndexTheory/Geometry/MetricFormPairingParameter.lean
++++ b/IndexTheory/Geometry/MetricFormPairingParameter.lean
+@@ -14,6 +14,7 @@
+   {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP}
+   {P : Type*} [TopologicalSpace P] [ChartedSpace HP P]
+ 
++set_option maxSynthPendingDepth 3 in
+ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+ /-- The exterior pairing of two jointly smooth families of forms is jointly

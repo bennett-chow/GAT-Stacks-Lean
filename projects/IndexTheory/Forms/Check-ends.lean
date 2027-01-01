@@ -1,0 +1,4 @@
+import IndexTheory.Geometry.FiniteALEChernGaussBonnet
+
+#check @IndexTheory.chernGaussBonnet_ale_finite_ends_curvature
+#print axioms IndexTheory.chernGaussBonnet_ale_finite_ends_curvature

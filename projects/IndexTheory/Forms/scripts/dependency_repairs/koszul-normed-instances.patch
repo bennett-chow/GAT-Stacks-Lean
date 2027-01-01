@@ -1,0 +1,33 @@
+--- a/DifferentialGeometry/Geometry/Geodesic/Equation/Koszul.lean
++++ b/DifferentialGeometry/Geometry/Geodesic/Equation/Koszul.lean
+@@ -9,6 +9,30 @@
+ namespace DifferentialGeometry
+ namespace MetricKoszul
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
++local instance : NormedAddCommGroup (E →L[ℝ] ℝ) :=
++  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ)
++    (E := E) (F := ℝ)
++
++local instance : NormedSpace ℝ (E →L[ℝ] ℝ) :=
++  ContinuousLinearMap.toNormedSpace (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ)
++    (E := E) (F := ℝ)
++
++local instance : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
++  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ)
++    (E := E) (F := E →L[ℝ] ℝ)
++
++local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
++  ContinuousLinearMap.toNormedSpace (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ)
++    (E := E) (F := E →L[ℝ] ℝ)
++
++local instance : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
++  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ)
++    (E := E) (F := E →L[ℝ] E →L[ℝ] ℝ)
++
++local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
++  ContinuousLinearMap.toNormedSpace (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ)
++    (E := E) (F := E →L[ℝ] E →L[ℝ] ℝ)
++
+ def koszulCov
+     (D : E →L[Real] E →L[Real] E →L[Real] Real) (v w : E) :
+     E →L[Real] Real :=

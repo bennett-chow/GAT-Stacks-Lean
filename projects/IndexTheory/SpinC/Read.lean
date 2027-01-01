@@ -1,0 +1,4 @@
+import IndexTheory.SpinCIndex.Integral.Index4
+
+#check @IndexTheory.SpinCIndex.spinC_dirac_index_intersection4
+#print axioms IndexTheory.SpinCIndex.spinC_dirac_index_intersection4

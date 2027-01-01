@@ -1,0 +1,7 @@
+IndexTheory.Geometry.ClosedChernGaussBonnet
+IndexTheory.Geometry.CompactChernGaussBonnet
+IndexTheory.Geometry.FiniteALEChernGaussBonnet
+IndexTheory.DeRham.SingularFundamentalSignature
+IndexTheory.Geometry.CompactProductNeckAPS
+IndexTheory.Geometry.ALESignatureFormula
+IndexTheory.Geometry.TwoSidedEtaEven

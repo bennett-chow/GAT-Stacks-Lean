@@ -1,0 +1,22 @@
+--- a/IndexTheory/Analysis/HodgeLaplacianLocality.lean
++++ b/IndexTheory/Analysis/HodgeLaplacianLocality.lean
+@@ -19,6 +19,9 @@
+ theorem metricHodgeLaplacianOneForm_congr_of_eventuallyEq
+     {α β : DifferentialForm I M 1} {x : M} (h : ∀ᶠ y in 𝓝 x, α y = β y) :
+     metricHodgeLaplacianOneForm g o α x = metricHodgeLaplacianOneForm g o β x := by
++  let : FiniteDimensional ℝ (E [⋀^Fin 1]→L[ℝ] ℝ) :=
++    (ContinuousAlternatingMap.elementaryCovectorBasis (k := 1)
++      (Module.finBasis ℝ E)).finiteDimensional_of_finite
+   rw [metricHodgeLaplacianOneForm_apply_eq_neg_rawBundleConnLap_sub,
+     metricHodgeLaplacianOneForm_apply_eq_neg_rawBundleConnLap_sub,
+     rawBundleConnLap_congr_of_eventuallyEq g ((LeviCivita g).alternating 1)
+@@ -28,6 +31,9 @@
+ theorem metricHodgeLaplacianTwoForm_congr_of_eventuallyEq
+     {α β : DifferentialForm I M 2} {x : M} (h : ∀ᶠ y in 𝓝 x, α y = β y) :
+     metricHodgeLaplacianTwoForm g o α x = metricHodgeLaplacianTwoForm g o β x := by
++  let : FiniteDimensional ℝ (E [⋀^Fin 2]→L[ℝ] ℝ) :=
++    (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
++      (Module.finBasis ℝ E)).finiteDimensional_of_finite
+   rw [metricHodgeLaplacianTwoForm_apply_eq_neg_rawBundleConnLap_sub,
+     metricHodgeLaplacianTwoForm_apply_eq_neg_rawBundleConnLap_sub,
+     rawBundleConnLap_congr_of_eventuallyEq g ((LeviCivita g).alternating 2)

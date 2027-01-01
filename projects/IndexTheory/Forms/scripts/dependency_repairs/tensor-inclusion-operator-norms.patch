@@ -1,0 +1,18 @@
+--- a/DifferentialGeometry/Analysis/Sobolev/TensorHilbert/Hilbert/Inclusion.lean
++++ b/DifferentialGeometry/Analysis/Sobolev/TensorHilbert/Hilbert/Inclusion.lean
+@@ -809,12 +809,13 @@
+               SmoothCcTensorHs g r s k →L[ℝ] TensorPouSobolevHilbert g r s k)‖ *
+           ‖smoothInclusionHsSucc (I := I) (M := M) g r s k‖ :=
+           ContinuousLinearMap.opNorm_comp_le _ _
+-      _ ≤ 1 * 1 := mul_le_mul h_toCompl h_smooth_succ (norm_nonneg _) zero_le_one
++      _ ≤ 1 * 1 := mul_le_mul h_toCompl h_smooth_succ
++          (ContinuousLinearMap.opNorm_nonneg _) zero_le_one
+       _ = 1 := one_mul 1
+   have h_ext_bound' :
+       ‖inclusionHkSucc (I := I) (M := M) g r s k‖ ≤
+         ‖smoothInclusionHsSuccToHkCompl (I := I) (M := M) g r s k‖ := by
+-    refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) ?_
++    refine ContinuousLinearMap.opNorm_le_bound _ (ContinuousLinearMap.opNorm_nonneg _) ?_
+     intro x
+     refine UniformSpace.Completion.induction_on (p := fun x =>
+         ‖inclusionHkSucc (I := I) (M := M) g r s k x‖ ≤

@@ -1,0 +1,54 @@
+--- a/DifferentialGeometry/Analysis/Sobolev/HebeyBlock/ChartParallelTransportOpNorm/ChartLeviCivitaParallelCLM.lean
++++ b/DifferentialGeometry/Analysis/Sobolev/HebeyBlock/ChartParallelTransportOpNorm/ChartLeviCivitaParallelCLM.lean
+@@ -363,12 +363,14 @@
+   have h_Li_le : ‖L_i‖ ≤ modelBasisCoordSup (E := E) :=
+     norm_coord_le_modelBasisCoordSup (E := E) i
+   have h_Li_nn : 0 ≤ ‖L_i‖ := norm_nonneg _
+-  have h_J_nn : 0 ≤ ‖trivToE (I := I) α b‖ := norm_nonneg _
++  have h_J_nn : 0 ≤ ‖trivToE (I := I) α b‖ :=
++    ContinuousLinearMap.opNorm_nonneg (trivToE (I := I) α b)
+   have h_coord_nn : 0 ≤ modelBasisCoordSup (E := E) := modelBasisCoordSup_nonneg
+   have h_vec_nn : 0 ≤ modelBasisVecSup (E := E) := modelBasisVecSup_nonneg
+   set A : ℝ := ‖L_i.comp (trivToE (I := I) α b)‖
+   set B : ℝ := |(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j * Γijk| * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖
+-  have hA_nn : 0 ≤ A := norm_nonneg _
++  have hA_nn : 0 ≤ A :=
++    ContinuousLinearMap.opNorm_nonneg (L_i.comp (trivToE (I := I) α b))
+   have hB_nn : 0 ≤ B := by
+     refine mul_nonneg ?_ h_ek_nn
+     exact abs_nonneg _
+@@ -501,11 +503,11 @@
+         ∑ i : Fin (Module.finrank ℝ E),
+           ∑ j : Fin (Module.finrank ℝ E),
+             ∑ k : Fin (Module.finrank ℝ E), D := by
+-    refine (norm_sum_le _ _).trans ?_
++    refine (norm_sum_le (E := TangentSpace I b →L[ℝ] E) _ _).trans ?_
+     refine Finset.sum_le_sum (fun i _ => ?_)
+-    refine (norm_sum_le _ _).trans ?_
++    refine (norm_sum_le (E := TangentSpace I b →L[ℝ] E) _ _).trans ?_
+     refine Finset.sum_le_sum (fun j _ => ?_)
+-    refine (norm_sum_le _ _).trans ?_
++    refine (norm_sum_le (E := TangentSpace I b →L[ℝ] E) _ _).trans ?_
+     refine Finset.sum_le_sum (fun k _ => ?_)
+     exact h_per i j k
+   have h_sum_const :
+@@ -595,7 +597,8 @@
+           ‖christoffelCorrection (I := I) g α b Y‖ :=
+     ContinuousLinearMap.opNorm_comp_le _ _
+   have h_trivFromE_le : ‖trivFromE (I := I) α b‖ ≤ C_Jinv := hCJinv_bound b hb
+-  have h_trivFromE_nn : 0 ≤ ‖trivFromE (I := I) α b‖ := norm_nonneg _
++  have h_trivFromE_nn : 0 ≤ ‖trivFromE (I := I) α b‖ :=
++    ContinuousLinearMap.opNorm_nonneg (trivFromE (I := I) α b)
+   have h_Y_le_triv : ‖Y‖ ≤ ‖trivToE (I := I) α b‖ * ‖X b‖ := by
+     rw [hY_def]
+     exact (trivToE (I := I) α b).le_opNorm (X b)
+@@ -608,7 +611,8 @@
+   have h_Y_nn : 0 ≤ ‖Y‖ := norm_nonneg _
+   have h_χ_le : ‖christoffelCorrection (I := I) g α b Y‖ ≤ C_χ * (C_J * ‖X b‖) :=
+     h_χ_Y.trans (mul_le_mul_of_nonneg_left h_Y_le hCχ_nn)
+-  have h_χ_nn : 0 ≤ ‖christoffelCorrection (I := I) g α b Y‖ := norm_nonneg _
++  have h_χ_nn : 0 ≤ ‖christoffelCorrection (I := I) g α b Y‖ :=
++    ContinuousLinearMap.opNorm_nonneg (christoffelCorrection (I := I) g α b Y)
+   have h_step1 :
+       ‖trivFromE (I := I) α b‖ *
+           ‖christoffelCorrection (I := I) g α b Y‖ ≤

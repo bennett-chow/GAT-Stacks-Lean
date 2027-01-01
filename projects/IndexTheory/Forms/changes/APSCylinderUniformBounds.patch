@@ -1,0 +1,10 @@
+--- a/IndexTheory/Geometry/APSCylinderUniformBounds.lean
++++ b/IndexTheory/Geometry/APSCylinderUniformBounds.lean
+@@ -25,6 +25,7 @@
+ no exponential factor, which is what uniform-in-time control of the cylinder kernels needs. -/
+ 
+ section PolySupBound
++attribute [local instance] DifferentialGeometry.Geometry.Curvature.twoFormFiniteDimensional
+ open SpectralEta Analysis
+ open DifferentialGeometry.Integral.L2 DifferentialGeometry.TensorMetric
+ open DifferentialGeometry.Geometry.Curvature

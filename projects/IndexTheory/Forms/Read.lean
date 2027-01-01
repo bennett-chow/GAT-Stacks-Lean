@@ -1,0 +1,28 @@
+import IndexTheory.Geometry.ClosedChernGaussBonnet
+import IndexTheory.Geometry.CompactChernGaussBonnet
+import IndexTheory.Geometry.FiniteALEChernGaussBonnet
+import IndexTheory.DeRham.SingularFundamentalSignature
+import IndexTheory.Geometry.CompactProductNeckAPS
+import IndexTheory.Geometry.ALESignatureFormula
+import IndexTheory.Geometry.TwoSidedEtaEven
+
+#check @IndexTheory.chernGaussBonnet_closed_curvature
+#print axioms IndexTheory.chernGaussBonnet_closed_curvature
+
+#check @IndexTheory.chernGaussBonnet_compact_domain_curvature
+#print axioms IndexTheory.chernGaussBonnet_compact_domain_curvature
+
+#check @IndexTheory.chernGaussBonnet_ale_finite_ends_curvature
+#print axioms IndexTheory.chernGaussBonnet_ale_finite_ends_curvature
+
+#check @IndexTheory.DeRham.singularCupPairing_signature_eq_third_integral_pontryaginForm_of_isSingularFundamentalClass
+#print axioms IndexTheory.DeRham.singularCupPairing_signature_eq_third_integral_pontryaginForm_of_isSingularFundamentalClass
+
+#check @IndexTheory.B08.productNeckAPS
+#print axioms IndexTheory.B08.productNeckAPS
+
+#check @IndexTheory.aleSignatureFormula
+#print axioms IndexTheory.aleSignatureFormula
+
+#check @IndexTheory.TwoSidedEta.etaEven_eq_cotangentDefect_rho
+#print axioms IndexTheory.TwoSidedEta.etaEven_eq_cotangentDefect_rho

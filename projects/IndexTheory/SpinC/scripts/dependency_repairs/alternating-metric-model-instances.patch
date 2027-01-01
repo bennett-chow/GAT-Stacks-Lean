@@ -1,0 +1,14 @@
+--- a/DifferentialGeometry/Geometry/Metric/BundleAlternating.lean
++++ b/DifferentialGeometry/Geometry/Metric/BundleAlternating.lean
+@@ -75,0 +76,11 @@
++private instance alternatingModelFiniteDimensional (k : ℕ) :
++    FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
++  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
++    (Module.finBasis ℝ F)).finiteDimensional_of_finite
++
++private instance alternatingModelDualNorm (k : ℕ) :
++    NormedAddCommGroup ((F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) := inferInstance
++
++private instance alternatingModelDualSpace (k : ℕ) :
++    NormedSpace ℝ ((F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) := inferInstance
++

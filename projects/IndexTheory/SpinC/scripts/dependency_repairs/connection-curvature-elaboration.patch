@@ -1,0 +1,16 @@
+--- a/DifferentialGeometry/Geometry/Connection/ConnectionForm/Curvature.lean
++++ b/DifferentialGeometry/Geometry/Connection/ConnectionForm/Curvature.lean
+@@ -231,8 +231,11 @@
+         C (F x) (fderiv ℝ (fderiv ℝ F) x X Y) u := by
+   have hF' := hF.differentiableAt (by norm_num)
+   have hdF := (hF.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+-  have hc := (hC.hasFDerivAt.comp x hF'.hasFDerivAt).clm_comp hdF.hasFDerivAt
+-  simp only [Function.comp_apply] at hc
++  have hCF : HasFDerivAt (fun y => C (F y))
++      ((fderiv ℝ C (F x)).comp (fderiv ℝ F x)) x :=
++    HasFDerivAt.comp (𝕜 := ℝ) (E := V) (F := E) (G := E →L[ℝ] W →L[ℝ] W)
++      (f := F) (g := C) x hC.hasFDerivAt hF'.hasFDerivAt
++  have hc := hCF.clm_comp hdF.hasFDerivAt
+   rw [show pullbackConnectionForm C F =
+     (fun y => (C (F y)).comp (fderiv ℝ F y)) from rfl, hc.fderiv]
+   simp only [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,

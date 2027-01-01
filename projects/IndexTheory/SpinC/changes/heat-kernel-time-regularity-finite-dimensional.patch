@@ -1,0 +1,14 @@
+--- a/IndexTheory/Analysis/TwoFormHeatKernelTimeRegularity.lean
++++ b/IndexTheory/Analysis/TwoFormHeatKernelTimeRegularity.lean
+@@ -13,6 +13,11 @@
+ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+   [CompactSpace M] [I.Boundaryless] [T2Space M]
+ variable (g : SmoothRiemannianMetric I M) (o : ManifoldOrientation I M 4)
++
++private local instance twoFormFiberFiniteDimensional (x : M) :
++    FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
++  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
++    (Module.finBasis ℝ (TangentSpace I x))).finiteDimensional_of_finite
+ 
+ /-- Heat evaluation and its adjoint may be split at any two positive times. -/
+ theorem twoFormHeatKernel_add (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (x y : M) :

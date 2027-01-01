@@ -1,0 +1,12 @@
+--- a/IndexTheory/Analysis/ZeroFormHodgeLocality.lean
++++ b/IndexTheory/Analysis/ZeroFormHodgeLocality.lean
+@@ -18,6 +18,9 @@
+ theorem metricHodgeLaplacianZeroForm_congr_of_eventuallyEq
+     {α β : DifferentialForm I M 0} {x : M} (h : ∀ᶠ y in 𝓝 x, α y = β y) :
+     metricHodgeLaplacianZeroForm g o α x = metricHodgeLaplacianZeroForm g o β x := by
++  let : FiniteDimensional ℝ (E [⋀^Fin 0]→L[ℝ] ℝ) :=
++    (ContinuousAlternatingMap.elementaryCovectorBasis (k := 0)
++      (Module.finBasis ℝ E)).finiteDimensional_of_finite
+   rw [metricHodgeLaplacianZeroForm_apply_eq_neg_rawBundleConnLap,
+     metricHodgeLaplacianZeroForm_apply_eq_neg_rawBundleConnLap,
+     rawBundleConnLap_congr_of_eventuallyEq g ((LeviCivita g).alternating 0)

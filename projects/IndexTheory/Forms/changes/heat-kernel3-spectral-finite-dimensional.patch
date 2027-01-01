@@ -1,0 +1,16 @@
+diff --git a/IndexTheory/Analysis/TwoFormHeatKernel3.lean b/IndexTheory/Analysis/TwoFormHeatKernel3.lean
+index aa4e803..7a48a59 100644
+--- a/IndexTheory/Analysis/TwoFormHeatKernel3.lean
++++ b/IndexTheory/Analysis/TwoFormHeatKernel3.lean
+@@ -1219,6 +1219,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
+   [CompactSpace M] [I.Boundaryless] [T2Space M]
+ variable (g : SmoothRiemannianMetric I M) (o : ManifoldOrientation I M 3)
+ 
++private local instance twoFormFiberFiniteDimensional (x : M) :
++    FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
++  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
++    (Module.finBasis ℝ (TangentSpace I x))).finiteDimensional_of_finite
++
+ private abbrev Mode_TwoFormHeatKernelSpectral (g : SmoothRiemannianMetric I M) :=
+   Σ μ : Eigenvalues (twoFormCurvatureShiftedResolvent g).toLinearMap,
+     Fin (Module.finrank ℝ (eigenspace (twoFormCurvatureShiftedResolvent g).toLinearMap μ))

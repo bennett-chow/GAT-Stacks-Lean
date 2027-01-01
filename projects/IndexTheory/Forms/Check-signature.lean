@@ -1,0 +1,4 @@
+import IndexTheory.DeRham.SingularFundamentalSignature
+
+#check @IndexTheory.DeRham.singularCupPairing_signature_eq_third_integral_pontryaginForm_of_isSingularFundamentalClass
+#print axioms IndexTheory.DeRham.singularCupPairing_signature_eq_third_integral_pontryaginForm_of_isSingularFundamentalClass

@@ -1,0 +1,15 @@
+--- a/DifferentialGeometry/Geometry/Connection/ChartBridge/Curvature/DifferentiatedBasisIdentityOffCenter.lean
++++ b/DifferentialGeometry/Geometry/Connection/ChartBridge/Curvature/DifferentiatedBasisIdentityOffCenter.lean
+@@ -411,6 +411,12 @@
+           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
+   classical
+   set cov := LeviCivita (I := I) g with hcov_def
++  let : NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x) := inferInstance
++  let : NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x) := inferInstance
++  let : NormedAddCommGroup
++      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) := inferInstance
++  let : NormedSpace ℝ
++      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) := inferInstance
+   have hcXpXq := covApply_contMDiff (cov := cov) hXp hXq
+   rw [← riemannOp_apply_smooth (cov := cov) hcXpXq hXr hXs]
+   rw [covApply_chartFrame_value (I := I) g α p q hx hXq hU_open hxU hXp_eq hXq_eq,

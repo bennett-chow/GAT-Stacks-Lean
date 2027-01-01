@@ -1,0 +1,18 @@
+--- a/IndexTheory/Geometry/WhitneyAugmentedPairing.lean
++++ b/IndexTheory/Geometry/WhitneyAugmentedPairing.lean
+@@ -33,6 +33,7 @@
+     (EuclideanSpace ℝ (Fin n) [⋀^Fin 1]→L[ℝ] ℝ) × (EuclideanSpace ℝ (Fin n) [⋀^Fin 2]→L[ℝ] ℝ) ×
+       (EuclideanSpace ℝ (Fin n) [⋀^Fin 3]→L[ℝ] ℝ) × (EuclideanSpace ℝ (Fin n) [⋀^Fin 4]→L[ℝ] ℝ)))
+ 
++set_option maxSynthPendingDepth 3 in
+ /-- The coordinate inner product on `Λᵏ (ℝⁿ)*`: `⟨α, β⟩ = Σ_f α(e_f) β(e_f)` over all `k`-tuples of
+ standard basis vectors. -/
+ def coordInner (n k : ℕ) :
+@@ -180,6 +181,7 @@
+   rw [z0, z1, z2, z3, z4]
+   rfl
+ 
++set_option maxSynthPendingDepth 3 in
+ /-- The augmented pairing is continuous in the point. -/
+ theorem continuous_augPairDeg (k : ℕ) :
+     Continuous (augPairDeg WM g k) := by

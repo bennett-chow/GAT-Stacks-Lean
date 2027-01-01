@@ -1,0 +1,4 @@
+import IndexTheory.Geometry.ClosedChernGaussBonnet
+
+#check @IndexTheory.chernGaussBonnet_closed_curvature
+#print axioms IndexTheory.chernGaussBonnet_closed_curvature

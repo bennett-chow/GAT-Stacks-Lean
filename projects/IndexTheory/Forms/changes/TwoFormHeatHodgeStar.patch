@@ -1,0 +1,20 @@
+--- a/IndexTheory/Analysis/TwoFormHeatHodgeStar.lean
++++ b/IndexTheory/Analysis/TwoFormHeatHodgeStar.lean
+@@ -5,6 +5,7 @@
+ 
+ /-! # Hodge-star compatibility of the actual two-form heat kernel -/
+ noncomputable section
++attribute [local instance] DifferentialGeometry.Geometry.Curvature.twoFormFiniteDimensional
+ open Bundle Manifold DifferentialGeometry
+ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+ open scoped Manifold ContDiff Topology InnerProductSpace
+@@ -37,6 +38,9 @@
+ omit [CompactSpace M] [I.Boundaryless] in
+ private theorem star_twice (x : M) (v : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :
+     metricHodgeStarTwoFormEndomorphism g o x (metricHodgeStarTwoFormEndomorphism g o x v) = v := by
++  let : FiniteDimensional ℝ (E [⋀^Fin 2]→L[ℝ] ℝ) :=
++    (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
++      (Module.finBasis ℝ E)).finiteDimensional_of_finite
+   obtain ⟨α, hα⟩ := ContMDiffSection.exists_eq_at (I := I)
+     (F := E [⋀^Fin 2]→L[ℝ] ℝ) (V := fun y : M => TangentSpace I y [⋀^Fin 2]→L[ℝ] ℝ)
+     (n := (⊤ : ℕ∞)) x v

@@ -1,0 +1,65 @@
+{
+  "revision": "7db0890ae8b8a4803caf7d81b52bf70c072591c5",
+  "repairs": [
+    {
+      "path": "DifferentialGeometry/Geometry/Geodesic/Equation/Koszul.lean",
+      "original_sha256": "bf5a23f58a6f92e061185ad923d8e810fe19110d972af9f8378fbdc3d0b14cbe",
+      "repaired_sha256": "14675237c5a3be6899cd22dddc4ce080cdcd7f7ddfbafda0e61626973ee5c852",
+      "patch": "koszul-normed-instances.patch"
+    },
+    {
+      "path": "DifferentialGeometry/Geometry/Connection/ConnectionForm/Curvature.lean",
+      "original_sha256": "7966f9b8af66e068ba7c6e08b650c297325ee27f3ee534caad97acd9735fddd3",
+      "repaired_sha256": "9a26f46b02b1b47452d0d709472adad940dc7fa155da3e694e2939309598aa4c",
+      "patch": "connection-curvature-elaboration.patch"
+    },
+    {
+      "path": "DifferentialGeometry/Analysis/Spectral/Tensor/Variational/Defs.lean",
+      "original_sha256": "4c66e4d1e424b20a421e4e2cbeeaacebe74c7f8fe8807d29d11c267501611ae0",
+      "repaired_sha256": "48e7aeb2c91065b6e3d08836b317ca4084845043d7b4b7bd4fbc919458f515b5",
+      "patch": "variational-dual-pullback.patch"
+    },
+    {
+      "path": "DifferentialGeometry/Geometry/Metric/BundleAlternating.lean",
+      "original_sha256": "07b009833ebf11269226104b1a9619b944adda982380ea19e80e4935d68a7ffc",
+      "repaired_sha256": "457b0dba5523591354136cc232fefa37f1cb3c18bf3a1e524032b1cfcda108b1",
+      "patch": "alternating-metric-model-instances.patch"
+    },
+    {
+      "path": "DifferentialGeometry/Analysis/Elliptic/Operator/Variational.lean",
+      "original_sha256": "b3d54302da7d3cb8bbd575a19d6c9363aa21d6f7e1fb42c5a810ed3dabd51c72",
+      "repaired_sha256": "7528cf7bcb37855dd72b7a53ece4148646098b043d816efd7e7ffadb45c1cd7e",
+      "patch": "scalar-variational-dual-pullback.patch"
+    },
+    {
+      "path": "DifferentialGeometry/Analysis/Sobolev/HebeyBlock/ChartParallelTransportOpNorm/ChartLeviCivitaParallelCLM.lean",
+      "original_sha256": "e64e89a20dc2bb3e653d95a399b3728666a9b77a902887ec47121aafd46a6a7d",
+      "repaired_sha256": "f13d4f7db11bc0b610a5441dd21771157af448873eb3a27063d58780ac26f3fa",
+      "patch": "chart-parallel-operator-norms.patch"
+    },
+    {
+      "path": "DifferentialGeometry/Analysis/Sobolev/TensorHilbert/Hilbert/Inclusion.lean",
+      "original_sha256": "455fad67d40ac9524b9e72de97e3156154c4de57e592dc5747633876ccad62cc",
+      "repaired_sha256": "9745664aa124d81f8925887c438148d5efef67c55c7e0c355da5d2d3fa10a109",
+      "patch": "tensor-inclusion-operator-norms.patch"
+    },
+    {
+      "path": "DifferentialGeometry/Geometry/Curvature/CurvatureOperator/Bounds/Uniform/OperatorNorm.lean",
+      "original_sha256": "dbec6b49745d203286befaf028c495220e2cc029ea137fd6b358f9e1bf286290",
+      "repaired_sha256": "98c3ffe0990ccbf7fcb8f59e032c1510e3e45c6e4e6d10c91fa2712e0ce4172e",
+      "patch": "curvature-operator-nested-instances.patch"
+    },
+    {
+      "path": "DifferentialGeometry/Geometry/Connection/ChartBridge/Curvature/DifferentiatedBasisIdentityOffCenter.lean",
+      "original_sha256": "194bba5d8da0799c808ebae665351f27b973680353799ff6b1d0b53b7c6b8c69",
+      "repaired_sha256": "f6ab244a41abc2dd33565f84ef89684b5f7385fe52162ea9668d06b3b07d5bc9",
+      "patch": "differentiated-curvature-nested-instances.patch"
+    },
+    {
+      "path": "DifferentialGeometry/Geometry/Curvature/RoughLaplacian/CurvatureOperator/FrameIndependentOperator.lean",
+      "original_sha256": "d38182f13a1e108074f6ec64ceb52245ff7cba449716b9fd9de961f2d3339362",
+      "repaired_sha256": "d17afff117a9778f4a237140dffb71c7928ba27cc67ee02cd5b8a51429ad9abf",
+      "patch": "frame-curvature-nested-instances.patch"
+    }
+  ]
+}
