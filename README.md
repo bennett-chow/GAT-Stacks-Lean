@@ -2,6 +2,10 @@
 
 Browse [calculations from readings and figures](readings/README.md), find a result by subject or [look up a Lean declaration](declarations.md). The [directory of The Geometry, Analysis, and Topology Stacks Project](https://ricciflow.org/sitemap/) leads to the mathematical readings.
 
+## [Complex Geometry](complex-geometry/README.md)
+
+On a Kähler manifold the curvature of the anticanonical line bundle recovers the Ricci form. [Read the connection calculation](projects/Anticanonical/README.md).
+
 ## [Gauge Theory](gauge-theory/README.md)
 
 The intersection form of a smooth four-manifold constrains the elliptic operators it can carry. [Lean sources](gauge-theory/README.md#lean-sources).

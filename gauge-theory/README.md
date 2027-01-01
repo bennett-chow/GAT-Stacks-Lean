@@ -63,3 +63,12 @@ For a closed oriented spinᶜ four-manifold the intersection form, determinant c
 [GitHub repository](../projects/Dirac/README.md) · [Source in Lean](../projects/Dirac/IndexTheory/SpinCIndex/Integral/Index4.lean)
 
 [Source credits and versions](../projects/CREDITS.md)
+
+## The determinant line of a spinᶜ structure
+
+**Selected results formalized in Lean**  
+IndexTheory contributors, including Bennett Chow and Ayush Khaitan
+
+The first Chern class of the determinant line is unchanged under the specified refinement of the covering. The source uses naturality of the Euler class to compare the two constructions.
+
+[GitHub repository](../projects/Determinant/README.md) · [Source in Lean](../projects/Determinant/SpinCIndex/CanonicalDeterminant/SpinCDeterminantIntegralRefinement4.lean#L42)

@@ -1,0 +1,274 @@
+/-
+Copyright (c) 2026 Peng Lu and Bennett Chow. All rights reserved.
+No license is granted by this file.
+Codex-assisted geometric specialization of the higher-dimensional application.
+-/
+import IncomingScalarApplication
+import ChosenApplication
+/-! # The prescribed incoming flow on the ordinary points of the regular locus
+
+Choose both atlases and the two background forms before the scalar data.
+Use the rational frame and its pullback without changing basis. Both
+measures in the completed heat gap are measures for the supplied metric.
+-/
+
+noncomputable section
+open CategoryTheory AlgebraicGeometry HomogeneousLocalization
+open AlgebraicGeometry.ProjectiveComplexPoints MMPCheck.Projective
+namespace DifferentialGeometry.PDE.RicciFlow
+
+variable {σ : Type*} {A : Type} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
+variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
+
+open Set Filter
+open scoped _root_.Topology ContDiff
+
+open _root_.Manifold DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.ComplexDifferential DifferentialGeometry.Integral.Measure
+open ComplexManifold ComplexManifold.PotentialCurrent
+open ComplexManifold.PotentialCurrent.PositivityStokes
+open scoped _root_.Manifold
+attribute [local instance] ComplexManifold.realIsManifold
+attribute [local instance] DifferentialGeometry.normedAddCommGroupTangentSpace
+  DifferentialGeometry.normedSpaceTangentSpace
+
+open _root_.MeasureTheory DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+
+private local instance {E : Type*} [NormedAddCommGroup E] : MeasurableSpace E := borel E
+private local instance {E : Type*} [NormedAddCommGroup E] : BorelSpace E := ⟨rfl⟩
+private local instance {Y : Type*} [TopologicalSpace Y] (Ω : TopologicalSpace.Opens Y) :
+    MeasurableSpace Ω := borel Ω
+private local instance {Y : Type*} [TopologicalSpace Y] (Ω : TopologicalSpace.Opens Y) :
+    BorelSpace Ω := ⟨rfl⟩
+
+open DifferentialGeometry.ComplexDifferential.DivisorNormal
+open DifferentialGeometry.ComplexDifferential.CoordinateCrossing
+
+open FCapacityPotentialRicciFlow FCapacityPotentialRicciFlowProof
+
+open DifferentialGeometry.ComplexDifferential.KahlerDirichletHessian
+
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Riemannian
+
+open DifferentialGeometry.Geometry.Connection
+
+open FCapacityCanonicalApproximation FCapacityReferenceVolumeRicciProof
+open DifferentialGeometry.Geometry.VectorField
+
+open scoped BoundedContinuousFunction
+open DifferentialGeometry.Geometry
+
+universe uChart
+
+attribute [local instance] MvPolynomial.gradedAlgebra
+
+local notation "gradeℂ" => (fun n : ℕ => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) ℂ)
+local notation "baseℂ" => (fun n : ℕ =>
+  Proj.toSpecZero (gradeℂ n) ≫ Spec.map (CommRingCat.ofHom (nativeDiscPointConstants n)))
+
+local notation "Sℂ" => Spec (CommRingCat.of ℂ)
+local notation "ptsℂ" s:arg => {u : Sℂ ⟶ _ // u ≫ s = 𝟙 _}
+
+open MMPCheck AlgebraicGeometry.AffineComplexCoordinates
+
+set_option maxHeartbeats 1800000 in
+-- Specialize the nested resolution and scalar applications with the same charts.
+/-- From a resolution with local divisor equations and a scalar flow in
+the selected atlas, recover the marked completion and the exact incoming
+heat formula on the inverse image of the isomorphism locus
+and on every admissible connected target open with its compatible charts. -/
+theorem _root_.MMPCheck.incoming_chosen_target :
+  ∀ d r t : ℕ,
+    let 𝒢 := gradeℂ d
+    let ℬ := gradeℂ r
+    let 𝒞 := gradeℂ t
+    let β := Fin (d + 1)
+    let l := r + 1
+    let γ := Fin (t + 1)
+    let v : β → MvPolynomial β ℂ := MvPolynomial.X
+    let w : Fin l → MvPolynomial (Fin l) ℂ := MvPolynomial.X
+    let v' : γ → MvPolynomial γ ℂ := MvPolynomial.X
+    let hv : ∀ i, v i ∈ 𝒢 1 := MvPolynomial.isHomogeneous_X ℂ
+    let _hw : ∀ i, w i ∈ ℬ 1 := MvPolynomial.isHomogeneous_X ℂ
+    let hv' : ∀ i, v' i ∈ 𝒞 1 := MvPolynomial.isHomogeneous_X ℂ
+    ∀ {M X X' : Scheme.{0}} [IsIntegral M] [IsIntegral X] [IsIntegral X']
+      (p₀ : M ⟶ X) (π : X ⟶ X') (i : X ⟶ Proj 𝒢) [IsClosedImmersion i]
+      (j : M ⟶ Proj ℬ) [IsClosedImmersion j] (i' : X' ⟶ Proj 𝒞) [IsClosedImmersion i']
+      (s' : X' ⟶ Spec (CommRingCat.of ℂ)), i' ≫ baseℂ t = s' →
+      i ≫ baseℂ d = π ≫ s' → j ≫ baseℂ r = (p₀ ≫ π) ≫ s' →
+      let p' := p₀ ≫ π
+      ∃ _ : IsLocallyNoetherian M, ∃ _ : IsLocallyNoetherian X,
+    ∃ _ : CompactSpace M,
+    let Y := ptsℂ (p' ≫ s')
+    let Xc := ptsℂ (π ≫ s')
+    let N := ptsℂ s'
+    letI := ordinaryTopology (p' ≫ s')
+    letI := ordinaryTopology (π ≫ s')
+    letI := ordinaryTopology s'
+    ∃ _ : CompactSpace Y, ∃ _ : T2Space Y,
+    T2Space Xc ∧ CompactSpace Xc ∧ T2Space N ∧ CompactSpace N ∧
+    ConnectedSpace Xc ∧
+      let pts := Equiv.refl Y
+      let m := fun y => (pts y).val (IsLocalRing.closedPoint ℂ)
+      ∀ {δ : Type*} [Fintype δ] (α : δ → ℝ) (D₀ : δ → M.Opens),
+      let Ω := nativeDiscPointDomain p₀ m
+      (∀ y : Y, (∀ l, m y ∈ D₀ l) ↔ ∃ O : X.Opens, p₀ (m y) ∈ O ∧ IsIso (p₀ ∣_ O)) →
+    ∀ {E : Type uChart} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [Nontrivial E]
+      [FiniteDimensional ℂ E],
+      ∀ n : ℕ, Module.finrank ℂ E = n + 2 → Order.krullDim X = n + 2 →
+      ∀ z₀ : δ → M, Function.Injective z₀ →
+      (∀ i, Order.coheight (z₀ i) = 1 ∧ (D₀ i : Set M) = (closure {z₀ i})ᶜ) →
+      (∀ x : M, IsClosed {x} → IsRegularLocalRing (M.presheaf.stalk x)) →
+      (∀ x : M, IsClosed {x} →
+        let R := M.presheaf.stalk x
+        ∃ a : {i // z₀ i ⤳ x} → IsLocalRing.maximalIdeal R,
+          LinearIndependent (IsLocalRing.ResidueField R)
+            (fun i => (IsLocalRing.maximalIdeal R).toCotangent (a i)) ∧
+          ∀ i, ∀ hi : z₀ i ⤳ x, Ideal.comap (M.presheaf.stalkSpecializes hi).hom
+            (IsLocalRing.maximalIdeal (M.presheaf.stalk (z₀ i))) = Ideal.span {(a ⟨i, hi⟩ : R)}) →
+      (∀ l, -1 < α l) → (∃ W : X'.Opens, Nonempty W ∧ IsIso (π ∣_ W)) →
+      (∀ x : X', IsIntegrallyClosed (X'.presheaf.stalk x)) →
+      ∃ _ : ChartedSpace E Y, ∃ _ : IsManifold 𝓘(ℂ, E) ∞ Y,
+      letI : SigmaCompactSpace Ω := isSigmaCompact_iff_sigmaCompactSpace.mp
+        (Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, E) Ω.isOpen)
+      (∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) →
+      ∀ (aX : (Spec (CommRingCat.of ℂ) ⟶ X) → β)
+        (PX : ∀ g, ({l : β // l ≠ aX g} → ℂ) → ℝ)
+        (aY : (Spec (CommRingCat.of ℂ) ⟶ X') → γ)
+        (PY : ∀ g, ({l : γ // l ≠ aY g} → ℂ) → ℝ),
+      nativeDiscPointAtlas 𝒢 (π ≫ s') i v hv aX PX →
+      nativeDiscPointAtlas 𝒞 s' i' v' hv' aY PY →
+      ∃ e : X.functionField ≃+* M.functionField,
+      ∃ he : respects_stalks p₀ e,
+      let V := {x : Xc // IsRegularLocalRing (X.presheaf.stalk
+        (x.val (IsLocalRing.closedPoint ℂ)))}
+      IsOpen {x : Xc | IsRegularLocalRing (X.presheaf.stalk
+        (x.val (IsLocalRing.closedPoint ℂ)))} ∧
+      ∃ _ : ChartedSpace E V, ∃ _ : IsManifold 𝓘(ℂ, E) ∞ V,
+        let rV := fun x : V => x.val.val
+        let z := fun y => rV y (IsLocalRing.closedPoint ℂ)
+        let ev := fun y => nativeDiscPointEvaluation (rV y)
+        nativeDiscPointCompatible d i E rV ∧
+        nativeDiscPointStalkJets (π ≫ s') E rV ∧
+        ∃ _ : SigmaCompactSpace V, ∃ _ : T2Space V, ∃ _ : ConnectedSpace V,
+        ∃ iV : Ω → V, (∀ x, rV (iV x) = (pts x.val).val ≫ p₀) ∧
+        nativeDiscPointForward E iV ∧
+      let Wx := fun t y => PX t fun l => nativeDiscPatchEval 𝒢 i z ev (v (aX t))
+        (Away.isLocalizationElem (hv (aX t)) (hv l)) y
+      let Wy := fun t y => PY t fun l => nativeDiscPatchEval 𝒞 (π ≫ i') z ev (v' (aY t))
+        (Away.isLocalizationElem (hv' (aY t)) (hv' l)) y
+      let HX := fun y => Wx (rV y)
+      let HY := fun y => Wy (rV y ≫ π)
+      ∃ AV BV : Form E V 2, nativeDiscPointModel HX AV ∧ nativeDiscPointModel HY BV ∧
+      ∃ f : OverPoint (π ≫ s') → Projectivization ℂ (Fin (d + 1) → ℂ),
+      Topology.IsClosedEmbedding f ∧
+      (∀ (y : OverPoint (π ≫ s')) (P : MvPolynomial (Fin (d + 1)) ℂ), P.IsHomogeneous 1 →
+        (P ∈ (i (y.val (IsLocalRing.closedPoint ℂ))).asHomogeneousIdeal ↔
+          MvPolynomial.eval (f y).rep P = 0)) ∧
+      ∀ {κ : Type*} (U : κ → X.Opens) (d₀ : κ → X.functionField) (S : κ → (Sℂ ⟶ X) → ℝ)
+        (cover : ∀ x : X, ∃ j, x ∈ U j) (hd₀ : ∀ j, d₀ j ≠ 0)
+        (ht₀ : ∀ j k, ∀ x ∈ U j, x ∈ U k →
+          ∃ u : X.presheaf.stalk x, IsUnit u ∧
+            d₀ j = algebraMap (X.presheaf.stalk x) X.functionField u * d₀ k),
+      (∀ j (y : OverPoint (π ≫ s')), y.val (IsLocalRing.closedPoint ℂ) ∈ U j →
+        0 < S j y.val ∧ AmbientSmoothGerm (fun a => (f a).rep) y (S j ∘ Subtype.val)) →
+      ∀ (ℓ : ℕ), 0 < ℓ → ∀ (KX : AlgebraicCycle X ℤ) (KM : AlgebraicCycle M ℤ),
+      (∀ j, ∀ x ∈ U j, Scheme.ord (d₀ j) x = (ℓ : ℤ) * KX x) →
+      (let P := (cartier_pullback_cycle p₀ e he U d₀ cover hd₀ ht₀).exists.choose
+       ∀ y : M, (KM y : ℝ) = (P y : ℝ) / ℓ + ∑ j, Set.indicator {z₀ j} (fun _ => α j) y) →
+      let idx := Fin (Module.finrank ℂ E)
+      letI : Algebra ℂ X.functionField :=
+        ((X.presheaf.germ ⊤ (genericPoint X) (by simp)).hom.comp (baseSection (π ≫ s'))).toAlgebra
+      ∀ Q : Module.Basis idx X.functionField (KaehlerDifferential ℂ X.functionField),
+      IsCanonicalDivisorOf (π ≫ s') (RingEquiv.refl X.functionField) (fun _ => rfl) Q KX →
+      IsCanonicalDivisorOf (p₀ ≫ π ≫ s') e (field_pullback_constants p₀ (π ≫ s') e he) Q KM →
+      ∀ B : Module.Basis idx ℂ E, WeightTransitions rV U d₀ S →
+      ∀ C : ℝ, 0 < C → ∀ D : V → E → ℝ, HasAdaptedChartDensity rV Q B ℓ U d₀ S C D →
+      ∀ (T τ : ℝ) (hτ : τ ∈ Ioo 0 T),
+      (∀ v, ∀ a b : TangentSpace 𝓘(ℝ, E) v,
+        (T⁻¹ • (BV - AV)) v ![a, b] = 2 * modelDdc (Real.log ∘ D v) (chartAt E v v) a b) →
+      ∀ (φ : ℝ → C^∞⟮𝓘(ℝ, E), V; ℝ⟯) (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) V),
+      ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, ℝ) ∞
+        (fun a : ℝ × V => φ a.1 a.2) (Ioo 0 T ×ˢ univ) →
+      (∀ a b : ℝ, 0 < a → a ≤ b → b < T → ∃ L : ℝ, ∀ s ∈ Icc a b, ∀ x, |φ s x| ≤ L) →
+      (∀ s ∈ Ioo 0 T, CanonicalKahler.Hermitian (g s) ∧
+        canonicalFundamentalForm (g s) =
+          AV + s • (T⁻¹ • (BV - AV)) + manifoldDdc J (φ s) (φ s).contMDiff) →
+      (∀ s ∈ Ioo 0 T, ∀ v, HasDerivAt (fun a => φ a v)
+        (2 * Real.log ((((Module.finrank ℂ E).factorial : ℝ) *
+          MixedTrace.chartGramDensity (g s) (chartAt E v) (complexRealBasis (E := E) B)
+            (chartAt E v v)) / D v (chartAt E v v))) s) →
+      ∀ u : V → ℝ, UpperSemicontinuous u → (∃ L, ∀ v, |u v| ≤ L) →
+      WeakInitialForms (fun s => canonicalFundamentalForm (g s)) AV u →
+      let πC := fun x : Xc => (⟨x.val ≫ π, by rw [Category.assoc]; exact x.property⟩ : N)
+      nativeDiscPointConnectedMap πC ∧
+      ∃ W : TopologicalSpace.Opens Ω, Nonempty W ∧
+        (∀ x : Ω, x ∈ W ↔ ∃ U : X'.Opens, π (p₀ (m x.val)) ∈ U ∧ IsIso (π ∣_ U)) ∧
+        Dense (Set.range fun x : W => (x.val : Y)) ∧
+        ∃ O : TopologicalSpace.Opens V,
+          (∀ x, x ∈ O ↔ ∃ U : X'.Opens, π (z x) ∈ U ∧ IsIso (π ∣_ U)) ∧
+          Dense (O : Set V) ∧ ∃ _ : PreconnectedSpace O, ∃ k,
+            IncomingOnOpen hτ g π rV Subtype.val πC (fun x : W => πC (iV x.val).val)
+              (fun x : W => iV x.val) O k ∧
+            ∀ (G : X'.Opens) [IsIso (π ∣_ G)],
+            (∀ x : Xc, π (underlyingPoint (π ≫ s') x) ∈ G →
+              IsRegularLocalRing (X.presheaf.stalk (underlyingPoint (π ≫ s') x))) →
+            let S₀ := underlyingPoint s' ⁻¹' (G : Set X')
+            ∀ [ChartedSpace E S₀] [IsManifold 𝓘(ℂ, E) ∞ S₀] [ConnectedSpace S₀],
+            nativeDiscPointImmersion 𝒞 i' v' hv' E (fun y : S₀ => underlyingPoint s' y.val)
+              (fun y => nativeDiscPointEvaluation y.val.val) →
+            ∃ D₁ : TopologicalSpace.Opens O,
+              (∀ x : O, x ∈ D₁ ↔ π (z x.val) ∈ G) ∧
+              nativeDiscPointLimit (fun s => ((g s).restrictOpen O).restrictOpen D₁)
+                (k.restrictOpen D₁) T ∧
+              ∃ b : D₁ ≃ₘ⟮𝓘(ℂ, E), 𝓘(ℂ, E)⟯ S₀, (∀ x, (b x).val = πC x.val.val.val) ∧
+              let a : S₀ ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ D₁ :=
+                ⟨b.symm.toEquiv, SchwarzPotential.contMDiff_real_of_complex b.symm.contMDiff,
+                  SchwarzPotential.contMDiff_real_of_complex b.contMDiff⟩
+              let : T2Space S₀ := b.toHomeomorph.t2Space
+              let g₀ := Diffeomorph.pullbackMetricCross (k.restrictOpen D₁) a
+              let : LocallyCompactSpace S₀ :=
+                Manifold.locallyCompact_of_finiteDimensional 𝓘(ℝ, E)
+              let : PseudoMetricSpace S₀ := g₀.toPseudoMetricSpace
+              let C₀ := UniformSpace.Completion S₀
+              ChosenHeat hτ g Subtype.val πC (fun x : W => πC (iV x.val).val)
+                (fun x : W => iV x.val) (fun x : S₀ => (x : C₀)) (Subtype.val : S₀ → N) := by
+  intro d r t 𝒢 ℬ 𝒞 β l γ v w v' hv hw hv' M X X' _ _ _
+    p₀ π i _ j _ i' _ s' ht hi hj p'
+  let := ordinaryTopology (p' ≫ s')
+  let := ordinaryTopology (π ≫ s')
+  let := ordinaryTopology s'
+  obtain ⟨hM, hX, cm, cy, ty, tx, cx, tn, cn, con, H⟩ :=
+    incoming_from_scalar_data d r t p₀ π i j i' s' ht hi hj
+  refine ⟨hM, hX, cm, cy, ty, tx, cx, tn, cn, con, ?_⟩
+  intro pts m δ _ α D₀ Ω hD E _ _ _ _ n hn hd z₀ inj hz hr ha hα hπ htgt
+  obtain ⟨cY, hY, H⟩ := H α D₀ hD n hn hd z₀ inj hz hr ha hα hπ htgt
+  refine ⟨cY, hY, ?_⟩
+  intro hnX aX PX aY PY hpx hpy
+  obtain ⟨e, he, H⟩ := H hnX aX PX aY PY hpx hpy
+  refine ⟨e, he, ?_⟩
+  intro V
+  obtain ⟨op, cV, hV, H⟩ := H
+  refine ⟨op, cV, hV, ?_⟩
+  intro rV z ev
+  obtain ⟨hc, hjet, hs, h₂, hcon, iV, hiV, hfor, H⟩ := H
+  refine ⟨hc, hjet, hs, h₂, hcon, iV, hiV, hfor, ?_⟩
+  intro Wx Wy HX HY
+  obtain ⟨AV, BV, hA, hB, f, hf, hl, H⟩ := H
+  refine ⟨AV, BV, hA, hB, f, hf, hl, ?_⟩
+  intro κ U d₀ S cover hd₀ ht₀ hS ℓ hℓ KX KM hord hdisc idx Q hKX hKM B twt
+    C hC D hden T τ hτ hχ φ g hφ hslab hg speed u hu hbound weak πC
+  obtain ⟨hmap, W, hW, hmem, hdW, O, ho, hdo, pcO, k, hin⟩ :=
+    H U d₀ S cover hd₀ ht₀ hS ℓ hℓ KX KM hord hdisc Q hKX hKM B twt C hC D hden T τ hτ
+      hχ φ g hφ hslab hg speed u hu hbound weak
+  refine ⟨hmap, W, hW, hmem, hdW, O, ho, hdo, pcO, k, hin, ?_⟩
+  intro G _ hreg S₀ cS mS hS₀ htgtG
+  exact @chosen_application E _ _ _ X X' π s' G _ hreg d t i _ i' _ cx tn hmap
+    cV hV cS mS hS₀ hc htgtG h₂ hs hcon O ho pcO k T τ hτ g W
+    (fun x : W => πC (iV x.val).val) (fun x : W => iV x.val) hin
+
+end DifferentialGeometry.PDE.RicciFlow
+end

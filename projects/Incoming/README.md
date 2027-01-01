@@ -1,0 +1,18 @@
+[GAT Stacks Lean](../../README.md) · [Kähler–Ricci Flow](../../kahler-ricci-flow/README.md) · [Source credits](../CREDITS.md)
+
+# The incoming metric on a prescribed segment
+
+**Work in progress**  
+Peng Lu and Bennett Chow, with Codex assistance
+
+For the prescribed interpolation in complex dimension at least two, the source formulates the incoming trace on the regular locus. The two-sided distance comparison across the singular time remains a separate requirement.
+
+[Read the Lean source](FixedIncoming.lean#L88)
+
+## Sources and scope
+
+Peng Lu developed the incoming and outgoing estimates in this edition, building on the joint work of Bennett Chow and Peng Lu. The supporting libraries include contributions by Yuan Liao, Ayush Khaitan and the Ricci Flow Stacks Project contributors. The definition linked above states the target. The proof still requires the geometric identifications and the estimates across the transition.
+
+The files combine the recorded source selections for the two distance problems with the later modules on the prescribed interpolation. The common [RicciFlow dependencies](lake-manifest.json) identify the package revisions. Some files are independent consumers outside the library root. The package’s default target does not check every file. See also the [main development](../MMP).
+
+[Source hashes](SHA256SUMS) identify this edition. [Changes to comments](COMMENT-CHANGES.tsv) record the original and published hashes. This publication adds no new proof verification.

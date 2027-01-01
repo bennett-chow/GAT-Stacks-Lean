@@ -46,3 +46,12 @@ The scalar comparison bounds the derivative of a distance under the specified re
 [GitHub repository](../projects/MMPFinal/README.md) · [Source in Lean](../projects/MMPFinal/RicciFlow/AnalyticMMP/TerminalMetric/ScalarRecovery.lean)
 
 [Source credits and versions](../projects/CREDITS.md)
+
+## The incoming metric on a prescribed segment
+
+**Work in progress**  
+Peng Lu and Bennett Chow, with Codex assistance
+
+For the prescribed interpolation in complex dimension at least two, the source formulates the incoming trace on the regular locus. The two-sided distance comparison across the singular time remains a separate requirement.
+
+[GitHub repository](../projects/Incoming/README.md) · [Source in Lean](../projects/Incoming/FixedIncoming.lean#L88)
