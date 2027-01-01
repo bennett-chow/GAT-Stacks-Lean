@@ -75,12 +75,15 @@ The historical project explores the definitions needed for Riemannian metrics. I
 
 ### Perelman pseudolocality
 
-**Selected results formalized in Lean**  
-Peng Lu and Bennett Chow
+**Complete Lean formalization**
 
-An initial scalar-curvature lower bound and an almost Euclidean isoperimetric inequality give short-time local curvature control. The project treats closed and complete flows separately.
+Peng Lu formalized the theorem with assistance from Codex. Bennett Chow contributed supporting code for distance cutoffs and their initial gradient estimates.
 
-[GitHub repository](../projects/Pseudolocality/README.md) · [Source in Lean](../projects/Pseudolocality/RicciFlow/Pseudolocality/Theorems/Closed.lean#L39) · [Earlier work](../projects/Pseudolocality/README.md#earlier-work)
+A ball with an initial lower bound on scalar curvature and an almost Euclidean isoperimetric inequality has short-time curvature control on a smaller moving ball. The complete case assumes a uniform curvature bound on the time interval. On a closed manifold, compactness supplies this bound.
+
+[GitHub repository](../projects/Pseudolocality/) · [Paper](https://arxiv.org/abs/math/0211159) · [Theorem in Lean](../projects/Pseudolocality/RicciFlow/Pseudolocality/Theorems/Complete.lean#L34) · [Proof guide](../projects/Pseudolocality/README.md#proof-guide) · [Verify locally](../projects/Pseudolocality/README.md#verify-locally)
+
+[Closed and complete flows, both estimates](../projects/Pseudolocality/README.md#four-forms-of-the-estimate)
 
 ### Coefficients of an evolving heat operator
 

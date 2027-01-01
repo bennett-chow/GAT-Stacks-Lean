@@ -68,6 +68,15 @@
 
 [`RicciFlow.EtaSignature.reducedEtaEvenReal_evaluated_quaternion_two`](projects/EtaSignature/RicciFlow/EtaSignature/QuaternionExamples.lean#L56-L69)
 
+## Perelman pseudolocality
+
+[Proof guide and credits](projects/Pseudolocality/README.md#proof-guide) · [Hypotheses](projects/Pseudolocality/RicciFlow/Pseudolocality/Theorems/Statements.lean#L37-L123)
+
+- [`RicciFlow.Pseudolocality.closed_pseudolocality`](projects/Pseudolocality/RicciFlow/Pseudolocality/Theorems/Closed.lean#L39)
+- [`RicciFlow.Pseudolocality.closed_pure_pseudolocality`](projects/Pseudolocality/RicciFlow/Pseudolocality/Theorems/Closed.lean#L43)
+- [`RicciFlow.Pseudolocality.complete_pseudolocality`](projects/Pseudolocality/RicciFlow/Pseudolocality/Theorems/Complete.lean#L34)
+- [`RicciFlow.Pseudolocality.complete_pure_pseudolocality`](projects/Pseudolocality/RicciFlow/Pseudolocality/Theorems/Complete.lean#L38)
+
 ## Metric flows
 
 The twenty declarations in the [metric flow guide](ricci-flow/heat-flow-and-monotonicity/README.md) are listed here by full name. Select a name for the exact source and a title for the mathematical argument.
