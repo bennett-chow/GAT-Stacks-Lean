@@ -7,6 +7,8 @@ Peng Lu and Bennett Chow, with Codex assistance
 
 For the prescribed interpolation in complex dimension at least two, the source formulates the incoming trace on the regular locus. The two-sided distance comparison across the singular time remains a separate requirement.
 
+Yuan Liao formalized [weak compactness](RicciFlow/Analysis/Sobolev/ScalarH1WeakCompactness.lean) in the scalar Sobolev space H¹.
+
 [Read the Lean source](FixedIncoming.lean#L88)
 
 ## Sources and scope

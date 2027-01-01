@@ -25,6 +25,8 @@ Peng Lu and Bennett Chow, with supporting code by Yuan Liao and Ayush Khaitan
 
 The estimates concern the distance on approach to the singular time. Identifying that distance with the outgoing distance remains open in this development.
 
+Yuan Liao formalized [weak compactness](../projects/MMP/RicciFlow/Analysis/Sobolev/ScalarH1WeakCompactness.lean) and [strong recovery](../projects/MMP/RicciFlow/Analysis/Sobolev/ScalarH1StrongRecovery.lean) in the scalar Sobolev space H¹.
+
 [GitHub repository](../projects/MMP/README.md) · [Source in Lean](../projects/MMP/RicciFlow/Analysis/Parabolic/MovingMass/Proof/OriginalNativeProofCorrespondence.lean)
 
 ### Moving mass and the heat equation
@@ -53,5 +55,7 @@ The scalar comparison bounds the derivative of a distance under the specified re
 Peng Lu and Bennett Chow, with Codex assistance
 
 For the prescribed interpolation in complex dimension at least two, the source formulates the incoming trace on the regular locus. The two-sided distance comparison across the singular time remains a separate requirement.
+
+Yuan Liao formalized [weak compactness](../projects/Incoming/RicciFlow/Analysis/Sobolev/ScalarH1WeakCompactness.lean) in the scalar Sobolev space H¹.
 
 [GitHub repository](../projects/Incoming/README.md) · [Source in Lean](../projects/Incoming/FixedIncoming.lean#L88)

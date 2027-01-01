@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Bennett Chow. All rights reserved.
 No license is granted by this file.
-Authors: Bennett Chow (Codex-assisted)
+Authors: Yuan Liao (Codex-assisted)
 -/
 import RicciFlow.Analysis.Sobolev.ScalarH1WeakCompactness
 

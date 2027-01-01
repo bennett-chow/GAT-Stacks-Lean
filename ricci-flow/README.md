@@ -92,7 +92,7 @@ This early project studies regularity of the coefficients in the heat equation f
 ### Time-dependent heat kernels
 
 **Selected results formalized in Lean**  
-Bennett Chow and the RicciFlow contributors
+Peng Lu, with supporting code by Bennett Chow and the RicciFlow contributors
 
 A parametrix gives a first approximation to a fundamental solution. The correction estimates must control its error in time.
 

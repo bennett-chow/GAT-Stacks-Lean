@@ -7,6 +7,8 @@ Bennett Chow, Peng Lu, Yuan Liao and Ayush Khaitan
 
 The moving-mass argument gathers the estimates along the incoming flow. The passage to a metric across the transition requires additional identifications.
 
+Yuan Liao formalized [weak compactness](RicciFlow/Analysis/Sobolev/ScalarH1WeakCompactness.lean) and [strong recovery](RicciFlow/Analysis/Sobolev/ScalarH1StrongRecovery.lean) in the scalar Sobolev space H¹.
+
 [Read the Lean source](RicciFlow/Analysis/Parabolic/MovingMass/Proof/OriginalNativeProofCorrespondence.lean)
 
 ## Source edition
