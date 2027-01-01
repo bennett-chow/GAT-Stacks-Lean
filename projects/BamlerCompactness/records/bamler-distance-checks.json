@@ -1,0 +1,167 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "mathlib": "c55e6e786f49471c72fbddbec5415808896aec1e",
+  "files": [
+    {
+      "download": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/lean/FiniteBridges.lean",
+      "module": "FiniteBridges",
+      "sha256": "861c2dca5c0bd5d14d174364b20a6371f4a8e87af24b5d5befda3d85f47266e7",
+      "source": "Book companion with Mathlib imports only",
+      "theorem_links": [
+        {
+          "declaration": "FiniteBridges.feasible",
+          "guide": "https://ricciflow.org/threetheorems/metric-geometry/metric-measure-spaces/bridge-weights.html#lean",
+          "index_label": "Eliminate a real variable from finite inequalities",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "FiniteBridges.exists_weights_iff",
+          "guide": "https://ricciflow.org/threetheorems/metric-geometry/metric-measure-spaces/bridge-weights.html#testcode",
+          "index_label": "Simultaneous finite bridge weights",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "download": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/lean/PairSingletonTerminalExtension.lean",
+      "module": "RicciFlow.Bamler.MetricFlow.PairSingletonTerminalExtension",
+      "sha256": "62d1fcb9b496456d6acff449c66a15cbc85280ec275e050ae3b07ab3f4766a98",
+      "revision": "cbb3de430b3dbce99ad30787559181faf5963a0c",
+      "theorem_links": [
+        {
+          "declaration": "Bamler.MetricFlowPair.variance_le_of_hasSingletonSlice",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/compactness-distance-lean.html#variance",
+          "index_label": "The variance bound at a singleton",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Bamler.MetricFlowPair.not_forall_tendsto_variance_restrict",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/compactness-distance-lean.html#obstruction",
+          "index_label": "A terminal point with persistent variance",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Bamler.MetricFlowPair.exists_hasSingletonSlice_not_tendsto_variance",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/compactness-distance-lean.html#example",
+          "index_label": "A two-point past with no variance limit to zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "download": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/lean/PairSingletonTerminalGreatest.lean",
+      "module": "RicciFlow.Bamler.MetricFlow.PairSingletonTerminalGreatest",
+      "sha256": "5bb65128c9dbd3d7df0f23d86cec7adbdb610ec9dca3714b888898d4a64ad080",
+      "revision": "cbb3de430b3dbce99ad30787559181faf5963a0c",
+      "theorem_links": [
+        {
+          "declaration": "Bamler.MetricFlowPair.exists_singletonExtension_of_isGreatest",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/compactness-distance-lean.html#extension",
+          "index_label": "Extending by a terminal point",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Bamler.MetricFlowPair.exists_concentrated_singletonExtension_of_isGreatest",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/compactness-distance-lean.html#concentrated",
+          "index_label": "Preserving concentration at the last time",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Bamler.MetricFlowPair.exists_singletonExtensions_fDistance_of_isGreatest",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/compactness-distance-lean.html#restriction",
+          "index_label": "Preserving the distance under extension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "download": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/lean/PairIntrinsicTriangle.lean",
+      "module": "RicciFlow.Bamler.MetricFlow.PairIntrinsicTriangle",
+      "sha256": "c14b131bd020c51a1319c28223104a6447ed911e72d8d403ed872631eeb45496",
+      "revision": "cbb3de430b3dbce99ad30787559181faf5963a0c",
+      "theorem_links": [
+        {
+          "declaration": "Bamler.MetricFlowPair.fDistance_triangle",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/compactness-distance-lean.html#triangle",
+          "index_label": "The triangle inequality",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "download": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/lean/PairIntrinsicSeparation.lean",
+      "module": "RicciFlow.Bamler.MetricFlow.PairIntrinsicSeparation",
+      "sha256": "1bac4c725242403fbf10b92df89a2d5d72b76ba24a3ed8a7314badd282d830e1",
+      "revision": "cbb3de430b3dbce99ad30787559181faf5963a0c",
+      "theorem_links": [
+        {
+          "declaration": "Bamler.MetricFlowPair.fDistance_eq_zero_iff",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/compactness-distance-lean.html#zero",
+          "index_label": "Equality at zero distance",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "download": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/lean/PairSingletonTerminal.lean",
+      "module": "RicciFlow.Bamler.MetricFlow.PairSingletonTerminal",
+      "sha256": "b94199ca4eb428fc502b34e1f0716db58c76bf411170691a7504547754fab7dc",
+      "revision": "cbb3de430b3dbce99ad30787559181faf5963a0c",
+      "theorem_links": [
+        {
+          "declaration": "Bamler.MetricFlowPair.fDistance_insert_eq_restrict",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/compactness-distance-lean.html#protected",
+          "index_label": "Keeping any other protected dates",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "compiler_output": "'FiniteBridges.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FiniteBridges.exists_weights_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\ndef FiniteBridges.Test : {I P : Type} → [Fintype I] → [Fintype P] → (I → P → ℝ) → (P → P → ℝ) → ℝ → Prop :=\nfun {I P} [Fintype I] [Fintype P] μ D C =>\n  ∀ (m : I → ℝ) (γ : P → P → ℝ),\n    (∀ (i : I), 0 ≤ m i) →\n      (∀ (p q : P), 0 ≤ γ p q) →\n        (∀ (p q : P), γ p q = γ q p) →\n          (∀ (p : P), ∑ q, γ p q = ∑ i, m i * μ i p) → ∑ p, ∑ q, γ p q * D p q ≤ 2 * ((∑ i, m i) * C)\nFiniteBridges.feasible {I P : Type} [Fintype I] (s : Finset P) (a : I → P → ℝ) (b : I → ℝ)\n  (h : ∀ (z : I → ℝ), (∀ (i : I), 0 ≤ z i) → (∀ p ∈ s, ∑ i, z i * a i p = 0) → ∑ i, z i * b i ≤ 0) :\n  ∃ x, ∀ (i : I), b i ≤ ∑ p ∈ s, a i p * x p\nFiniteBridges.exists_weights_iff {I P : Type} [Fintype I] [Fintype P] (μ : I → P → ℝ) (D : P → P → ℝ) (C : ℝ)\n  (hs : ∀ (p q : P), D p q = D q p) :\n  (∃ x, (∀ (p q : P), D p q ≤ x p + x q) ∧ ∀ (i : I), ∑ p, μ i p * x p ≤ C) ↔ FiniteBridges.Test μ D C\n\nBamler.MetricFlowPair.variance_le_of_hasSingletonSlice.{u} {I : Set ℝ} (P : Bamler.MetricFlowPair I) {H : NNReal}\n  (hH : P.flow.IsHConcentrated H) {t₀ : ℝ} (hP : P.HasSingletonSlice t₀) (t : ↑P.times) (ht : ↑t ≤ t₀) :\n  P.conjugate.variance t ≤ ENNReal.ofReal (↑H * (t₀ - ↑t))\n'Bamler.MetricFlowPair.variance_le_of_hasSingletonSlice' depends on axioms: [propext, Classical.choice, Quot.sound]\nBamler.MetricFlowPair.not_forall_tendsto_variance_restrict :\n  ¬∀ (P : Bamler.MetricFlowPair (Set.Iic 0)),\n      P.HasSingletonSlice 0 →\n        Filter.Tendsto (fun t => (P.restrict ⋯).conjugate.variance t)\n          (Filter.comap Subtype.val (nhdsWithin 0 (Set.Iio 0))) (nhds 0)\n'Bamler.MetricFlowPair.not_forall_tendsto_variance_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]\nBamler.MetricFlowPair.exists_singletonExtension_of_isGreatest.{u} {I : Set ℝ} {a : ℝ} (ha : IsGreatest I a)\n  (Q : Bamler.MetricFlowPair (I \\ {a})) :\n  ∃ P,\n    P.times = insert a Q.times ∧\n      P.HasSingletonSlice a ∧\n        (∃ φ, φ.times = Q.times) ∧\n          (∀ (t : ℝ) (ht : t ∈ Q.times) (htP : t ∈ P.times),\n              P.conjugate.variance ⟨t, htP⟩ = Q.conjugate.variance ⟨t, ht⟩) ∧\n            ∀ (H : NNReal),\n              P.flow.IsHConcentrated H ↔\n                Q.flow.IsHConcentrated H ∧ ∀ (t : ↑Q.times), Q.conjugate.variance t ≤ ENNReal.ofReal (↑H * (a - ↑t))\n'Bamler.MetricFlowPair.exists_singletonExtension_of_isGreatest' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nBamler.MetricFlowPair.exists_concentrated_singletonExtension_of_isGreatest.{u} {I : Set ℝ} {a : ℝ} (ha : IsGreatest I a)\n  (Q : Bamler.MetricFlowPair (I \\ {a})) {H : NNReal} (hH : Q.flow.IsHConcentrated H)\n  [(Filter.comap Subtype.val (nhdsWithin a (Set.Iio a))).NeBot]\n  (hlim :\n    Filter.Tendsto (fun t => Q.conjugate.variance t) (Filter.comap Subtype.val (nhdsWithin a (Set.Iio a))) (nhds 0)) :\n  ∃ P, P.times = insert a Q.times ∧ P.HasSingletonSlice a ∧ (∃ φ, φ.times = Q.times) ∧ P.flow.IsHConcentrated H\n'Bamler.MetricFlowPair.exists_concentrated_singletonExtension_of_isGreatest' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nBamler.MetricFlowPair.exists_singletonExtensions_fDistance_of_isGreatest.{u} {I : Set ℝ} {a : ℝ} (ha : IsGreatest I a)\n  (Q₁ Q₂ : Bamler.MetricFlowPair (I \\ {a})) :\n  ∃ P₁ P₂,\n    P₁.HasSingletonSlice a ∧\n      P₂.HasSingletonSlice a ∧ P₁.fDistance P₂ {a} = Q₁.fDistance Q₂ ∅ ∧ P₁.fDistance P₂ ∅ = Q₁.fDistance Q₂ ∅\n'Bamler.MetricFlowPair.exists_singletonExtensions_fDistance_of_isGreatest' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nBamler.MetricFlowPair.fDistance_triangle.{u} {I : Set ℝ} (P Q R : Bamler.MetricFlowPair I) (J : Set ℝ) :\n  P.fDistance R J ≤ P.fDistance Q J + Q.fDistance R J\n'Bamler.MetricFlowPair.fDistance_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]\nBamler.MetricFlowPair.fDistance_eq_zero_iff.{u} {I J : Set ℝ} (P Q : Bamler.MetricFlowPair I) :\n  P.fDistance Q J = 0 ↔ P.IsAEIsometricOn Q J\n'Bamler.MetricFlowPair.fDistance_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\nBamler.MetricFlowPair.exists_hasSingletonSlice_not_tendsto_variance :\n  ∃ P,\n    P.HasSingletonSlice 0 ∧\n      (∀ (t : ↑P.times), ↑t < 0 → P.conjugate.variance t ≠ 0) ∧\n        (∀ (H : NNReal), ¬P.flow.IsHConcentrated H) ∧\n          ¬Filter.Tendsto (fun t => (P.restrict ⋯).conjugate.variance t)\n                (Filter.comap Subtype.val (nhdsWithin 0 (Set.Iio 0))) (nhds 0) ∧\n            ∀ (R : Bamler.MetricFlowPair (Set.Iic 0)),\n              R.HasSingletonSlice 0 → P.fDistance R {0} = (P.restrict ⋯).fDistance (R.restrict ⋯) ∅\n'Bamler.MetricFlowPair.exists_hasSingletonSlice_not_tendsto_variance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nBamler.MetricFlowPair.fDistance_insert_eq_restrict.{u} {I : Set ℝ} {t₀ : ℝ} (P Q : Bamler.MetricFlowPair I)\n  (hP : P.HasSingletonSlice t₀) (hQ : Q.HasSingletonSlice t₀) (J : Set ℝ) :\n  P.fDistance Q (insert t₀ J) = (P.restrict ⋯).fDistance (Q.restrict ⋯) (J \\ {t₀})\n'Bamler.MetricFlowPair.fDistance_insert_eq_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "queries": "import FiniteBridges\n#print axioms FiniteBridges.feasible\n#print axioms FiniteBridges.exists_weights_iff\n#print FiniteBridges.Test\n#check FiniteBridges.feasible\n#check FiniteBridges.exists_weights_iff\n\nimport RicciFlow.Bamler.MetricFlow.PairSingletonTerminalExtension\nimport RicciFlow.Bamler.MetricFlow.PairSingletonTerminalGreatest\nimport RicciFlow.Bamler.MetricFlow.PairIntrinsicTriangle\nimport RicciFlow.Bamler.MetricFlow.PairIntrinsicSeparation\nimport RicciFlow.Bamler.MetricFlow.PairSingletonTerminal\n#check Bamler.MetricFlowPair.variance_le_of_hasSingletonSlice\n#print axioms Bamler.MetricFlowPair.variance_le_of_hasSingletonSlice\n#check Bamler.MetricFlowPair.not_forall_tendsto_variance_restrict\n#print axioms Bamler.MetricFlowPair.not_forall_tendsto_variance_restrict\n#check Bamler.MetricFlowPair.exists_singletonExtension_of_isGreatest\n#print axioms Bamler.MetricFlowPair.exists_singletonExtension_of_isGreatest\n#check Bamler.MetricFlowPair.exists_concentrated_singletonExtension_of_isGreatest\n#print axioms Bamler.MetricFlowPair.exists_concentrated_singletonExtension_of_isGreatest\n#check Bamler.MetricFlowPair.exists_singletonExtensions_fDistance_of_isGreatest\n#print axioms Bamler.MetricFlowPair.exists_singletonExtensions_fDistance_of_isGreatest\n#check Bamler.MetricFlowPair.fDistance_triangle\n#print axioms Bamler.MetricFlowPair.fDistance_triangle\n#check Bamler.MetricFlowPair.fDistance_eq_zero_iff\n#print axioms Bamler.MetricFlowPair.fDistance_eq_zero_iff\n#check Bamler.MetricFlowPair.exists_hasSingletonSlice_not_tendsto_variance\n#print axioms Bamler.MetricFlowPair.exists_hasSingletonSlice_not_tendsto_variance\n#check Bamler.MetricFlowPair.fDistance_insert_eq_restrict\n#print axioms Bamler.MetricFlowPair.fDistance_insert_eq_restrict\n",
+  "scope": "Finite real inequality alternative and weights, plus nine statements from the compactness revision. The written flow attainment, simultaneous placement on Polish spaces and quantitative grid arguments have no formal check here."
+}

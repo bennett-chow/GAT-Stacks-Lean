@@ -1,0 +1,466 @@
+Source notices for this selection of the RicciFlow library
+
+Copyright and assistance credits are given in each Lean source file. The original
+notices state that no license is granted by these files.
+
+DifferentialGeometry
+====================
+
+Project:     DifferentialGeometry
+Repository:  https://github.com/qinz1yang/differential-geometry
+Version:     0.1.5 (from its CITATION.cff)
+Revision:    fd2f07fba4c6c102ba626c59153ad98da8f0d442
+Licence:     Apache License, Version 2.0. A verbatim copy of DifferentialGeometry's LICENSE file
+             is included in this repository as LICENSES/Apache-2.0.txt.
+
+The pertinent attribution notice in DifferentialGeometry's NOTICE file reads:
+
+    DifferentialGeometry
+    Copyright 2026 The DifferentialGeometry contributors
+
+Lake fetches the pinned dependency separately. For files containing adaptations,
+the entries below reproduce the corresponding entries in the original NOTICE.
+The original numbering is retained. Source paths refer to DifferentialGeometry.
+
+ 1. lean/RicciFlow/Analysis/Calculus/Compactness/CanonicalSmoothConvergence.lean
+    Derived:  mapCInfConvergenceOnCompacts_of_eventual_uniform_jets
+    Source:   DifferentialGeometry/Analysis/Calculus/MapConvergence/Composition.lean
+              mapCPConvergenceOn_of_tendstoUniformlyOn
+    Changes:  The argument (uniform convergence of the jets order by order, then the finitely
+              many orders together) is followed for convergence of all orders on the compact
+              subsets of an open set; the proof text is rewritten.
+
+ 2. lean/RicciFlow/Analysis/Calculus/ContinuousMapFrechet.lean
+    Derived:  hasFDerivAt_of_hasFDerivAt_apply
+    Source:   DifferentialGeometry/Analysis/Calculus/ContinuousMapDerivative.lean
+              hasDerivAt_of_hasDerivAt_apply
+    Changes:  The real parameter is generalised to a parameter in a normed space (HasFDerivAt in
+              place of HasDerivAt).
+
+ 3. lean/RicciFlow/Analysis/Calculus/CylinderDifferential.lean
+    Derived:  fderivWithin_cylinder_eq_partials
+    Source:   DifferentialGeometry/Analysis/Calculus/TimeJet/MixedJets.lean
+              fderivWithin_prod_eq_partials
+    Changes:  The domain ℝ × ℝ is generalised to ℝ × E.
+
+ 4. lean/RicciFlow/Analysis/Calculus/LipschitzWeightedPairing.lean
+    Derived:  private integral_mul_fderiv_eq_neg_lineDeriv_mul'
+    Source:   DifferentialGeometry/Analysis/Integration/Integral/DivergenceForm.lean
+              private integral_mul_fderiv_eq_neg_lineDeriv_mul
+    Changes:  Copied under a primed name.
+
+ 5. lean/RicciFlow/Analysis/Calculus/MixedJetLinearBounds.lean
+    Derived:  iteratedDerivWithin_directional_comm
+    Source:   DifferentialGeometry/Analysis/Calculus/TimeJet/MixedJets.lean
+              private deriv_scalar_mixed_jets
+    Changes:  The scalar spatial variable is generalised to a direction v in E.
+
+ 6. lean/RicciFlow/Analysis/Calculus/ParametricIntervalIntegral.lean
+    Derived:  contDiff_paramIntervalIntegral
+    Source:   DifferentialGeometry/Geometry/Comparison/Variation/SmoothEnergy.lean
+              curveEnergy_contDiff
+    Changes:  A general integrand on an interval [a, b] in place of the curve energy on [0, L].
+
+ 7. lean/RicciFlow/Analysis/Calculus/PartialDerivative/FiniteRegularity.lean
+    Derived:  norm_iteratedFDerivWithin_partialDeriv_le_of_contDiffOn
+    Source:   DifferentialGeometry/Analysis/Calculus/PartialDerivative/Iterated.lean
+              norm_iteratedFDerivWithin_partialDeriv_le
+    Changes:  Smoothness of class C^∞ is weakened to class C^(m+1).
+
+ 8. lean/RicciFlow/Analysis/Heat/Evolving/LocalPairingLipschitzChart.lean
+    Derived:  heat_distribution_le_in_chart_of_isViscosityHeatSubsolutionOn
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Entropy/ConjugateHeat/Viscosity.lean
+              conjugate_heat_distribution_le_in_chart_of_upper_tests
+    Changes:  The heat operator of a smooth family of metrics and viscosity subsolutions in
+              place of the conjugate heat operator and upper test functions.
+
+ 9. lean/RicciFlow/Analysis/Heat/Parametrix/GaussianProduct.lean
+    Derived:  private laplacian_gaussian_mul
+    Source:   DifferentialGeometry/Analysis/Heat/Parametrix/BranchFinite.lean
+              private laplacian_gaussian_mul
+    Derived:  private laplacian_const_mul_C2
+    Source:   DifferentialGeometry/Analysis/Heat/Parametrix/BranchFinite.lean
+              private laplacian_const_mul_of_contMDiffAt
+    Derived:  hasDerivAt_gaussianPhase_mul_pow_mul
+    Source:   DifferentialGeometry/Analysis/Heat/Parametrix/BranchFinite.lean
+              private hasDerivAt_gaussian_power
+    Changes:  DG's branch energy is replaced by a general phase S with g(∇S, ∇S) = 4S (exponent
+              -S / (4h)) and the Levi-Civita connection by any covariant derivative; the
+              derivative of the time factor is generalised (a time shift s, a time-dependent
+              phase S, a power j and a factor ψ).
+
+10. lean/RicciFlow/Analysis/Heat/StaticHeatViscosityComparison.lean
+    Derived:  private hasDerivAt_nonneg_of_le_left
+    Source:   DifferentialGeometry/Topology/Morse/Cancellation/Flow/CancelFlow.lean
+              nonneg_of_hasDerivAt_of_le_left
+    Changes:  A left-neighbourhood filter in place of an interval Ico.
+
+11. lean/RicciFlow/Analysis/Integration/Measure/EuclideanParamDensity.lean
+    Derived:  modelHaarScalarFactor_mul_paramDensity
+    Source:   DifferentialGeometry/Analysis/Integration/Measure/ModelHaar.lean
+              modelHaarScalarFactor_mul_chartDensity
+    Changes:  A parametrisation Ψ in place of a chart.
+
+12. lean/RicciFlow/Analysis/Integration/Measure/ParamDensityFamily.lean
+    Derived:  private contMDiffAt_paramGramMatrix_family
+    Source:   DifferentialGeometry/Analysis/Integration/Measure/ParamDensityJointSmoothness.lean
+              contMDiffAt_paramGramMatrix_joint
+    Derived:  contMDiffAt_paramDensity_family
+    Source:   DifferentialGeometry/Analysis/Integration/Measure/ParamDensityJointSmoothness.lean
+              contMDiffAt_paramDensity_joint
+    Changes:  The fixed metric is replaced by a family of metrics g : P → … depending on the
+              parameter.
+
+14. lean/RicciFlow/Analysis/Integration/SecondOrderOperator.lean
+    Derived:  private partialDeriv_two_of_contDiffAt
+    Source:   DifferentialGeometry/Analysis/Calculus/PartialDerivative/Iterated.lean
+              partialDeriv_partialDeriv_eq_iteratedFDeriv_two
+    Changes:  Smoothness of class C² in place of C^∞; the proof is condensed.
+
+16. lean/RicciFlow/Analysis/Parabolic/LocalCylinder/HessianContraction.lean
+    Derived:  hessian_nonpos_at_localMax
+    Source:   DifferentialGeometry/Analysis/Elliptic/Euclidean/DivergenceOperator.lean
+              private second_fderiv_nonpos_of_localMax
+    Changes:  The statement and argument are taken over with renamed variables, as a public
+              lemma.
+
+17. lean/RicciFlow/Analysis/Parabolic/LocalCylinder/MaximumPrinciple.lean
+    Derived:  derivWithin_nonneg_at_Icc_max
+    Source:   DifferentialGeometry/Analysis/Parabolic/MaximumPrinciple/FirstContact.lean
+              private derivWithin_nonneg_at_interval_right_max
+    Changes:  The right end point of Icc s t is generalised to any point t of Icc a b with a <
+              t.
+
+18. lean/RicciFlow/Analysis/Parabolic/LocalPositivity/Potential.lean
+    Derived:  terminal_positivity_of_lower_bounded_potential
+    Source:   DifferentialGeometry/Analysis/Parabolic/MaximumPrinciple/Scalar/Strong.lean
+              scalar_strong_maximum_principle_time_dependent_metric_with_drift_and_potential
+    Changes:  The reduction by an exponential weight is followed; the reduced statement is then
+              obtained from the theorems of LocalPositivity/Spatial (compact sublevel sets in
+              place of a compact manifold).
+
+19. lean/RicciFlow/Analysis/Parabolic/LocalPositivity/Spatial.lean
+    Derived:  private exists_positive_terminal_cylinder
+    Source:   DifferentialGeometry/Analysis/Parabolic/MaximumPrinciple/Scalar/Strong.lean
+              private exists_positive_terminal_cylinder
+    Derived:  private positivity_of_compact_sublevel
+    Source:   DifferentialGeometry/Analysis/Parabolic/MaximumPrinciple/Scalar/Strong.lean
+              private time_dependent_metric_with_drift_strong_maximum_principle_of_barrier
+    Derived:  terminal_positive_everywhere_of_positive_at
+    Source:   DifferentialGeometry/Analysis/Parabolic/MaximumPrinciple/Scalar/Strong.lean
+              scalar_strong_maximum_principle_time_dependent_metric_with_drift_spatial
+    Changes:  The first lemma is copied; in the others the compactness of the manifold is
+              removed and a compact sublevel set of the barrier is used instead, and the radius
+              function is renamed.
+
+22. lean/RicciFlow/Bamler/MetricFlow/ChartRealization.lean
+    Derived:  modelVolume_mono_of_nonpos
+    Source:   DifferentialGeometry/Geometry/Comparison/Volume/CompleteSupportMeetingMultiplicitySol.lean
+              private negative_modelVolume_mono_radius
+    Changes:  The curvature K = -1 is generalised to K ≤ 0.
+
+23. lean/RicciFlow/Bamler/MetricFlow/ConvergenceChartLocalIdentificationGeneric.lean
+    Derived:  partialDiffeomorphOfInjOnOpen
+    Source:   DifferentialGeometry/Geometry/Collapse/CutPieceBalls.lean
+              partialDiffeomorphOfInjOn
+    Derived:  riemannianEDistOf_bounds_of_inner_bounds
+    Source:   DifferentialGeometry/Geometry/Metric/Comparison/PartialDiffeomorphDistortion.lean
+              edist_bounds_of_metric_bounds_on_buffered_ball
+    Changes:  A map that is a local diffeomorphism and injective on an open set U (models 𝓡 n)
+              in place of a partial diffeomorphism, or of a local diffeomorphism of the subtype
+              of an Opens set.
+
+24. lean/RicciFlow/Bamler/MetricFlow/ParabolicLimitIdentificationContinue.lean
+    Derived:  private exists_riemannianEDistOf_lt_of_lt_add
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/SpatialBoundedCurvatureAtDistance.lean
+              exists_riemannianEDistOf_lt_of_lt_add
+    Changes:  The same statement and argument, with the proof rewritten in terms of
+              riemannianPathELength.
+
+25. lean/RicciFlow/Bamler/MetricFlow/ParabolicLimitVanishingSup.lean
+    Derived:  private eventually_volume_le_two_mul
+    Source:   DifferentialGeometry/Analysis/Integration/Measure/Family/CompactSetBounds.lean
+              eventually_mul_riemannianVolumeMeasure_le_on_compact
+    Changes:  The upper bound 2 · vol in place of the lower bound a · vol.
+
+26. lean/RicciFlow/Bamler/MetricFlow/RegularPartIntrinsicBall.lean
+    Derived:  eventually_one_sub_mul_inner_le_inner_of_continuousOn
+    Source:   DifferentialGeometry/Geometry/Metric/FamilyComparison.lean
+              eventually_metric_quad_bounds
+    Changes:  One of the two bounds, on a compact set K, for a family continuous on a set T ⊆ ℝ.
+
+27. lean/RicciFlow/Bamler/MetricFlow/RegularPartIntrinsicK.lean
+    Derived:  eventually_inner_le_one_add_mul_inner_of_continuousOn
+    Source:   DifferentialGeometry/Geometry/Metric/FamilyComparison.lean
+              eventually_metric_quad_bounds
+    Changes:  The other of the two bounds, on a compact set K, for a family continuous on a set
+              T ⊆ ℝ.
+
+28. lean/RicciFlow/Bamler/MetricFlow/ShrinkingSolitonPotential.lean
+    Derived:  sliceLaplacian_shrinkerDensity, hasDerivAt_shrinkerDensity
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Soliton/ConjugateHeat.lean
+              canonicalConjugateHeatDensity_conjugateHeat
+    Changes:  The canonical flow of a shrinking soliton is parametrised by t < 0 (τ = -t); the
+              normalisation R + |∇f|² = f is not assumed; the computation is split into two
+              lemmas (the Laplacian of the density, and its time derivative), stated with
+              sliceLaplacian in place of ΔG.
+
+30. lean/RicciFlow/Bamler/MetricFlow/StdParabolicEstimates.lean
+    Derived:  normSq0S_zero
+    Source:   DifferentialGeometry/Geometry/Metric/TensorInner/FiberMetric/Tensor0SMetric.lean
+              private inner0S_zero_eq
+    Changes:  The squared norm normSq0S of one tensor of order 0 in place of the inner product
+              inner0S of two, as a public lemma.
+
+34. lean/RicciFlow/Geometry/Comparison/Distance/RicciMetricGerm.lean
+    Derived:  calabi_support_regularity
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Estimates/Distance/Laplacian.lean
+              private calabi_support_regularity
+    Derived:  distance_upper_support_of_tail_joint_of_super_ricci_at
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Estimates/Distance/Laplacian.lean
+              private distance_upper_support_of_tail
+    Derived:  arcLength_deriv_sub_laplacian_branchRadius_ge_of_ricci_le_near_start_of_super_ricci_at
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Estimates/Distance/Laplacian.lean
+              arcLength_deriv_sub_laplacian_branchRadius_ge_of_ricci_le_near_start
+    Derived:  exists_joint_distance_upper_support_of_ricci_le_on_ball_of_super_ricci_at
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Estimates/Distance/Laplacian.lean
+              exists_distance_upper_support_of_ricci_le_on_ball
+    Changes:  A smooth family of metrics on an open time set J, with the super-Ricci inequality
+              -2 Ric ≤ ∂ₜg at the time considered, in place of a Ricci flow solution; the
+              private DG lemmas are stated publicly.
+
+35. lean/RicciFlow/Geometry/Comparison/Variation/ParametricEnergy.lean
+    Derived:  curveVelocity_contMDiff_param
+    Source:   DifferentialGeometry/Geometry/Comparison/Variation/SmoothEnergy.lean
+              curveEnergyDensity_contDiff
+    Changes:  The smoothness of the velocity lift (p, r) ↦ (f (p, r), ∂ᵣ f (p, r)) for a
+              parameter p in P, in place of the smoothness of the energy density for a parameter
+              in ℝ.
+
+36. lean/RicciFlow/Geometry/DistanceSecondVariation.lean
+    Derived:  continuous_ricciTensor_curveVelocity
+    Source:   DifferentialGeometry/Geometry/Comparison/Variation/RicciIntegral.lean
+              private continuous_ricciTensor_mfderiv
+    Changes:  Renamed, with curveVelocity γ t in place of mfderiv 𝓘(ℝ, ℝ) I γ t 1, as a public
+              lemma.
+
+37. lean/RicciFlow/Geometry/DistanceTimeDerivative.lean
+    Derived:  hasDerivAt_arcLength_of_metricFamilySmoothOn
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Estimates/Distance/LengthVariation.lean
+              pathLength_timeDeriv_of_ricciFlow
+    Changes:  A smooth family of metrics with time derivative ∂ₜg in place of a Ricci flow,
+              where ∂ₜg = -2 Ric.
+
+38. lean/RicciFlow/Geometry/Flow/RicciFlow/CalabiSupportLocal.lean
+    Derived:  arcLength_deriv_sub_laplacian_branchRadius_ge_along
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Estimates/Distance/Laplacian.lean
+              arcLength_deriv_sub_laplacian_branchRadius_ge_of_ricci_le_near_start
+    Derived:  distance_upper_support_of_tail_joint_on_closedBall
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Estimates/Distance/Laplacian.lean
+              private distance_upper_support_of_tail
+    Derived:  exists_joint_distance_upper_support_of_complete_on_closedBall
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Estimates/Distance/Laplacian.lean
+              exists_distance_upper_support_of_ricci_le_on_ball
+    Changes:  A smooth family of metrics on an open time set J in place of a Ricci flow
+              solution, with the super-Ricci inequality assumed only on a closed ball; the
+              proofs are those of this repository's RicciMetricGerm (itself adapted from the
+              same DG file) with that hypothesis localised.
+
+39. lean/RicciFlow/Geometry/Flow/RicciFlow/ChartComparisonFiber.lean
+    Derived:  nonempty_embedding_fiber_framedExpMap_center
+    Source:   DifferentialGeometry/Geometry/Exponential/NormalCoordinates/Fiber.lean
+              nonempty_embedding_fiber_framedExpMap
+    Derived:  fiberCount_le_fiberCount_center_of_dist_lt
+    Source:   DifferentialGeometry/Geometry/Exponential/NormalCoordinates/Fiber.lean
+              encard_fiber_framedExpMap_le
+    Changes:  The reverse injection (lifts of a nearby point y into lifts of the centre p, where
+              DG embeds lifts of p into lifts of q), and the corresponding count.
+
+40. lean/RicciFlow/Geometry/Flow/RicciFlow/ChartComparisonHessian.lean
+    Derived:  pullback_extension_inner_zero
+    Source:   DifferentialGeometry/Geometry/Exponential/NormalCoordinates/Convexity.lean
+              private extension_inner_zero
+    Derived:  ofReal_norm_le_pathELength_of_pullback_extension
+    Source:   DifferentialGeometry/Geometry/Exponential/NormalCoordinates/MetricExtension.lean
+              mapsTo_ball_of_pathELength_lt_of_pullback_extension
+    Changes:  The first lemma is renamed and stated publicly; the second takes over part of DG's
+              proof (the extended metric and the radial lower bound) as a separate lower bound
+              for the length.
+
+41. lean/RicciFlow/Geometry/Flow/RicciFlow/ChartCutoffTime.lean
+    Derived:  hessFun_const_eq_zero
+    Source:   DifferentialGeometry/Geometry/Comparison/Distance/Exhaustion.lean
+              private hessFun_const
+    Derived:  hessFun_comp_of_local_isometry_on
+    Source:   DifferentialGeometry/Geometry/Operator/Laplacian/LocalIsometry.lean
+              laplacian_comp_of_local_isometry_on
+    Changes:  The first lemma is renamed and stated publicly; the second proves the composition
+              rule for the Hessian in place of the Laplacian, with the first part of the proof
+              copied.
+
+42. lean/RicciFlow/Geometry/Flow/RicciFlow/Compactness/CoordinateDensity.lean
+    Derived:  tendstoUniformlyOn_chartDensity_closed_window
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Compactness/Metric/UniformTimeJetConvergence.lean
+              chartInvGram_locally_uniform_of_metric_convergence
+    Changes:  The chart density in place of the inverse Gram matrix, and uniform convergence on
+              a compact subset K of the chart target in place of locally uniform convergence;
+              the hypotheses are taken over.
+
+43. lean/RicciFlow/Geometry/Flow/RicciFlow/Compactness/CoordinateEllipticity.lean
+    Derived:  tendstoUniformlyOn_chartInvGram_closed_window
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Compactness/Metric/UniformTimeJetConvergence.lean
+              chartInvGram_locally_uniform_of_metric_convergence
+    Changes:  Uniform convergence on a compact subset K of the chart target in place of locally
+              uniform convergence; DG's compact-exhaustion step is not needed.
+
+44. lean/RicciFlow/Geometry/Flow/RicciFlow/HeatGradientEstimate.lean
+    Derived:  unitCutoffError
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Estimates/Shi/Derivatives/Local.lean
+              private shiUnitError
+    Derived:  exists_heatGradientTheta
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Estimates/Shi/Derivatives/Local.lean
+              private exists_shi_time
+    Changes:  Renamed and stated publicly. (The scaling identity
+              shiCutoffError_eq_unitCutoffError generalises the statement of DG's private
+              shiError_eq_unit from radius 1 to any radius, with a new proof.)
+
+45. lean/RicciFlow/Geometry/Flow/RicciFlow/LocalFlowLimitTwoSidedStaticUniform.lean
+    Derived:  exists_finite_pointed_metric_convergence_of_compact_balls_uniform
+    Source:   DifferentialGeometry/Geometry/Compactness/CheegerGromov/Pointed/Compactness/LocalMetricExtension.lean
+              exists_finite_pointed_metric_convergence_of_local_metric_agreement, private
+              exists_uniform_injectivity_of_complete_metric_extension, private
+              exists_finite_pointed_metric_convergence_of_all_compact_balls
+    Changes:  The open set U ⊇ closure V is kept and the uniform two-sided bound (S) on V is
+              added to the conclusion; the private steps are inlined; the model is specialised
+              to 𝓘(ℝ, E) with E : Type; compactness of the R₀-balls is assumed at every index,
+              so DG's initial shift is removed; this repository's curvDerivNormSq_le_sq is used.
+
+46. lean/RicciFlow/Geometry/Flow/RicciFlow/MetricExtensionLocal.lean
+    Derived:  private eventually_pos_family_local
+    Source:   DifferentialGeometry/Geometry/Metric/LocalRealization.lean
+              private eventually_pos_bilinear_section
+    Changes:  A family B p of bilinear forms at the points f p, continuous at p₀, in place of a
+              smooth section of the bundle of bilinear forms.
+
+47. lean/RicciFlow/Geometry/Metric/ExplicitPathLength.lean
+    Derived:  riemannianPathELength
+    Source:   DifferentialGeometry/Geometry/Metric/LocalMetricBallContainment.lean
+              private metricPathLength
+    Derived:  riemannianPathELength_eq_pathELength
+    Source:   DifferentialGeometry/Geometry/Metric/LocalMetricBallContainment.lean
+              private metricPathLength_eq_pathELength
+    Derived:  exists_riemannianPathELength_lt
+    Source:   DifferentialGeometry/Geometry/Metric/LocalMetricBallContainment.lean
+              private exists_metricPathLength_lt
+    Derived:  riemannianPathELength_le_of_quad
+    Source:   DifferentialGeometry/Geometry/Metric/LocalMetricBallContainment.lean
+              private metricPathLength_le_of_quad
+    Derived:  continuous_riemannianEDistOf
+    Source:   DifferentialGeometry/Geometry/Metric/LocalMetricBallContainment.lean
+              private continuous_edistOf
+    Changes:  Renamed (metricPathLength to riemannianPathELength, continuous_edistOf to
+              continuous_riemannianEDistOf) and stated publicly; otherwise taken over with minor
+              edits.
+
+48. lean/RicciFlow/Geometry/Metric/Family/ClosedSlabLocalExtension.lean
+    Derived:  private mdlBasis, private coCLM, private coCLM_apply, private munit, private
+              munit_apply, private bilin_expand, private clm_eq_sum
+    Source:   DifferentialGeometry/Geometry/Metric/Construction/SmoothMetricFromCoefficients.lean
+              private mdlBasis, private coCLM, private coCLM_apply, private munit, private
+              munit_apply, private bilin_expand, private clm_eq_sum
+    Changes:  Copied verbatim, as private declarations.
+
+49. lean/RicciFlow/Geometry/Metric/Family/EndpointPullback.lean
+    Derived:  locallySmoothOn_immersionInducedMetric_prod
+    Source:   DifferentialGeometry/Geometry/Flow/RicciFlow/Solution/ProductQuotient.lean
+              private metricCLMSection_jointContMDiffOn_prod_real_pullback
+    Changes:  The opening step of the proof (smoothness of the Euclidean factor) is taken over,
+              for the metric induced by an immersion f : N → M × ℝ in place of the pullback
+              under a diffeomorphism.
+
+50. lean/RicciFlow/Geometry/Metric/Family/Extension.lean
+    Derived:  private eventually_pos_family
+    Source:   DifferentialGeometry/Geometry/Metric/LocalRealization.lean
+              private eventually_pos_bilinear_section
+    Changes:  A family B p of bilinear forms at the points f p, continuous at p₀, in place of a
+              smooth section of the bundle of bilinear forms.
+
+51. lean/RicciFlow/Geometry/Metric/Family/OpenPullback.lean
+    Derived:  chartGramMatrix_contMDiffWithinAt_of_eventually_pullback_inner
+    Source:   DifferentialGeometry/Geometry/Metric/Family/JointSmoothness.lean
+              chartGramMatrix_joint_contMDiffOn_of_parametric_pullback
+    Changes:  A map smooth at one point in place of a smooth map, the pullback identity holding
+              only eventually, and the conclusion ContMDiffWithinAt in place of ContMDiffOn.
+
+52. lean/RicciFlow/Geometry/Metric/JointJetConvergence.lean
+    Derived:  private gramJet_det_ne
+    Source:   DifferentialGeometry/Geometry/Metric/Convergence/Coordinates/JetOperators.lean
+              private chartGram_jet2_det_ne
+    Derived:  mapCInfConvergence_joint_chartJetOperator
+    Source:   DifferentialGeometry/Geometry/Metric/Convergence/Coordinates/JetOperators.lean
+              mapCInfConvergence_chartJetOperator
+    Derived:  mapCInfConvergence_joint_chartChristoffel
+    Source:   DifferentialGeometry/Geometry/Metric/Convergence/Coordinates/JetOperators.lean
+              mapCInfConvergence_chartChristoffel_of_gram
+    Derived:  private ricci_eq_jet
+    Source:   DifferentialGeometry/Geometry/Metric/Convergence/Coordinates/JetOperators.lean
+              private chartRicciTensor_eq_jet_of_mem
+    Derived:  mapCInfConvergence_joint_chartRicci
+    Source:   DifferentialGeometry/Geometry/Metric/Convergence/Coordinates/JetOperators.lean
+              mapCInfConvergence_chartRicci_of_gram
+    Derived:  mapCInfConvergence_joint_metricScalar
+    Source:   DifferentialGeometry/Geometry/Metric/Convergence/Coordinates/JetOperators.lean
+              uniform_spatial_jets_metricScalar_of_gram
+    Changes:  The convergence is made joint in a parameter (on P × E).
+
+54. lean/RicciFlow/Geometry/Operator/GeneratorIntegral.lean
+    Derived:  private two_partialDeriv_eq_iteratedFDeriv_two
+    Source:   DifferentialGeometry/Analysis/Calculus/PartialDerivative/Iterated.lean
+              partialDeriv_partialDeriv_eq_iteratedFDeriv_two
+    Changes:  Smoothness of class C² in place of C^∞.
+
+55. lean/RicciFlow/Geometry/Operator/Laplacian/FamilyRegularity.lean
+    Derived:  contMDiffOn_laplacian_metricFamily_of_isOpen
+    Source:   DifferentialGeometry/Geometry/Operator/LaplacianRegularity.lean
+              contMDiffOn_laplacian_leviCivita_prod_of_isOpen
+    Changes:  A family of metrics in place of a fixed metric.
+
+56. lean/RicciFlow/Geometry/Operator/Laplacian/FiniteRegularity.lean
+    Derived:  laplacian_eq_chart_hessian_trace_of_contMDiffOn_two
+    Source:   DifferentialGeometry/Geometry/Connection/ChartBridge/Scalar/Laplacian.lean
+              laplacian_eq_chart_hessian_trace
+    Changes:  Smoothness of class C² on an open set in place of C^∞.
+
+58. lean/RicciFlow/Topology/FiberBundle/Hausdorff.lean
+    Derived:  totalSpace_t2Space
+    Source:   DifferentialGeometry/Topology/FiberBundle/Separation.lean
+              instT2SpaceTotalSpace
+    Changes:  Stated as a theorem in place of an instance; variables renamed; minor tactic
+              edits.
+
+59. lean/RicciFlow/Topology/FirstExit.lean
+    Derived:  exists_first_exit_Icc
+    Source:   DifferentialGeometry/Geometry/Metric/LocalMetricBallContainment.lean
+              private first_exit_open
+    Changes:  Continuity on Icc 0 1 (ContinuousOn) in place of continuity on ℝ, as a public
+              lemma.
+
+60. lean/RicciFlow/Topology/MetricSpace/LengthSpaceRiemannian.lean
+    Derived:  eVariationOn_le_pathELength, private sum_pathELength_eq
+    Source:   DifferentialGeometry/Geometry/Metric/Path/Variation.lean
+              eVariationOn_le_pathELength
+    Changes:  The same statement in CMDiff notation; the telescoping step is factored out as
+              sum_pathELength_eq.
+
+61. lean/RicciFlow/Analysis/Parabolic/LocalPositivity/Persistence.lean
+    Derived:  terminal_positive_at_of_initial_positive
+    Source:   DifferentialGeometry/Analysis/Parabolic/MaximumPrinciple/InitialData.lean
+              private scalar_dirichlet_solution_positive_at_terminal_time_of_initial_point,
+              scalar_dirichlet_solution_lower_bound_of_spatial_barrier
+    Changes:  The barrier comparison (half the initial value, DifferentialGeometry's spatial
+              barrier, comparison of u with e^{−Ct} b) is followed without compactness of the
+              manifold or a Dirichlet boundary, for a supersolution assumed nonnegative in place
+              of a solution. The comparison runs on the compact support of a bump function at c,
+              through DifferentialGeometry's strict_barrier_compact, with no reaction term, and
+              concludes positivity at c only; the proof text is rewritten.
+

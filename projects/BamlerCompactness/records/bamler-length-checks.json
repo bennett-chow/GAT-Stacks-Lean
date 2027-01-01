@@ -1,0 +1,72 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "mathlib": "c55e6e786f49471c72fbddbec5415808896aec1e",
+  "files": [
+    {
+      "download": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/lean/Intrinsic.lean",
+      "module": "RicciFlow.Bamler.MetricFlow.Intrinsic",
+      "revision": "cbb3de430b3dbce99ad30787559181faf5963a0c",
+      "sha256": "79b6dfc5c2deae2761d43cf95b0e261a75f9104ce6343df5c6c1f439613218c5",
+      "theorem_links": [
+        {
+          "declaration": "Bamler.MetricFlow.isIntrinsicAt_of_isFutureContinuousAt",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/regular-code.html#future",
+          "index_label": "Approximating a midpoint",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Bamler.MetricFlow.isAlmostAlwaysIntrinsic_of_dense",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/regular-code.html#dense",
+          "index_label": "Dense dates",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "download": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/lean/IntrinsicEmptyFuture.lean",
+      "module": "RicciFlow.Bamler.MetricFlow.IntrinsicEmptyFuture",
+      "revision": "cbb3de430b3dbce99ad30787559181faf5963a0c",
+      "sha256": "fdd219af2c9571c6b628cb5cfb4ae8920dfeec4c7c4db8be684a2ecc047c3c94",
+      "theorem_links": [
+        {
+          "declaration": "Bamler.MetricFlow.EmptyFuture.exists_not_isIntrinsicAt",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/regular-code.html#empty",
+          "index_label": "The last nonempty slice",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "download": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/lean/IntrinsicLimit.lean",
+      "module": "RicciFlow.Bamler.MetricFlow.IntrinsicLimit",
+      "revision": "cbb3de430b3dbce99ad30787559181faf5963a0c",
+      "sha256": "2d65d3862665231cdfd554bb44581ee2ef1fcb446a31328325bb94b78dc06f4e",
+      "theorem_links": [
+        {
+          "declaration": "Bamler.MetricFlowPair.ConvergesWithinOnCompacts.isAlmostAlwaysIntrinsic",
+          "guide": "https://ricciflow.org/threetheorems/foundations/perelman-entropy/regular-code.html#limits",
+          "index_label": "Limits of length spaces",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "compiler_output": "Bamler.MetricFlow.isIntrinsicAt_of_isFutureContinuousAt.{u} {I : Set ℝ} (F : Bamler.MetricFlow I) (hI : I.OrdConnected)\n  {H : NNReal} (hF : F.IsHConcentrated H) {S : Set ↑I} (hS : Dense S) (hSint : ∀ s ∈ S, F.IsIntrinsicAt s) {t : ↑I}\n  (hsupp : F.sliceSupport t = Set.univ) (hc : F.IsFutureContinuousAt t)\n  (hlater : ∃ t', t < t' ∧ Nonempty (F.Slice t')) : F.IsIntrinsicAt t\n'Bamler.MetricFlow.isIntrinsicAt_of_isFutureContinuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]\nBamler.MetricFlow.isAlmostAlwaysIntrinsic_of_dense.{u} {I : Set ℝ} (F : Bamler.MetricFlow I) (hI : I.OrdConnected)\n  {H : NNReal} (hF : F.IsHConcentrated H) (hsupp : ∀ (s : ↑I), F.sliceSupport s = Set.univ) {S : Set ↑I} (hS : Dense S)\n  (hSint : ∀ s ∈ S, F.IsIntrinsicAt s) : F.IsAlmostAlwaysIntrinsic\n'Bamler.MetricFlow.isAlmostAlwaysIntrinsic_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]\nBamler.MetricFlow.EmptyFuture.exists_not_isIntrinsicAt :\n  ∃ F t,\n    F.IsHConcentrated 0 ∧\n      (∀ (s : ↑(Set.Icc 0 2)), F.sliceSupport s = Set.univ) ∧\n        (∃ S, Dense S ∧ ∀ s ∈ S, F.IsIntrinsicAt s) ∧\n          (∃ t', t < t') ∧ F.IsFutureContinuousAt t ∧ ¬F.IsIntrinsicAt t ∧ ¬∃ t', t < t' ∧ Nonempty (F.Slice t')\n'Bamler.MetricFlow.EmptyFuture.exists_not_isIntrinsicAt' depends on axioms: [propext, Classical.choice, Quot.sound]\nBamler.MetricFlowPair.ConvergesWithinOnCompacts.isAlmostAlwaysIntrinsic.{u, v} {I : Option ℕ → Set ℝ} {A J : Set ℝ}\n  {P : (o : Option ℕ) → Bamler.MetricFlowPair (I o)} {C : Bamler.MetricFlow.Correspondence (fun o => (P o).flow) A}\n  (h : Bamler.MetricFlowPair.ConvergesWithinOnCompacts P C J) (hI : (I none).OrdConnected) {H : NNReal}\n  (hH : ∀ (o : Option ℕ), (P o).flow.IsHConcentrated H) (hint : ∀ (n : ℕ), (P (some n)).flow.IsAlmostAlwaysIntrinsic) :\n  (P none).flow.IsAlmostAlwaysIntrinsic\n'Bamler.MetricFlowPair.ConvergesWithinOnCompacts.isAlmostAlwaysIntrinsic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "queries": "import RicciFlow.Bamler.MetricFlow.Intrinsic\nimport RicciFlow.Bamler.MetricFlow.IntrinsicEmptyFuture\nimport RicciFlow.Bamler.MetricFlow.IntrinsicLimit\n#check Bamler.MetricFlow.isIntrinsicAt_of_isFutureContinuousAt\n#print axioms Bamler.MetricFlow.isIntrinsicAt_of_isFutureContinuousAt\n#check Bamler.MetricFlow.isAlmostAlwaysIntrinsic_of_dense\n#print axioms Bamler.MetricFlow.isAlmostAlwaysIntrinsic_of_dense\n#check Bamler.MetricFlow.EmptyFuture.exists_not_isIntrinsicAt\n#print axioms Bamler.MetricFlow.EmptyFuture.exists_not_isIntrinsicAt\n#check Bamler.MetricFlowPair.ConvergesWithinOnCompacts.isAlmostAlwaysIntrinsic\n#print axioms Bamler.MetricFlowPair.ConvergesWithinOnCompacts.isAlmostAlwaysIntrinsic\n"
+}
