@@ -1,0 +1,3 @@
+import Continuation.DiracResidualPolynomial.CoefficientScaling
+import Continuation.DiracResidualPolynomial.Residual
+import Continuation.DiracResidualPolynomial.Regularity

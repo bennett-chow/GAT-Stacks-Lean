@@ -13,3 +13,36 @@ Let $g_0$ be a Kähler metric with exact Ricci form on a nonempty compact connec
 Yuan Liao, with assistance from Claude. Bennett Chow and Peng Lu contributed supporting code for analysis, heat equations and geometry. Bennett Chow and Yuan Liao gave the geometric proof.
 
 [GitHub repository](https://github.com/bennett-chow/calabi-yau-by-kahler-ricci-flow) · [Paper](https://arxiv.org/abs/2611.12800) · [Theorem in Lean](https://github.com/bennett-chow/calabi-yau-by-kahler-ricci-flow/blob/a96e3d00238324dc94b911f120d7979ff71061b7/RicciFlow/Geometry/Flow/RicciFlow/ShermanWeinkoveAssembly.lean#L141-L144) · [Proof guide](https://github.com/bennett-chow/calabi-yau-by-kahler-ricci-flow#follow-the-argument) · [Verify locally](https://github.com/bennett-chow/calabi-yau-by-kahler-ricci-flow#build-and-inspect-the-proof)
+
+## Lean sources
+
+As the metric degenerates, one needs to compare the distances measured on the two sides of the singular time.
+
+### Metric continuity in the analytic minimal model program
+
+**Selected results formalized in Lean**  
+Peng Lu and Bennett Chow, with supporting code by Yuan Liao and Ayush Khaitan
+
+The estimates concern the distance on approach to the singular time. Identifying that distance with the outgoing distance remains open in this development.
+
+[GitHub repository](../projects/MMP/README.md) · [Source in Lean](../projects/MMP/RicciFlow/Analysis/Parabolic/MovingMass/Proof/OriginalNativeProofCorrespondence.lean)
+
+### Moving mass and the heat equation
+
+**Selected results formalized in Lean**  
+Bennett Chow, Peng Lu, Yuan Liao and Ayush Khaitan
+
+The moving-mass argument gathers the estimates along the incoming flow. The passage to a metric across the transition requires additional identifications.
+
+[GitHub repository](../projects/MMPEarly/README.md) · [Source in Lean](../projects/MMPEarly/RicciFlow/Analysis/Parabolic/MovingMass/Proof/OriginalNativeProofCorrespondence.lean)
+
+### Recovery of terminal distances
+
+**Selected results formalized in Lean**  
+Bennett Chow and the RicciFlow contributors
+
+The scalar comparison bounds the derivative of a distance under the specified recovery estimates. An application has to furnish these estimates.
+
+[GitHub repository](../projects/MMPFinal/README.md) · [Source in Lean](../projects/MMPFinal/RicciFlow/AnalyticMMP/TerminalMetric/ScalarRecovery.lean)
+
+[Source credits and versions](../projects/CREDITS.md)

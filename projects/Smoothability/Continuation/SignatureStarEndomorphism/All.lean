@@ -1,0 +1,5 @@
+import Continuation.SignatureStarEndomorphism.Parallel
+import Continuation.SignatureStarEndomorphism.Endomorphism
+import Continuation.SignatureStarEndomorphism.FiniteHessian
+import Continuation.SignatureStarEndomorphism.Hessian
+import Continuation.SignatureStarEndomorphism.Laws

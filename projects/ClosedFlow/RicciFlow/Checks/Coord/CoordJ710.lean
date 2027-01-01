@@ -1,0 +1,27 @@
+/-
+Copyright (c) 2026 Bennett Chow. All rights reserved.
+No license is granted by this file.
+Authors: Bennett Chow (Claude-assisted)
+-/
+import RicciFlow.Bamler.Structure.WeakBckwdsFlatDevelopmentWAEarlyFarWideSlab
+
+/-! # Axiom check J710: (PW-S‴-s), the early-far wide-slab curvature hub -/
+
+set_option autoImplicit false
+
+open RicciFlow.Bamler.Structure
+
+#print axioms weakBckwdsDevWideSlabWorldlineChartEarly_of_producers
+#print axioms weakBckwdsDevWideSlabCentreFlatEarly_of_worldlineChartEarly
+#print axioms weakBckwdsDevWideSlabCentreW1Early_of_centreCurvEarly
+#print axioms weakBckwdsDevNoExpansionWideSlabFlatCentreEarly_of_children
+#print axioms weakBckwdsDevNoExpansionCurvPastWideSlabEarly_of_flatCentreEarly
+#print axioms weakBckwdsDevNoExpansionCurvPastWideSlabEarlyOfProducers
+#print axioms weakBckwdsDevNoExpansionCurvPastWideRadiusEarly_of_slabEarly
+#print axioms weakBckwdsDevNoExpansionCurvPastRadiusEarlyOfProducers
+#print axioms weakBckwdsDevNoExpansionCurvPastWideKernelW1Early_of_slabEarly
+#print axioms weakBckwdsDevNoExpansionCurvPastWidePotentialEarly_of_children
+#print axioms weakBckwdsDevNoExpansionCurvPastWidePotentialEarlyOfProducers
+#print axioms weakBckwdsDevNoExpansionCurvPastPotentialEarlyOfProducers
+#print axioms weakBckwdsDevNoExpansionCapturePotentialEarly_of_widePotentialEarly
+#print axioms weakBckwdsDevNoExpansionCapturePotentialEarlyOfProducers

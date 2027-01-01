@@ -21,3 +21,45 @@ Bennett Chow, with code by Ayush Khaitan and a [port from the Tau Ceti contribut
 [GitHub repository](../projects/IndexTheory/SpinC) · [Theorem in Lean](https://github.com/bennett-chow/GAT-Stacks-Lean/blob/60528f683d46d4dfdea0eab9c23a2ae2aa6f7c39/projects/IndexTheory/SpinC/IndexTheory/SpinCIndex/Integral/Index4.lean#L70-L87) · [Verify locally](../projects/IndexTheory/README.md)
 
 Use the SpinC project for the integral theorem. The [source credits](../geometric-analysis/README.md#source-credits) describe both editions.
+
+## Lean sources
+
+The intersection form of a smooth four-manifold constrains the elliptic operators it can carry.
+
+### Donaldson diagonalization
+
+**Selected results formalized in Lean**  
+Bennett Chow and Ayush Khaitan
+
+For a closed oriented simply connected smooth four-manifold with definite form, the project assembles diagonalization from the analytic estimates. Ayush Khaitan supplied the smooth Gårding estimate.
+
+[GitHub repository](../projects/Donaldson/README.md) · [Source in Lean](../projects/Donaldson/IndexTheory/Index/S02aAyush.lean#L31)
+
+### The smooth Gårding estimate
+
+**Selected results formalized in Lean**  
+Ayush Khaitan and Bennett Chow
+
+An estimate on smooth sections is the starting point for passage to the completed spaces in the diagonalization argument.
+
+[GitHub repository](../projects/Diagonal/README.md) · [Source in Lean](../projects/Diagonal/IndexTheory/Index.lean)
+
+### Fredholm orientation
+
+**Selected results formalized in Lean**  
+IndexTheory contributors
+
+The kernel and cokernel of a Fredholm operator determine a real determinant line. The source develops the orientation data needed for families.
+
+[GitHub repository](../projects/Orientation/README.md) · [Source in Lean](../projects/Orientation/IndexTheory/FredholmOrientation.lean)
+
+### The spinᶜ Dirac index in dimension four
+
+**Selected results formalized in Lean**  
+Bennett Chow and Ayush Khaitan
+
+For a closed oriented spinᶜ four-manifold the intersection form, determinant class and signature determine the index. Keep this development separate from the selected eight-result edition.
+
+[GitHub repository](../projects/Dirac/README.md) · [Source in Lean](../projects/Dirac/IndexTheory/SpinCIndex/Integral/Index4.lean)
+
+[Source credits and versions](../projects/CREDITS.md)

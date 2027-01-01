@@ -1,0 +1,29 @@
+/-
+Copyright (c) 2026 Bennett Chow. All rights reserved.
+No license is granted by this file.
+Authors: Bennett Chow (Claude-assisted)
+-/
+import RicciFlow.Bamler.Structure.WeakBckwdsFlatDevelopmentWAEarlyFarFarRow
+
+/-! # Axiom check J709: (FarPot‴-s), (FarCoord‴-s) and the (Cap‴-s) split -/
+
+set_option autoImplicit false
+
+open RicciFlow.Bamler.Structure
+
+#print axioms weakBckwdsDevFarKernelMassBallEarly_of_flatBallEarly
+#print axioms weakBckwdsDevNoExpansionFarKernelConcentrationEarly_of_massBallEarly
+#print axioms weakBckwdsDevNoExpansionFarPotentialLowerEarly_of_concentrationEarly
+#print axioms weakBckwdsDevNoExpansionFarPotentialLowerEarlyOfFlatBall
+#print axioms weakBckwdsDevNoExpansionFarEarlyChartEarly_of_centreChartEarly
+#print axioms weakBckwdsDevFarWorldlineCurvEarly_of_farEarlyChartEarly
+#print axioms weakBckwdsDevNoExpansionFarKernelConcentrationEarly_of_worldlineCurvEarly
+#print axioms weakBckwdsDevNoExpansionFarCoordLocalLipEarly_of_concentrationEarly
+#print axioms weakBckwdsDevNoExpansionFarCoordBoundEarly_of_children
+#print axioms weakBckwdsDevNoExpansionFarCoordBoundEarlyOfCentreChart
+#print axioms weakBckwdsDevNoExpansionFarLimitEarlyOfProducers
+#print axioms weakBckwdsDevEarlyFarTerminalRewiring_of_curvCap
+#print axioms weakBckwdsDevNoExpansionCaptureBoundsEarly_of_curvEarly
+#print axioms weakBckwdsDevNoExpansionCaptureEarly'_of_boundsEarly
+#print axioms weakBckwdsDevNoExpansionCaptureEarlyOfProducers_of_potential
+#print axioms weakBckwdsDevEarlyFarTerminalRewiring_of_curvCapPot

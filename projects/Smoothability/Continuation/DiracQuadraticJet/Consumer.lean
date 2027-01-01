@@ -1,0 +1,788 @@
+import Continuation.DiracFirstCoefficient.All
+import Continuation.DiracComplexGauge.All
+import Continuation.DiracGaugeTrace.All
+import Continuation.DiracQuadraticJet.All
+import Continuation.DiracLeadingGauge.All
+import Continuation.DiracResidualTransport.All
+import Continuation.DiracResidualContinuity.All
+
+/-! The same original continuous residual family retains every earlier field and gains
+the first diagonal coefficient, smooth complex coefficients of the same radial gauge,
+and chirality for that same frame and inverse. -/
+
+noncomputable section
+
+open Bundle Filter Set IndexTheory.Index TauCeti.Manifold
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Analysis.HeatEquation
+open Smoothability.PositiveCliffordQuaternionic
+open scoped Manifold ContDiff Topology Matrix
+
+namespace Smoothability.SpinSpinCCompatibility
+
+local notation "E4" => EuclideanSpace ℝ (Fin 4)
+local notation "S" => Fin 4 → ℂ
+
+variable {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E4 H} [I.Boundaryless]
+  {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [T2Space M] [Nonempty M]
+  {s : TangentSpinLift I M}
+
+private abbrev consumerSpinorNorm (x : M) :
+    NormedAddCommGroup (s.spinorCore.Fiber x) :=
+  inferInstanceAs (NormedAddCommGroup S)
+attribute [local instance] consumerSpinorNorm
+private abbrev consumerSpinorRealSpace (x : M) :
+    NormedSpace ℝ (s.spinorCore.Fiber x) :=
+  inferInstanceAs (NormedSpace ℝ S)
+attribute [local instance] consumerSpinorRealSpace
+private local instance consumerSpinorComplexSpace (x : M) : NormedSpace ℂ (s.spinorCore.Fiber x) :=
+  inferInstanceAs (NormedSpace ℂ S)
+private local instance consumerSpinorTower (x : M) :
+    IsScalarTower ℝ ℂ (s.spinorCore.Fiber x) := inferInstanceAs (IsScalarTower ℝ ℂ S)
+private local instance consumerSpinorFinite (x : M) : FiniteDimensional ℂ (s.spinorCore.Fiber x) :=
+  inferInstanceAs (FiniteDimensional ℂ S)
+private local instance consumerSpinorBundle : FiberBundle S s.spinorCore.Fiber :=
+  s.spinorSmoothAtlas
+private local instance consumerSpinorVector : VectorBundle ℝ S s.spinorCore.Fiber :=
+  s.spinorSmoothAtlas_realVectorBundle
+private local instance consumerSpinorSmooth : ContMDiffVectorBundle ∞ S s.spinorCore.Fiber I :=
+  s.spinorSmoothAtlas_contMDiffVectorBundle
+
+private local instance spinorChartMem (a : M) :
+    MemTrivializationAtlas (s.spinorConnectionChart a) := by
+  unfold TangentSpinLift.spinorConnectionChart
+  infer_instance
+private local instance smoothConnection :
+    CovariantDerivative.ContMDiffCovariantDerivative s.spinConnection ∞ :=
+  s.spinConnection_contMDiff
+
+private local instance residualH3Borel : MeasurableSpace M := borel M
+private local instance residualH3BorelSpace : BorelSpace M := ⟨rfl⟩
+attribute [local instance] energyResolventCompatibility_positive_norm
+  energyResolventCompatibility_positive_inner energyResolventCompatibility_positive_real
+  energyResolventCompatibility_negative_norm energyResolventCompatibility_negative_inner
+  energyResolventCompatibility_negative_real
+attribute [local instance] H1Compatibility_local_1 H1Compatibility_local_2
+  H1Compatibility_local_3 H1Compatibility_local_4 H1Compatibility_local_5
+  H1Compatibility_local_6 H1Compatibility_local_7 H1Compatibility_local_8
+  H1Compatibility_local_9 H1Compatibility_local_10 H1Compatibility_local_11
+  H1Compatibility_local_12 H1Compatibility_local_13 H1Compatibility_local_14
+  H1Compatibility_local_15
+attribute [local instance] positiveEnergyH1Inner positiveEnergyL2Inner
+  positiveEnergyTargetInner positiveEnergyH1Complete
+  negativeEnergyH1Inner negativeEnergyL2Inner negativeEnergyTargetInner negativeEnergyH1Complete
+variable {J : Type*} [Fintype J]
+  (ζ : SmoothPartitionOfUnity J I M Set.univ) (a b : J → M)
+  (ha : ∀ j, tsupport (ζ j) ⊆ (chartAt H (a j)).source)
+  (hb : ∀ j, tsupport (ζ j) ⊆ s.smoothFrameLiftCover.cover (b j))
+local notation "Cₛ" => spinCCocycle s.smoothFrameLiftCover
+local notation "V₊" => VectorBundleCore.Fiber (Spin4.SpinCCocycle4.positiveCore Cₛ)
+local notation "V₋" => VectorBundleCore.Fiber (Spin4.SpinCCocycle4.negativeCore Cₛ)
+local notation "W₊" => HermitianSectionH3.H3 (F := Spin4.positiveSpinors) (V := V₊)
+  I s.metric ζ a b ha hb
+local notation "W₋" => HermitianSectionH3.H3 (F := Spin4.negativeSpinors) (V := V₋)
+  I s.metric ζ a b ha hb
+local notation "e₊" => Spin4.positiveSmoothEmbedding Cₛ s.metric
+local notation "e₋" => Spin4.negativeSmoothEmbedding Cₛ s.metric
+local notation "j₊" => HermitianSectionH3.inclusion (F := Spin4.positiveSpinors) (V := V₊)
+  I s.metric ζ a b ha hb
+local notation "j₋" => HermitianSectionH3.inclusion (F := Spin4.negativeSpinors) (V := V₋)
+  I s.metric ζ a b ha hb
+private local instance consumerSpinorComplexVector : VectorBundle ℂ S s.spinorCore.Fiber :=
+  s.spinorSmoothAtlas_vectorBundle
+
+
+private local instance nativePositiveH3NormedAddCommGroup : NormedAddCommGroup W₊ :=
+  inferInstance
+private local instance nativePositiveH3SeminormedAddCommGroup : SeminormedAddCommGroup W₊ :=
+  (nativePositiveH3NormedAddCommGroup ζ a b ha hb).toSeminormedAddCommGroup
+private local instance nativePositiveH3BoundedSMul : IsBoundedSMul ℂ W₊ :=
+  @NormedSpace.toIsBoundedSMul ℂ W₊ _
+    (nativePositiveH3SeminormedAddCommGroup ζ a b ha hb)
+    (HermitianSectionH3.originalNormedSpace (F := Spin4.positiveSpinors) (V := V₊)
+      I s.metric ζ a b ha hb)
+
+private local instance nativeNegativeH3NormedAddCommGroup : NormedAddCommGroup W₋ :=
+  inferInstance
+private local instance nativeNegativeH3SeminormedAddCommGroup : SeminormedAddCommGroup W₋ :=
+  (nativeNegativeH3NormedAddCommGroup ζ a b ha hb).toSeminormedAddCommGroup
+private local instance nativeNegativeH3BoundedSMul : IsBoundedSMul ℂ W₋ :=
+  @NormedSpace.toIsBoundedSMul ℂ W₋ _
+    (nativeNegativeH3SeminormedAddCommGroup ζ a b ha hb)
+    (HermitianSectionH3.originalNormedSpace (F := Spin4.negativeSpinors) (V := V₋)
+      I s.metric ζ a b ha hb)
+
+local notation "Param" => Ioi (0 : ℝ) × TotalSpace S s.spinorCore.Fiber
+
+/- Consumer-only abbreviations retain the exact original propositions and norm instances. -/
+private abbrev graphForcingBound (ρ : ℝ)
+    (η : C^∞⟮I.prod I, M × M; 𝓘(ℝ), ℝ⟯)
+    (B : ℕ → ∀ q : M × M, s.spinorCore.Fiber q.1 →L[ℂ] s.spinorCore.Fiber q.2) : Prop :=
+  let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+  (∀ N : ℕ, 6 ≤ N → ∃ C ≥ 0,
+          ∀ x (v : s.spinorCore.Fiber x), (s.spinorHermitianFiber x v v).re ≤ 1 →
+            ∀ t ∈ Ioc (0 : ℝ) 1, ∃ ψ : s.SmoothSpinorL2,
+              (∀ y,
+                let L := fun σ z => rawBundleConnLap s.metric s.spinConnection σ z -
+                  s.spinCurvatureEndomorphism z (σ z)
+                let Q : ℝ → ∀ z : M, s.spinorCore.Fiber z := fun u z =>
+                  η (x, z) • bundleGaussianPolynomial 4
+                    (normalPhase (I := I) x (Metric.ball 0 (8 * ρ)))
+                    (fun k w => B k (x, w) v) N u z
+                let R := fun z => deriv (fun u => Q u z) t - L (Q t) z
+                s.toSpinorSection ψ y = R y - (2 : ℝ) • L R y + L (L R) y) ∧
+              ‖s.spinorL2Embedding ψ‖ ≤ C)
+
+private abbrev chiralResidualBound (ρ : ℝ)
+    (η : C^∞⟮I.prod I, M × M; 𝓘(ℝ), ℝ⟯)
+    (B : ℕ → ∀ q : M × M, s.spinorCore.Fiber q.1 →L[ℂ] s.spinorCore.Fiber q.2) : Prop :=
+  let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+  (∀ N : ℕ, 6 ≤ N → ∃ C ≥ 0,
+          ∀ x (v : s.spinorCore.Fiber x), (s.spinorHermitianFiber x v v).re ≤ 1 →
+            ∀ t ∈ Ioc (0 : ℝ) 1, ∃ r : s.SmoothSpinorL2,
+              (∀ y,
+                let L := fun σ z => rawBundleConnLap s.metric s.spinConnection σ z -
+                  s.spinCurvatureEndomorphism z (σ z)
+                let Q : ℝ → ∀ z : M, s.spinorCore.Fiber z := fun u z =>
+                  η (x, z) • bundleGaussianPolynomial 4
+                    (normalPhase (I := I) x (Metric.ball 0 (8 * ρ)))
+                    (fun k w => B k (x, w) v) N u z
+                s.toSpinorSection r y = deriv (fun u => Q u y) t - L (Q t) y) ∧
+              ∃ uPos : W₊, ∃ uNeg : W₋,
+                j₊ uPos = e₊ (positiveNativeSmoothL2Projection s r) ∧
+                j₋ uNeg = e₋ (negativeNativeSmoothL2Projection s r) ∧
+                ‖uPos‖ ≤ C ∧ ‖uNeg‖ ≤ C)
+
+private abbrev continuousResidualLifts (ρ : ℝ)
+    (η : C^∞⟮I.prod I, M × M; 𝓘(ℝ), ℝ⟯)
+    (B : ℕ → ∀ q : M × M, s.spinorCore.Fiber q.1 →L[ℂ] s.spinorCore.Fiber q.2) : Prop :=
+  let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+  (∀ N : ℕ, ∃ r Φ : Param → s.SmoothSpinorL2,
+          Continuous r ∧ Continuous Φ ∧
+          (∀ p y,
+            let L := fun σ z => rawBundleConnLap s.metric s.spinConnection σ z -
+              s.spinCurvatureEndomorphism z (σ z)
+            let Q : ℝ → ∀ z : M, s.spinorCore.Fiber z := fun u z =>
+              η (p.2.proj, z) • bundleGaussianPolynomial 4
+                (normalPhase (I := I) p.2.proj (Metric.ball 0 (8 * ρ)))
+                (fun k w => B k (p.2.proj, w) p.2.2) N u z
+            s.toSpinorSection (r p) y = deriv (fun u => Q u y) p.1 - L (Q p.1) y) ∧
+          (∀ p y,
+            let L := fun σ z => rawBundleConnLap s.metric s.spinConnection σ z -
+              s.spinCurvatureEndomorphism z (σ z)
+            s.toSpinorSection (Φ p) y = s.toSpinorSection (r p) y -
+              (2 : ℝ) • L (s.toSpinorSection (r p)) y + L (L (s.toSpinorSection (r p))) y) ∧
+          ∃ uPos : Param → W₊, ∃ uNeg : Param → W₋,
+            Continuous uPos ∧ Continuous uNeg ∧
+            (∀ p, j₊ (uPos p) = e₊ (positiveNativeSmoothL2Projection s (r p)) ∧
+              j₋ (uNeg p) = e₋ (negativeNativeSmoothL2Projection s (r p))) ∧
+            (6 ≤ N → ∃ C ≥ 0, ∀ p : Param,
+              (s.spinorHermitianFiber p.2.proj p.2.2 p.2.2).re ≤ 1 →
+              (p.1 : ℝ) ≤ 1 → ‖uPos p‖ ≤ C ∧ ‖uNeg p‖ ≤ C))
+
+private abbrev residualIterateBound (ρ : ℝ)
+    (η : C^∞⟮I.prod I, M × M; 𝓘(ℝ), ℝ⟯)
+    (B : ℕ → ∀ q : M × M, s.spinorCore.Fiber q.1 →L[ℂ] s.spinorCore.Fiber q.2) : Prop :=
+  let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+  ∀ N r : ℕ, 2 + 2 * r ≤ N → ∃ A ≥ 0,
+          ∀ x y (v : s.spinorCore.Fiber x), (s.spinorHermitianFiber x v v).re ≤ 1 →
+            ∀ t ∈ Ioc (0 : ℝ) 1, ∀ j ≤ r,
+              let L := fun ψ z => rawBundleConnLap s.metric s.spinConnection ψ z -
+                s.spinCurvatureEndomorphism z (ψ z)
+              let Q := fun u z => η (x, z) • bundleGaussianPolynomial 4
+                (normalPhase (I := I) x (Metric.ball 0 (8 * ρ)))
+                (fun k w => B k (x, w) v) N u z
+              let R : ∀ z : M, s.spinorCore.Fiber z :=
+                fun z => deriv (fun u => Q u z) t - L (Q t) z
+              let w := ((L^[j]) R) y
+              (s.spinorHermitianFiber y w w).re ≤ A
+
+private abbrev quadraticGaugeExtension (p : M) (P : TangentSpace I p → S ≃L[ℝ] S) : Prop :=
+  let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+  let e := s.spinorConnectionChart p
+  let f := riemannianExp I M p
+  let A := gaugeTransformConnectionForm (chartConnectionForm s.spinConnection e f) P
+  (∀ᶠ v in 𝓝 (0 : TangentSpace I p), ∀ u : S,
+    P v (chirality *ᵥ u) = chirality *ᵥ P v u ∧
+      (P v).symm (chirality *ᵥ u) = chirality *ᵥ (P v).symm u) ∧
+  (∀ᶠ v in 𝓝 (0 : TangentSpace I p), ∃ hv : f v ∈ e.baseSet,
+    ∃ Q : S ≃L[ℂ] S, Q.restrictScalars ℝ = P v ∧
+      Q.symm.restrictScalars ℝ = (P v).symm ∧
+      ∀ T : s.spinorCore.Fiber (f v) →L[ℂ] s.spinorCore.Fiber (f v),
+        LinearMap.trace ℂ (s.spinorCore.Fiber (f v))
+          ((Matrix.toLin' chirality).comp T.toLinearMap) =
+        LinearMap.trace ℂ S ((Matrix.toLin' chirality).comp
+          (((e.continuousLinearEquivAt ℂ (f v) hv).trans Q.symm).toLinearEquiv.conj
+            T.toLinearMap))) ∧
+  ∃ D : TangentSpace I p → TangentSpace I p →L[ℝ] S →L[ℂ] S,
+    ContDiffAt ℝ ∞ D 0 ∧
+    (∀ᶠ v in 𝓝 (0 : TangentSpace I p), ∀ X : TangentSpace I p,
+      (D v X).restrictScalars ℝ = A v X) ∧
+    D 0 = 0 ∧
+    (∀ᶠ v in 𝓝 (0 : TangentSpace I p), ∀ X : TangentSpace I p,
+      Matrix.trace (LinearMap.toMatrix' (D v X).toLinearMap) = 0 ∧
+      Matrix.trace (chirality * LinearMap.toMatrix' (D v X).toLinearMap) = 0) ∧
+    (∀ X Y : TangentSpace I p, ∀ u : S,
+      fderiv ℝ D 0 X Y u = (1 / 2 : ℝ) • e.continuousLinearMapAt ℝ p
+        (s.spinConnection.curvatureTensor p X Y (e.symmL ℝ p u))) ∧
+    (∀ᶠ v in 𝓝 (0 : TangentSpace I p),
+      ∀ q : TangentSpace I p → ℝ, ∀ Y : TangentSpace I p → TangentSpace I p,
+        ContDiffAt ℝ 2 q v → DifferentiableAt ℝ Y v → ∀ X : TangentSpace I p,
+        let U := fun w => (fderiv ℝ q w (Y w)) • ContinuousLinearMap.id ℂ S +
+          q w • D w (Y w)
+        Matrix.trace (chirality * LinearMap.toMatrix'
+          (fderiv ℝ U v X + (D v X).comp (U v)).toLinearMap) =
+          q v • Matrix.trace (chirality * LinearMap.toMatrix'
+            ((D v X).comp (D v (Y v))).toLinearMap)) ∧
+    ∀ (Z : TangentSpace I p → TangentSpace I p) (q : TangentSpace I p → ℝ),
+      ContDiffAt ℝ 2 Z 0 → ContDiffAt ℝ 2 q 0 →
+      let φ := fun v => q v • Matrix.trace (chirality * LinearMap.toMatrix'
+        ((D v (Z v)).comp (D v (Z v))).toLinearMap)
+      φ 0 = 0 ∧ fderiv ℝ φ 0 = 0 ∧ ∀ X : TangentSpace I p,
+        fderiv ℝ (fun v => fderiv ℝ φ v X) 0 X =
+          (q 0 / 2 : ℝ) • LinearMap.trace ℂ (s.spinorCore.Fiber p)
+            ((Matrix.toLin' chirality).comp
+              ((s.complexSpinConnectionCurvature p X (Z 0)).comp
+                (s.complexSpinConnectionCurvature p X (Z 0))).toLinearMap)
+
+omit [CompactSpace M] [Nonempty M] in
+private theorem quadratic_gauge_extension :
+    let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+    ∀ (p : M) {U : Set (TangentSpace I p)}, IsNormalDomain I M p U →
+    ∀ {W : Set M}, IsOpen W → p ∈ W →
+    ∀ R : ∀ y, s.spinorCore.Fiber p →L[ℂ] s.spinorCore.Fiber y,
+      (∀ y ∈ W, ∀ u : s.spinorCore.Fiber p,
+        R y (s.chiralSpinorInclusion 1 (s.positiveSpinorProjection ⟨p, u⟩)).2 =
+          (s.chiralSpinorInclusion 1 (s.positiveSpinorProjection ⟨y, R y u⟩)).2) →
+      (∀ y ∈ W, ∀ u : s.spinorCore.Fiber p,
+        R y (s.chiralSpinorInclusion (-1) (s.negativeSpinorProjection ⟨p, u⟩)).2 =
+          (s.chiralSpinorInclusion (-1) (s.negativeSpinorProjection ⟨y, R y u⟩)).2) →
+    ∀ P : TangentSpace I p → S ≃L[ℝ] S,
+      let e := s.spinorConnectionChart p
+      let f := riemannianExp I M p
+      let A := gaugeTransformConnectionForm (chartConnectionForm s.spinConnection e f) P
+      ((fun v => (P v).toContinuousLinearMap) =ᶠ[𝓝 0]
+        (fun v => (e.continuousLinearMapAt ℝ (f v)).comp
+          (((R (f v)).restrictScalars ℝ).comp (e.symmL ℝ p)))) →
+      ContDiffAt ℝ ∞ (fun v => (P v).toContinuousLinearMap) 0 → A 0 = 0 →
+      (∀ X Y : TangentSpace I p, ∀ u : S,
+        fderiv ℝ A 0 X Y u = (1 / 2 : ℝ) • e.continuousLinearMapAt ℝ p
+          (s.spinConnection.curvatureTensor p X Y (e.symmL ℝ p u))) →
+      (∀ᶠ v in 𝓝 (0 : TangentSpace I p), ∀ X : TangentSpace I p, ∃ C : S →L[ℂ] S,
+        C.restrictScalars ℝ = A v X ∧ Matrix.trace (LinearMap.toMatrix' C.toLinearMap) = 0 ∧
+          Matrix.trace (chirality * LinearMap.toMatrix' C.toLinearMap) = 0) →
+      quadraticGaugeExtension (s := s) p P := by
+  let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+  dsimp only
+  intro p U hU W hW hpW R hplus hminus P hcoord hP hzero hjet hcomplex
+  let f := riemannianExp I M p
+  have hf : ContMDiffAt 𝓘(ℝ, TangentSpace I p) I ∞ f 0 :=
+    (contMDiffOn_riemannianExp p).contMDiffAt
+      ((isOpen_expDomain (I := I) (M := M) p).mem_nhds (hU.subset_expDomain hU.zero_mem))
+  have hf₀ : f 0 = p := riemannianExp_zero p
+  have hWnear : ∀ᶠ v in 𝓝 (0 : TangentSpace I p), f v ∈ W :=
+    hf.continuousAt.preimage_mem_nhds (hW.mem_nhds (hf₀.symm ▸ hpW))
+  have hchiral := s.spinor_transport_frame_chirality p hf.continuousAt
+    (hf₀.symm ▸ s.smoothFrameLiftCover.mem_cover p) R P hcoord
+    (hWnear.mono fun v hv u => hplus (f v) hv u)
+    (hWnear.mono fun v hv u => hminus (f v) hv u)
+  obtain ⟨D, hD, hreal, htr, hd⟩ :=
+    s.exists_smooth_complex_spinor_gauge p hU P hP hcomplex
+  have hQ := s.spinor_transport_frame_exists_complex p hf.continuousAt
+    (hf₀.symm ▸ s.smoothFrameLiftCover.mem_cover p) R P hcoord
+  have hcover : ∀ᶠ v in 𝓝 (0 : TangentSpace I p),
+      f v ∈ (s.spinorConnectionChart p).baseSet :=
+    hf.continuousAt.preimage_mem_nhds ((s.spinorConnectionChart p).open_baseSet.mem_nhds
+      (hf₀.symm ▸ s.smoothFrameLiftCover.mem_cover p))
+  have hD0 : D 0 = 0 := by
+    apply ContinuousLinearMap.ext
+    intro X
+    apply ContinuousLinearMap.ext
+    intro u
+    have h := congrArg (fun T : S →L[ℝ] S => T u) (hreal.self_of_nhds X)
+    rw [hzero] at h
+    exact h
+  have hDjet : ∀ X Y : TangentSpace I p, ∀ u : S,
+      fderiv ℝ D 0 X Y u = (1 / 2 : ℝ) •
+        (s.spinorConnectionChart p).continuousLinearMapAt ℝ p
+          (s.spinConnection.curvatureTensor p X Y
+            ((s.spinorConnectionChart p).symmL ℝ p u)) := by
+    intro X Y u
+    exact (congrArg (fun T : S →L[ℝ] S => T u) (hd X Y)).trans (hjet X Y u)
+  refine ⟨hchiral, ?_, D, hD, hreal, hD0, htr, hDjet, ?_, ?_⟩
+  · filter_upwards [hQ, hcover, hchiral] with v hv hvc hchir
+    obtain ⟨Q, hQ, hQi⟩ := hv
+    refine ⟨hvc, Q, hQ, hQi, ?_⟩
+    intro T
+    apply s.spinor_chirality_trace_gauge p (f v) hvc Q ?_ T
+    intro u
+    have hval (w : S) : Q w = P v w := congrArg (fun e : S ≃L[ℝ] S => e w) hQ
+    exact (hval (chirality *ᵥ u)).trans ((hchir u).1.trans
+      (congrArg (fun w : S => chirality *ᵥ w) (hval u).symm))
+  · have hD₁ : ContDiffAt ℝ 1 D 0 := hD.of_le (by simp)
+    filter_upwards [hD₁.eventually (by norm_num), htr.eventually_nhds] with v hv ht
+    intro q Y hq hY X
+    exact chirality_trace_scalar_oneForm_second (hv.differentiableAt (by norm_num))
+      hq hY (ht.mono fun w hw Z => (hw Z).2) X
+  · exact s.spinor_quadratic_trace_of_half_curvature_jet p D (hD.of_le (by simp)) hD0 hDjet
+
+private def leadingQuadraticGauge (c : s.SmoothFrameLiftCover)
+    (B : ℕ → ∀ q : M × M, s.spinorCore.Fiber q.1 →L[ℂ] s.spinorCore.Fiber q.2) : Prop :=
+    let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+    ∃ ρ > 0, ∃ U : TopologicalSpace.Opens (M × M),
+      ∃ χ : M → OpenPartialHomeomorph (M × E4) (M × M),
+        (∀ a, (χ a).source = (c.cover a : Set M) ×ˢ Metric.ball 0 (8 * ρ)) ∧
+        (∀ a, (χ a).target = (U : Set (M × M)) ∩ ((c.cover a : Set M) ×ˢ univ)) ∧
+        (∀ a p, χ a p = (p.1, riemannianExp I M p.1
+          (((metricCoframe c a p.1).toContinuousLinearEquiv s.metric).symm p.2))) ∧
+        (∀ a, ContMDiffOn (I.prod 𝓘(ℝ, E4)) (I.prod I) ∞ (χ a) (χ a).source) ∧
+        (∀ a, ContMDiffOn (I.prod I) (I.prod 𝓘(ℝ, E4)) ∞ (χ a).symm (χ a).target) ∧
+        (∀ x : M, IsNormalDomain I M x (Metric.ball 0 (8 * ρ))) ∧
+        (∀ x : M, riemannianExp I M x '' Metric.ball 0 (8 * ρ) = {y | (x, y) ∈ U}) ∧
+        ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
+          (fun q : M × M => normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ)) q.2) U ∧
+        let γ : (M × M) → ℝ → M := fun q t =>
+          riemannianExp I M q.1 (t • riemannianLog I M q.1 (Metric.ball 0 (8 * ρ)) q.2)
+        ∃ J : M × M → ℝ,
+          ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞ J U ∧ (∀ q ∈ U, 0 < J q) ∧
+          (∀ x, J (x, x) = 1) ∧
+          (∀ a q, q ∈ (χ a).target → J q = framedExponentialDensity c a ((χ a).symm q)) ∧
+          ∃ W : Set (M × M), IsOpen W ∧ (∀ x, (x, x) ∈ W) ∧ W ⊆ U ∧
+            (∀ q ∈ W, γ q 0 = q.1 ∧ γ q 1 = q.2) ∧
+            (∀ q ∈ W, ∀ r ∈ Icc (0 : ℝ) 1,
+              (q.1, riemannianExp I M q.1
+                (r • riemannianLog I M q.1 (Metric.ball 0 (8 * ρ)) q.2)) ∈ W) ∧
+            ∃ R : ∀ q : M × M, s.spinorCore.Fiber q.1 →L[ℂ] s.spinorCore.Fiber q.2,
+              (∀ x, R (x, x) = ContinuousLinearMap.id ℂ (s.spinorCore.Fiber x)) ∧
+              (∀ q ∈ W, (R q).IsInvertible) ∧
+              (∀ q ∈ W, ∀ v w : s.spinorCore.Fiber q.1,
+                s.spinorHermitianFiber q.2 (R q v) (R q w) = s.spinorHermitianFiber q.1 v w) ∧
+              ContMDiffOn ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+                (fun z : Bundle.TotalSpace S s.spinorCore.Fiber × M =>
+                  (⟨z.2, R (z.1.proj, z.2) z.1.2⟩ : Bundle.TotalSpace S s.spinorCore.Fiber))
+                    {z | (z.1.proj, z.2) ∈ W} ∧
+              ContMDiffOn (I.prod (I.prod 𝓘(ℝ, S))) (I.prod 𝓘(ℝ, S)) ∞
+                (fun z : M × Bundle.TotalSpace S s.spinorCore.Fiber =>
+                  (⟨z.1, (R (z.1, z.2.proj)).inverse z.2.2⟩ :
+                    Bundle.TotalSpace S s.spinorCore.Fiber)) {z | (z.1, z.2.proj) ∈ W} ∧
+              (∀ q ∈ W, ∀ v : s.spinorCore.Fiber q.1,
+                R q (s.chiralSpinorInclusion 1 (s.positiveSpinorProjection ⟨q.1, v⟩)).2 =
+                  (s.chiralSpinorInclusion 1 (s.positiveSpinorProjection ⟨q.2, R q v⟩)).2) ∧
+              (∀ q ∈ W, ∀ v : s.spinorCore.Fiber q.1,
+                R q (s.chiralSpinorInclusion (-1) (s.negativeSpinorProjection ⟨q.1, v⟩)).2 =
+                  (s.chiralSpinorInclusion (-1) (s.negativeSpinorProjection ⟨q.2, R q v⟩)).2) ∧
+              (∀ q ∈ W, ∀ v : s.spinorCore.Fiber q.1,
+                ContMDiffOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, S)) ∞
+                  (fun t => (⟨γ q t, R (q.1, γ q t) v⟩ :
+                    Bundle.TotalSpace S s.spinorCore.Fiber)) (Icc 0 1) ∧
+                ∀ t ∈ Icc (0 : ℝ) 1,
+                  s.spinConnection.derivAlongWithin (γ q) (fun r => R (q.1, γ q r) v)
+                    (Icc 0 1) t = 0) ∧
+              (∀ q ∈ W, ∀ v : s.spinorCore.Fiber q.1,
+                s.spinConnection (fun y => R (q.1, y) v) q.2
+                  (mgradient I
+                    (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ))) q.2) = 0) ∧
+              (∀ q ∈ W, ∀ u : s.spinorCore.Fiber q.1,
+                R q (s.spinorQuaternionicFiber q.1 u) =
+                  s.spinorQuaternionicFiber q.2 (R q u)) ∧
+              (∀ p : M,
+                (∀ u : s.spinorCore.Fiber p,
+                  s.spinConnection (fun y => R (p, y) u) p = 0) ∧
+                ∀ u : s.spinorCore.Fiber p,
+                  rawBundleConnLap s.metric s.spinConnection (fun y => R (p, y) u) p = 0) ∧
+              let A := fun q => (Real.sqrt (J q))⁻¹ • R q
+              (∀ x, A (x, x) = ContinuousLinearMap.id ℂ (s.spinorCore.Fiber x)) ∧
+              (∀ q ∈ W, (A q).IsInvertible) ∧
+              ContMDiffOn ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+                (fun z : Bundle.TotalSpace S s.spinorCore.Fiber × M =>
+                  (⟨z.2, A (z.1.proj, z.2) z.1.2⟩ : Bundle.TotalSpace S s.spinorCore.Fiber))
+                    {z | (z.1.proj, z.2) ∈ W} ∧
+              ContMDiffOn (I.prod (I.prod 𝓘(ℝ, S))) (I.prod 𝓘(ℝ, S)) ∞
+                (fun z : M × Bundle.TotalSpace S s.spinorCore.Fiber =>
+                  (⟨z.1, (A (z.1, z.2.proj)).inverse z.2.2⟩ :
+                    Bundle.TotalSpace S s.spinorCore.Fiber)) {z | (z.1, z.2.proj) ∈ W} ∧
+              (∀ q ∈ W, ∀ v : s.spinorCore.Fiber q.1,
+                s.spinConnection (fun y => A (q.1, y) v) q.2
+                    (mgradient I (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ))) q.2) +
+                  ((laplaceBeltrami I (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ)))
+                    q.2 - 4) / 2) • A q v = 0) ∧
+              (∀ q ∈ W, ∀ v : s.spinorCore.Fiber q.1, v ≠ 0 → A q v ≠ 0) ∧
+              (∀ p, ∀ᶠ y in 𝓝 p, B 0 (p, y) = A (p, y)) ∧
+              (∀ p, B 1 (p, p) =
+                (laplaceBeltrami I (fun y => (Real.sqrt (J (p, y)))⁻¹) p -
+                  s.metric.scalarCurvature p / 4) •
+                    ContinuousLinearMap.id ℂ (s.spinorCore.Fiber p)) ∧
+              (∀ p, positiveGaussianTraceCoefficient s B p 1 -
+                negativeGaussianTraceCoefficient s B p 1 = 0) ∧
+              ∀ p : M,
+      let e := s.spinorConnectionChart p
+      let f := riemannianExp I M p
+      ∃ P : TangentSpace I p → S ≃L[ℝ] S,
+        (fun v => (P v).toContinuousLinearMap) =ᶠ[𝓝 0]
+          (fun v => (e.continuousLinearMapAt ℝ (f v)).comp
+            (((R (p, f v)).restrictScalars ℝ).comp (e.symmL ℝ p))) ∧
+        ContDiffAt ℝ ∞ (fun v => (P v).toContinuousLinearMap) 0 ∧
+        P 0 = ContinuousLinearEquiv.refl ℝ S ∧
+        (∀ᶠ v in 𝓝 0,
+          gaugeTransformConnectionForm (chartConnectionForm s.spinConnection e f) P v v = 0) ∧
+        gaugeTransformConnectionForm (chartConnectionForm s.spinConnection e f) P 0 = 0 ∧
+        (∀ X Y : TangentSpace I p, ∀ u : S,
+          fderiv ℝ (gaugeTransformConnectionForm (chartConnectionForm s.spinConnection e f) P)
+            0 X Y u = (1 / 2 : ℝ) • e.continuousLinearMapAt ℝ p
+              (s.spinConnection.curvatureTensor p X Y (e.symmL ℝ p u))) ∧
+        (∀ᶠ v in 𝓝 (0 : TangentSpace I p), ∀ X : TangentSpace I p, ∃ D : S →L[ℂ] S,
+          D.restrictScalars ℝ =
+            gaugeTransformConnectionForm (chartConnectionForm s.spinConnection e f) P v X ∧
+          (∀ u, D (quaternionic u) = quaternionic (D u)) ∧
+          (∀ u w, spinorHermitian (D u) w + spinorHermitian u (D w) = 0) ∧
+          Matrix.trace (LinearMap.toMatrix' D.toLinearMap) = 0 ∧
+          Matrix.trace (chirality * LinearMap.toMatrix' D.toLinearMap) = 0) ∧
+        (∀ᶠ v in 𝓝 (0 : TangentSpace I p), ∀ u : S,
+          (P v).symm (e.continuousLinearMapAt ℝ (f v) (B 0 (p, f v) (e.symmL ℝ p u))) =
+            (Real.sqrt (J (p, f v)))⁻¹ • u) ∧ quadraticGaugeExtension (s := s) p P
+
+private theorem leading_quadratic_gauge_consumer (c : s.SmoothFrameLiftCover) :
+    let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+    ∀ ρ₀ : ℝ, (∀ x : M, IsNormalDomain I M x (Metric.ball 0 (8 * ρ₀))) →
+    ∀ W₀ : Set (M × M), IsOpen W₀ → (∀ x, (x, x) ∈ W₀) →
+    ∀ B : ℕ → ∀ q : M × M, s.spinorCore.Fiber q.1 →L[ℂ] s.spinorCore.Fiber q.2,
+    ∀ F : ∀ q : M × M, s.spinorCore.Fiber q.1 →L[ℂ] s.spinorCore.Fiber q.2,
+      (∀ x, B 0 (x, x) = ContinuousLinearMap.id ℂ (s.spinorCore.Fiber x)) →
+      ContMDiffOn ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+        (fun z : Bundle.TotalSpace S s.spinorCore.Fiber × M =>
+          (⟨z.2, B 0 (z.1.proj, z.2) z.1.2⟩ : Bundle.TotalSpace S s.spinorCore.Fiber))
+            {z | (z.1.proj, z.2) ∈ W₀} →
+      (∀ q ∈ W₀, ∀ v : s.spinorCore.Fiber q.1,
+        s.spinConnection (fun y => B 0 (q.1, y) v) q.2
+          (mgradient I (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ₀))) q.2) +
+        ((laplaceBeltrami I (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ₀))) q.2 - 4) / 2) •
+          B 0 q v = 0) →
+      (∀ q, B 1 q = spinorRadialTransportIntegral s ρ₀ 0 (B 0) F q) →
+      (∀ p, ∀ u : s.spinorCore.Fiber p,
+        F (p, p) u = rawBundleConnLap s.metric s.spinConnection (fun y => B 0 (p, y) u) p -
+          s.spinCurvatureEndomorphism p (B 0 (p, p) u)) →
+    leadingQuadraticGauge c B := by
+  let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+  dsimp only
+  intro ρ hn W hW hdiag B F hB0 hBsm hlead hrec hsource
+  obtain ⟨r, hr, U, χ, hs, ht, hf, hχ, hχi, hn', hi', hphase',
+      D, hDsm, hDpos, hDdiag, hDchart, V, hV, hdiagV, hVU, hends, hstable,
+      R, hRdiag, hRinv, hRherm, hRact, hRiact, hRplus, hRminus, htime, hRrad, hQ,
+      hAdiag, hAinv, hAact, hAiact, hApde, hAnonzero, hBgerm, hGauge⟩ :=
+    exists_density_weighted_leading_curvature_gauge c ρ hn W hW hdiag (B 0) hB0 hBsm hlead
+  have hcenter : ∀ p : M,
+      (∀ u : s.spinorCore.Fiber p, s.spinConnection (fun y => R (p, y) u) p = 0) ∧
+      ∀ u : s.spinorCore.Fiber p,
+        rawBundleConnLap s.metric s.spinConnection (fun y => R (p, y) u) p = 0 := by
+    intro p
+    let Vp : Set M := {y | (p, y) ∈ V}
+    have hVp : IsOpen Vp := hV.preimage (continuous_const.prodMk continuous_id)
+    have hR (u : s.spinorCore.Fiber p) : ContMDiffOn I (I.prod 𝓘(ℝ, S)) ∞
+        (fun y => (⟨y, R (p, y) u⟩ : TotalSpace S s.spinorCore.Fiber)) Vp :=
+      hRact.comp
+        ((contMDiff_const (c := (⟨p, u⟩ : TotalSpace S s.spinorCore.Fiber))).prodMk
+          contMDiff_id).contMDiffOn (fun y hy => hy)
+    exact s.spinor_radial_transport_center_derivative_laplacian p (hn' p) hVp (hdiagV p)
+      (fun y => R (p, y)) (hRdiag p) hR (fun y hy u => hRrad (p, y) hy u)
+  have hfirst (p : M) : B 1 (p, p) =
+      (laplaceBeltrami I (fun y => (Real.sqrt (D (p, y)))⁻¹) p -
+        s.metric.scalarCurvature p / 4) •
+          ContinuousLinearMap.id ℂ (s.spinorCore.Fiber p) := by
+    let Vp : Set M := {y | (p, y) ∈ V}
+    have hVp : IsOpen Vp := hV.preimage (continuous_const.prodMk continuous_id)
+    have hR (u : s.spinorCore.Fiber p) : ContMDiffOn I (I.prod 𝓘(ℝ, S)) ∞
+        (fun y => (⟨y, R (p, y) u⟩ : TotalSpace S s.spinorCore.Fiber)) Vp :=
+      hRact.comp
+        ((contMDiff_const (c := (⟨p, u⟩ : TotalSpace S s.spinorCore.Fiber))).prodMk
+          contMDiff_id).contMDiffOn (fun y hy => hy)
+    have hD : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (fun y => D (p, y)) p :=
+      (((hDsm.contMDiffAt (U.isOpen.mem_nhds (hVU (hdiagV p)))).comp p
+        (contMDiffAt_const.prodMk contMDiffAt_id))).of_le (by simp)
+    rw [hrec (p, p)]
+    exact s.spinorRadialTransportIntegral_zero_diag_of_density_parallel_germ
+      p (hn' p) hVp (hdiagV p) (fun y => R (p, y)) (hRdiag p) hR
+      (fun y hy u => hRrad (p, y) hy u) (fun y => D (p, y)) hD (hDdiag p)
+      (B 0) F (hBgerm p) (hsource p) ρ (hn p)
+  have htrace (p : M) : positiveGaussianTraceCoefficient s B p 1 -
+      negativeGaussianTraceCoefficient s B p 1 = 0 := by
+    apply gaussianTraceCoefficient_sub_eq_zero_of_scalar s B p 1
+      ((laplaceBeltrami I (fun y => (Real.sqrt (D (p, y)))⁻¹) p -
+        s.metric.scalarCurvature p / 4 : ℝ) : ℂ)
+    simpa only [Complex.coe_smul] using hfirst p
+  refine ⟨r, hr, U, χ, hs, ht, hf, hχ, hχi, hn', hi', hphase',
+    D, hDsm, hDpos, hDdiag, hDchart, V, hV, hdiagV, hVU, hends, hstable,
+    R, hRdiag, hRinv, hRherm, hRact, hRiact, hRplus, hRminus, htime, hRrad, hQ, hcenter,
+    hAdiag, hAinv, hAact, hAiact, hApde, hAnonzero, hBgerm, hfirst, htrace, ?_⟩
+  intro p
+  obtain ⟨P, hcoord, hP, hP₀, hrad, hzero, hjet, hnear, hscalar⟩ := hGauge p
+  refine ⟨P, hcoord, hP, hP₀, hrad, hzero, hjet, hnear, hscalar, ?_⟩
+  exact quadratic_gauge_extension p (hn' p)
+    (hV.preimage (continuous_const.prodMk continuous_id)) (hdiagV p)
+    (fun y => R (p, y)) (fun y hy u => hRplus (p, y) hy u)
+    (fun y hy u => hRminus (p, y) hy u) P hcoord hP hzero hjet
+    (hnear.mono fun v hv X => by
+      obtain ⟨C, hC, _, _, htr, hstr⟩ := hv X
+      exact ⟨C, hC, htr, hstr⟩)
+
+
+private abbrev quadraticGaugeEliminator (c : s.SmoothFrameLiftCover)
+    (Result : Prop) : Prop :=
+    let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+    ∀ ρ : ℝ, 0 < ρ → ∀ W : Set (M × M), IsOpen W → (∀ x, (x, x) ∈ W) →
+      (∀ x : M, IsNormalDomain I M x (Metric.ball 0 (8 * ρ))) →
+      (∀ q ∈ W, q.2 ∈ riemannianExp I M q.1 '' Metric.ball 0 (8 * ρ)) →
+      ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
+        (fun q : M × M => normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ)) q.2) W →
+      ∀ η : C^∞⟮I.prod I, M × M; 𝓘(ℝ), ℝ⟯,
+        (∀ᶠ q in 𝓝ˢ (diagonal M), η q = 1) →
+        tsupport η ⊆ W → (∀ q, η q ∈ Icc 0 1) →
+      ∀ B F : ℕ → ∀ q : M × M, s.spinorCore.Fiber q.1 →L[ℂ] s.spinorCore.Fiber q.2,
+        ((∀ x, B 0 (x, x) = ContinuousLinearMap.id ℂ (s.spinorCore.Fiber x)) ∧
+        (∀ k q, q ∈ W → ∀ v : s.spinorCore.Fiber q.1,
+          s.spinConnection (fun y => B k (q.1, y) v) q.2
+            (mgradient I (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ))) q.2) +
+          ((k : ℝ) + (laplaceBeltrami I
+            (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ))) q.2 - 4) / 2) • B k q v =
+            match k with | 0 => 0 | j + 1 => F j q v) ∧
+        (∀ n q, B (n + 1) q = spinorRadialTransportIntegral s ρ n (B 0) (F n) q) ∧
+        (∀ n q, q ∈ W → ∀ v : s.spinorCore.Fiber q.1,
+          F n q v = rawBundleConnLap s.metric s.spinConnection (fun y => B n (q.1, y) v) q.2 -
+            s.spinCurvatureEndomorphism q.2 (B n q v)) ∧
+        (∀ n, ContMDiffOn ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, B n (z.1.proj, z.2) z.1.2⟩ : TotalSpace S s.spinorCore.Fiber))
+              {z | (z.1.proj, z.2) ∈ W}) ∧
+        (∀ n, ContMDiffOn ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, F n (z.1.proj, z.2) z.1.2⟩ : TotalSpace S s.spinorCore.Fiber))
+              {z | (z.1.proj, z.2) ∈ W}) ∧
+        (∀ N q, q ∈ W → ∀ v : s.spinorCore.Fiber q.1, ∀ t : ℝ, 0 < t →
+          let P : ℝ → ∀ z : M, s.spinorCore.Fiber z := bundleGaussianPolynomial 4
+            (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ)))
+            (fun k y => B k (q.1, y) v) N
+          deriv (fun r => P r q.2) t -
+            (rawBundleConnLap s.metric s.spinConnection (P t) q.2 -
+              s.spinCurvatureEndomorphism q.2 (P t q.2)) =
+            (-((4 * Real.pi * t) ^ (-(4 : ℝ) / 2) *
+              Real.exp (-normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ)) q.2 / (2 * t))) *
+                t ^ N) • F N q v) ∧
+        (∀ n, ContMDiff ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, η (z.1.proj, z.2) • B n (z.1.proj, z.2) z.1.2⟩ :
+              TotalSpace S s.spinorCore.Fiber))) ∧
+        (∀ N t, ContMDiff ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, η (z.1.proj, z.2) • bundleGaussianPolynomial 4
+              (normalPhase (I := I) z.1.proj (Metric.ball 0 (8 * ρ)))
+              (fun k y => B k (z.1.proj, y) z.1.2) N t z.2⟩ :
+                TotalSpace S s.spinorCore.Fiber))) ∧
+        (∀ N j : ℕ,
+          let L := fun ψ y => rawBundleConnLap s.metric s.spinConnection ψ y -
+            s.spinCurvatureEndomorphism y (ψ y)
+          let Q := fun (p : TotalSpace S s.spinorCore.Fiber) u y =>
+            η (p.proj, y) • bundleGaussianPolynomial 4
+              (normalPhase (I := I) p.proj (Metric.ball 0 (8 * ρ)))
+              (fun k w => B k (p.proj, w) p.2) N u y
+          let R := fun (t : ℝ) (p : TotalSpace S s.spinorCore.Fiber) y =>
+            deriv (fun u => Q p u y) t - L (Q p t) y
+          ContMDiffOn ((𝓘(ℝ, ℝ).prod (I.prod 𝓘(ℝ, S))).prod I) (I.prod 𝓘(ℝ, S)) ∞
+            (fun z : (ℝ × TotalSpace S s.spinorCore.Fiber) × M =>
+              (⟨z.2, ((L^[j]) (R z.1.1 z.1.2)) z.2⟩ : TotalSpace S s.spinorCore.Fiber))
+            {z | 0 < z.1.1}) ∧
+        graphForcingBound ρ η B ∧
+        chiralResidualBound (ζ := ζ) (a := a) (b := b) (ha := ha) (hb := hb) ρ η B ∧
+        continuousResidualLifts (ζ := ζ) (a := a) (b := b) (ha := ha) (hb := hb) ρ η B ∧
+        residualIterateBound ρ η B) → leadingQuadraticGauge c B → Result
+
+private abbrev transportFamilyEliminator
+    (Result : Prop) : Prop :=
+    let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+    ∀ ρ : ℝ, 0 < ρ → ∀ W : Set (M × M), IsOpen W → (∀ x, (x, x) ∈ W) →
+      (∀ x : M, IsNormalDomain I M x (Metric.ball 0 (8 * ρ))) →
+      (∀ q ∈ W, q.2 ∈ riemannianExp I M q.1 '' Metric.ball 0 (8 * ρ)) →
+      ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
+        (fun q : M × M => normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ)) q.2) W →
+      ∀ η : C^∞⟮I.prod I, M × M; 𝓘(ℝ), ℝ⟯,
+        (∀ᶠ q in 𝓝ˢ (diagonal M), η q = 1) →
+        tsupport η ⊆ W → (∀ q, η q ∈ Icc 0 1) →
+      ∀ B F : ℕ → ∀ q : M × M, s.spinorCore.Fiber q.1 →L[ℂ] s.spinorCore.Fiber q.2,
+        ((∀ x, B 0 (x, x) = ContinuousLinearMap.id ℂ (s.spinorCore.Fiber x)) ∧
+        (∀ k q, q ∈ W → ∀ v : s.spinorCore.Fiber q.1,
+          s.spinConnection (fun y => B k (q.1, y) v) q.2
+            (mgradient I (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ))) q.2) +
+          ((k : ℝ) + (laplaceBeltrami I
+            (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ))) q.2 - 4) / 2) • B k q v =
+            match k with | 0 => 0 | j + 1 => F j q v) ∧
+        (∀ n q, B (n + 1) q = spinorRadialTransportIntegral s ρ n (B 0) (F n) q) ∧
+        (∀ n q, q ∈ W → ∀ v : s.spinorCore.Fiber q.1,
+          F n q v = rawBundleConnLap s.metric s.spinConnection (fun y => B n (q.1, y) v) q.2 -
+            s.spinCurvatureEndomorphism q.2 (B n q v)) ∧
+        (∀ n, ContMDiffOn ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, B n (z.1.proj, z.2) z.1.2⟩ : TotalSpace S s.spinorCore.Fiber))
+              {z | (z.1.proj, z.2) ∈ W}) ∧
+        (∀ n, ContMDiffOn ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, F n (z.1.proj, z.2) z.1.2⟩ : TotalSpace S s.spinorCore.Fiber))
+              {z | (z.1.proj, z.2) ∈ W}) ∧
+        (∀ N q, q ∈ W → ∀ v : s.spinorCore.Fiber q.1, ∀ t : ℝ, 0 < t →
+          let P : ℝ → ∀ z : M, s.spinorCore.Fiber z := bundleGaussianPolynomial 4
+            (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ)))
+            (fun k y => B k (q.1, y) v) N
+          deriv (fun r => P r q.2) t -
+            (rawBundleConnLap s.metric s.spinConnection (P t) q.2 -
+              s.spinCurvatureEndomorphism q.2 (P t q.2)) =
+            (-((4 * Real.pi * t) ^ (-(4 : ℝ) / 2) *
+              Real.exp (-normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ)) q.2 / (2 * t))) *
+                t ^ N) • F N q v) ∧
+        (∀ n, ContMDiff ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, η (z.1.proj, z.2) • B n (z.1.proj, z.2) z.1.2⟩ :
+              TotalSpace S s.spinorCore.Fiber))) ∧
+        (∀ N t, ContMDiff ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, η (z.1.proj, z.2) • bundleGaussianPolynomial 4
+              (normalPhase (I := I) z.1.proj (Metric.ball 0 (8 * ρ)))
+              (fun k y => B k (z.1.proj, y) z.1.2) N t z.2⟩ :
+                TotalSpace S s.spinorCore.Fiber))) ∧
+        (∀ N j : ℕ,
+          let L := fun ψ y => rawBundleConnLap s.metric s.spinConnection ψ y -
+            s.spinCurvatureEndomorphism y (ψ y)
+          let Q := fun (p : TotalSpace S s.spinorCore.Fiber) u y =>
+            η (p.proj, y) • bundleGaussianPolynomial 4
+              (normalPhase (I := I) p.proj (Metric.ball 0 (8 * ρ)))
+              (fun k w => B k (p.proj, w) p.2) N u y
+          let R := fun (t : ℝ) (p : TotalSpace S s.spinorCore.Fiber) y =>
+            deriv (fun u => Q p u y) t - L (Q p t) y
+          ContMDiffOn ((𝓘(ℝ, ℝ).prod (I.prod 𝓘(ℝ, S))).prod I) (I.prod 𝓘(ℝ, S)) ∞
+            (fun z : (ℝ × TotalSpace S s.spinorCore.Fiber) × M =>
+              (⟨z.2, ((L^[j]) (R z.1.1 z.1.2)) z.2⟩ : TotalSpace S s.spinorCore.Fiber))
+            {z | 0 < z.1.1}) ∧
+        graphForcingBound ρ η B ∧
+        chiralResidualBound (ζ := ζ) (a := a) (b := b) (ha := ha) (hb := hb) ρ η B ∧
+        continuousResidualLifts (ζ := ζ) (a := a) (b := b) (ha := ha) (hb := hb) ρ η B ∧
+        residualIterateBound ρ η B) → Result
+
+private abbrev originalFamilyEliminator
+    (Result : Prop) : Prop :=
+    let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+    ∀ ρ : ℝ, 0 < ρ → ∀ W : Set (M × M), IsOpen W → (∀ x, (x, x) ∈ W) →
+      (∀ x : M, IsNormalDomain I M x (Metric.ball 0 (8 * ρ))) →
+      (∀ q ∈ W, q.2 ∈ riemannianExp I M q.1 '' Metric.ball 0 (8 * ρ)) →
+      ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
+        (fun q : M × M => normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ)) q.2) W →
+      ∀ η : C^∞⟮I.prod I, M × M; 𝓘(ℝ), ℝ⟯,
+        (∀ᶠ q in 𝓝ˢ (diagonal M), η q = 1) →
+        tsupport η ⊆ W → (∀ q, η q ∈ Icc 0 1) →
+      ∀ B F : ℕ → ∀ q : M × M, s.spinorCore.Fiber q.1 →L[ℂ] s.spinorCore.Fiber q.2,
+        ((∀ x, B 0 (x, x) = ContinuousLinearMap.id ℂ (s.spinorCore.Fiber x)) ∧
+        (∀ n q, B (n + 1) q = spinorRadialTransportIntegral s ρ n (B 0) (F n) q) ∧
+        (∀ n q, q ∈ W → ∀ v : s.spinorCore.Fiber q.1,
+          F n q v = rawBundleConnLap s.metric s.spinConnection (fun y => B n (q.1, y) v) q.2 -
+            s.spinCurvatureEndomorphism q.2 (B n q v)) ∧
+        (∀ n, ContMDiffOn ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, B n (z.1.proj, z.2) z.1.2⟩ : TotalSpace S s.spinorCore.Fiber))
+              {z | (z.1.proj, z.2) ∈ W}) ∧
+        (∀ n, ContMDiffOn ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, F n (z.1.proj, z.2) z.1.2⟩ : TotalSpace S s.spinorCore.Fiber))
+              {z | (z.1.proj, z.2) ∈ W}) ∧
+        (∀ N q, q ∈ W → ∀ v : s.spinorCore.Fiber q.1, ∀ t : ℝ, 0 < t →
+          let P : ℝ → ∀ z : M, s.spinorCore.Fiber z := bundleGaussianPolynomial 4
+            (normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ)))
+            (fun k y => B k (q.1, y) v) N
+          deriv (fun r => P r q.2) t -
+            (rawBundleConnLap s.metric s.spinConnection (P t) q.2 -
+              s.spinCurvatureEndomorphism q.2 (P t q.2)) =
+            (-((4 * Real.pi * t) ^ (-(4 : ℝ) / 2) *
+              Real.exp (-normalPhase (I := I) q.1 (Metric.ball 0 (8 * ρ)) q.2 / (2 * t))) *
+                t ^ N) • F N q v) ∧
+        (∀ n, ContMDiff ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, η (z.1.proj, z.2) • B n (z.1.proj, z.2) z.1.2⟩ :
+              TotalSpace S s.spinorCore.Fiber))) ∧
+        (∀ N t, ContMDiff ((I.prod 𝓘(ℝ, S)).prod I) (I.prod 𝓘(ℝ, S)) ∞
+          (fun z : TotalSpace S s.spinorCore.Fiber × M =>
+            (⟨z.2, η (z.1.proj, z.2) • bundleGaussianPolynomial 4
+              (normalPhase (I := I) z.1.proj (Metric.ball 0 (8 * ρ)))
+              (fun k y => B k (z.1.proj, y) z.1.2) N t z.2⟩ :
+                TotalSpace S s.spinorCore.Fiber))) ∧
+        (∀ N j : ℕ,
+          let L := fun ψ y => rawBundleConnLap s.metric s.spinConnection ψ y -
+            s.spinCurvatureEndomorphism y (ψ y)
+          let Q := fun (p : TotalSpace S s.spinorCore.Fiber) u y =>
+            η (p.proj, y) • bundleGaussianPolynomial 4
+              (normalPhase (I := I) p.proj (Metric.ball 0 (8 * ρ)))
+              (fun k w => B k (p.proj, w) p.2) N u y
+          let R := fun (t : ℝ) (p : TotalSpace S s.spinorCore.Fiber) y =>
+            deriv (fun u => Q p u y) t - L (Q p t) y
+          ContMDiffOn ((𝓘(ℝ, ℝ).prod (I.prod 𝓘(ℝ, S))).prod I) (I.prod 𝓘(ℝ, S)) ∞
+            (fun z : (ℝ × TotalSpace S s.spinorCore.Fiber) × M =>
+              (⟨z.2, ((L^[j]) (R z.1.1 z.1.2)) z.2⟩ : TotalSpace S s.spinorCore.Fiber))
+            {z | 0 < z.1.1}) ∧
+        graphForcingBound ρ η B ∧
+        chiralResidualBound (ζ := ζ) (a := a) (b := b) (ha := ha) (hb := hb) ρ η B ∧
+        continuousResidualLifts (ζ := ζ) (a := a) (b := b) (ha := ha) (hb := hb) ρ η B ∧
+        residualIterateBound ρ η B) → Result
+
+private theorem original_family_consumer (c : s.SmoothFrameLiftCover) {Result : Prop}
+    (consume : originalFamilyEliminator
+      (ζ := ζ) (a := a) (b := b) (ha := ha) (hb := hb) Result) : Result := by
+  let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+  obtain ⟨ρ, hρ, W, hW, hdiag, hn, hi, hphase, η, hη, hηsupp, hηrange,
+    B, F, hB0, hrec, hsource, hBsm, hFsm, hres, hηBsm, hgauss, hjoint,
+    hforcing, hH3, hcontinuous, hbound⟩ :=
+      exists_spinor_gaussian_parametrix_with_continuous_H3_residual_family ζ a b ha hb c
+  have hforcing' : graphForcingBound ρ η B := by
+    dsimp +instances only [graphForcingBound, bundleGaussianPolynomial,
+      consumerSpinorNorm, consumerSpinorRealSpace] at hforcing ⊢
+    convert (sameFun := false) hforcing
+  have hbound' : residualIterateBound ρ η B := by
+    dsimp +instances only [residualIterateBound, bundleGaussianPolynomial,
+      consumerSpinorNorm, consumerSpinorRealSpace] at hbound ⊢
+    convert (sameFun := false) hbound
+  exact consume ρ hρ W hW hdiag hn hi hphase η hη hηsupp hηrange B F
+    ⟨hB0, hrec, hsource, hBsm, hFsm, hres, hηBsm, hgauss, hjoint,
+      hforcing', hH3, hcontinuous, hbound'⟩
+
+private theorem transport_family_consumer (c : s.SmoothFrameLiftCover) {Result : Prop}
+    (consume : transportFamilyEliminator
+      (ζ := ζ) (a := a) (b := b) (ha := ha) (hb := hb) Result) : Result := by
+  let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+  apply original_family_consumer (ζ := ζ) (a := a) (b := b) (ha := ha) (hb := hb) c
+  intro ρ hρ W hW hdiag hn hi hphase η hη hηsupp hηrange B F hdata
+  obtain ⟨hB0, hrec, hsource, hBsm, hFsm, hres, hηBsm, hgauss, hjoint,
+    hforcing, hH3, hcontinuous, hbound⟩ := hdata
+  have htransport := spinor_transport_of_gaussian_residuals s ρ hW (fun q _ => hn q.1)
+    hi hphase B F hBsm hsource (by norm_num : (0 : ℝ) < 1)
+    (fun N q hq v => hres N q hq v 1 (by norm_num))
+  exact consume ρ hρ W hW hdiag hn hi hphase η hη hηsupp hηrange B F
+    ⟨hB0, htransport, hrec, hsource, hBsm, hFsm, hres, hηBsm, hgauss, hjoint,
+      hforcing, hH3, hcontinuous, hbound⟩
+
+example (c : s.SmoothFrameLiftCover) {Result : Prop}
+    (consume : quadraticGaugeEliminator
+      (ζ := ζ) (a := a) (b := b) (ha := ha) (hb := hb) c Result) : Result := by
+  let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+  apply transport_family_consumer (ζ := ζ) (a := a) (b := b) (ha := ha) (hb := hb) c
+  intro ρ hρ W hW hdiag hn hi hphase η hη hηsupp hηrange B F hdata
+  have hB0 := hdata.1
+  have htransport := hdata.2.1
+  have hrec := hdata.2.2.1
+  have hsource := hdata.2.2.2.1
+  have hBsm := hdata.2.2.2.2.1
+  have hfirst : leadingQuadraticGauge c B := by
+    apply leading_quadratic_gauge_consumer c ρ hn W hW hdiag B (F 0)
+    · exact hB0
+    · exact hBsm 0
+    · intro q hq v
+      simpa only [Nat.cast_zero, zero_add] using htransport 0 q hq v
+    · exact hrec 0
+    · intro p u
+      have hs := hsource 0 (p, p) (hdiag p) u
+      dsimp +instances only [consumerSpinorNorm, consumerSpinorRealSpace] at hs ⊢
+      convert (sameFun := false) hs
+  exact consume ρ hρ W hW hdiag hn hi hphase η hη hηsupp hηrange B F hdata hfirst
+
+end Smoothability.SpinSpinCCompatibility

@@ -1,0 +1,848 @@
+import Mathlib.Analysis.Normed.Module.Connected
+import IndexTheory
+import IndexTheory.Skeleton
+import IndexTheory.Examples.Stokes
+import Mathlib.Tactic.Linter
+
+/-! Reproducible trust and declaration-linter queries for the delivered code. -/
+
+#print axioms IndexTheory.eulerPolynomial4_traceFree
+#print axioms IndexTheory.eulerPolynomial4_weylTensor
+#print axioms IndexTheory.eulerDensity4_weylOperator
+#print axioms IndexTheory.eulerDensity4_ricciFlat
+#print axioms IndexTheory.ricciFlat_energy_of_normalized_identity
+#print axioms IndexTheory.eulerPolynomial4_roundSphere
+#print axioms IndexTheory.eulerPolynomial4_surfaceProduct
+#print axioms IndexTheory.angularCoefficientCancellation
+#print axioms IndexTheory.CurvatureCoordinates4.pfaffianCoefficient_eq_eulerPolynomial
+#print axioms IndexTheory.exteriorDerivative_combineAngularNumerators4
+#print axioms IndexTheory.metricEulerDensity4
+#print axioms IndexTheory.Skeleton.ClosedFormula
+#print axioms IndexTheory.Skeleton.ALEFormula
+#print axioms IndexTheory.Skeleton.RicciFlatALEEnergyFormula
+#print axioms IndexTheory.Skeleton.ALEConclusions
+#print axioms IndexTheory.Skeleton.ClosedTheoremGoal
+
+#check IndexTheory.metricEulerDensity4
+#check IndexTheory.Skeleton.ClosedFormula
+#check IndexTheory.Skeleton.CurvatureIntegrable
+#check IndexTheory.Skeleton.ALEFormula
+#check IndexTheory.Skeleton.RicciFlatALEEnergyFormula
+#check IndexTheory.Skeleton.ALEConclusions
+#check IndexTheory.Skeleton.ClosedTheoremGoal
+
+#print axioms DifferentialGeometry.Topology.BallChart.closedBallAtlas
+#print axioms IndexTheory.unitClosedBallAtlas
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inter
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.punctureBalls
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.isCompact_punctureBalls
+#print axioms DifferentialGeometry.Topology.cylinderBoundaryAtlas
+#print axioms IndexTheory.boundary_density_interiorProduct_metricVolumeForm
+#print axioms IndexTheory.integralTopForm_eq_boundary_of_exteriorDerivativeAtInterior
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopFormOn_exteriorDerivative_eq_boundary
+#print axioms IndexTheory.integralTopForm_exteriorDerivative_eq_zero
+#print axioms IndexTheory.boundaryVolumeForm_eq_metricVolumeForm
+#print axioms IndexTheory.boundaryVolumeForm
+#print axioms IndexTheory.boundaryVolumeForm_ne_zero
+#print axioms IndexTheory.boundaryOrientation
+#print axioms IndexTheory.boundary_contraction_eq_flux
+#print axioms IndexTheory.integralTopForm_pullback
+#print axioms IndexTheory.integralTopForm_pullback_of_reversesOrientation
+#print axioms IndexTheory.integralTopFormOn_pullback
+#print axioms IndexTheory.integrable_topFormDensity_pullback
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.volume_frontier_eq_zero
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.map_volume_inducedMetric
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integral_inducedMetric_eq_setIntegral
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_inclusion
+#print axioms IndexTheory.EulerForm.four_eq_curvatureDensity
+#print axioms IndexTheory.EulerForm.integralTopFormOn_four
+#print axioms IndexTheory.EulerForm.integrableOn_metricEulerDensity4
+#print axioms IndexTheory.EulerForm.integralTopFormOn_four_of_ricciFlat
+#print axioms IndexTheory.CurvatureCoordinates4.tensor_bianchi
+#print axioms IndexTheory.CurvatureCoordinates4.tensor_ofTensor
+#print axioms IndexTheory.CurvatureCoordinates4.fullTensorNormSq_eq_tensor_sum
+#print axioms IndexTheory.wedge_two_two_apply
+#print axioms IndexTheory.curvatureTwoFormAt_apply
+#print axioms IndexTheory.MetricCurvature4.framePfaffianAt_eq_metricEulerPolynomial
+#print axioms IndexTheory.metricEulerDensity4_contMDiff
+#print axioms IndexTheory.EulerForm.fourAt_eq_framePfaffian
+#print axioms IndexTheory.EulerForm.four_opposite
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivativeAtInterior_pullback
+#print axioms IndexTheory.integralTopForm_changeMetric
+#print axioms IndexTheory.integrable_topFormDensity_changeMetric
+#print axioms IndexTheory.integralTopFormOn_changeMetric
+#print axioms IndexTheory.integralTopForm_add
+#print axioms IndexTheory.integrable_topFormDensity
+#print axioms IndexTheory.integralTopFormOn_biUnion_finset
+#print axioms IndexTheory.integralTopForm_opposite
+#print axioms IndexTheory.interiorProduct
+#print axioms IndexTheory.interiorProduct_apply_vectors
+#print axioms IndexTheory.metricVolumeContractionAt
+#print axioms IndexTheory.metricVolumeContractionAt_injective
+#print axioms IndexTheory.interiorProduct_metricVolumeForm_injective
+#print axioms IndexTheory.metricVolumeContractionAt_surjective
+#print axioms IndexTheory.metricVolumeContractionAtEquiv
+#print axioms IndexTheory.metricVolumeContractionAtEquiv_symm_apply
+#print axioms IndexTheory.metricVolumeContractionInv
+#print axioms IndexTheory.interiorProduct_metricVolumeContractionInv
+#print axioms IndexTheory.metricVolumeContractionInv_interiorProduct
+#print axioms IndexTheory.existsUnique_interiorProduct_metricVolumeForm
+#print axioms IndexTheory.MetricCurvature4.tensor_coefficients
+#print axioms IndexTheory.MetricCurvature4.riemannNormSq_eq_coordinates
+#print axioms IndexTheory.MetricCurvature4.ricciNormSq_eq_coordinates
+#print axioms IndexTheory.MetricCurvature4.scalar_eq_coordinates
+#print axioms IndexTheory.MetricCurvature4.pfaffianCoefficient_eq_metricEulerPolynomial
+#print axioms IndexTheory.MetricCurvature4.metricEulerDensity4_eq_pfaffianCoefficient
+#print axioms IndexTheory.metricVolumeFormAt
+#print axioms IndexTheory.metricVolumeForm
+#print axioms IndexTheory.metricVolumeForm_apply
+#print axioms IndexTheory.metricVolumeFormAt_apply_orthonormalBasis
+#print axioms IndexTheory.metricVolumeForm_apply_orthonormalBasis
+#print axioms IndexTheory.metricVolumeFormAt_opposite
+#print axioms IndexTheory.exists_pos_metricOrthonormalBasis
+#print axioms IndexTheory.metricVolumeFormAt_apply_basis
+#print axioms IndexTheory.metricVolumeFormAt_apply_basis_eq_signed_sqrt_det
+#print axioms IndexTheory.metricVolumeFormAt_changeMetric
+#print axioms IndexTheory.topFormDensity_changeMetric
+#print axioms IndexTheory.topForm_curryLeft_comp_tangent
+#print axioms IndexTheory.topForm_curryLeft_comp_ne_zero
+#print axioms IndexTheory.sub_normal_mem_range
+#print axioms IndexTheory.topForm_curryLeft_comp_eq_normal_coefficient
+#print axioms DifferentialGeometry.DifferentialForm.pullbackContraction
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inducedMetric
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.volumeForm_inclusion
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.topFormDensity_inclusion
+#print axioms IndexTheory.topFormDensity
+#print axioms IndexTheory.eq_topFormDensity_smul
+#print axioms IndexTheory.topFormDensity_unique
+#print axioms IndexTheory.topFormDensity_apply_eq_div
+#print axioms IndexTheory.topFormDensity_volumeForm
+#print axioms DifferentialGeometry.DifferentialForm.orientation
+#print axioms DifferentialGeometry.DifferentialForm.orientation_orientation
+#print axioms DifferentialGeometry.DifferentialForm.basis_orientation_eq_iff
+#print axioms IndexTheory.metricVolumeFormAt_pullback
+#print axioms IndexTheory.metricVolumeForm_pullback
+#print axioms IndexTheory.topFormDensity_pullback
+#print axioms DifferentialGeometry.MetricUnitTangent.chartedSpace
+#print axioms DifferentialGeometry.MetricUnitTangent.isManifold
+#print axioms DifferentialGeometry.MetricUnitTangent.inclusion
+#print axioms DifferentialGeometry.MetricUnitTangent.projection
+#print axioms DifferentialGeometry.MetricUnitTangent.contMDiff_iff
+#print axioms DifferentialGeometry.MetricUnitTangent.mfderiv_inclusion_injective
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalSection
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalSection_unit
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalSection_lift
+#print axioms DifferentialGeometry.MetricUnitTangent.fiberParametrization
+#print axioms DifferentialGeometry.MetricUnitTangent.fiberParametrization_injective
+#print axioms DifferentialGeometry.MetricUnitTangent.mem_range_fiberParametrization
+#print axioms DifferentialGeometry.MetricUnitTangent.exists_localTrivialization
+#print axioms IndexTheory.exists_pos_metricOrthonormalFrame
+#print axioms IndexTheory.metricOrthonormalBasis_toMatrix_apply
+#print axioms IndexTheory.contMDiffOn_metricOrthonormalFrame_toMatrix
+#print axioms IndexTheory.metricOrthonormalBasis_toMatrix_mem_specialOrthogonalGroup
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative_coord
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative_orthogonal
+#print axioms DifferentialGeometry.MetricUnitTangent.contMDiff_vec_fiberParametrization
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative_fiberParametrization
+#print axioms IndexTheory.exteriorDerivativeAtInterior_interiorProduct_metricVolumeForm
+#print axioms IndexTheory.exteriorDerivative_interiorProduct_metricVolumeForm_apply
+#print axioms IndexTheory.topFormDensity_eq_of_eq_smul
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_pullback_exteriorDerivative_eq_boundary
+
+#print axioms IndexTheory.metricEulerDensity4_of_constant_sectional_curvature
+#print axioms IndexTheory.metricEulerDensity4_roundSphere
+#print axioms IndexTheory.metricEulerDensity4_eq_zero_of_flat
+#print axioms IndexTheory.CurvatureCoordinates4.matrix_ofMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.matrixEquiv
+#print axioms IndexTheory.CurvatureCoordinates4.exists_curvature_array_of_matrix
+#print axioms DifferentialGeometry.Analysis.exists_smooth_sphere_derivative_homotopy
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinderLowerBoundaryDiffeomorph
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinderUpperBoundaryDiffeomorph
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinder_boundary_faces_cover
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinder_boundary_faces_disjoint
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_cylinder_boundary
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_pullback_eq_of_closed_cylinder
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.closedBallBoundaryDiffeomorph
+#print axioms DifferentialGeometry.DifferentialForm.contractionAlongLinearMap
+#print axioms DifferentialGeometry.DifferentialForm.contractionAlongLinearMap_apply
+#print axioms IndexTheory.AngularForm.zeroNumerator
+#print axioms IndexTheory.AngularForm.zeroNumerator_apply
+#print axioms IndexTheory.AngularForm.zeroNumerator_opposite
+#print axioms IndexTheory.AngularForm.zeroNumerator_fiberParametrization
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_apply_orthonormal
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_skew_last
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_opposite
+#print axioms DifferentialGeometry.MultilinearSection.contractionAlongLinearMaps
+#print axioms ContinuousMultilinearMap.three_alternatization_apply_of_skew
+#print axioms IndexTheory.AngularForm.oneNumerator
+#print axioms IndexTheory.AngularForm.oneNumerator_apply
+#print axioms IndexTheory.AngularForm.oneNumerator_fiberParametrization
+#print axioms IndexTheory.AngularForm.oneNumerator_opposite
+#print axioms DifferentialGeometry.Geometry.Connection.connectionFormCovDeriv_commutator
+#print axioms DifferentialGeometry.Geometry.Connection.connectionFormCurvature_pullback
+#print axioms DifferentialGeometry.Geometry.Connection.connectionFormExteriorDerivative_differential
+#print axioms DifferentialGeometry.Geometry.Connection.leviCivitaConnectionFormInChart_curvature
+#print axioms DifferentialGeometry.Geometry.Connection.leviCivitaDifferentialAlongInChart_apply
+#print axioms DifferentialGeometry.Geometry.Connection.leviCivitaDifferentialAlongInChart_curvature
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivativeChart_apply
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivativeChart_curvature
+#print axioms IndexTheory.metricVolumeFormAt_chartBasis
+#print axioms IndexTheory.wedge_one_three_apply
+#print axioms IndexTheory.topFormDensity_restrictOpen
+#print axioms IndexTheory.integralTopForm_restrictOpen
+#print axioms IndexTheory.topFormDensity_timeFirst_pos
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinder_time_mfderiv_ne_zero
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinder_time_outwardNormal_pos
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinder_time_outwardNormal_neg
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinderUpperBoundaryDiffeomorph_preservesOrientation
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinderLowerBoundaryDiffeomorph_preservesOrientation
+
+#print axioms IndexTheory.AngularForm.four
+#print axioms IndexTheory.AngularForm.four_opposite
+#print axioms IndexTheory.AngularForm.four_fiberParametrizationOfBasis
+#print axioms IndexTheory.AngularForm.integral_four_fiberParametrizationOfBasis
+#print axioms DifferentialGeometry.LocalDegree.sphereOutwardDeterminant_linearSphereDiffeomorph
+#print axioms DifferentialGeometry.LocalDegree.linearSphereDiffeomorph_preservesOrientation
+#print axioms DifferentialGeometry.LocalDegree.linearSphereDiffeomorph_preservesOrientation_opposite
+#print axioms IndexTheory.integralTopForm_linearSphereDiffeomorph
+#print axioms IndexTheory.integral_normalizedLinearMap_radial_four
+#print axioms IndexTheory.exists_sphere_integral_eq_sign_det
+#print axioms IndexTheory.integralTopForm_pullback_eq_of_open_cylinder
+#print axioms DifferentialGeometry.LocalDegree.contMDiff_sphereMap
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_eq_zero_of_finrank
+#print axioms ContinuousAlternatingMap.sum_apply_update_eq_sum_basis_mul
+#print axioms IndexTheory.metricVolumeForm_localRep_fderiv
+#print axioms ContinuousAlternatingMap.apply_eq_zero_of_common_kernel
+#print axioms IndexTheory.AngularForm.metricVolume_tautologicalCovariantDerivative_eq_zero
+#print axioms IndexTheory.AngularForm.exteriorDerivative_zeroNumerator_apply
+#print axioms IndexTheory.tensor0SModelInChart_fderiv_leviCivita
+#print axioms IndexTheory.metricVolumeForm_totalNabla_eq_zero
+#print axioms DifferentialGeometry.Tensor0SBundle.totalNabla0SFun_product_apply
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_totalNabla_apply_orthonormal
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_second_bianchi
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_skew_first
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_totalNabla_skew_last
+#print axioms ContinuousAlternatingMap.apply_four_eq_transverse
+#print axioms ContinuousAlternatingMap.sum_skew_contraction_four
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_eq_normal_contraction
+#print axioms IndexTheory.AngularForm.exteriorDerivative_zeroNumerator_eq_volumeCurvature
+#print axioms Orientation.exists_orthonormalBasis_first_eq
+#print axioms IndexTheory.exists_pos_metricOrthonormalBasis_first_eq
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_curvature_alternation
+#print axioms IndexTheory.AngularForm.exteriorDerivative_four
+#print axioms IndexTheory.AngularForm.exteriorDerivative_oneNumerator_apply
+#print axioms DifferentialGeometry.MetricUnitTangent.contMDiff_fiberParametrizationOfBasis_along
+#print axioms DifferentialGeometry.MetricUnitTangent.frameCoordinates
+#print axioms DifferentialGeometry.MetricUnitTangent.sum_frameCoordinates
+#print axioms DifferentialGeometry.MetricUnitTangent.frameCoordinates_ne_zero
+#print axioms DifferentialGeometry.MetricUnitTangent.contMDiff_frameCoordinates
+#print axioms DifferentialGeometry.MetricUnitTangent.normalizedFrameCoordinates
+#print axioms DifferentialGeometry.MetricUnitTangent.normalizedFrameCoordinates_reconstruct
+#print axioms DifferentialGeometry.MetricUnitTangent.frameCoordinates_norm_sq
+#print axioms IndexTheory.Residue.radialCylinderMap
+#print axioms IndexTheory.Residue.radialCylinderDomain
+#print axioms IndexTheory.Residue.closedCylinder_subset_radialCylinderDomain
+#print axioms IndexTheory.Residue.radialCylinderCoordinates
+#print axioms IndexTheory.Residue.contractionCylinder
+#print axioms IndexTheory.Residue.projection_contractionCylinder
+#print axioms IndexTheory.Residue.vec_contractionCylinder
+#print axioms IndexTheory.Residue.contractionCylinder_zero
+#print axioms IndexTheory.Residue.contractionCylinder_one
+#print axioms IndexTheory.Residue.boundaryCoordinates
+#print axioms IndexTheory.Residue.normalizedBoundaryCoordinates
+#print axioms IndexTheory.Residue.fieldContractionCylinder
+#print axioms IndexTheory.Residue.vec_fieldContractionCylinder_one
+#print axioms IndexTheory.Residue.projection_fieldContractionCylinder
+#print axioms IndexTheory.Residue.fieldContractionCylinder_zero
+#print axioms DifferentialGeometry.DifferentialForm.ofContDiff
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_ofContDiff_apply
+#print axioms ContinuousAlternatingMap.extDeriv_curryLeft
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_radial
+#print axioms CovariantDerivative.connector_mfderiv_const_base
+
+#print axioms ContinuousAlternatingMap.extDeriv_curryLeft_comp_apply
+#print axioms ContinuousAlternatingMap.extDeriv_smul_radial
+#print axioms DifferentialGeometry.Integral.fderiv_radialIntegral_self_add
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_radialPrimitive
+#print axioms IndexTheory.exists_primitive_topForm
+#print axioms IndexTheory.exists_sphere_integral_eq_localDegree
+#print axioms IndexTheory.integralTopFormOn_exteriorDerivative_unitBall
+#print axioms DifferentialGeometry.DifferentialForm.pullback_const
+#print axioms IndexTheory.integralTopForm_radialCylinder_four
+#print axioms ContinuousLinearEquiv.toDiffeomorph_preservesOrientation_modelSpace_iff
+#print axioms LinearEquiv.smulOfNeZero_toDiffeomorph_preservesOrientation
+#print axioms IndexTheory.integralTopFormOn_pullback_pos_smul
+#print axioms IndexTheory.integralTopFormOn_pullback_pos_smul_unitBall
+#print axioms IndexTheory.integralTopForm_radialCylinder_radius_four
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inclusionOpen
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inclusionOpen_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_pullback_sub_eq_of_cylinder
+#print axioms IndexTheory.integralTopForm_pullback_sub_eq_of_open_cylinder
+#print axioms DifferentialGeometry.DifferentialForm.contMDiff_opens_coefficients
+#print axioms DifferentialGeometry.DifferentialForm.exists_compactSupport_extension_on_isCompact
+#print axioms IndexTheory.integralTopFormOn_restrictOpen
+#print axioms IndexTheory.exists_compactSupport_integral_extension_on_isCompact
+#print axioms IndexTheory.integralTopForm_radialCylinder_restrictOpen_four
+#print axioms IndexTheory.integralTopFormOn_openDiffeomorph
+#print axioms DifferentialGeometry.MetricUnitTangent.normalizeAlong
+#print axioms DifferentialGeometry.MetricUnitTangent.base_normalizeAlong
+#print axioms DifferentialGeometry.MetricUnitTangent.vec_normalizeAlong
+#print axioms DifferentialGeometry.MetricUnitTangent.affineCylinder
+#print axioms DifferentialGeometry.MetricUnitTangent.base_affineCylinder
+#print axioms DifferentialGeometry.MetricUnitTangent.affineCylinder_zero
+#print axioms DifferentialGeometry.MetricUnitTangent.affineCylinder_one
+#print axioms IndexTheory.AngularForm.integral_four_cylinder
+#print axioms IndexTheory.AngularForm.integral_four_normalizeAlong_eq_of_inner_pos
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.outwardUnitNormalMap
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.base_outwardUnitNormalMap
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.vec_outwardUnitNormalMap
+#print axioms IndexTheory.AngularForm.integral_four_boundaryField_eq_outwardNormal
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inner_inclusion_outwardNormal_pos_of_head_neg
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.normalizedBoundaryField
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.base_normalizedBoundaryField
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.vec_normalizedBoundaryField
+#print axioms IndexTheory.AngularForm.integral_four_outwardField_eq_normal
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopFormOn_interior
+#print axioms IndexTheory.integralTopFormOn_punctured_domains
+#print axioms IndexTheory.AngularForm.integral_euler_add_boundary_section_eq_zero
+#print axioms IndexTheory.Residue.exactCylinderIdentity
+#print axioms IndexTheory.Residue.exactCylinderIdentityInCoordinates
+#print axioms IndexTheory.Residue.exactCylinderIdentity_of_field
+#print axioms IndexTheory.Residue.exists_normalizedBoundary_integral_eq_localDegree
+#print axioms IndexTheory.Residue.exists_field_residue_eq_localDegree
+
+#print axioms DifferentialGeometry.Topology.BallChart.frontier_ball_union_compl
+#print axioms DifferentialGeometry.Topology.BallChart.frontier_punctured_domain
+#print axioms DifferentialGeometry.Topology.BallChart.isClopen_punctured_frontier_piece
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryFrontierHomeomorph
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryFrontierHomeomorph_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryFrontierHomeomorph_symm_apply_val
+#print axioms DifferentialGeometry.Topology.BallChart.pairwise_disjoint_punctured_frontier_pieces
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_punctured_boundary
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfFrontierSubset
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfFrontierSubset_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfFrontierSubset_symm_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedBoundaryPiece
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedOuterBoundaryDiffeomorph
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedOuterBoundaryDiffeomorph_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedOuterBoundaryDiffeomorph_symm_apply_val
+#print axioms DifferentialGeometry.Topology.BallChart.frontier_closedBall_image
+#print axioms DifferentialGeometry.Topology.BallChart.closedBallBoundaryDiffeomorph
+#print axioms DifferentialGeometry.Topology.BallChart.closedBallBoundaryDiffeomorph_apply_val
+#print axioms DifferentialGeometry.Topology.BallChart.closedBallBoundaryDiffeomorph_symm_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedInnerBoundaryDiffeomorph
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedInnerBoundaryDiffeomorph_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedInnerBoundaryDiffeomorph_symm_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inclusion_outwardNormal_eq_levelSetOutwardNormal
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inclusion_outwardNormal_eq_of_subset
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorph_preservesOrientation_of_subset
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_punctured_outer_boundary
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_punctured_outer_boundary_pullback
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.normalizedSubdomainField
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.base_normalizedSubdomainField
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.vec_normalizedSubdomainField
+#print axioms DifferentialGeometry.MetricUnitTangent.frameCoordinates_fderiv_at_zero
+#print axioms DifferentialGeometry.MetricUnitTangent.exists_frameCoordinates_localDegree_eq_index
+#print axioms IndexTheory.Residue.exists_field_residue_eq_index
+#print axioms IndexTheory.exists_positive_ball_chart_frame
+#print axioms IndexTheory.Residue.exists_residue_ball_of_nondegenerate_zero
+#print axioms IndexTheory.metricVolumeFormAt_apply_basis_pos_iff
+#print axioms IndexTheory.metricVolumeFormAt_apply_basis_neg_iff
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.chart_radius_outwardNormal_neg_of_subset_compl_ball
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.chartSphereDiffeomorph_preservesOppositeOrientation
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedInnerBoundaryDiffeomorph_preservesOppositeOrientation
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_punctured_inner_boundary
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_punctured_boundary_eq_outer_sub_sum
+#print axioms IndexTheory.AngularForm.integral_four_punctured_field_outer_eq_normal
+#print axioms DifferentialGeometry.Topology.exists_pairwise_disjoint_chosen_chart_closedBalls
+#print axioms Diffeomorph.toAmbientPartialDiffeomorph
+#print axioms Diffeomorph.toAmbientPartialDiffeomorph_apply
+#print axioms Diffeomorph.toAmbientPartialDiffeomorph_symm_apply
+#print axioms DifferentialGeometry.Topology.BallChart.ofScaledPartialDiffeomorph
+#print axioms DifferentialGeometry.Topology.BallChart.ofScaledPartialDiffeomorph_apply
+#print axioms DifferentialGeometry.Topology.BallChart.ofScaledPartialDiffeomorph_image_closedBall
+#print axioms DifferentialGeometry.Topology.BallChart.ofScaledPartialDiffeomorph_image_ball
+#print axioms MeasureTheory.integrableOn_compl_closedBall_fun_norm
+#print axioms MeasureTheory.integral_compl_closedBall_fun_norm
+#print axioms MeasureTheory.integrableOn_compl_closedBall_rpow_norm
+#print axioms MeasureTheory.integral_rpow_norm_compl_closedBall
+#print axioms MeasureTheory.integrableOn_compl_closedBall_of_norm_le_rpow
+#print axioms MeasureTheory.integral_norm_compl_closedBall_le_of_norm_le_rpow
+#print axioms IndexTheory.CurvatureCoordinates4.ricciNormSq_le_four_fullTensorNormSq
+#print axioms IndexTheory.CurvatureCoordinates4.scalar_sq_le_four_ricciNormSq
+#print axioms IndexTheory.ricciNormSq_le_four_riemannNormSq
+#print axioms IndexTheory.metricScalar_sq_le_four_ricciNormSq
+#print axioms IndexTheory.abs_metricEulerDensity4_le_riemannNormSq
+#print axioms IndexTheory.integrable_ricciNormSq_of_riemannNormSq
+#print axioms IndexTheory.integrable_metricScalar_sq_of_riemannNormSq
+#print axioms IndexTheory.integrable_metricEulerDensity4_of_riemannNormSq
+#print axioms IndexTheory.integral_abs_metricEulerDensity4_le_riemannNormSq
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.exists_smooth_ambient_field_germ
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.det_linearization_ambient_field_germ
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.exists_nondegenerate_ambient_field_germ
+
+#print axioms OpenPartialHomeomorph.image_interior_of_subset_source
+#print axioms DifferentialGeometry.Topology.BallChart.interior_closedBall_image
+#print axioms IndexTheory.integralTopFormOn_punctured_chartBalls
+#print axioms IndexTheory.AngularForm.integral_euler_add_normal_eq_sum_field_residues
+#print axioms IndexTheory.AngularForm.integral_euler_punctured_add_normal_eq_sum_field_spheres
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.normalizedSubdomainField_inner_eq_ambient
+#print axioms DifferentialGeometry.Topology.exists_pairwise_disjoint_positive_ballCharts
+#print axioms DifferentialGeometry.Topology.exists_pairwise_disjoint_positive_ballCharts_of_injective
+#print axioms Diffeomorph.toAmbientPartialDiffeomorph_image
+#print axioms DifferentialGeometry.Topology.exists_pairwise_disjoint_positive_ballCharts_of_open_charts
+#print axioms DifferentialGeometry.VectorField.exists_outward_gradient_indexSum_eq_eulerChar
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.exists_outward_gradient_ambient_indices_eq_eulerChar
+#print axioms IndexTheory.integrableOn_riemannNormSq_of_isCompact
+#print axioms IndexTheory.integrableOn_ricciNormSq_of_isCompact
+#print axioms IndexTheory.integrableOn_metricScalar_sq_of_isCompact
+#print axioms IndexTheory.integrableOn_metricEulerDensity4_of_isCompact
+#print axioms IndexTheory.integralOn_metricEulerDensity4_eq_curvature_integrals
+#print axioms IndexTheory.EulerForm.integralTopFormOn_four_eq_curvature_integrals
+#print axioms IndexTheory.Residue.exists_pairwise_disjoint_residue_ballCharts
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.exists_outward_gradient_residue_ballCharts
+#print axioms IndexTheory.chernGaussBonnet_compact_domain
+#print axioms IndexTheory.chernGaussBonnet_compact_domain_curvature
+#print axioms IndexTheory.chernGaussBonnet_closed
+#print axioms IndexTheory.chernGaussBonnet_closed_curvature
+#print axioms IndexTheory.closed_theorem_goal
+#print axioms Diffeomorph.mfderiv_toAmbientPartialDiffeomorph
+#print axioms Diffeomorph.toAmbientPartialDiffeomorph_preservesOrientation
+#print axioms DifferentialGeometry.Topology.BallChart.ofScaledPartialDiffeomorph_preservesOrientation
+
+
+/-! A concrete compact-domain consumer on the literal unit closed ball in R⁴.
+Its Euler characteristic is computed independently by contractibility. -/
+
+noncomputable section
+open Set Metric Manifold
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry
+open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+
+namespace IndexTheory
+
+example (g : SmoothRiemannianMetric (𝓡 4) Euclidean4)
+    (o : ManifoldOrientation (𝓡 4) Euclidean4 4) :
+    let C := unitClosedBallAtlas 3
+    let _ := C.toChartedSpace
+    let _ := C.isManifold
+    (1 : ℝ) = integralTopFormOn g o (EulerForm.four g o) (closedBall (0 : Euclidean4) 1) +
+      integralTopForm (inducedMetric (C.inducedMetric g))
+        (boundaryOrientation (C.inducedMetric g) (C.orientation o))
+        (DifferentialForm.pullback (C.outwardUnitNormalMap g)
+          (C.outwardUnitNormalMap g).contMDiff (AngularForm.four g o)) := by
+  let C := unitClosedBallAtlas 3
+  let _ := C.toChartedSpace
+  let _ := C.isManifold
+  let _ : ContractibleSpace (closedBall (0 : Euclidean4) 1) :=
+    Metric.contractibleSpace_closedBall (by norm_num)
+  have h := chernGaussBonnet_compact_domain C (isCompact_closedBall _ _) g o
+  dsimp only at h ⊢
+  have hχ : Homology.eulerChar ℚ (TopCat.of (closedBall (0 : Euclidean4) 1)) = 1 :=
+    Homology.eulerChar_of_contractible ℚ
+  simpa only [hχ,Int.cast_one] using h.2
+
+end IndexTheory
+
+
+
+open scoped Manifold ContDiff
+open Set Metric DifferentialGeometry IndexTheory
+
+private local instance : Fact
+    (Module.finrank ℝ (EuclideanSpace ℝ (Fin 5)) = 4 + 1) := ⟨by simp⟩
+
+example : Skeleton.ClosedTheoremGoal
+    (M := sphere (0 : EuclideanSpace ℝ (Fin 5)) 1) := closed_theorem_goal
+
+
+#print axioms IndexTheory.orthogonalSphereAction
+#print axioms IndexTheory.exists_smooth_orthogonalSphereQuotient
+#print axioms IndexTheory.exists_roundMetric_orthogonalSphereQuotient
+#print axioms IndexTheory.exists_roundVolume_orthogonalSphereQuotient
+
+section
+open Metric
+variable (Γ : Type) [Group Γ] [Finite Γ]
+local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+example (ρ : Γ →* (EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)))
+    (hfree : ∀ a : Γ, ∀ x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
+      ρ a (x : EuclideanSpace ℝ (Fin 4)) = x → a = 1) :
+    letI := IndexTheory.orthogonalSphereAction ρ
+    IsCoveringMap (Quotient.mk (MulAction.orbitRel Γ
+      (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))) := by
+  obtain ⟨_, _, _, hp, _⟩ :=
+    IndexTheory.exists_smooth_orthogonalSphereQuotient (n := 3) ρ hfree
+  exact hp
+end
+
+#print axioms IndexTheory.integralTopForm_pullback_finiteCover
+#print axioms IndexTheory.exists_deformationRetraction_of_exterior_collar
+#print axioms IndexTheory.exists_homotopyEquiv_of_exterior_collar
+#print axioms IndexTheory.exteriorCollarTruncation
+#print axioms IndexTheory.subset_exteriorCollarTruncation
+#print axioms IndexTheory.monotone_exteriorCollarTruncation
+#print axioms IndexTheory.isCompact_exteriorCollarTruncation
+#print axioms IndexTheory.iUnion_exteriorCollarTruncation
+#print axioms IndexTheory.exists_homotopyEquiv_exteriorCollarTruncation
+#print axioms IndexTheory.finiteHomologyType_and_eulerChar_exterior_collar
+#print axioms IndexTheory.iteratedFDeriv_comp_nonzero_smul
+#print axioms IndexTheory.norm_iteratedFDeriv_comp_pos_smul
+#print axioms IndexTheory.norm_iteratedFDeriv_rescale_le
+#print axioms IndexTheory.norm_iteratedFDeriv_rescale_le_uniform
+#print axioms IndexTheory.mfderiv_preimage_continuousLinearEquiv
+#print axioms IndexTheory.rescaleMetricOnOpen
+#print axioms IndexTheory.rescaleMetricOnOpen_inner
+#print axioms IndexTheory.metricCoefficientsOnOpen
+#print axioms IndexTheory.metricCoefficientsOnOpen_apply
+#print axioms IndexTheory.metricCoefficientsOnOpen_of_not_mem
+#print axioms IndexTheory.metricCoefficientsOnOpen_rescale
+#print axioms IndexTheory.norm_rescaleMetricOnOpen_coefficients_le
+#print axioms IndexTheory.riemannNormSq_scaleMetric
+#print axioms IndexTheory.ricciNormSq_scaleMetric
+#print axioms IndexTheory.metricEulerDensity4_scaleMetric
+#print axioms IndexTheory.metricVolumeFormAt_scaleMetric_four
+#print axioms IndexTheory.EulerForm.four_scaleMetric
+#print axioms IndexTheory.EulerForm.integralTopFormOn_four_scaleMetric
+#print axioms IndexTheory.integral_scaleMetric_four
+#print axioms IndexTheory.integral_riemannNormSq_scaleMetric
+#print axioms IndexTheory.integral_ricciNormSq_scaleMetric
+#print axioms IndexTheory.integral_scalarSq_scaleMetric
+#print axioms IndexTheory.AngularForm.boundaryExpression
+#print axioms IndexTheory.AngularForm.continuous_boundaryExpression
+#print axioms IndexTheory.AngularForm.four_apply_boundaryExpression
+#print axioms IndexTheory.AngularForm.projectionDifferential_normalizeAlong
+#print axioms IndexTheory.AngularForm.pullback_normalizeAlong_apply_boundaryExpression
+#print axioms IndexTheory.AngularForm.integral_outwardNormal_scaleMetric
+#print axioms IndexTheory.integrableOn_scaleMetric_iff
+#print axioms IndexTheory.integrableOn_riemannNormSq_scaleMetric_iff
+#print axioms IndexTheory.integrableOn_metricEulerDensity4_scaleMetric_iff
+
+#print axioms IndexTheory.orthogonalRepresentationSpaceFormGroup
+#print axioms IndexTheory.card_orthogonalRepresentationSpaceFormGroup
+#print axioms IndexTheory.orthogonalSphereQuotientHomeomorph
+#print axioms IndexTheory.orthogonalSphereQuotientHomeomorph_projection
+#print axioms IndexTheory.orthogonalSphereQuotientHomeomorph_symm_projection
+#print axioms IndexTheory.orthogonalSphereQuotientManifold
+#print axioms IndexTheory.orthogonalSphereQuotientManifold_carrier
+#print axioms IndexTheory.orthogonalSphereQuotientOrientedDiffeomorph
+#print axioms IndexTheory.orthogonalSphereProjection
+#print axioms IndexTheory.orthogonalSphereProjection_surjective
+#print axioms IndexTheory.orthogonalSphereProjection_eq_iff
+#print axioms IndexTheory.orthogonalSphereQuotientOrientedDiffeomorph_projection
+#print axioms IndexTheory.orthogonalSphereProjection_isLocalDiffeomorph
+#print axioms IndexTheory.orthogonalSphereProjection_isCoveringMap
+#print axioms IndexTheory.orthogonalSphereProjection_encard_fiber
+#print axioms IndexTheory.orthogonalSphereProjection_positive
+#print axioms IndexTheory.exists_unique_roundMetric_orientedOrthogonalSphereQuotient
+#print axioms IndexTheory.orientedOrthogonalSphereRoundMetric
+#print axioms IndexTheory.localPullMetric_orientedOrthogonalSphereRoundMetric
+#print axioms IndexTheory.integralTopForm_pullback_orthogonalSphereProjection
+#print axioms IndexTheory.riemannianVolumeMeasure_map_orthogonalSphereProjection
+#print axioms IndexTheory.orthogonalSphereProjection_prod_isLocalDiffeomorph
+#print axioms IndexTheory.orthogonalSphereProjection_radial_isLocalDiffeomorph
+#print axioms IndexTheory.radialSphereOrientation
+#print axioms IndexTheory.radialOrthogonalSphereQuotientOrientation
+#print axioms IndexTheory.orthogonalSphereProjection_radial_positive
+#print axioms IndexTheory.orthogonalSphereProjection_prod_encard_fiber
+#print axioms IndexTheory.orthogonalSphereProjection_prod_isCoveringMap
+#print axioms IndexTheory.puncturedOrthogonalProjection
+#print axioms IndexTheory.puncturedOrthogonalProjection_radius
+#print axioms IndexTheory.puncturedOrthogonalProjection_direction
+#print axioms IndexTheory.puncturedOrthogonalProjection_isCoveringMap
+#print axioms IndexTheory.puncturedOrthogonalProjection_encard_fiber
+#print axioms IndexTheory.puncturedOrthogonalProjection_smul
+#print axioms IndexTheory.puncturedOrthogonalProjection_eq_iff
+#print axioms IndexTheory.orthogonalPuncturedAction
+#print axioms IndexTheory.puncturedOrthogonalProjection_surjective
+#print axioms IndexTheory.puncturedOrthogonalQuotientHomeomorph
+#print axioms IndexTheory.puncturedOrthogonalQuotientHomeomorph_projection
+#print axioms IndexTheory.puncturedOrthogonalQuotientHomeomorph_symm_projection
+#print axioms IndexTheory.puncturedOrthogonalProjection_isLocalDiffeomorph
+#print axioms IndexTheory.puncturedOrthogonalProjection_radial_isLocalDiffeomorph
+#print axioms IndexTheory.AngularForm.metricNormSqFirstDerivative
+#print axioms IndexTheory.AngularForm.metricNormalizeFirstDerivative
+#print axioms IndexTheory.AngularForm.hasFDerivAt_metricNormalize
+#print axioms IndexTheory.AngularForm.continuous_metricNormalize
+#print axioms IndexTheory.AngularForm.continuous_metricNormalizeFirstDerivative
+#print axioms IndexTheory.AngularForm.tautologicalCovariantDerivative_normalizeAlong_coord
+#print axioms IndexTheory.AngularForm.metricVolumeFormAt_apply_eq_signed_sqrt_det_mul_det
+#print axioms IndexTheory.AngularForm.abs_metricVolumeFormAt_sub_apply
+#print axioms IndexTheory.basisMetricGram_det_pos
+#print axioms IndexTheory.metricInverseInBasis_matrix_inv
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_apply_basis
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_apply_matrix_inv
+#print axioms IndexTheory.subset_rescaleMetricOnOpen_domain
+#print axioms IndexTheory.metricCoefficientsOnOpen_restrictSubset_eventuallyEq
+#print axioms IndexTheory.iteratedFDeriv_metricCoefficientsOnOpen_restrictSubset
+#print axioms IndexTheory.rescaleMetricOnOpen_restrictSubset_inner
+#print axioms IndexTheory.AngularForm.continuous_metricVolumeFormAt_apply
+#print axioms IndexTheory.AngularForm.continuous_volumeCurvatureTensor_apply
+#print axioms IndexTheory.AngularForm.continuous_boundaryExpression_metric
+#print axioms IndexTheory.exteriorCollarRadius
+#print axioms IndexTheory.exteriorCollarRadius_of_mem
+#print axioms IndexTheory.exteriorCollarRadius_apply
+#print axioms IndexTheory.continuous_exteriorCollarRadius
+#print axioms IndexTheory.exteriorCollarTruncation_eq_radius_sublevel
+#print axioms IndexTheory.isClosed_exteriorCollarTruncation
+#print axioms IndexTheory.subset_interior_exteriorCollarTruncation
+#print axioms IndexTheory.interior_exteriorCollarTruncation
+#print axioms IndexTheory.frontier_exteriorCollarTruncation
+#print axioms IndexTheory.closure_interior_exteriorCollarTruncation
+#print axioms IndexTheory.exists_smoothBoundaryAtlas_exteriorCollarTruncation
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfCylinder
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfCylinder_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfCylinder_symm_apply
+#print axioms IndexTheory.exteriorCollarRadius_eventuallyEq_endCoordinate
+#print axioms IndexTheory.mfderiv_exteriorCollarRadius
+#print axioms IndexTheory.inclusion_outwardNormal_exteriorCollarTruncation
+#print axioms IndexTheory.quadratic_bounds_of_norm_sub_inner_le
+#print axioms IndexTheory.metric_inner_bounds_of_coefficient_norm_le_half
+#print axioms IndexTheory.exists_norm_le_of_multilinear_bilinear_components
+#print axioms IndexTheory.iteratedFDeriv_bilinear_apply_const
+#print axioms IndexTheory.exists_norm_iteratedFDeriv_le_of_scalar_components
+#print axioms IndexTheory.exists_iteratedFDeriv_decay_of_scalar_components
+#print axioms IndexTheory.tendstoUniformlyOn_iteratedFDeriv_rescale
+#print axioms IndexTheory.tendstoUniformlyOn_twoJet_rescale
+#print axioms IndexTheory.chartGramOnE_eq_metricCoefficientsOnOpen
+#print axioms IndexTheory.chartGramOnE_eventuallyEq_metricCoefficientsOnOpen
+#print axioms IndexTheory.contDiffAt_metricCoefficientsOnOpen
+#print axioms IndexTheory.chartRiemannTensor_abs_le_of_metric_jet_bounds
+#print axioms IndexTheory.chartRiemannTensor_eq_metricCoefficients_twoJet
+#print axioms IndexTheory.chartChristoffel_eq_metricCoefficients_twoJet
+#print axioms IndexTheory.exists_inverse_bound_of_near_matrix
+#print axioms IndexTheory.exists_inverse_bound_of_near_gram
+#print axioms IndexTheory.bilinearComponentMap
+#print axioms IndexTheory.bilinearComponentMap_apply
+#print axioms IndexTheory.tendstoUniformlyOn_metricCoefficientMatrix_error_twoJet_rescale
+
+
+
+
+
+#print axioms IndexTheory.radialSphereMap_isLocalDiffeomorphAt
+#print axioms IndexTheory.mfderiv_radialSphereMap
+#print axioms IndexTheory.radialSphereMap_positive
+#print axioms IndexTheory.radialSphereInverse_isLocalDiffeomorphAt
+#print axioms IndexTheory.radialSphereInverse_positive
+#print axioms IndexTheory.puncturedOrthogonalProjection_radial_positive
+#print axioms IndexTheory.prodComm_preserves_timeFirstOrientation
+#print axioms IndexTheory.AngularForm.euclideanRadialUnitSection
+#print axioms IndexTheory.AngularForm.base_euclideanRadialUnitSection
+#print axioms IndexTheory.AngularForm.vec_euclideanRadialUnitSection
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_euclidean
+#print axioms IndexTheory.AngularForm.tautologicalCovariantDerivative_euclideanRadial
+#print axioms IndexTheory.AngularForm.four_euclideanRadialUnitSection
+#print axioms IndexTheory.AngularForm.integral_four_euclideanRadialUnitSection
+#print axioms IndexTheory.metricVolumeForm_roundSphere_three
+#print axioms IndexTheory.pullback_volumeForm_orthogonalSphereProjection
+#print axioms IndexTheory.integralTopForm_volume_orthogonalSphereQuotient
+#print axioms IndexTheory.integralTopForm_normalized_volume_orthogonalSphereQuotient
+#print axioms IndexTheory.pullback_normalizedVolume_orthogonalSphereProjection_eq_euclideanAngular
+#print axioms IndexTheory.tendsto_integralTopForm_of_uniform_eval
+#print axioms IndexTheory.tendsto_integralTopForm_sphere_of_uniform_ambient_eval
+#print axioms IndexTheory.leviCivita_connector_map_localIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.mapLocalIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.base_mapLocalIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.vec_mapLocalIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.inclusion_mapLocalIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.mfderiv_projection_mapLocalIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative_mapLocalIsometry
+#print axioms IndexTheory.AngularForm.pullback_four_localPullMetric
+#print axioms DifferentialGeometry.MetricUnitTangent.mapLocalIsometry_normalizeAlong
+#print axioms IndexTheory.AngularForm.pullback_four_normalizeAlong_localPullMetric
+#print axioms IndexTheory.mfderiv_exteriorCollarRadius_radial
+#print axioms IndexTheory.levelSetOutwardNormal_inner_exteriorCollar_radial_pos
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorph_preservesOrientation_of_cylinder_radial_pos
+#print axioms IndexTheory.exists_oriented_boundaryDiffeomorph_exteriorCollarTruncation
+#print axioms IndexTheory.iUnion_nat_exteriorCollarTruncation
+#print axioms IndexTheory.sigmaCompactSpace_of_exterior_collar
+#print axioms IndexTheory.tendsto_integral_exteriorCollarTruncation
+#print axioms IndexTheory.orthogonalExteriorCoordinates
+#print axioms IndexTheory.orthogonalExteriorCoordinates_radius
+#print axioms IndexTheory.orthogonalExteriorCoordinates_isLocalDiffeomorph
+#print axioms IndexTheory.orthogonalExteriorCoordinates_smul
+#print axioms IndexTheory.orthogonalExteriorMap
+#print axioms IndexTheory.orthogonalExteriorMap_isLocalDiffeomorph
+#print axioms IndexTheory.orthogonalExteriorMetric
+#print axioms IndexTheory.orthogonalExteriorMetric_inner
+#print axioms IndexTheory.orthogonalExteriorCoordinates_encard_fiber
+#print axioms IndexTheory.orthogonalExteriorEndCover
+#print axioms IndexTheory.orthogonalExteriorEndCover_isLocalDiffeomorph
+#print axioms IndexTheory.orthogonalExteriorEndCover_encard_fiber
+#print axioms IndexTheory.orthogonalExteriorEndCover_radius
+#print axioms IndexTheory.orthogonalExteriorMetric_eq_localPullMetric_end
+#print axioms IndexTheory.integrable_comp_iff_of_finite_localIsometry
+#print axioms IndexTheory.integrableOn_comp_iff_of_finite_localIsometry
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_localPullMetric
+#print axioms IndexTheory.integrable_restrictOpen_iff
+#print axioms IndexTheory.integrableOn_restrictOpen_iff
+#print axioms IndexTheory.exteriorCollar_open_target_eq
+#print axioms IndexTheory.exteriorCollarRadius_eq_end_coordinate
+#print axioms IndexTheory.compl_exteriorCollarTruncation_eq_end_tail
+#print axioms IndexTheory.riemannNormSq_restrictOpen
+#print axioms IndexTheory.exists_end_riemannNormSq_integrable_tail_of_coefficient_decay
+#print axioms IndexTheory.exists_late_inverseGram_bound_of_coefficient_decay
+#print axioms IndexTheory.iteratedFDeriv_succ_sub_const
+#print axioms IndexTheory.partialDeriv_chartGramOnE_eq_coefficient_derivative
+#print axioms IndexTheory.partialDeriv_partialDeriv_chartGramOnE_eq_coefficient_derivative
+#print axioms IndexTheory.exists_coordinate_metric_derivative_decay
+#print axioms IndexTheory.exists_late_chartRiemannTensor_decay_of_coefficient_decay
+#print axioms IndexTheory.tendstoUniformlyOn_metricCoefficientMatrix_twoJet_rescale
+#print axioms IndexTheory.normSq0S_le_of_component_bounds
+#print axioms IndexTheory.normSq_metricRm04At_le_of_coordinate_bounds
+#print axioms IndexTheory.exists_late_normSq_metricRm04At_decay_of_coefficient_decay
+#print axioms IndexTheory.exists_late_connection_decay_of_coefficient_decay
+#print axioms IndexTheory.exists_late_metric_inner_bounds_of_coefficient_decay
+#print axioms IndexTheory.exists_late_volumeMeasure_comparison_of_coefficient_decay
+#print axioms IndexTheory.map_flatVolumeMeasure_tail
+#print axioms IndexTheory.integrableOn_rpow_norm_flatOpen
+#print axioms IndexTheory.integral_rpow_norm_flatOpen_le
+#print axioms IndexTheory.exists_riemannNormSq_integrable_tail_of_coefficient_decay
+#print axioms IndexTheory.exists_metricEulerDensity4_integrable_tail_of_coefficient_decay
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_scaleMetric
+#print axioms DifferentialGeometry.MetricUnitTangent.vec_normalizeAlong_scaleMetric
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative_normalizeAlong_scaleMetric
+#print axioms IndexTheory.AngularForm.pullback_normalizeAlong_scaleMetric
+#print axioms IndexTheory.AngularForm.tautologicalCovariantDerivative_normalizeAlong_onOpen
+#print axioms IndexTheory.metricRm04At_onOpen_eq_sum_chartRiemannTensor
+#print axioms IndexTheory.AngularForm.boundaryCoordinateExpression
+#print axioms IndexTheory.AngularForm.continuous_boundaryCoordinateExpression
+#print axioms IndexTheory.AngularForm.boundaryExpression_eq_boundaryCoordinateExpression
+#print axioms IndexTheory.AngularForm.contMDiff_radialFieldAlong_onOpen
+#print axioms IndexTheory.AngularForm.hasFDerivAt_normalizedRadialField_onOpen
+#print axioms IndexTheory.AngularForm.tautologicalCovariantDerivative_radial_onOpen_firstJet
+#print axioms IndexTheory.AngularForm.radialBoundaryCoordinateExpression
+#print axioms IndexTheory.AngularForm.continuous_radialBoundaryCoordinateExpression
+#print axioms IndexTheory.AngularForm.pullback_normalizedRadial_apply_coordinateExpression
+#print axioms IndexTheory.covariantCurvatureCoordinatesOfTwoJet
+#print axioms IndexTheory.continuousAt_covariantCurvatureCoordinatesOfTwoJet
+#print axioms IndexTheory.metricRm04At_onOpen_eq_covariantCurvatureCoordinatesOfTwoJet
+#print axioms IndexTheory.AngularForm.radialBoundaryTwoJetExpression
+#print axioms IndexTheory.AngularForm.continuous_radialBoundaryTwoJetExpression
+#print axioms IndexTheory.AngularForm.pullback_normalizedRadial_apply_twoJetExpression
+#print axioms IsCompact.comp_tendstoUniformlyOn_of_continuousAt
+#print axioms IndexTheory.AngularForm.tendstoUniformlyOn_radialBoundaryTwoJetExpression
+#print axioms IndexTheory.tendstoUniformlyOn_twoJet_clm_comp
+#print axioms IndexTheory.tendstoUniformlyOn_metricCoefficient_jointJets
+#print axioms IndexTheory.metricCoefficientsOnOpen_eventuallyEq_const
+#print axioms IndexTheory.metricCoefficientsOnOpen_const_twoJet
+#print axioms IndexTheory.AngularForm.uniform_normalizedRadial_pullback_of_metricCoefficient_twoJet_tendsto
+#print axioms IndexTheory.rescaleMetricOnFixedOpen
+#print axioms IndexTheory.rescaleMetricOnFixedOpen_eq
+#print axioms IndexTheory.eventually_rescaleMetricOnFixedOpen_inner
+#print axioms IndexTheory.metricCoefficientsOnFixedOpen_eventuallyEq_rescale
+#print axioms IndexTheory.tendstoUniformlyOn_rescaleMetricOnFixedOpen_twoJet
+
+#print axioms IndexTheory.sphereInclusionToOpen
+#print axioms IndexTheory.coe_sphereInclusionToOpen
+#print axioms IndexTheory.mfderiv_sphereInclusionToOpen
+#print axioms IndexTheory.AngularForm.four_normalizedRadial_flatOpen_sphere
+#print axioms IndexTheory.AngularForm.integral_four_normalizedRadial_flatOpen_sphere
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_sphere_of_metricCoefficient_twoJet
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_rescaleMetricOnFixedOpen
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_rescaleMetricOnFixedOpen_one
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_standardAnnulus_one
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_orthogonalExterior_standardAnnulus_one
+#print axioms IndexTheory.exteriorSphereMap
+#print axioms IndexTheory.exteriorSphereMap_coe
+#print axioms IndexTheory.mfderiv_orthogonalExteriorCoordinates_radialUnit
+#print axioms IndexTheory.mfderiv_orthogonalExteriorCoordinates_radial
+#print axioms IndexTheory.orthogonalExteriorCoordinates_positive
+#print axioms IndexTheory.orthogonalExteriorMap_positive
+#print axioms IndexTheory.orthogonalExteriorMap_exteriorSphereMap
+#print axioms IndexTheory.mfderiv_orthogonalExteriorMap_radial
+#print axioms IndexTheory.AngularForm.integral_four_eq_of_base_eq_inner_pos
+#print axioms IndexTheory.AngularForm.integral_four_finiteCover_of_inner_pos
+#print axioms IndexTheory.AngularForm.integral_four_outwardNormal_exteriorCollarTruncation_eq_lifted_radial
+#print axioms IndexTheory.AngularForm.tendsto_integral_four_outwardNormal_exteriorCollarTruncation
+#print axioms IndexTheory.setIntegral_restrictOpen
+#print axioms IndexTheory.exists_exteriorCollarTruncation_curvature_energy_tail
+#print axioms IndexTheory.AngularForm.pullback_normalizedRadial_rescaleMetricOnFixedOpen
+#print axioms IndexTheory.AngularForm.integral_normalizedRadial_rescaleMetricOnFixedOpen
+#print axioms IndexTheory.AngularForm.integral_exteriorSphere_eq_rescaled_annulus
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_exteriorSphere_one
+#print axioms IndexTheory.exists_exterior_metric_coefficient_decay_of_scalar_components
+#print axioms IndexTheory.integrable_riemannNormSq_of_orthogonal_exterior_decay
+#print axioms IndexTheory.integrable_metricEulerDensity4_and_tendsto_of_orthogonal_exterior_decay
+#print axioms IndexTheory.exists_chernGaussBonnet_exteriorCollarTruncation
+#print axioms IndexTheory.integral_riemannNormSq_pos_iff
+
+#print axioms IndexTheory.chernGaussBonnet_ale
+#print axioms IndexTheory.chernGaussBonnet_ale_curvature
+#print axioms IndexTheory.chernGaussBonnet_ale_of_component_decay
+#print axioms IndexTheory.chernGaussBonnet_ale_of_ricciFlat
+
+#print axioms IndexTheory.integralTopForm_sigma
+#print axioms IndexTheory.exists_exteriorCollarTruncation_euler_tail
+#print axioms IndexTheory.exists_partialDiffeomorph_sigma_component
+#print axioms IndexTheory.exists_partialDiffeomorph_sigma_collar
+#print axioms IndexTheory.AngularForm.integral_four_outwardNormal_orthogonalEnd_eq_lifted_radial
+#print axioms IndexTheory.integrable_riemannNormSq_of_finite_orthogonal_exterior_decay
+#print axioms IndexTheory.integrable_metricEulerDensity4_and_tendsto_of_finite_orthogonal_exterior_decay
+#print axioms LinearMap.IsAdjointPair.orthogonal_range_eq_ker
+#print axioms LinearMap.IsAdjointPair.eq_zero_of_mem_range_of_mem_ker
+#print axioms LinearMap.IsAdjointPair.eq_of_sub_mem_range_of_mem_ker
+
+#print axioms IndexTheory.timeFirstOrientation_orientation_eq_of_eq
+#print axioms IndexTheory.timeFirstOrientation_changeMetric
+#print axioms IndexTheory.timeFirstOrientation_sigma
+#print axioms IndexTheory.sigma_collar_preserves_timeFirstOrientation
+#print axioms IndexTheory.integralTopForm_eq_sum_pullback_of_sigma_diffeomorph
+
+#print axioms IndexTheory.AngularForm.integral_four_outwardNormal_finiteExteriorCollarTruncation_eq_sum_radial
+#print axioms IndexTheory.AngularForm.tendsto_integral_four_outwardNormal_finiteExteriorCollarTruncation
+
+#check @IndexTheory.chernGaussBonnet_ale_finite_ends
+#print axioms IndexTheory.chernGaussBonnet_ale_finite_ends
+#check @IndexTheory.chernGaussBonnet_ale_finite_ends_curvature
+#print axioms IndexTheory.chernGaussBonnet_ale_finite_ends_curvature
+#check @IndexTheory.ale_conclusions_of_finite_ends
+#print axioms IndexTheory.ale_conclusions_of_finite_ends
+#check @IndexTheory.chernGaussBonnet_ale_finite_ends_of_ricciFlat
+#print axioms IndexTheory.chernGaussBonnet_ale_finite_ends_of_ricciFlat
+#check @IndexTheory.chernGaussBonnet_ale_finite_ends_of_component_decay
+#print axioms IndexTheory.chernGaussBonnet_ale_finite_ends_of_component_decay
+
+#check @IndexTheory.MetricCurvature4.curvatureOperatorEndomorphismAt_coordinates
+#print axioms IndexTheory.MetricCurvature4.curvatureOperatorEndomorphismAt_coordinates
+
+#check @Module.Basis.exteriorVolume
+#print axioms Module.Basis.exteriorVolume
+#check @Module.Basis.exteriorVolume_topVector
+#print axioms Module.Basis.exteriorVolume_topVector
+#check @Module.Basis.exteriorVolume_unique
+#print axioms Module.Basis.exteriorVolume_unique
+#check @IndexTheory.twoFormCoordinatesEquiv
+#print axioms IndexTheory.twoFormCoordinatesEquiv
+#check @IndexTheory.twoFormOfCoordinates_coordinates
+#print axioms IndexTheory.twoFormOfCoordinates_coordinates
+#check @IndexTheory.twoFormValue_twoFormCoordinates
+#print axioms IndexTheory.twoFormValue_twoFormCoordinates
+#check @IndexTheory.twoFormCoordinates_inner
+#print axioms IndexTheory.twoFormCoordinates_inner
+#check @IndexTheory.hodgeStar_apply_twice_of_volume_basis
+#print axioms IndexTheory.hodgeStar_apply_twice_of_volume_basis
+#check @IndexTheory.hodgeStar_isometry_of_volume_basis
+#print axioms IndexTheory.hodgeStar_isometry_of_volume_basis
+#check @IndexTheory.hodgeStar_trace_eq_zero_of_volume_basis
+#print axioms IndexTheory.hodgeStar_trace_eq_zero_of_volume_basis
+#check @IndexTheory.hodgeStar_twoFormCoordinates
+#print axioms IndexTheory.hodgeStar_twoFormCoordinates
+#check @IndexTheory.wedge_musical_hodgeStar_eq_inner
+#print axioms IndexTheory.wedge_musical_hodgeStar_eq_inner
+
+#lint- only unusedArguments simpNF checkType synTaut in IndexTheory
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Topology.Manifold.Sigma
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Topology.Manifold.OpenTarget
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Geometry.Metric.ExteriorPower

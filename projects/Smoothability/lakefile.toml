@@ -1,0 +1,27 @@
+name = "SmoothabilityIntegration"
+version = "0.1.0"
+defaultTargets = ["Smoothability"]
+
+[leanOptions]
+autoImplicit = false
+weak.linter.mathlibStandardSet = true
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "e3e75e86143b43849829fdcd44a39a6b0fe35234"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "14b2d241ddc09c76f3354c7324b8be49e81a4245"
+
+[[lean_lib]]
+name = "Smoothability"
+
+[[lean_lib]]
+name = "IndexTheory"
+
+[[lean_lib]]
+name = "DifferentialGeometry"

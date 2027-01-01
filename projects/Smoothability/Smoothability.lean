@@ -1,0 +1,651 @@
+/-
+Copyright (c) 2026 Smoothability contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Smoothability contributors
+-/
+module
+
+public import Smoothability.Kummer.TangentHermitian
+public import Smoothability.Kummer.SpinSingularObstruction
+public import Smoothability.Topology.SpinSingularRefinement
+public import Smoothability.Topology.SpinTransitionObstruction
+public import Smoothability.Topology.CechTotalFaithful
+public import Smoothability.Kummer.TangentPositiveVolumeSmooth
+public import Smoothability.Realization.ConditionalMatching
+public import Smoothability.Kummer.CanonicalClass
+public import Smoothability.Realization.WuExamples
+public import Smoothability.Kummer.WuClass
+public import Smoothability.Topology.CohomologicalWuTwo
+public import Smoothability.Kummer.Signature
+public import Smoothability.Kummer.ExceptionalPairingValues
+public import Smoothability.Kummer.ExceptionalThomNormalization
+public import Smoothability.Kummer.ResolutionEulerClass
+public import Smoothability.Kummer.ResolutionBallThomClass
+public import Smoothability.Kummer.OverlapIntegralCohomology
+public import Smoothability.Kummer.ResolutionCompactGenerator
+public import Smoothability.Arithmetic.ElevenEighths
+public import Smoothability.LinearAlgebra.BilinearForm.HyperbolicUnit
+public import Smoothability.LinearAlgebra.BilinearForm.EvenCore
+public import Smoothability.LinearAlgebra.IntegralLattice.OddIndefiniteNormalForm
+public import Smoothability.LinearAlgebra.IntegralLattice.EvenIndefiniteUniqueness
+public import Smoothability.LinearAlgebra.IntegralLattice.IntrinsicEvenCore
+public import Smoothability.LinearAlgebra.IntegralLattice.StandardEven
+public import Smoothability.Topology.IntersectionClassification
+public import Smoothability.Topology.IntersectionRealSignature
+public import Smoothability.Topology.UnorientedInvariants
+public import Smoothability.Topology.Smoothable
+public import Smoothability.Realization.Sphere
+public import Smoothability.Realization.ProjectivePlane
+public import Smoothability.Realization.SphereProduct
+public import Smoothability.Realization.HyperbolicSums
+public import Smoothability.Realization.HyperbolicStabilization
+public import Smoothability.Realization.Double
+public import Smoothability.Realization.ZeroSignature
+public import Smoothability.Realization.FiniteOriented
+public import Smoothability.Realization.OddMatching
+public import Smoothability.ConnectedSum.Topology
+public import Smoothability.ConnectedSum.Smooth
+public import Smoothability.ConnectedSum.Orthogonality
+public import Smoothability.ConnectedSum.Intersection
+public import Smoothability.ConnectedSum.Invariants
+public import Smoothability.ConnectedSum.CompatibleOrientation
+public import Smoothability.Topology.SmoothOrientedCoordinates
+public import Smoothability.Topology.PuncturedCover
+public import Smoothability.Topology.FiniteBallPuncturing
+public import Smoothability.Kummer.ResolutionAntipodal
+public import Smoothability.Kummer.ResolutionHomology
+public import Smoothability.Kummer.RegularComplement
+public import Smoothability.Kummer.SurfaceSmooth
+public import Smoothability.Kummer.Connected
+public import Smoothability.Kummer.Reflections
+public import Smoothability.Kummer.Intersection
+public import Smoothability.Kummer.HomologySplitting
+public import Smoothability.Kummer.RationalRank
+public import Smoothability.Kummer.IntegralRank
+
+public import Smoothability.Kummer.SurfaceVolume
+public import Smoothability.Kummer.CohomologyPairing
+public import Smoothability.Topology.IntegralIntersectionCup
+public import Smoothability.Kummer.RationalIntersection
+public import Smoothability.Kummer.RelativePairing
+public import Smoothability.Topology.OpenGluingIntersection
+public import Smoothability.Kummer.RelativeOrientation
+public import Smoothability.Kummer.RelativeSymmetry
+public import Smoothability.Kummer.RegularCorePoint
+public import Smoothability.Kummer.SignatureReduction
+public import Smoothability.Kummer.ExceptionalProperties
+public import Smoothability.Kummer.ExceptionalOrientation
+public import Smoothability.Kummer.ExceptionalCoefficients
+public import Smoothability.Kummer.ResolutionSection
+public import Smoothability.Kummer.ResolutionSectionWinding
+public import Smoothability.Kummer.ResolutionSectionLocalDegree
+public import Smoothability.Topology.RelativeCohomologyOpenCover
+
+public import Smoothability.Kummer.ModTwoCohomology
+
+public import Smoothability.Kummer.SignatureOrientation
+public import Smoothability.Kummer.TangentVolumeFrames
+
+public import Smoothability.Kummer.SpecialLinearCocycle
+
+public import Smoothability.Kummer.RealTangentCocycle
+
+public import Smoothability.Topology.SpinCocycleBundle
+
+public import Smoothability.Topology.SpinSingularGauge
+public import Smoothability.Topology.SpinTransitionRefinement
+
+public import Smoothability.Topology.CohomologicalWuCup
+public import Smoothability.Topology.ModuleCrossProduct
+public import Smoothability.Topology.FourManifoldProductCohomology
+
+public import Smoothability.Topology.ModuleCrossEvaluation
+public import Smoothability.Topology.ModuleCrossPairing
+public import Smoothability.Topology.DiagonalThomPair
+public import Smoothability.Topology.DiagonalThomAction
+public import Smoothability.Topology.DiagonalFiberNeighborhood
+
+public import Smoothability.Topology.RelativeProductConcentration
+
+public import Smoothability.Topology.FiniteThomDetection
+
+public import Smoothability.Topology.ModTwoThomClass
+public import Smoothability.Topology.ModTwoDiagonalClass
+public import Smoothability.Topology.PuncturedTopCohomology
+public import Smoothability.Topology.DiagonalNormalization
+
+public import Smoothability.Topology.ModuleSlant
+public import Smoothability.Topology.ModuleCohomologyUnit
+public import Smoothability.Topology.ModuleSlantPoint
+public import Smoothability.Topology.DiagonalSlantNormalization
+
+public import Smoothability.Topology.ModuleKroneckerDual
+public import Smoothability.Topology.ModuleLeftSlant
+public import Smoothability.Topology.ModuleProductComponent
+public import Smoothability.Topology.FourManifoldProductDecomposition
+public import Smoothability.Topology.ModuleCohomologyZero
+public import Smoothability.Topology.ModuleCrossCup
+public import Smoothability.Topology.ModTwoEndpointBases
+public import Smoothability.Topology.ModTwoDiagonalDecomposition
+
+public import Smoothability.Topology.DiagonalExpansionPairing
+public import Smoothability.Topology.ModTwoDiagonalMiddle
+public import Smoothability.Topology.DiagonalExpansionTopPairing
+public import Smoothability.Topology.ModTwoDiagonalDualBasis
+
+public import Smoothability.Topology.ModTwoFaceParity
+public import Smoothability.Topology.ModTwoCochainFaces
+public import Smoothability.Topology.ModTwoCupTables
+public import Smoothability.Topology.ModTwoSquareFourValues
+public import Smoothability.Topology.ModTwoSquareFourCochain
+public import Smoothability.Topology.ModTwoSquareFour
+
+public import Smoothability.Topology.RelativeModTwoCochainValues
+public import Smoothability.Topology.RelativeModTwoSquareCochain
+public import Smoothability.Topology.RelativeModTwoSquareFour
+public import Smoothability.Topology.ModTwoPolynomialCertificate
+public import Smoothability.Topology.ModTwoCocycleTriangles
+public import Smoothability.Topology.ModTwoCartanPolynomial
+public import Smoothability.Topology.ModTwoCartanResidual
+public import Smoothability.Topology.ModTwoCupTwoTables
+public import Smoothability.Topology.ModTwoCartanValues
+public import Smoothability.Topology.ModTwoCartanReduced
+public import Smoothability.Topology.ModTwoSingularCupCochain
+public import Smoothability.Topology.ModTwoCupOneCocycle
+public import Smoothability.Topology.ModTwoCartanCohomology
+public import Smoothability.Topology.FourManifoldProductThree
+public import Smoothability.Topology.ModTwoCartanCross
+
+public import Smoothability.Topology.CohomologicalWuDualBasis
+public import Smoothability.Topology.ModuleCrossUnit
+public import Smoothability.Topology.ModTwoDiagonalSquare
+public import Smoothability.Topology.ModTwoThomSquare
+public import Smoothability.Topology.ThomSquareParity
+public import Smoothability.Realization.ProjectivePlaneThomSquare
+
+public import Smoothability.Topology.SpinFourHomology
+public import Smoothability.Topology.RelativeProductLowHomology
+public import Smoothability.Topology.RelativeFieldComparison
+public import Smoothability.Topology.SpinFourThomProjection
+public import Smoothability.Topology.RelativeHomologyMVComparison
+public import Smoothability.Topology.RelativeRestrictionComparison
+public import Smoothability.Topology.SingularRestrictionMap
+public import Smoothability.Topology.RelativeHomologyOpenCoverComparison
+public import Smoothability.Topology.RelativeMapRestriction
+public import Smoothability.Topology.RelativeHomologyUnionComparison
+public import Smoothability.Topology.RelativeHomologyEmpty
+public import Smoothability.Topology.RelativeFiniteCoverComparison
+
+public import Smoothability.Kummer.SpinThomMap
+public import Smoothability.Topology.TrivialThomSquare
+public import Smoothability.Kummer.SpinThomNormalization
+public import Smoothability.Topology.BaseChartRestriction
+public import Smoothability.Topology.RelativeProductSubset
+public import Smoothability.Topology.SpinFourFrameProduct
+public import Smoothability.Kummer.SpinThomLocalCharts
+public import Smoothability.Topology.SpinFourThomSubsetProjection
+public import Smoothability.Kummer.SpinThomLocalComparison
+public import Smoothability.Kummer.SpinThomComparison
+public import Smoothability.Kummer.SpinWuComparison
+public import Smoothability.Realization.Matching
+public import Smoothability.Realization.KummerEvenFamilies
+
+public import Smoothability.Kummer.WuClassCore
+public import Smoothability.Kummer.K3Lattice
+
+public import Smoothability.Topology.CoveringLocalSections
+public import Smoothability.Topology.FiniteCoverLocalData
+public import Smoothability.Topology.ContractibleChartNeighborhood
+public import Smoothability.Topology.CoveringRefinement
+public import Smoothability.Topology.CechCoveringRefinement
+public import Smoothability.Topology.SpinCoverRefinement
+public import Smoothability.Topology.CechRefinementGauge
+public import Smoothability.Topology.CechContractibleLifts
+public import Smoothability.Topology.SpinRefinementIndex
+public import Smoothability.Topology.SpinRefinementIndependence
+public import Smoothability.External.DonaldsonContract
+public import Smoothability.Topology.SpinFourMonodromy
+public import Smoothability.Topology.IntegralChainsCoefficientNaturality
+public import Smoothability.Topology.SpinSingularNaturality
+public import Smoothability.Topology.CocycleDiskSections
+public import Smoothability.Topology.SpinRefinedNaturality
+public import Smoothability.Topology.SpinRefinedGauge
+public import Smoothability.Topology.SphereHemisphere
+public import Smoothability.Topology.SphereCohomologyDetection
+public import Smoothability.Topology.CocycleBundleDivision
+
+public import Smoothability.Topology.CocycleHemisphereSections
+public import Smoothability.Topology.SpinFourCircleCode
+
+public import Smoothability.Topology.SimplicialRelativeCup
+public import Smoothability.Topology.SpinFourFreeCircleCode
+
+public import Smoothability.Topology.ClosedCoverPasting
+
+public import Smoothability.Topology.SphereEquator
+
+public import Smoothability.Topology.ClosedCoverHomeomorph
+
+public import Smoothability.Topology.ClosedBaseCoverHomeomorph
+
+public import Smoothability.Topology.RelativeProductAlexanderWhitney
+
+public import Smoothability.Topology.CocycleRestrictedSection
+
+public import Smoothability.Topology.CocycleSectionComparison
+
+public import Smoothability.Topology.CocycleChartSection
+
+public import Smoothability.Topology.CocycleClosedCoverComparison
+
+public import Smoothability.Topology.CocycleSphereClutching
+
+public import Smoothability.Topology.CocycleMapRefinementGauge
+
+public import Smoothability.Topology.SpinPrincipalMapInvariance
+
+public import Smoothability.Topology.SpinFourSphereCode
+
+public import Smoothability.Topology.RelativeCupMayerVietoris
+
+public import Smoothability.Topology.RelativeProductCupEvaluation
+
+public import Smoothability.Topology.RelativeProductCupBijective
+public import Smoothability.Topology.RankFourFiberCycle
+
+public import Smoothability.Topology.RankFourLocalCup
+
+public import Smoothability.Topology.RelativeCupIsomorphism
+
+public import Smoothability.Topology.OrthogonalGaugeProduct
+
+public import Smoothability.Topology.TrivialRankFourCup
+
+public import Smoothability.Topology.LocalRankFourCup
+
+public import Smoothability.Topology.LinearChartGaugeComparison
+
+public import Smoothability.Topology.ThomProjectionMayerVietoris
+
+public import Smoothability.Topology.SimplicialProjectionCup
+public import Smoothability.Topology.SingularProjectionComparison
+public import Smoothability.Topology.ProjectionCupMayerVietoris
+public import Smoothability.Topology.SingularProjectionCup
+public import Smoothability.Topology.FiniteThomCup
+
+public import Smoothability.Topology.OrientedMetricBundleChart
+public import Smoothability.Topology.OpenBaseCoverHomeomorph
+public import Smoothability.Topology.PrincipalVectorComparison
+public import Smoothability.Topology.GlobalVectorThomTransport
+public import Smoothability.Topology.PrincipalThomTransport
+
+public import Smoothability.Topology.RefinedPrincipalVectorComparison
+
+public import Smoothability.Topology.VectorBundleFiniteSum
+public import Smoothability.Topology.GramSchmidtBundle
+public import Smoothability.LinearAlgebra.GramSchmidtOrientation
+public import Smoothability.Topology.OrientedOrthonormalFrame
+public import Smoothability.Topology.OrthonormalFrameChart
+public import Smoothability.Topology.OrientedMetricChartExistence
+public import Smoothability.Topology.MetricFrameBundle
+public import Smoothability.Topology.SimplyConnectedBundleOrientation
+public import Smoothability.Topology.TangentThomWuCoefficient
+
+public import Smoothability.Topology.TangentMetricFrameExistence
+public import Smoothability.Topology.SphereThomSquareDetection
+public import Smoothability.Realization.ProjectivePlaneSphereThomSquare
+
+public import Smoothability.Topology.SpinFrameEvaluation
+public import Smoothability.Topology.SpinFrameLocalSquare
+public import Smoothability.Topology.SpinThomNormalization
+public import Smoothability.Topology.SpinThomComparison
+public import Smoothability.Topology.MetricChartPullback
+public import Smoothability.Topology.IntrinsicSpinFrameCover
+public import Smoothability.Topology.SpinObstructionThom
+
+public import Smoothability.Topology.SphereMetricBundleCode
+public import Smoothability.Topology.SphereTrivialMetricReference
+public import Smoothability.Realization.ProjectivePlaneSphereMetricReference
+public import Smoothability.Topology.SphereSpinThomNormalization
+public import Smoothability.Topology.GlobalSpinThomNormalization
+public import Smoothability.Topology.SphereCohomologyUniqueness
+public import Smoothability.Topology.SpinThomCoefficient
+public import Smoothability.Topology.ActualTangentSpinLift
+public import Smoothability.Topology.TangentWuSpinComparison
+
+public import Smoothability.Topology.IntersectionSignatureAtlas
+public import Smoothability.External.ElevenEighthsContract
+
+public import Smoothability.Topology.TopologicalDiagonalChart
+public import Smoothability.Topology.TopologicalMicrobundle
+public import Smoothability.Topology.MicrobundleNeighborhoodEquiv
+public import Smoothability.Topology.VectorBundleMicrobundle
+
+public import Smoothability.Topology.MicrobundleNeighborhoodTransport
+public import Smoothability.Topology.SmoothTangentMicrobundle
+public import Smoothability.Topology.TopologicalHomeomorphismFamily
+public import Smoothability.Topology.TopologicalHomeomorphismSimplicial
+public import Smoothability.Topology.SectionNeighborhoodGerm
+
+public import Smoothability.Topology.ProductMicrobundle
+public import Smoothability.Topology.MicrobundlePullback
+public import Smoothability.Topology.SectionNeighborhoodGermQuotient
+public import Smoothability.Topology.TopologicalFamilyGerm
+public import Smoothability.Topology.OrthogonalGaugeFamily
+public import Smoothability.Topology.MicrobundleChartTransition
+public import Smoothability.Topology.SectionNeighborhoodPullback
+
+public import Smoothability.Topology.CompactEmbeddingInverseControl
+public import Smoothability.Topology.OpenEmbeddingImageStability
+public import Smoothability.Topology.OpenEmbeddingCompactControl
+public import Smoothability.Topology.SubsingletonMicrobundle
+public import Smoothability.Topology.OpenEmbeddingFamilyInverse
+public import Smoothability.Topology.OpenEmbeddingFamilyIncidence
+public import Smoothability.Topology.OriginHomeomorphismTopology
+
+public import Smoothability.Topology.HomeomorphismFamilyCompactOpen
+public import Smoothability.Topology.SupportedRadialIsotopy
+public import Smoothability.Topology.SupportedEmbeddingConjugation
+public import Smoothability.Topology.HomeomorphismFamilySingular
+
+public import Smoothability.Topology.EmbeddingComparisonRadius
+public import Smoothability.Topology.LocalComparisonRadius
+public import Smoothability.Topology.SupportedRadialBallImage
+public import Smoothability.Topology.DegenerateRadialShrink
+public import Smoothability.Topology.LocallySupportedEmbeddingConjugation
+public import Smoothability.Topology.SupportedConjugationImages
+public import Smoothability.Topology.VariableSupportedRadialIsotopy
+
+public import Smoothability.Topology.KisterEngulfingRadii
+public import Smoothability.Topology.KisterEngulfing
+
+public import Smoothability.Topology.StabilizedOpenEmbedding
+public import Smoothability.Topology.StabilizedEmbeddingFamily
+public import Smoothability.Topology.HomeomorphismFamilyPostcomposition
+public import Smoothability.Topology.KisterEngulfingStep
+public import Smoothability.Topology.RadialInterpolation
+
+public import Smoothability.Topology.RadialReparametrization
+public import Smoothability.Topology.StabilizedEmbeddingTime
+public import Smoothability.Topology.KisterEmbeddingSeed
+public import Smoothability.Topology.KisterEmbeddingSeedAll
+
+public import Smoothability.Topology.DiagonalMicrobundleNaturality
+public import Smoothability.Topology.MicrobundleStabilization
+public import Smoothability.Topology.SectionNeighborhoodStabilization
+public import Smoothability.Topology.HomeomorphismFamilyStabilization
+public import Smoothability.Topology.StabilizationPullback
+public import Smoothability.Topology.FamilyGermStabilization
+
+public import Smoothability.LinearAlgebra.QuaternionicParity
+public import Smoothability.LinearAlgebra.PositiveCliffordQuaternionic
+public import Smoothability.LinearAlgebra.PositiveSpinRepresentation
+
+public import Smoothability.LinearAlgebra.PositiveSpinLinearAction
+public import Smoothability.Topology.CechRepresentationVectorBundle
+public import Smoothability.Topology.CechRepresentationEvaluation
+public import Smoothability.LinearAlgebra.PositiveSpinChiralCoordinates
+public import Smoothability.LinearAlgebra.PositiveSpinChiralAction
+public import Smoothability.LinearAlgebra.PositiveSpinChiralSplitting
+public import Smoothability.Topology.TangentSpinorBundle
+public import Smoothability.Topology.TangentChiralSpinorBundle
+public import Smoothability.Topology.TangentSpinorSplitting
+
+public import Smoothability.Topology.SpinProjectionLocalDiffeomorph
+public import Smoothability.Topology.SmoothMetricNormalization
+public import Smoothability.Topology.SmoothGramSchmidtBundle
+public import Smoothability.Topology.SmoothOrientedOrthonormalFrame
+public import Smoothability.Topology.SmoothOrthonormalFrameTransition
+public import Smoothability.LinearAlgebra.PositiveSpinSmoothAction
+public import Smoothability.Topology.EmbeddedSmoothCorestriction
+public import Smoothability.Topology.OrientedOrthonormalFrameChart
+public import Smoothability.Topology.SmoothSpecialOrthogonalRange
+
+public import Smoothability.Topology.SmoothMetricFrameExistence
+public import Smoothability.Topology.TangentSmoothFrameLift
+public import Smoothability.Topology.PrincipalSectionCocycle
+public import Smoothability.LinearAlgebra.PositiveCliffordFrameCoordinate
+public import Smoothability.Topology.IntrinsicFrameTransition
+public import Smoothability.Topology.RepresentedSectionTrivialization
+
+public import Smoothability.Topology.RepresentedSectionAtlas
+public import Smoothability.Topology.TangentSmoothFrameCover
+public import Smoothability.Topology.TangentSmoothSpinorBundle
+public import Smoothability.Topology.RepresentedSectionMap
+public import Smoothability.Topology.SmoothRepresentedSectionMap
+public import Smoothability.LinearAlgebra.QuaternionicRealLinear
+public import Smoothability.Topology.TangentSmoothSpinorMaps
+
+public import Smoothability.Topology.SmoothIntrinsicFrameCoordinates
+public import Smoothability.Topology.TangentSymbolFiber
+public import Smoothability.LinearAlgebra.PositiveSymbolSmooth
+public import Smoothability.Topology.TangentSymbolChart
+public import Smoothability.Topology.TangentSymbolAlgebra
+public import Smoothability.Topology.TangentSymbolSmooth
+public import Smoothability.LinearAlgebra.PositiveSymbolChirality
+public import Smoothability.Topology.TangentChiralSymbol
+
+public import Smoothability.LinearAlgebra.SpinQuaternionicDifferential
+public import Smoothability.Topology.TangentMetricConnection
+
+public import Smoothability.Topology.TangentFrameConnection
+public import Smoothability.Topology.TangentFrameConnectionSmooth
+public import Smoothability.Topology.TangentFrameGauge
+public import Smoothability.Topology.TangentFramePrincipalTransition
+
+public import Smoothability.Topology.SpinConnectionTangentLift
+public import Smoothability.LinearAlgebra.SpinDifferentialChirality
+public import Smoothability.Topology.TangentSpinConnectionLocal
+
+public import Smoothability.Topology.SpinProjectionDifferential
+public import Smoothability.LinearAlgebra.SpinRepresentationTranslation
+public import Smoothability.Topology.SpinProjectionTranslation
+public import Smoothability.Topology.SpinRepresentationGauge
+public import Smoothability.Topology.TangentSpinConnectionGauge
+
+public import Smoothability.Topology.FrameConnectionCoordinate
+public import Smoothability.Topology.SpinorOperatorDerivative
+public import Smoothability.Topology.TangentSpinConnectionChart
+public import Smoothability.Topology.TangentSpinConnectionDescent
+
+public import Smoothability.Topology.TangentSpinConnectionRegularity
+public import Smoothability.Topology.TangentSpinConnectionQuaternionic
+public import Smoothability.LinearAlgebra.SpinDifferentialProjection
+public import Smoothability.Topology.TangentSpinConnectionChirality
+
+public import Smoothability.Topology.TangentSpinConnectionComplex
+public import Smoothability.LinearAlgebra.PositiveSymbolDerivative
+public import Smoothability.LinearAlgebra.SpinDifferentialSymbol
+
+public import Smoothability.Topology.TangentFrameCoordinateDerivative
+public import Smoothability.Topology.TangentSpinConnectionClifford
+
+public import Smoothability.Topology.TangentCliffordContraction
+public import Smoothability.Topology.TangentSpinorDirac
+public import Smoothability.Topology.TangentSpinorDiracRegularity
+public import Smoothability.Topology.TangentChiralDirac
+public import Smoothability.Topology.TangentDiracRealSymbol
+
+public import Smoothability.Topology.TangentChiralClifford
+public import Smoothability.Topology.TangentChiralDiracSymbol
+
+public import Smoothability.LinearAlgebra.PositiveSymbolHermitian
+public import Smoothability.LinearAlgebra.PositiveSpinHermitian
+public import Smoothability.Topology.TangentSpinorHermitian
+public import Smoothability.Topology.TangentSpinorHermitianRegularity
+
+public import Smoothability.LinearAlgebra.SpinorHermitianDerivative
+public import Smoothability.LinearAlgebra.SpinHermitianDifferential
+public import Smoothability.Topology.TangentSpinConnectionHermitian
+
+public import Smoothability.Topology.TangentSpinorCurrent
+public import Smoothability.Topology.TangentSpinorCurrentDual
+public import Smoothability.Topology.TangentSpinorCurrentRegularity
+public import Smoothability.Topology.TangentMetricTrace
+public import Smoothability.Topology.TangentSpinorCurrentDivergence
+
+public import Smoothability.LinearAlgebra.MatrixDensityDerivative
+public import Smoothability.Topology.TangentMetricChartDensity
+public import Smoothability.Topology.TangentMetricWeightedDivergence
+
+public import Smoothability.Topology.InteriorChartDerivative
+public import Smoothability.Topology.RiemannianChartIntegral
+public import Smoothability.Topology.ChartScalarZeroExtension
+public import Smoothability.Topology.ChartScalarDerivativeIntegral
+public import Smoothability.Topology.TangentMetricCoordinateDivergence
+public import Smoothability.Topology.TangentMetricLocalDivergence
+
+public import Smoothability.Topology.TangentMetricGlobalDivergence
+public import Smoothability.Topology.TangentSpinorGreen
+public import Smoothability.Topology.TangentChiralGreen
+
+public import Smoothability.Topology.ComplexNativeSection
+public import Smoothability.Topology.TangentSpinorIntegral
+public import Smoothability.Topology.TangentSpinorL2
+
+public import Smoothability.LinearAlgebra.SpinorEnergyComparison
+public import Smoothability.Topology.VectorChartDerivative
+public import Smoothability.Topology.TangentDiracCoordinates
+public import Smoothability.Topology.TangentDiracChartBound
+public import Smoothability.Topology.TangentDiracChartEnergyBound
+
+public import Smoothability.Topology.TangentCliffordHermitianIsometry
+public import Smoothability.Topology.TangentSpinorGradientFrame
+public import Smoothability.LinearAlgebra.SpinorFourSumEnergy
+public import Smoothability.Topology.TangentSpinorGradient
+public import Smoothability.Topology.TangentSpinorGradientAlgebra
+public import Smoothability.Topology.TangentSpinorH1
+public import Smoothability.Topology.TangentSpinorH1Dirac
+public import Smoothability.Topology.TangentSpinorH1Completion
+public import Smoothability.Topology.TangentSpinorH1Green
+
+public import Smoothability.Topology.TangentSpinorHomTensorial
+public import Smoothability.Topology.TangentSpinorHomDerivative
+public import Smoothability.Topology.TangentSpinorHomRegularity
+public import Smoothability.Topology.TangentSpinorBilinearTrace
+public import Smoothability.Topology.TangentSpinorCodifferential
+public import Smoothability.Topology.TangentSpinorRoughLaplacian
+public import Smoothability.Topology.TangentSpinorConnectionCurrent
+public import Smoothability.Topology.TangentSpinorConnectionDivergence
+public import Smoothability.Topology.TangentSpinorRoughGreen
+public import Smoothability.Topology.TangentSpinorH1Faithful
+public import Smoothability.Topology.TangentSpinConnectionDirectionalAdjoint
+
+public import Smoothability.LinearAlgebra.PositiveSpinQuaternionicHermitian
+public import Smoothability.Topology.TangentSpinorQuaternionicEnergy
+public import Smoothability.Topology.TangentSpinorQuaternionicHilbert
+public import Smoothability.Topology.TangentSpinorQuaternionicCompletion
+
+public import Smoothability.Topology.TangentSpinorHessian
+public import Smoothability.Topology.TangentSpinorCurvatureLocal
+public import Smoothability.Topology.TangentSpinorCurvatureRegularity
+
+public import Smoothability.Topology.TangentCliffordMixed
+public import Smoothability.Topology.TangentCliffordBilinearContraction
+public import Smoothability.Topology.TangentDiracHessian
+public import Smoothability.Topology.TangentDiracSquare
+
+public import Smoothability.Topology.TangentSpinorCurvatureEndomorphism
+public import Smoothability.LinearAlgebra.SpinorHermitianBound
+public import Smoothability.Topology.TangentSpinorCurvatureBound
+public import Smoothability.Topology.TangentSpinorWeitzenbockEnergy
+public import Smoothability.Topology.TangentSpinorH1LowerEstimate
+
+public import Smoothability.Topology.TangentSpinorFrameEnergy
+public import Smoothability.Topology.TangentSpinorCoordinateEnergy
+public import Smoothability.Topology.RiemannianChartDensityBound
+public import Smoothability.Topology.TangentSpinorCoordinateIntegral
+public import Smoothability.Topology.TangentSpinorCoordinateRegularity
+public import Smoothability.Topology.TangentSpinorH1LocalizationEstimate
+
+public import Smoothability.Analysis.LpTwoNormIntegral
+public import Smoothability.Analysis.CoordinateEnergyLinearEquiv
+public import Smoothability.Topology.TangentSpinorH1LinearCoordinates
+public import Smoothability.Topology.TangentSpinorH1GraphLocalization
+public import Smoothability.Topology.TangentSpinorH1LocalCompactness
+public import Smoothability.Topology.LinearChartDomains
+
+public import Smoothability.Analysis.FiniteCompactDomination
+public import Smoothability.Topology.TangentSpinorL2Reconstruction
+public import Smoothability.Topology.TangentSpinorH1NeighborhoodReconstruction
+public import Smoothability.Topology.TangentSpinorH1Compact
+public import Smoothability.Topology.TangentSpinorH1KernelRange
+public import Smoothability.Topology.TangentSpinorL2LocalizationBound
+public import Smoothability.Topology.TangentSpinorL2Localization
+public import Smoothability.Topology.TangentSpinorL2H1Localization
+
+public import Smoothability.LinearAlgebra.SpinorHermitianPairing
+public import Smoothability.Topology.TangentSpinorCoordinateTest
+public import Smoothability.Topology.TangentDiracChartOperator
+public import Smoothability.Topology.TangentSpinorCoordinateTestDirac
+public import Smoothability.Topology.RiemannianChartComplexIntegral
+public import Smoothability.Topology.TangentSpinorWeightedCoordinateLp
+public import Smoothability.Topology.TangentSpinorL2ChartPairing
+public import Smoothability.Topology.TangentSpinorDiracTestPairing
+
+public import Smoothability.LinearAlgebra.SpinorHermitianAdjoint
+public import Smoothability.Topology.TangentDiracChartCoefficients
+public import Smoothability.Topology.TangentDiracChartGreen
+public import Smoothability.Topology.TangentDiracChartFormalCoefficients
+public import Smoothability.Topology.TangentDiracChartSupport
+public import Smoothability.LinearAlgebra.SpinorHermitianIntegrationByParts
+public import Smoothability.Topology.TangentDiracChartFormalTranspose
+public import Smoothability.Topology.TangentDiracChartDensityRegularity
+public import Smoothability.LinearAlgebra.SpinorHermitianTestUniqueness
+public import Smoothability.Topology.TangentDiracChartDensityTransport
+
+public import Smoothability.Analysis.CompactCoefficientIntegrability
+public import Smoothability.Topology.TangentDiracDensityLp
+public import Smoothability.Topology.TangentDiracScalarTest
+public import Smoothability.Topology.TangentSpinorDiracKernelCriterion
+public import Smoothability.Topology.TangentDiracWeakTerms
+public import Smoothability.Topology.TangentSpinorDiracWeakEquation
+public import Smoothability.Analysis.CompactCoefficientLp
+public import Smoothability.Topology.TangentDiracWeakCutoff
+public import Smoothability.Topology.TangentSpinorDiracSupportedWeakData
+public import Smoothability.Topology.TangentDiracChartUnweight
+
+public import Smoothability.Analysis.SignedKernelL2
+public import Smoothability.Analysis.HaarMollifier
+public import Smoothability.Analysis.FirstOrderKernelMoment
+public import Smoothability.Analysis.FirstOrderCancellationL2
+public import Smoothability.Analysis.FirstOrderCancellation
+public import Smoothability.Analysis.KernelL2Operator
+public import Smoothability.Analysis.L2ApproximateIdentity
+public import Smoothability.Analysis.FirstOrderGraphMollification
+public import Smoothability.Analysis.CompactCoefficientExtension
+public import Smoothability.Analysis.WeakCoefficientExtension
+public import Smoothability.Analysis.SupportedGraphMollification
+public import Smoothability.Topology.TangentSpinorDiracSupportedGraph
+public import Smoothability.Topology.TangentDiracInverseDensityLp
+public import Smoothability.Topology.TangentSpinorDiracUnweightedGraph
+public import Smoothability.Topology.TangentSpinorL2SupportedBound
+public import Smoothability.Topology.TangentSpinorL2Multiplier
+public import Smoothability.Topology.TangentSpinorH1GraphCauchy
+public import Smoothability.Topology.TangentSpinorH1GraphLimit
+public import Smoothability.Topology.ScalarChartPullback
+public import Smoothability.Topology.TangentSpinorL2SupportedFaithful
+public import Smoothability.Topology.TangentSpinorL2CutoffCompatibility
+public import Smoothability.Topology.TangentSpinorH1LocalizedGraphLimit
+public import Smoothability.Topology.TangentSpinorL2CutoffClosure
+public import Smoothability.Topology.ScalarChartSmoothExtension
+public import Smoothability.Topology.TangentSpinorDiracCutoffH1
+public import Smoothability.Topology.TangentSpinorDiracNativeCutoffH1
+public import Smoothability.Topology.TangentSpinorDiracWeakKernel
+public import Smoothability.Topology.TangentSpinorDiracFredholm
+
+public import Smoothability.LinearAlgebra.PositiveSpinChiralHermitian
+public import Smoothability.Topology.TangentSpinorChiralEnergy
+public import Smoothability.Topology.TangentSpinorChiralNorms
+public import Smoothability.Topology.TangentSpinorChiralCompletion
+public import Smoothability.Topology.TangentSpinorChiralDiracExchange
+public import Smoothability.Topology.TangentSpinorChiralSectors
+public import Smoothability.Topology.TangentSpinorChiralOperators
+public import Smoothability.Topology.TangentChiralNativeEmbedding
+public import Smoothability.Topology.TangentChiralNativeAgreement
+public import Smoothability.LinearAlgebra.RestrictedKernel
+public import Smoothability.LinearAlgebra.QuaternionicCokernel
+public import Smoothability.Topology.TangentChiralDiracFredholm
+public import Smoothability.Topology.TangentChiralIndexParity
+
+/-! # Verified foundations for the conditional smoothability classification -/

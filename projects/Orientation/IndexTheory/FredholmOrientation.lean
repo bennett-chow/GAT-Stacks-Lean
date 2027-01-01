@@ -1,0 +1,26 @@
+import IndexTheory.FredholmOrientation.Core
+import IndexTheory.FredholmOrientation.GlobalActualField
+import IndexTheory.FredholmOrientation.FiniteSanity
+import IndexTheory.FredholmOrientation.ConstantActualField
+import IndexTheory.FredholmOrientation.CircleCancellationSanity
+import IndexTheory.FredholmOrientation.S06Sanity
+import IndexTheory.FredholmOrientation.SWShapeNeighborhood
+import IndexTheory.FredholmOrientation.SWDiracSanity
+import IndexTheory.FredholmOrientation.CompatibleRealField
+import IndexTheory.FredholmOrientation.LocalRegularitySanity
+import IndexTheory.FredholmOrientation.LocalSplitSanity
+import IndexTheory.FredholmOrientation.CompatibleSWNeighborhood
+import IndexTheory.FredholmOrientation.JointDiracIndex
+import IndexTheory.FredholmOrientation.CompactQuadraticNeighborhood
+import IndexTheory.FredholmOrientation.InfiniteKernelCounterexample
+import IndexTheory.FredholmOrientation.QuadraticSanity
+import IndexTheory.FredholmOrientation.LiteralSWNeighborhood4
+import Mathlib.Tactic.Linter
+
+/-! S06 handoff: generic upstairs neighborhoods, arbitrary-base fields with
+one common complex reference, connected-action invariance, positive orbit
+cancellation and actual orientation-cover quotient sections. Includes
+nonempty sanity instances and the original literal SW specialization for each
+supplied two-sided Coulomb inverse. The moduli-atlas identification is Pro-owned. -/
+
+#lint- only unusedArguments simpNF checkType synTaut

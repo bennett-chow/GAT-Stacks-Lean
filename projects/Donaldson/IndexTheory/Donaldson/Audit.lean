@@ -1,0 +1,89 @@
+import IndexTheory.Donaldson
+
+/-! Kernel dependency audit. Open Goal definitions are specifications, not proofs. -/
+#print axioms IndexTheory.Donaldson.donaldsonGoal_of_three_inputs
+#print axioms IndexTheory.Donaldson.capEvaluation_zero
+#print axioms IndexTheory.Donaldson.capEvaluation_natural
+#print axioms IndexTheory.Donaldson.capEvaluation_eq_zero_of_map_eq_zero
+#print axioms IndexTheory.Donaldson.inclusion_connecting_eq_zero
+#print axioms IndexTheory.Donaldson.capEvaluation_connecting_eq_zero
+#print axioms IndexTheory.Donaldson.no_extension_of_nonzero_capEvaluation
+#print axioms IndexTheory.Donaldson.cap_two_bijective
+#print axioms IndexTheory.Donaldson.capTwoEquiv_apply
+#print axioms IndexTheory.Donaldson.diagonal_parity_is_not_characteristic
+#print axioms IndexTheory.Donaldson.corrected_vector_is_characteristic
+#print axioms IndexTheory.Donaldson.complex_index_one_dimensions
+#print axioms IndexTheory.Donaldson.integralHomology_one_eq_zero
+#print axioms IndexTheory.Donaldson.standardForm_apply
+#print axioms IndexTheory.Donaldson.isCharacteristic_neg_iff
+#print axioms IndexTheory.Donaldson.isSignedStandard_neg_iff
+#print axioms IndexTheory.Donaldson.isDefinite_neg_iff
+#print axioms IndexTheory.Donaldson.standardForm_isStandard
+#print axioms IndexTheory.Donaldson.standardForm_positiveDefinite
+#print axioms IndexTheory.Donaldson.characteristic_standard_coordinate
+#print axioms IndexTheory.Donaldson.standard_characteristic_norm_ge_rank
+#print axioms IndexTheory.Donaldson.orthogonalRemainder_orthogonal
+#print axioms IndexTheory.Donaldson.unit_decomposition
+#print axioms IndexTheory.Donaldson.unit_norm_decomposition
+#print axioms IndexTheory.Donaldson.characteristic_standard_iff
+#print axioms IndexTheory.Donaldson.standard_ones_characteristic
+#print axioms IndexTheory.Donaldson.standard_ones_norm
+#print axioms IndexTheory.Donaldson.characteristic_iff_of_isometry
+#print axioms IndexTheory.Donaldson.standard_of_isometry
+#print axioms IndexTheory.Donaldson.isStandard_with_finrank
+#print axioms IndexTheory.Donaldson.integer_smul_linearMap_apply
+#print axioms IndexTheory.Donaldson.intersectionForm_apply
+#print axioms IndexTheory.Donaldson.intersectionForm_neg
+#print axioms IndexTheory.Donaldson.isFundamentalClass4_neg
+#print axioms IndexTheory.Donaldson.signedStandard_orientation_independent
+#print axioms IndexTheory.Donaldson.index_bound_implies_norm_bound
+#print axioms IndexTheory.Donaldson.short_vector_implies_positive_index
+#print axioms IndexTheory.Donaldson.positive_index_dimension
+#print axioms IndexTheory.Donaldson.fs_bubbled_expected_dimension
+#print axioms IndexTheory.Donaldson.characteristicBound_neg_of_SWIndexBound
+#print axioms IndexTheory.Donaldson.isUnimodular_neg
+#print axioms IndexTheory.Donaldson.negative_standard_of_elkies_and_SWIndexBound
+#print axioms IndexTheory.Donaldson.exists_fundamentalClass4
+#print axioms IndexTheory.Donaldson.positiveGoal_of_negativeGoal
+#print axioms IndexTheory.Donaldson.donaldsonGoal_of_negativeGoal
+#print axioms IndexTheory.Donaldson.jacobiTheta_ne_zero_of_exp_lt_third
+#print axioms IndexTheory.Donaldson.jacobiTheta_ne_zero_of_log_three_lt
+#print axioms IndexTheory.Donaldson.jacobiTheta_ne_zero_of_half_le_im
+#print axioms IndexTheory.Donaldson.theta_S_factor_ne_zero
+#print axioms IndexTheory.Donaldson.jacobiTheta_S_ne_zero_iff
+#print axioms IndexTheory.Donaldson.jacobiTheta_T_sq_ne_zero_iff
+#print axioms IndexTheory.Donaldson.standardTheta_T_sq
+#print axioms IndexTheory.Donaldson.standardTheta_S
+#print axioms IndexTheory.Donaldson.standardTheta_zero
+#print axioms IndexTheory.Donaldson.complementForm_apply
+#print axioms IndexTheory.Donaldson.complementForm_isSymm
+#print axioms IndexTheory.Donaldson.complementForm_positiveDefinite
+#print axioms IndexTheory.Donaldson.complementForm_isUnimodular
+#print axioms IndexTheory.Donaldson.characteristic_unit_split
+#print axioms IndexTheory.Donaldson.unit_pairing_decomposition
+#print axioms IndexTheory.Donaldson.unit_vectors_orthogonal
+#print axioms IndexTheory.Donaldson.unitComplement_finrank
+#print axioms IndexTheory.Donaldson.characteristicBound_complement
+#print axioms IndexTheory.Donaldson.isStandard_of_complement
+#print axioms IndexTheory.Donaldson.isStandard_of_finrank_zero
+#print axioms IndexTheory.Donaldson.elkies_of_unitVectorStatement
+#print axioms IndexTheory.Donaldson.capTwoLinearMap
+#print axioms IndexTheory.Donaldson.capTwoEquiv
+#print axioms IndexTheory.Donaldson.capEvaluation
+#print axioms IndexTheory.Donaldson.unitRemainderAdd
+#print axioms IndexTheory.Donaldson.unitRemainderMap
+#print axioms IndexTheory.Donaldson.unitSplittingEquiv
+#print axioms IndexTheory.Donaldson.complementForm
+#print axioms DifferentialGeometry.Topology.integralSingularCohomologyCapProduct
+#print axioms DifferentialGeometry.Topology.integralZeroAugmentation
+#print axioms DifferentialGeometry.Topology.exists_integralSingularHomology_generator_with_cap_bijections_of_simplyConnected
+#print axioms DifferentialGeometry.Topology.integralSingularCohomologyCapProduct_bijective_of_chartedSpace_of_local_generators
+#print axioms DifferentialGeometry.Topology.hurewiczOne_surjective
+#print axioms DifferentialGeometry.Topology.integralRelative_exact_subspace
+#print axioms DifferentialGeometry.Topology.integralSingularCohomologyCapProduct_natural
+#print axioms DifferentialGeometry.Topology.integralZeroAugmentation_natural
+#print IndexTheory.Donaldson.DonaldsonGoal
+#print IndexTheory.Donaldson.IntegralTopologyGoal
+#print IndexTheory.Donaldson.SWBoundGoal
+#print IndexTheory.Donaldson.ElkiesStatement
+#print IndexTheory.Donaldson.ElkiesUnitVectorStatement

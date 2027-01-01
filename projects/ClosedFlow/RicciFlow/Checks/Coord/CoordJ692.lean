@@ -1,0 +1,10 @@
+import RicciFlow.Bamler.Structure.WeakBckwdsDevSlabChartSplitReadBoundChildren
+
+/-! # J692 axiom check: `WeakBckwdsDevSlabChartSplitReadBoundChildren` -/
+
+#print axioms RicciFlow.Bamler.Structure.weakBckwdsDevSlabStarSplitBound_of_children
+#print axioms RicciFlow.Bamler.Structure.weakBckwdsDevSlabChartSplitReadGrad_of_children
+#print axioms RicciFlow.Bamler.Structure.weakBckwdsDevSlabChartSplitReadBound_of_leaves
+#print axioms RicciFlow.Bamler.Structure.weakBckwdsDevSlabChartSplitReadDiff
+#print axioms RicciFlow.Bamler.Structure.weakBckwdsDevSlabChartSplitReadGrad_of_fderivBound
+#print axioms RicciFlow.Bamler.Structure.weakBckwdsDevSlabChartSplitReadBound_of_open_leaves

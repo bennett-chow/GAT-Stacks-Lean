@@ -1,0 +1,106 @@
+/-
+Copyright (c) 2026 Bennett Chow. All rights reserved.
+No license is granted by this file.
+Authors: Bennett Chow (Codex-assisted)
+-/
+import RicciFlow.Bamler.Entropy.PointedWComparison
+
+/-!
+# Finite-scale control of actual pointed Perelman entropy
+
+The same canonical density has nonincreasing W, and a finite scale
+increment of scale times Nash entropy is controlled by the earlier W.
+Thus small Nash entropy at any larger admitted scale controls W at a
+smaller scale without differentiating a convergent sequence of Nash entropies.
+The original doubled-scale interfaces remain projection corollaries.
+
+Source: Bamler I, arXiv:2008.07093v3, proof of Theorem 10.2,
+lines 2283--2284. This is an actual geometric input to the limit argument;
+it does not construct compactness, kernel limits or vanishing dissipation.
+-/
+
+set_option autoImplicit false
+noncomputable section
+open Set MeasureTheory Manifold DifferentialGeometry
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.Tensor0SBundle
+open RicciFlow.Analysis.Heat.Evolving
+open scoped Manifold ContDiff
+
+namespace RicciFlow.Bamler.Entropy
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [CompactSpace M]
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+variable {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+  (hS : IsSolutionOn S) {a b T : ℝ} {K : KernelFunction M}
+  (hK : IsEvolvingHeatKernel S.family.metric a b K)
+  (hg : MetricFamilyLocallySmoothOn S.family.metric a b) (hTb : T ≤ b)
+  (hflow : Ioo a T ⊆ D.regular) (hcarrier : Icc a T ⊆ D.carrier)
+include hS hK hg hTb hflow hcarrier
+
+variable [NeZero (Module.finrank ℝ E)]
+
+/-- A Nash entropy at any larger admitted scale quantitatively controls
+actual W at the smaller scale. The coefficient is the exact finite-secant
+ratio; the larger scale may equal the full physical age. -/
+theorem abs_pointedWEntropy_le_neg_scale_ratio_mul_pointedNashEntropy
+    {δ L : ℝ} (hδ : 0 < δ) (hδL : δ < L) (hL : L ≤ T - a) (x : M) :
+    |densityWEntropy (S.family.metric (T - δ)) δ (fun y => K x T y (T - δ))| ≤
+      -(L / (L - δ)) * pointedNashEntropy S.family.metric K (T - L) T x := by
+  have hmem : δ ∈ Ioc 0 (T - a) := ⟨hδ, hδL.le.trans hL⟩
+  have hinc := scale_pointedNashEntropy_sub_le_pointedWEntropy
+    S hS hK hg hTb hflow hcarrier hδ hδL.le hL x
+  have hN := pointedNashEntropy_nonpos S hS hK hg hTb hflow hcarrier hmem x
+  have hW := pointedWEntropy_nonpos S hS hK hg hTb hflow hcarrier hmem x
+  have hmul := mul_nonpos_of_nonneg_of_nonpos hδ.le hN
+  have hlow : (L / (L - δ)) * pointedNashEntropy S.family.metric K (T - L) T x ≤
+      densityWEntropy (S.family.metric (T - δ)) δ (fun y => K x T y (T - δ)) := by
+    rw [div_mul_eq_mul_div]
+    apply (div_le_iff₀ (sub_pos.mpr hδL)).2
+    nlinarith only [hinc, hmul]
+  rw [abs_of_nonpos hW]
+  nlinarith only [hlow]
+
+/-- A lower Nash bound at any larger admitted scale gives the actual
+finite-secant W bound, with its precise scale ratio. -/
+theorem abs_pointedWEntropy_le_of_nash_lower_bound_at_scale
+    {δ L ε : ℝ} (hδ : 0 < δ) (hδL : δ < L) (hL : L ≤ T - a) (x : M)
+    (hN : -ε ≤ pointedNashEntropy S.family.metric K (T - L) T x) :
+    |densityWEntropy (S.family.metric (T - δ)) δ (fun y => K x T y (T - δ))| ≤
+      (L / (L - δ)) * ε := by
+  have h := abs_pointedWEntropy_le_neg_scale_ratio_mul_pointedNashEntropy
+    S hS hK hg hTb hflow hcarrier hδ hδL hL x
+  have hratio : 0 ≤ L / (L - δ) :=
+    div_nonneg (hδ.trans hδL).le (sub_pos.mpr hδL).le
+  have hm := mul_le_mul_of_nonneg_left hN hratio
+  nlinarith only [h, hm]
+
+/-- Nash entropy at twice the scale quantitatively controls actual W.
+This uniform estimate, rather than differentiation of a limit, supplies
+W convergence in the regularity argument. -/
+theorem abs_pointedWEntropy_le_neg_two_mul_pointedNashEntropy
+    {τ : ℝ} (hτ : 0 < τ) (h2τ : 2 * τ ≤ T - a) (x : M) :
+    |densityWEntropy (S.family.metric (T - τ)) τ (fun y => K x T y (T - τ))| ≤
+      -2 * pointedNashEntropy S.family.metric K (T - 2 * τ) T x := by
+  have h := abs_pointedWEntropy_le_neg_scale_ratio_mul_pointedNashEntropy
+    S hS hK hg hTb hflow hcarrier hτ (show τ < 2 * τ by linarith) h2τ x
+  have hratio : (2 * τ) / (2 * τ - τ) = 2 := by
+    rw [show 2 * τ - τ = τ by ring]
+    exact mul_div_cancel_right₀ 2 hτ.ne'
+  simpa only [hratio] using h
+
+/-- A lower Nash bound at twice the scale produces the two-sided small W
+bound with no W, derivative, energy or dissipation premise. -/
+theorem abs_pointedWEntropy_le_of_nash_lower_bound
+    {τ ε : ℝ} (hτ : 0 < τ) (h2τ : 2 * τ ≤ T - a) (x : M)
+    (hN : -ε ≤ pointedNashEntropy S.family.metric K (T - 2 * τ) T x) :
+    |densityWEntropy (S.family.metric (T - τ)) τ (fun y => K x T y (T - τ))| ≤ 2 * ε := by
+  have h := abs_pointedWEntropy_le_neg_two_mul_pointedNashEntropy
+    S hS hK hg hTb hflow hcarrier hτ h2τ x
+  linarith only [h, hN]
+
+end RicciFlow.Bamler.Entropy

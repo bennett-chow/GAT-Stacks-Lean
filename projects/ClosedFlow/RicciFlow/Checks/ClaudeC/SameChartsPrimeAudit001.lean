@@ -1,0 +1,15 @@
+import RicciFlow.Bamler.Structure.CodimTwoConeSameChartsPrimeMetric
+
+/-! Axiom audit of the primed same-chart children over their named children. -/
+
+open RicciFlow.Bamler.Structure
+
+#print axioms codimTwoConeSameChartsCoordPrime_of_children
+#print axioms codimTwoConeSameChartsRadialPrime_of_children
+#print axioms codimTwoConeSameChartsMetricPrime_of_children
+#print axioms codimTwoConeSameChartsExhaustionPrime_of_control
+#print axioms codimTwoConeSameChartsCoordPrime_of_frozen
+#print axioms codimTwoConeSameChartsRadialPrime_of_frozen
+#print axioms codimTwoConeSameChartsMetricPrime_of_frozen
+#print axioms codimTwoConeSameChartsExhaustionPrime_of_frozen
+#print axioms CodimTwoConeRadialAgeChartsGen.LimitCompatible.transfer_fun

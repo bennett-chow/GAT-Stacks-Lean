@@ -1,0 +1,2 @@
+import Continuation.DiracCurvatureSquare.BivectorTrace
+import Continuation.DiracCurvatureSquare.NativeTrace

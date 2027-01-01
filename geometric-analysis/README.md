@@ -40,3 +40,63 @@ The seven Forms theorem files come from revision `dfcd54f12fe96ceabdc1c1e4a336f7
 The [Tau Ceti contributors](../projects/IndexTheory/SpinC/IndexTheory/Donaldson/PIDFree.lean) provided the free-module proof adapted in SpinC. See the [license](../projects/IndexTheory/SpinC/LICENSE). Both projects rely on [DifferentialGeometry](https://github.com/qinz1yang/differential-geometry/tree/7db0890ae8b8a4803caf7d81b52bf70c072591c5), [Mathlib](https://github.com/leanprover-community/mathlib4/tree/c55e6e786f49471c72fbddbec5415808896aec1e) and [Lean](https://github.com/leanprover/lean4).
 
 We thank Ziyang Qin and the DifferentialGeometry contributors. Their [source notices](../projects/IndexTheory/Forms/scripts/dependency_repairs/NOTICE) also credit Álvaro Begué, Joseph Tooby-Smith and the Tau Ceti contributors, Ayush Khaitan and the canonical-topology/Poincare contributors, plby/HopfProblem, the ClassificationOfSurfaces contributors, Steven Sivek and Kai Lam. See the pinned [Forms](../projects/IndexTheory/Forms/lake-manifest.json) and [SpinC](../projects/IndexTheory/SpinC/lake-manifest.json) dependencies.
+
+## Lean sources
+
+The distribution of energy gives a way to estimate the size of a singular set.
+
+### Singular sets of harmonic maps
+
+**Selected results formalized in Lean**  
+HarmonicMaps contributors, with Codex and Claude assistance
+
+For stationary maps in the Euclidean setting, the project gives countable rectifiability of the classical strata. The general Riemannian and minimizing-map results require further work.
+
+[GitHub repository](../projects/HarmonicMaps/README.md) · [Source in Lean](../projects/HarmonicMaps/HarmonicMaps/QuantitativeStratification/EuclideanStratumTheorems.lean#L264)
+
+### Cubical estimates for harmonic maps
+
+**Selected results formalized in Lean**  
+HarmonicMaps contributors, with Claude assistance
+
+The faces of small cubes organize the local estimates. This earlier development concerns the approach to Theorem 5.5 of Chow, Jiang and Naber. The full theorem remains open in this edition.
+
+[GitHub repository](../projects/MapEstimates/README.md) · [Source in Lean](../projects/MapEstimates/HarmonicMaps/Geometry/CubicalFaces.lean)
+
+### Heat-kernel tensors
+
+**Selected results formalized in Lean**  
+Bennett Chow and Peng Lu, with code by Scott Armstrong
+
+Moving the pole of the heat kernel gives a curve of probability measures. The source computes its infinitesimal Wasserstein speed under the stated regularity hypotheses. The stochastic transport application remains separate.
+
+[GitHub repository](../projects/RicciResearch/README.md) · [Source in Lean](../projects/RicciResearch/RicciFlow/HeatTensors/RicciWassersteinSpeed.lean)
+
+### Hodge decomposition and index formulas
+
+**Selected results formalized in Lean**  
+Ayush Khaitan and Bennett Chow
+
+On a compact Riemannian manifold without boundary a smooth form splits into harmonic, exact and coexact parts. This library also contains the four-dimensional Euler and signature formulas.
+
+[GitHub repository](../projects/Forms/README.md) · [Source in Lean](../projects/Forms/IndexTheory/Hodge/SmoothHodgeTheorem.lean)
+
+### Euler characteristic and curvature
+
+**Selected results formalized in Lean**  
+IndexTheory contributors, including Ayush Khaitan and Bennett Chow
+
+The closed formula expresses the Euler characteristic as a curvature integral. Applying such a formula on a noncompact end requires control of the boundary contribution.
+
+[GitHub repository](../projects/Cone/README.md) · [Source in Lean](../projects/Cone/IndexTheory/Geometry/ClosedChernGaussBonnet.lean)
+
+### Foundations for index calculations
+
+**Outline**  
+IndexTheory contributors
+
+This early outline records the ingredients of the index problem. Use the separate index editions for the assembled results.
+
+[GitHub repository](../projects/Index/README.md) · [Source in Lean](../projects/Index/IndexTheory/Skeleton.lean)
+
+[Source credits and versions](../projects/CREDITS.md)

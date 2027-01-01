@@ -1,0 +1,6 @@
+import Continuation.SignatureJointCoefficients.ProductRestriction
+import Continuation.SignatureJointCoefficients.ActionRegularity
+import Continuation.SignatureJointCoefficients.InverseGerm
+import Continuation.SignatureJointCoefficients.ScopedChart
+import Continuation.SignatureJointCoefficients.JointFrame
+import Continuation.SignatureJointCoefficients.Coefficients

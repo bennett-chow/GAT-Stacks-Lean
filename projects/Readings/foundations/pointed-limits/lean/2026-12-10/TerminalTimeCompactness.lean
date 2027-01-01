@@ -1,0 +1,817 @@
+/-
+Copyright (c) 2026 Ricci Flow Stacks Project contributors. All rights reserved.
+No license is granted by this file.
+Authors: Ricci Flow Stacks Project contributors
+-/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.BoundedGeometry
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.BoundedGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalPointedFlowLimit
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Completeness
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
+import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.ClosedInterval
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowTimeJets
+
+/-!
+# Terminal-time smooth pointed compactness
+
+The main theorem is `DifferentialGeometry.PDE.RicciFlow.terminal_time_compactness`.
+Its conclusion, `TerminalTimeLimit`, includes convergence of every mixed space-time
+derivative through the terminal time and completeness of every limit slice.
+
+This file uses Lean 4.35.0-rc3 and the public DifferentialGeometry library at
+commit `10ddf1ae376ca4679fbeca5631e37de9f1a32342`. In a checkout of that commit
+with the imported modules built, run `lake env lean TerminalTimeCompactness.lean`.
+-/
+
+/-! # Curvature derivative estimates through the last slice
+
+On a sequence of closed manifolds a global curvature bound on a closed time
+interval bounds every spatial curvature derivative after any positive waiting
+time. A backward interval ending at the observation time has a fixed length, so
+the same Shi constants work at the last time and everywhere on the shorter slab.
+-/
+
+noncomputable section
+
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open Set
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open scoped _root_.Manifold ContDiff
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+
+/-- A positive waiting time gives bounds uniform in the point, time and sequence
+index, including the right endpoint. The order of the derivative is arbitrary. -/
+theorem exists_curvDerivBounds_on_terminalInterval
+    (X : PointedFlowSeq.{u, uE, uH} (I := I))
+    {t₀ a b K : ℝ} (hwait : t₀ < a) (hK : 0 < K)
+    (hcarrier : Icc t₀ b ⊆ X.D.carrier) (hregular : Ioo t₀ b ⊆ X.D.regular)
+    (hcompact : ∀ i, CompactSpace (X.term i).M)
+    (hcurv : ∀ i t, t ∈ Icc t₀ b → ∀ x, (X.term i).rmNormSq t x ≤ K ^ 2) :
+    ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ i m t, t ∈ Icc a b →
+      ∀ x : (X.term i).M, curvDerivNorm m ((X.term i).S.base.metric t) x ≤ C m := by
+  let δ := a - t₀
+  have hδ : 0 < δ := sub_pos.mpr hwait
+  let C : ℕ → ℝ := fun m =>
+    shiLocalUniformBound (Module.finrank ℝ E) m (K * (δ / 4))
+      ((1 / (4 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * K * δ))) *
+          Real.sqrt K / (4 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * K * (δ / 4)))) *
+        K / Real.sqrt (δ / 4) ^ m
+  refine ⟨C, fun m => div_nonneg (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK.le)
+    (pow_nonneg (Real.sqrt_nonneg _) _), ?_⟩
+  intro i m t ht x
+  let : CompactSpace (X.term i).M := hcompact i
+  have hstart : t₀ ≤ t - δ := by dsimp [δ]; linarith [ht.1]
+  have hsub : Icc (t - δ) t ⊆ Icc t₀ b := Icc_subset_Icc hstart ht.2
+  have hreg : Ioo (t - δ) t ⊆ Ioo t₀ b := Ioo_subset_Ioo hstart ht.2
+  have hball := (Geometry.Metric.isClosed_riemannianClosedBallOf
+    ((X.term i).S.base.metric t) x 1).isCompact
+  have hshi := shi_curvDerivNorm_on_terminal_ball (X.term i).S (X.term i).isSolution
+    (a := t - δ) (b := t) (by linarith) hK zero_lt_one (hsub.trans hcarrier)
+    (hreg.trans hregular) x hball
+    (fun s hs y _ => hcurv i s (hsub hs) y) m t
+    ⟨by linarith, le_rfl⟩ x (by
+      rw [riemannianClosedBallOf, mem_ofPred_eq, riemannianEDistOf_self]
+      exact bot_le)
+  simpa only [show t - (t - δ) = δ by ring] using hshi
+
+/-- The metrics at the terminal time have bounded geometry in the sense of the
+pointed metric compactness theorem. The derivative bounds use only earlier times. -/
+noncomputable def boundedGeometry_at_terminalTime
+    (X : PointedFlowSeq.{u, uE, uH} (I := I))
+    {t₀ b K : ℝ} (ht : t₀ < b) (hK : 0 < K)
+    (hcarrier : Icc t₀ b ⊆ X.D.carrier) (hregular : Ioo t₀ b ⊆ X.D.regular)
+    (hcompact : ∀ i, CompactSpace (X.term i).M)
+    (hcurv : ∀ i t, t ∈ Icc t₀ b → ∀ x, (X.term i).rmNormSq t x ≤ K ^ 2) :
+    SeqBoundedGeometry (I := I) (X.atTime b) :=
+  let bounds := exists_curvDerivBounds_on_terminalInterval X ht hK hcarrier hregular
+    hcompact hcurv
+  { C := Classical.choose bounds
+    nonneg := (Classical.choose_spec bounds).1
+    bound := fun i m => (Classical.choose_spec bounds).2 i m b (Set.mem_Icc.mpr ⟨le_rfl, le_rfl⟩) }
+
+end DifferentialGeometry.CheegerGromovCompactness
+
+end
+
+/-!
+# Pointed comparison domains for the terminal slice
+
+Curvature derivatives and a marked injectivity bound give a connected complete
+limit. The canonical comparison domains have compact closures nested inside the
+next domain. This retains both the reference metric used to estimate the flow
+and the topology of the exhaustion.
+-/
+
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open scoped _root_.Manifold
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+/-- Pointed smooth compactness with a connected complete limit and precompact
+nested comparison domains, using the terminal slice's bounded geometry. -/
+theorem exists_connected_canonical_metric_compactness_of_bounded_geometry
+    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : SeqMetricComplete X)
+    (hconnected : ∀ i : ℕ,
+      letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
+      ConnectedSpace (X.obj i).M)
+    (hgeom : SeqBoundedGeometry X) (hinj : BaseInjBound X) :
+    Nonempty (ConnectedCanonicalMetricCompactness X) := by
+  let seed := metricCompactSeedOfBoundedGeometry X hcomplete hgeom hinj hconnected
+  obtain ⟨charts⟩ :=
+    nonempty_bounded_geometry_normal_chart_data X hcomplete hconnected hgeom
+      seed.decay seed.realizes
+  apply exists_connectedCanonicalMetricCompactness_of_hasSubsequencePairwiseApproximateIsometries
+    X hcomplete hconnected
+  exact seed.exists_pairwise_approximate_isometry_subsequence_of_bounded_geometry
+    charts hcomplete hconnected
+
+end DifferentialGeometry.CheegerGromovCompactness
+
+/-! # Pullback convergence through the terminal time
+
+The metric at time zero supplies the comparison maps. On each ball of the limit, discard a
+finite prefix so that these maps are defined throughout the ball. The local Ricci flows
+below are their actual pullbacks. A single subsequence works on all balls.
+-/
+
+noncomputable section
+
+namespace DifferentialGeometry.PDE.RicciFlow
+
+open Set Filter _root_.Manifold TopologicalSpace
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
+
+universe u v w
+variable {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type w} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact PointedRiemannianManifold.topology
+  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  PointedRiemannianManifold.sigmaCompact
+
+/-- Pointed convergence measured with the fixed terminal metric on the balls of the limit.
+The index shift on each ball only omits maps whose domains need not yet contain it. -/
+structure TerminalPullbackConvergence (X : PointedFlowSeq.{u, v, w} I)
+    (P : PointedRiemannianManifold.{u, v, w} I) (f : ℕ → ℕ)
+    (F : PointedRiemannianConvergenceMaps (X.atZero (I := I)) P f)
+    (G : ℝ → SmoothRiemannianMetric I P.M) (b : ℝ) where
+  subseq : ℕ → ℕ
+  strictMono : StrictMono subseq
+  patch : ℕ → Opens P.M
+  ball : ∀ k, (patch k : Set P.M) =
+    riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2)
+  cover : ∀ x : P.M, ∃ k, x ∈ patch k
+  offset : ℕ → ℕ
+  domain : ∀ k i, (patch k : Set P.M) ⊆ F.source (subseq (i + offset k))
+  pullback : ∀ k, ℕ → SolutionOn (I := I) (M := patch k) X.D
+  solution : ∀ k i, IsSolutionOn (pullback k i)
+  inner_eq : ∀ k i t (x : patch k) (v w : TangentSpace I x),
+    ((pullback k i).base.metric t).inner x v w =
+      ((X.term (f (subseq (i + offset k)))).S.base.metric t).inner
+        (F.map (subseq (i + offset k)) x)
+        (mfderiv I I (fun z : patch k => F.map (subseq (i + offset k)) z) x v)
+        (mfderiv I I (fun z : patch k => F.map (subseq (i + offset k)) z) x w)
+  convergence : ∀ k (K : Set (patch k)), IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
+    ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-b) 0,
+      metricDerivNormSupOn K p ((pullback k i).base.metric t)
+        ((G t).restrictOpen (patch k)) (P.metric.restrictOpen (patch k)) < ε
+
+private theorem restrictOpen_pullback_pairing {M N : Type*}
+    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H N]
+    [IsManifold I ∞ N] [T2Space N]
+    (m : SmoothRiemannianMetric I N) (W : Opens N) (φ : M → W)
+    (e : M → N) (he : Subtype.val ∘ φ = e) (x : M) (v w : TangentSpace I x) :
+    (m.restrictOpen W).inner (φ x) (mfderiv I I φ x v) (mfderiv I I φ x w) =
+      m.inner (e x) (mfderiv I I e x v) (mfderiv I I e x w) := by
+  subst e
+  rw [DifferentialGeometry.Topology.mfderiv_subtypeVal_comp (I := I) (J := I) W φ x]
+  rfl
+
+set_option maxHeartbeats 1000000 in
+-- Identifying the restricted tangent bundles in the glued pullback takes extra elaboration steps.
+/-- Extend a canonical terminal metric limit across a backward window, using a common
+subsequence and a single Ricci flow obtained by gluing the compatible limits on balls. -/
+theorem exists_terminal_pullback_limit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+    (X : PointedFlowSeq.{u, v, w} I) {P : PointedRiemannianManifold.{u, v, w} I}
+    {f : ℕ → ℕ} (hf : StrictMono f)
+    (F : PointedRiemannianConvergenceMaps (X.atZero (I := I)) P f) (C : MetricConvergenceData F)
+    (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i)
+    (hcomplete : MetricComplete P) (hconn : ConnectedSpace P.M)
+    {A b : ℝ} (hb : 0 < b) (hbA : b < A)
+    (hcar : Icc (-A) 0 ⊆ X.D.carrier) (hreg : Ioo (-A) 0 ⊆ X.D.regular)
+    (hjets : ∀ q : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ n t, t ∈ Icc (-b) 0 →
+      ∀ x, curvDerivNorm q ((X.term n).S.base.metric t) x ≤ B) :
+    ∃ G : ℝ → SmoothRiemannianMetric I P.M, G 0 = P.metric ∧
+      IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := P.M)
+        (RealTimeInterval.closed (-b) 0 (neg_nonpos.mpr hb.le))) ∧
+      Nonempty (TerminalPullbackConvergence X P f F G b) := by
+  classical
+  let W : ∀ (_ : ℕ) (n : ℕ), Opens (X.term n).M := fun _ _ => ⊤
+  let h : ∀ k n, ℝ → SmoothRiemannianMetric I (W k n) :=
+    fun k n t => ((X.term n).S.base.metric t).restrictOpen (W k n)
+  let R (k n : ℕ) : SolutionOn (I := I) (M := W k n) X.D := {base.metric := h k n}
+  have hR (k n : ℕ) : IsSolutionOn (R k n) := by
+    let : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
+      (Geometry.isSigmaCompact_of_isOpen I (W k n).isOpen)
+    exact isSolutionOn_restrictOpen (X.term n).S (X.term n).isSolution (W k n)
+  let long := RealTimeInterval.closed (-A) 0 (neg_nonpos.mpr (hb.trans hbA).le)
+  have hRlong (k n : ℕ) : IsSolutionOn ((R k n).timeRestrict long) :=
+    isSolutionOn_timeRestrict (hR k n) hcar hreg
+  obtain ⟨V, N, hV, hsrc, φ, hφ, hφeq, g, hg0, hgsol, hcompat, ψ, hψ, hconv⟩ :=
+    exists_local_flow_limits_of_pointed_convergence_of_local_solutions hf F C hcanonical
+      hcomplete hconn (fun _ => A) (fun _ => b) (fun _ => hb) (fun _ => hbA) W h
+      (fun _ => .of_forall fun _ => subset_univ _)
+      (fun k => .of_forall fun n => hRlong k n)
+      (fun _ => .of_forall fun _ => rfl)
+      (fun k m => by
+        obtain ⟨B, hB, hbn⟩ := hjets m
+        refine ⟨B, hB, .of_forall fun n t ht x _ => ?_⟩
+        exact (curvDerivNorm_restrictOpen ((X.term n).S.base.metric t) (W k n) m x).trans_le
+          (hbn n t ht x.val))
+      (fun _ _ => .of_forall fun _ _ _ _ => rfl)
+  have hcover (y : P.M) : ∃ k, y ∈ V k := by
+    let := hconn
+    have hne := riemannianEDistOf_ne_top P.metric P.basepoint y
+    obtain ⟨k, hk⟩ := exists_nat_gt (2 * (riemannianEDistOf P.metric P.basepoint y).toReal)
+    refine ⟨k, ?_⟩
+    change y ∈ (V k : Set P.M)
+    rw [hV]
+    apply (ENNReal.lt_ofReal_iff_toReal_lt hne).mpr
+    push_cast
+    linarith
+  obtain ⟨G, hGsol, hG⟩ := exists_solution_of_compatible_open_cover V hcover g hgsol
+    (fun k l t ht => hcompat k l t ht ht)
+  have hG0 : G 0 = P.metric := by
+    apply SmoothRiemannianMetric.ext_inner
+    intro y v w
+    obtain ⟨k, hy⟩ := hcover y
+    exact congrArg (fun m : SmoothRiemannianMetric I (V k) => m.inner ⟨y, hy⟩ v w)
+      ((hG k 0 ⟨by linarith, le_rfl⟩).trans (hg0 k))
+  let j := fun k i => ψ (i + N k)
+  have hj (k i) : N k ≤ j k i := (Nat.le_add_left _ _).trans (hψ.id_le _)
+  let L := fun k i => (R k (f (j k i))).localPullback
+    (φ k (j k i) (hj k i)) (hφ k (j k i) (hj k i))
+  refine ⟨G, hG0, hGsol, ⟨{
+    subseq := ψ, strictMono := hψ, patch := V, ball := hV, cover := hcover, offset := N,
+    domain := fun k i => hsrc k _ (hj k i), pullback := L,
+    solution := fun k i => by
+      let : SigmaCompactSpace (W k (f (j k i))) := isSigmaCompact_iff_sigmaCompactSpace.mp
+        (Geometry.isSigmaCompact_of_isOpen I (W k (f (j k i))).isOpen)
+      exact (hR k (f (j k i))).localPullback _ _,
+    inner_eq := ?_, convergence := ?_ }⟩⟩
+  · intro k i t x v w
+    let Φ := φ k (j k i) (hj k i)
+    have heq : (Subtype.val ∘ Φ) = fun z : V k => F.map (j k i) z :=
+      funext (hφeq k (j k i) (hj k i))
+    refine (localPullMetric_inner (I := I) (J := I) (h k (f (j k i)) t)
+      Φ (hφ k (j k i) (hj k i)) x v w).trans ?_
+    exact restrictOpen_pullback_pairing ((X.term (f (j k i))).S.base.metric t)
+      (W k (f (j k i))) Φ _ heq x v w
+  · intro k K hK p ε hε
+    obtain ⟨m, hm⟩ := hconv k K hK p ε hε
+    refine ⟨m, fun i hi t ht => ?_⟩
+    obtain ⟨_, hh⟩ := hm (i + N k) (hi.trans (Nat.le_add_right _ _))
+    rw [hG k t ht]
+    exact hh t ht
+
+end DifferentialGeometry.PDE.RicciFlow
+
+end
+
+/-! # Completeness at earlier times of a pointed flow limit
+
+The same comparison map pulls back the metrics at time zero and at time `t`.
+An inequality between their quadratic forms therefore holds on each comparison
+domain and passes to the limit under convergence of order zero. A positive
+global lower bound by the complete terminal metric implies completeness.
+-/
+
+namespace DifferentialGeometry.PDE.RicciFlow
+
+open Set Filter _root_.Manifold
+open DifferentialGeometry.CheegerGromovCompactness
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+universe u v w
+variable {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type w} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact PointedRiemannianManifold.topology
+  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  PointedRiemannianManifold.sigmaCompact
+
+/-- Transfer the uniform lower metric comparison on the approximating flows to
+the actual limiting flow and deduce completeness of its slice at time `t`. -/
+theorem TerminalPullbackConvergence.complete_at
+    {X : PointedFlowSeq.{u, v, w} I} {P : PointedRiemannianManifold.{u, v, w} I} {f : ℕ → ℕ}
+    {F : PointedRiemannianConvergenceMaps (X.atZero (I := I)) P f}
+    {G : ℝ → SmoothRiemannianMetric I P.M} {b : ℝ} (Y : TerminalPullbackConvergence X P f F G b)
+    (hcomplete : MetricComplete P) (hzero : G 0 = P.metric) {t : ℝ} (ht : t ∈ Icc (-b) 0)
+    {c : ℝ} (hc : 0 < c) (hlower : ∀ i x (v : TangentSpace I x),
+      c * ((X.term i).S.base.metric 0).inner x v v ≤ ((X.term i).S.base.metric t).inner x v v) :
+    MetricComplete ({P with metric := G t} : PointedRiemannianManifold I) := by
+  apply MetricComplete.complete_of_lower P hcomplete (G t) c hc
+  intro x v
+  obtain ⟨k, hx⟩ := Y.cover x
+  let z : Y.patch k := ⟨x, hx⟩
+  have hcv (s : ℝ) (hs : s ∈ Icc (-b) 0) :
+      MetricCPConvergenceOn ({z} : Set (Y.patch k)) 0
+        (fun i => (Y.pullback k i).base.metric s) ((G s).restrictOpen (Y.patch k))
+        (P.metric.restrictOpen (Y.patch k)) := by
+    intro ε hε
+    obtain ⟨N, hN⟩ := Y.convergence k {z} isCompact_singleton 0 ε hε
+    exact ⟨N, fun i hi => hN i hi s hs⟩
+  have h0 := (hcv 0 ⟨ht.1.trans ht.2, le_rfl⟩).tendsto_inner
+    isCompact_singleton (mem_singleton z) v v
+  have h1 := (hcv t ht).tendsto_inner isCompact_singleton (mem_singleton z) v v
+  have h := le_of_tendsto_of_tendsto' (tendsto_const_nhds.mul h0) h1 (fun i => by
+    change c * ((Y.pullback k i).base.metric 0).inner z v v ≤
+      ((Y.pullback k i).base.metric t).inner z v v
+    rw [Y.inner_eq k i 0 z v v, Y.inner_eq k i t z v v]
+    exact hlower _ _ _)
+  rw [hzero] at h
+  exact h
+
+/-- Each comparison ball has compact closure contained in the next comparison ball.
+The radius is measured in the complete terminal metric. -/
+theorem TerminalPullbackConvergence.patch_precompact [I.Boundaryless]
+    {X : PointedFlowSeq.{u, v, w} I} {P : PointedRiemannianManifold.{u, v, w} I} {f : ℕ → ℕ}
+    {F : PointedRiemannianConvergenceMaps (X.atZero (I := I)) P f}
+    {G : ℝ → SmoothRiemannianMetric I P.M} {b : ℝ} (Y : TerminalPullbackConvergence X P f F G b)
+    (hcomplete : MetricComplete P) (hconn : ConnectedSpace P.M) (k : ℕ) :
+    IsCompact (closure (Y.patch k : Set P.M)) ∧
+      closure (Y.patch k : Set P.M) ⊆ Y.patch (k + 1) := by
+  let r (i : ℕ) : ℝ := ((i + 1 : ℕ) : ℝ) / 2
+  have hsub : closure (Y.patch k : Set P.M) ⊆
+      riemannianClosedBallOf P.metric P.basepoint (r k) := by
+    rw [Y.ball k]
+    apply closure_minimal _ (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _)
+    intro x hx
+    exact (show riemannianEDistOf P.metric P.basepoint x < ENNReal.ofReal (r k) from hx).le
+  constructor
+  · by_cases hd : Module.finrank ℝ E = 0
+    · let := hconn
+      let : Subsingleton P.M := subsingleton_of_preconnected_of_finrank_eq_zero I hd
+      exact (Set.toFinite _).isCompact
+    · let : NeZero (Module.finrank ℝ E) := ⟨hd⟩
+      obtain ⟨proper⟩ := exists_proper_metric_on P hcomplete hconn
+      exact (proper.isCompact_riemannianClosedBallOf P _ _).of_isClosed_subset isClosed_closure hsub
+  · intro x hx
+    rw [Y.ball (k + 1)]
+    change riemannianEDistOf P.metric P.basepoint x < ENNReal.ofReal (r (k + 1))
+    apply (show riemannianEDistOf P.metric P.basepoint x ≤ ENNReal.ofReal (r k)
+      from hsub hx).trans_lt
+    apply (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by dsimp [r]; positivity)).mpr
+    dsimp [r]
+    push_cast
+    linarith
+
+end DifferentialGeometry.PDE.RicciFlow
+
+/-!
+# The terminal limit in dimension zero
+
+Every connected pointed zero-dimensional manifold has exactly one point.
+The maps onto the sequence members are global diffeomorphisms and every
+pulled-back metric agrees with the limit metric at every time.
+-/
+
+noncomputable section
+
+namespace DifferentialGeometry.PDE.RicciFlow
+
+open Set _root_.Manifold TopologicalSpace
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open scoped _root_.Manifold ContDiff ENNReal
+
+universe u v w
+
+variable {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type w} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
+  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  PointedRiemannianManifold.sigmaCompact
+
+/-- The unique map between two pointed singleton manifolds is a diffeomorphism. -/
+private def pointDiffeomorph {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace H N] [Subsingleton M] [Subsingleton N]
+    (p : M) (q : N) : M ≃ₘ⟮I, I⟯ N where
+  toFun _ := q
+  invFun _ := p
+  left_inv _ := Subsingleton.elim _ _
+  right_inv _ := Subsingleton.elim _ _
+  contMDiff_toFun := contMDiff_const
+  contMDiff_invFun := contMDiff_const
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
+private theorem inner_eq_zero_of_zero_model {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I ∞ M] [Subsingleton E] (g : SmoothRiemannianMetric I M) (x : M)
+    (v w : TangentSpace I x) : g.inner x v w = 0 := by
+  let : Subsingleton (TangentSpace I x) := inferInstanceAs (Subsingleton E)
+  rw [show w = 0 from Subsingleton.elim _ _, map_zero]
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
+private theorem metric_eq_of_zero_model {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I ∞ M] [Subsingleton E] (g h : SmoothRiemannianMetric I M) : g = h := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  exact (inner_eq_zero_of_zero_model g x v w).trans (inner_eq_zero_of_zero_model h x v w).symm
+
+/-- In dimension zero the entire sequence converges, with each comparison map
+defined everywhere. -/
+theorem terminalTimeCompactness_of_finrank_zero
+    (X : PointedFlowSeq.{u, v, w} I) (hdim : Module.finrank ℝ E = 0)
+    (hconnected : ∀ i, ConnectedSpace (X.term i).M) {a : ℝ} (ha : 0 < a)
+    (hcarrier : Icc (-a) 0 ⊆ X.D.carrier) (hregular : Ioo (-a) 0 ⊆ X.D.regular) :
+    ∃ (P : PointedRiemannianManifold.{u, v, w} I) (f : ℕ → ℕ)
+      (F : PointedRiemannianConvergenceMaps (X.atZero (I := I)) P f)
+      (G : ℝ → SmoothRiemannianMetric I P.M),
+      StrictMono f ∧ ConnectedSpace P.M ∧ G 0 = P.metric ∧
+      (∀ t ∈ Icc (-a) 0, MetricComplete {P with metric := G t}) ∧
+      IsSolutionOn ({base.metric := G} : SolutionOn (I := I) (M := P.M)
+        (RealTimeInterval.closed (-a) 0 (neg_nonpos.mpr ha.le))) ∧
+      Nonempty (TerminalPullbackConvergence X P f F G a) := by
+  classical
+  let P := (X.term 0).atTime (I := I) 0
+  let G : ℝ → SmoothRiemannianMetric I P.M := (X.term 0).S.base.metric
+  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : Subsingleton E := Module.finrank_zero_iff.mp hdim
+  let uniqueTerm (i : ℕ) : Subsingleton (X.term i).M := by
+    let := hconnected i
+    exact DifferentialGeometry.subsingleton_of_preconnected_of_finrank_eq_zero I hdim
+  let : Subsingleton P.M := uniqueTerm 0
+  let d (i : ℕ) : P.M ≃ₘ⟮I, I⟯ (X.term i).M := by
+    let := uniqueTerm i
+    exact pointDiffeomorph P.basepoint (X.term i).basepoint
+  let F : PointedRiemannianConvergenceMaps (X.atZero (I := I)) P id := {
+    partialDiffeomorph := fun i => (d i).toPartialDiffeomorph
+    source_exhausts := {
+      isOpen := fun _ => isOpen_univ
+      mono_step := fun _ => subset_rfl
+      subset := fun K _ => ⟨0, fun _ _ => subset_univ K⟩ }
+    base_mem := fun _ => mem_univ _
+    basepoint_map := fun _ => rfl }
+  refine ⟨P, id, F, G, strictMono_id, hconnected 0, rfl, ?_, ?_, ?_⟩
+  · intro t _
+    unfold MetricComplete
+    infer_instance
+  · exact isSolutionOn_timeRestrict (X.term 0).isSolution hcarrier hregular
+  · let V : Opens P.M := ⊤
+    let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
+      (Geometry.isSigmaCompact_of_isOpen I V.isOpen)
+    let L (i : ℕ) : SolutionOn (I := I) (M := V) X.D :=
+      {base.metric := fun t => ((((X.term i).S).pullback (d i)).base.metric t).restrictOpen V}
+    refine ⟨{
+      subseq := id, strictMono := strictMono_id, patch := fun _ => V, ball := ?_
+      cover := fun _ => ⟨0, mem_univ _⟩, offset := fun _ => 0
+      domain := fun _ _ => subset_univ _, pullback := fun _ => L, solution := ?_
+      inner_eq := ?_, convergence := ?_ }⟩
+    · intro k
+      ext x
+      rw [show x = P.basepoint from Subsingleton.elim _ _]
+      change True ↔ riemannianEDistOf P.metric P.basepoint P.basepoint <
+        ENNReal.ofReal (((k + 1 : ℕ) : ℝ) / 2)
+      rw [riemannianEDistOf_self, true_iff]
+      positivity
+    · exact fun _ i => isSolutionOn_restrictOpen _
+        ((X.term i).isSolution.pullback (X.term i).S (d i)) V
+    · intro k i t x v w
+      exact (inner_eq_zero_of_zero_model _ _ _ _).trans (inner_eq_zero_of_zero_model _ _ _ _).symm
+    · intro k K _ p ε hε
+      refine ⟨0, fun i _ t _ => ?_⟩
+      rw [metric_eq_of_zero_model ((L i).base.metric t) ((G t).restrictOpen V),
+        metricDerivNormSupOn_self]
+      exact hε
+
+end DifferentialGeometry.PDE.RicciFlow
+
+end
+
+/-! # Smooth pointed Ricci-flow compactness through the terminal time
+
+The comparison maps are chosen with the metrics at time zero. Spatial and time derivatives
+of their pullbacks converge on every compact chart set of the complete limit. Derivatives
+at the right endpoint are taken from within the closed interval.
+-/
+
+noncomputable section
+
+namespace DifferentialGeometry.PDE.RicciFlow
+
+open Set Bundle
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open Perelman.KappaSolutions DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+universe u v w
+
+variable {E : Type v} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type w} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+/-- All mixed metric derivatives converge uniformly on compact chart sets times the
+whole interval. The derivative of order `q` is taken within the time interval, before the
+spatial derivative of order `r` in the fixed comparison chart. -/
+def UniformMixedMetricConvergenceOn
+    (g : ℕ → ℝ → SmoothRiemannianMetric I M) (G : ℝ → SmoothRiemannianMetric I M)
+    (J : Set ℝ) : Prop :=
+  ∀ (p : M) (K : Set E), IsCompact K → K ⊆ (extChartAt I p).target →
+    ∀ (r q : ℕ) (slots : Fin 2 → Fin (Module.finrank ℝ E)) (ε : ℝ), 0 < ε →
+    ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
+      ‖iteratedFDeriv ℝ r (fun z =>
+          (iteratedDerivWithin q
+            (fun s => metricTensorField (g n s) ((extChartAt I p).symm z)) J t)
+            (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y -
+        iteratedFDeriv ℝ r (fun z =>
+          (iteratedDerivWithin q
+            (fun s => metricTensorField (G s) ((extChartAt I p).symm z)) J t)
+            (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y‖ ≤ ε
+
+/-- The Ricci equation upgrades uniform spatial convergence to all mixed derivatives,
+including one-sided time derivatives at zero. The earlier time `-b` supplies room at
+the left endpoint of the desired window. -/
+theorem uniformMixedMetricConvergenceOn_of_spatial [I.Boundaryless]
+    [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] {D : RealTimeInterval}
+    (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ i, IsSolutionOn (S i))
+    {a b : ℝ} (ha : 0 < a) (hab : a < b)
+    (hcar : Icc (-b) 0 ⊆ D.carrier) (hreg : Ioo (-b) 0 ⊆ D.regular)
+    (L : SolutionOn (I := I) (M := M) (RealTimeInterval.closed (-b) 0 (by linarith)))
+    (hL : IsSolutionOn L) (R : SmoothRiemannianMetric I M)
+    (hconv : ∀ (K : Set M), IsCompact K → ∀ (r : ℕ) (ε : ℝ), 0 < ε →
+      ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc (-a) 0,
+        metricDerivNormSupOn K r ((S i).base.metric t) (L.base.metric t) R < ε) :
+    UniformMixedMetricConvergenceOn (fun i => (S i).base.metric) L.base.metric (Icc (-a) 0) := by
+  let D' := RealTimeInterval.closed (-b) 0 (by linarith)
+  intro p K hK hKt r q slots ε hε
+  exact uniform_ordinary_metric_jets_of_metric_convergence_on_closed_interval
+    (fun i => (S i).timeRestrict D') (fun i => isSolutionOn_timeRestrict (hS i) hcar hreg)
+    L hL (neg_lt_neg hab) (neg_neg_of_pos ha) rfl Subset.rfl isCompact_Icc Subset.rfl p
+    (isOpen_extChartAt_target (I := I) p) Subset.rfl R hconv hK hKt r q slots ε hε
+
+variable [I.Boundaryless]
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact PointedRiemannianManifold.topology
+  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  PointedRiemannianManifold.sigmaCompact
+
+/-- Apply Shi's estimates at zero and extract one connected complete pointed metric limit. -/
+theorem exists_connected_terminal_metric_limit [NeZero (Module.finrank ℝ E)]
+    (X : PointedFlowSeq.{u, v, w} I) {A K : ℝ} (hA : 0 < A) (hK : 0 < K)
+    (hcar : Icc (-A) 0 ⊆ X.D.carrier) (hreg : Ioo (-A) 0 ⊆ X.D.regular)
+    (hcompact : ∀ i, CompactSpace (X.term i).M) (hconn : ∀ i, ConnectedSpace (X.term i).M)
+    (hcurv : ∀ i t, t ∈ Icc (-A) 0 → ∀ x, (X.term i).rmNormSq t x ≤ K ^ 2)
+    (hinj : BaseInjBound (X.atZero (I := I))) :
+    Nonempty (ConnectedCanonicalMetricCompactness (X.atZero (I := I))) := by
+  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have hcomplete : SeqMetricComplete (X.atZero (I := I)) := by
+    refine ⟨fun i => ?_⟩
+    let : CompactSpace ((X.atZero (I := I)).obj i).M := hcompact i
+    unfold MetricComplete
+    infer_instance
+  exact exists_connected_canonical_metric_compactness_of_bounded_geometry _ hcomplete hconn
+    (boundedGeometry_at_terminalTime X (neg_neg_of_pos hA) hK hcar hreg hcompact hcurv) hinj
+
+omit [I.Boundaryless] in
+/-- A global curvature bound gives a lower metric comparison with the terminal slice
+whose constant at a given time works on every manifold in the sequence. -/
+theorem exists_lower_metric_bound_against_terminal_slice (X : PointedFlowSeq.{u, v, w} I)
+    {A R t : ℝ} (hA : 0 < A) (ht : t ∈ Icc (-A) 0)
+    (hcar : Icc (-A) 0 ⊆ X.D.carrier) (hreg : Ioo (-A) 0 ⊆ X.D.regular)
+    (hcurv : ∀ i s, s ∈ Icc (-A) 0 → ∀ x, (X.term i).rmNormSq s x ≤ R) :
+    ∃ c : ℝ, 0 < c ∧ ∀ i (x : (X.term i).M) (v : TangentSpace I x),
+      c * ((X.term i).S.base.metric 0).inner x v v ≤ ((X.term i).S.base.metric t).inner x v v := by
+  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let B := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt R
+  have hB : 0 ≤ B := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
+  refine ⟨(metricEquivalenceFactor 1 B t 0)⁻¹, inv_pos.mpr ?_, ?_⟩
+  · simp only [metricEquivalenceFactor, one_mul, Real.exp_pos]
+  · intro i x v
+    have hquad := twoTensorQuadBound_of_solutions (fun _ => (X.term i).S)
+      univ (-A) 0 R (fun _ s hs y _ => hcurv i s hs y)
+    have heq := metric_uniform_equivalent_on_closed_interval_of_solution
+      (X.term i).S (X.term i).isSolution (neg_neg_of_pos hA) hcar hreg
+      (right_mem_Icc.mpr (neg_nonpos.mpr hA.le)) hB
+      (fun s hs y hy w => hquad.2 0 s hs y hy w)
+    exact ((heq 0 t ht).2 x (mem_univ _) v).1
+
+/-- Restrict the convergence interval using the same sequence, patches and comparison maps. -/
+def TerminalPullbackConvergence.shorten
+    {X : PointedFlowSeq.{u, v, w} I} {P : PointedRiemannianManifold.{u, v, w} I} {f : ℕ → ℕ}
+    {F : PointedRiemannianConvergenceMaps (X.atZero (I := I)) P f}
+    {G : ℝ → SmoothRiemannianMetric I P.M} {a b : ℝ}
+    (Y : TerminalPullbackConvergence X P f F G b) (hab : a ≤ b) :
+    TerminalPullbackConvergence X P f F G a where
+  subseq := Y.subseq
+  strictMono := Y.strictMono
+  patch := Y.patch
+  ball := Y.ball
+  cover := Y.cover
+  offset := Y.offset
+  domain := Y.domain
+  pullback := Y.pullback
+  solution := Y.solution
+  inner_eq := Y.inner_eq
+  convergence k K hK p ε hε := by
+    obtain ⟨j, hj⟩ := Y.convergence k K hK p ε hε
+    exact ⟨j, fun i hi t ht => hj i hi t (Icc_subset_Icc_left (neg_le_neg hab) ht)⟩
+
+/-- A pointed smooth flow limit, complete at every time of the closed interval.
+The actual subsequence in the original sequence is `subseq ∘ pullbacks.subseq`.
+The comparison embeddings come from `maps` along this subsequence. Their restrictions
+to the expanding balls are independent of time. -/
+structure TerminalTimeLimit (X : PointedFlowSeq.{u, v, w} I) (a : ℝ) (ha : 0 < a) where
+  limit : PointedRiemannianManifold.{u, v, w} I
+  subseq : ℕ → ℕ
+  strictMono : StrictMono subseq
+  maps : PointedRiemannianConvergenceMaps (X.atZero (I := I)) limit subseq
+  metric : ℝ → SmoothRiemannianMetric I limit.M
+  connected : ConnectedSpace limit.M
+  terminal : metric 0 = limit.metric
+  complete : ∀ t ∈ Icc (-a) 0, MetricComplete ({ limit with metric := metric t } :
+    PointedRiemannianManifold I)
+  solution : IsSolutionOn ({ base.metric := metric } : SolutionOn (I := I) (M := limit.M)
+    (RealTimeInterval.closed (-a) 0 (neg_nonpos.mpr ha.le)))
+  smoothThroughEndpoints : ∀ p : limit.M, ∃ V : Set E,
+    IsOpen V ∧ extChartAt I p p ∈ V ∧ V ⊆ (extChartAt I p).target ∧
+    ∀ (q : ℕ) (i j : Fin (Module.finrank ℝ E)),
+      ContDiffOn ℝ ∞ (fun z : ℝ × E => iteratedDerivWithin q
+        (fun s => chartGramOnE (I := I) (metric s) p i j z.2) (Icc (-a) 0) z.1)
+        (Icc (-a) 0 ×ˢ V)
+  pullbacks : TerminalPullbackConvergence X limit subseq maps metric a
+  mixed : ∀ k, UniformMixedMetricConvergenceOn (fun i => (pullbacks.pullback k i).base.metric)
+    (fun t => (metric t).restrictOpen (pullbacks.patch k)) (Icc (-a) 0)
+
+/-- The single sequence of basepoint-preserving comparison embeddings used for the
+space-time limit. On each fixed ball, only a finite prefix is omitted. -/
+def TerminalTimeLimit.comparisonMaps
+    {X : PointedFlowSeq.{u, v, w} I} {a : ℝ} {ha : 0 < a} (L : TerminalTimeLimit X a ha) :
+    PointedRiemannianConvergenceMaps (X.atZero (I := I)) L.limit (L.subseq ∘ L.pullbacks.subseq) :=
+  L.maps.compSubseq L.pullbacks.subseq L.pullbacks.strictMono
+
+omit [I.Boundaryless] in
+/-- The domains of the actual comparison embeddings eventually contain every compact
+subset of the pointed limit. -/
+theorem TerminalTimeLimit.comparison_domains_exhaust
+    {X : PointedFlowSeq.{u, v, w} I} {a : ℝ} {ha : 0 < a} (L : TerminalTimeLimit X a ha) :
+    ExhaustsByOpen (fun i => L.maps.source (L.pullbacks.subseq i)) :=
+  L.maps.source_exhausts.comp_subseq L.pullbacks.strictMono
+
+omit [I.Boundaryless] in
+/-- Every compact set lies in one of the same open balls on which the pullback flows
+and all their mixed derivatives converge. -/
+theorem TerminalTimeLimit.compact_subset_patch
+    {X : PointedFlowSeq.{u, v, w} I} {a : ℝ} {ha : 0 < a} (L : TerminalTimeLimit X a ha)
+    (K : Set L.limit.M) (hK : IsCompact K) : ∃ k, K ⊆ L.pullbacks.patch k := by
+  let V := fun k => (L.pullbacks.patch k : Set L.limit.M)
+  have hm : Monotone V := by
+    intro i j hij
+    simp only [V, L.pullbacks.ball]
+    apply riemannianBallOf_mono
+    gcongr
+  exact hK.elim_directed_cover V (fun k => (L.pullbacks.patch k).isOpen)
+    (fun x _ => mem_iUnion.mpr (L.pullbacks.cover x)) hm.directed_le
+
+private theorem terminal_time_compactness_positive [NeZero (Module.finrank ℝ E)]
+    (X : PointedFlowSeq.{u, v, w} I) {A a K : ℝ} (ha : 0 < a) (haA : a < A) (hK : 0 < K)
+    (hcar : Icc (-A) 0 ⊆ X.D.carrier) (hreg : Ioo (-A) 0 ⊆ X.D.regular)
+    (hcompact : ∀ i, CompactSpace (X.term i).M) (hconn : ∀ i, ConnectedSpace (X.term i).M)
+    (hcurv : ∀ i t, t ∈ Icc (-A) 0 → ∀ x, (X.term i).rmNormSq t x ≤ K ^ 2)
+    (hinj : BaseInjBound (X.atZero (I := I))) : Nonempty (TerminalTimeLimit X a ha) := by
+  classical
+  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let b := (A + a) / 2
+  have hab : a < b := by dsimp [b]; linarith
+  have hbA : b < A := by dsimp [b]; linarith
+  have hb : 0 < b := ha.trans hab
+  have hsub : Icc (-a) (0 : ℝ) ⊆ Icc (-b) 0 := Icc_subset_Icc_left (neg_le_neg hab.le)
+  have hcarb : Icc (-b) (0 : ℝ) ⊆ X.D.carrier :=
+    (Icc_subset_Icc_left (neg_le_neg hbA.le)).trans hcar
+  have hregb : Ioo (-b) (0 : ℝ) ⊆ X.D.regular :=
+    (Ioo_subset_Ioo_left (neg_le_neg hbA.le)).trans hreg
+  obtain ⟨seed⟩ := exists_connected_terminal_metric_limit X (ha.trans haA) hK
+    hcar hreg hcompact hconn hcurv hinj
+  let mc := seed.canonical.compactness
+  obtain ⟨C, hC, hbounds⟩ := exists_curvDerivBounds_on_terminalInterval X (neg_lt_neg hbA)
+    hK hcar hreg hcompact hcurv
+  obtain ⟨G, hzero, hsol, ⟨Y⟩⟩ := exists_terminal_pullback_limit X mc.strictMono mc.maps
+    mc.convergence.metrics seed.canonical.domain_eq_canonical mc.limit_complete seed.connected
+    hb hbA hcar hreg (fun q => ⟨C q, hC q, fun i => hbounds i q⟩)
+  refine ⟨{
+    limit := mc.limit
+    subseq := mc.subseq
+    strictMono := mc.strictMono
+    maps := mc.maps
+    metric := G
+    connected := seed.connected
+    terminal := hzero
+    complete := ?_
+    solution := ?_
+    smoothThroughEndpoints := ?_
+    pullbacks := Y.shorten hab.le
+    mixed := ?_ }⟩
+  · intro t ht
+    obtain ⟨c, hc, hlower⟩ := exists_lower_metric_bound_against_terminal_slice X (ha.trans haA)
+      (Icc_subset_Icc_left (neg_le_neg haA.le) ht) hcar hreg hcurv
+    exact Y.complete_at mc.limit_complete hzero (hsub ht) hc hlower
+  · exact isSolutionOn_timeRestrict hsol hsub (Ioo_subset_Ioo_left (neg_le_neg hab.le))
+  · exact Perelman.CanonicalNeighborhood.FiniteHorn.solution_chartGram_timeJets_contDiffOn_closed
+      _ hsol (neg_lt_neg hab) (neg_neg_of_pos ha) Subset.rfl Subset.rfl
+  · intro k
+    let : SigmaCompactSpace (Y.patch k) := isSigmaCompact_iff_sigmaCompactSpace.mp
+      (Geometry.isSigmaCompact_of_isOpen I (Y.patch k).isOpen)
+    apply uniformMixedMetricConvergenceOn_of_spatial (Y.pullback k) (Y.solution k) ha hab
+      hcarb hregb _ (isSolutionOn_restrictOpen _ hsol (Y.patch k))
+      (mc.limit.metric.restrictOpen (Y.patch k))
+    intro K hK r ε hε
+    exact (Y.shorten hab.le).convergence k K hK r ε hε
+
+/-- Positive-dimensional form using the foundation's intrinsic injectivity radius directly. -/
+theorem terminal_time_compactness_of_intrinsic_injRadius [NeZero (Module.finrank ℝ E)]
+    (X : PointedFlowSeq.{u, v, w} I) {A a : ℝ} (ha : 0 < a) (haA : a < A)
+    (hcar : Icc (-A) 0 ⊆ X.D.carrier) (hreg : Ioo (-A) 0 ⊆ X.D.regular)
+    (hcompact : ∀ i, CompactSpace (X.term i).M) (hconn : ∀ i, ConnectedSpace (X.term i).M)
+    (hcurv : ∃ R : ℝ, ∀ i t, t ∈ Icc (-A) 0 → ∀ x, (X.term i).rmNormSq t x ≤ R)
+    (hinj : BaseInjBound (X.atZero (I := I))) : Nonempty (TerminalTimeLimit X a ha) := by
+  obtain ⟨R, hR⟩ := hcurv
+  let K := max R 1
+  have hK₁ : 1 ≤ K := le_max_right _ _
+  have hRK : R ≤ K ^ 2 := (le_max_left R 1).trans (by nlinarith)
+  exact terminal_time_compactness_positive X ha haA (zero_lt_one.trans_le hK₁)
+    hcar hreg hcompact hconn (fun i t ht x => (hR i t ht x).trans hRK) hinj
+
+/-- One radius on which every marked exponential map at time zero is injective.
+The tangent-ball formulation applies directly in dimension zero as well. -/
+def TerminalBasepointInjectivity (X : PointedFlowSeq.{u, v, w} I) : Prop :=
+  ∃ ρ : ℝ, 0 < ρ ∧ ∀ i, let p := (X.term i).basepoint
+    let g := (X.term i).S.base.metric 0
+    Set.InjOn (Geometry.Riemannian.Exponential.expMap (I := I) g p)
+      {v | Real.sqrt (g.inner p v v) < ρ}
+
+/-- **Terminal-time smooth pointed compactness for closed manifolds of arbitrary fixed
+dimension.** A common upper curvature bound on `[-A,0]` and a common positive
+injectivity-radius bound at time zero give a complete pointed smooth flow limit
+on each shorter closed interval `[-a,0]`. -/
+theorem terminal_time_compactness (X : PointedFlowSeq.{u, v, w} I)
+    {A a : ℝ} (ha : 0 < a) (haA : a < A)
+    (hcar : Icc (-A) 0 ⊆ X.D.carrier) (hreg : Ioo (-A) 0 ⊆ X.D.regular)
+    (hcompact : ∀ i, CompactSpace (X.term i).M) (hconn : ∀ i, ConnectedSpace (X.term i).M)
+    (hcurv : ∃ R : ℝ, ∀ i t, t ∈ Icc (-A) 0 → ∀ x, (X.term i).rmNormSq t x ≤ R)
+    (hinj : TerminalBasepointInjectivity X) : Nonempty (TerminalTimeLimit X a ha) := by
+  classical
+  by_cases hd : Module.finrank ℝ E = 0
+  · obtain ⟨P, f, F, G, hf, hconnP, hzero, hcomplete, hsol, ⟨Y⟩⟩ :=
+      terminalTimeCompactness_of_finrank_zero X hd hconn ha
+        ((Icc_subset_Icc_left (neg_le_neg haA.le)).trans hcar)
+        ((Ioo_subset_Ioo_left (neg_le_neg haA.le)).trans hreg)
+    refine ⟨{
+      limit := P
+      subseq := f
+      strictMono := hf
+      maps := F
+      metric := G
+      connected := hconnP
+      terminal := hzero
+      complete := hcomplete
+      solution := hsol
+      smoothThroughEndpoints := ?_
+      pullbacks := Y
+      mixed := ?_ }⟩
+    · intro p
+      refine ⟨(extChartAt I p).target, isOpen_extChartAt_target p,
+        (extChartAt I p).map_source (mem_extChartAt_source p), Subset.rfl, fun _ i => ?_⟩
+      exact False.elim (by have h := i.isLt; omega)
+    · intro k p Q _ _ r q slots
+      exact False.elim (by have h := (slots 0).isLt; omega)
+  · let : NeZero (Module.finrank ℝ E) := ⟨hd⟩
+    obtain ⟨ρ, hρ, hInj⟩ := hinj
+    exact terminal_time_compactness_of_intrinsic_injRadius X ha haA
+      hcar hreg hcompact hconn hcurv
+      ⟨ρ, hρ, fun i => hasInjRadiusAt_of_expMap_injOn _ _ hρ (hInj i)⟩
+
+end DifferentialGeometry.PDE.RicciFlow
+
+end

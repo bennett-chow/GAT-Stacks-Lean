@@ -1,0 +1,7 @@
+import Continuation.SignatureSecondCoefficient.WeightedPullback
+import Continuation.SignatureSecondCoefficient.FirstSource
+import Continuation.SignatureSecondCoefficient.SecondSection
+import Continuation.SignatureSecondCoefficient.EvaluationHessian
+import Continuation.SignatureSecondCoefficient.FirstTraceJet
+import Continuation.SignatureSecondCoefficient.SecondTrace
+import Continuation.SignatureSecondCoefficient.SignatureCoefficient

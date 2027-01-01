@@ -57,3 +57,117 @@ The surface, existence, compactness and uniqueness links cite DifferentialGeomet
 [Find a declaration by Lean name](../declarations.md) · [Source versions and local checks](checking.md)
 
 For the mathematical background see Bennett Chow and Dan Knopf, *The Ricci Flow: An Introduction*, Chapters 3, 5 and 6. The theorem labels in the authors’ sources are `ShortTimeExistenceTheorem` (`chapter3.tex`), `MainSurfaceTheorem` (`chapter5.tex`) and `Ham3ManTheorem` (`chapter6.tex`).
+
+## Lean sources
+
+Bounds for heat kernels help compare different times along a flow. Compactness then allows a sequence of flows to approach a singular limit.
+
+### An early metric project
+
+**Historical source**  
+Bennett Chow, with Riemannian metric code by Sébastien Gouëzel
+
+The historical project explores the definitions needed for Riemannian metrics. It contains placeholders for the intended flow theory.
+
+[GitHub repository](../projects/EarlyFlow/README.md) · [Source in Lean](../projects/EarlyFlow/RiemannianGeometry/Geometry_Manifold_Riemannian_Basic.lean)
+
+### Perelman pseudolocality
+
+**Selected results formalized in Lean**  
+Peng Lu and Bennett Chow
+
+An initial scalar-curvature lower bound and an almost Euclidean isoperimetric inequality give short-time local curvature control. The project treats closed and complete flows separately.
+
+[GitHub repository](../projects/Pseudolocality/README.md) · [Source in Lean](../projects/Pseudolocality/RicciFlow/Pseudolocality/Theorems/Closed.lean#L39)
+
+### Coefficients of an evolving heat operator
+
+**Selected results formalized in Lean**  
+Bennett Chow and the RicciFlow contributors
+
+This early project studies regularity of the coefficients in the heat equation for a changing metric.
+
+[GitHub repository](../projects/Kernel/README.md) · [Source in Lean](../projects/Kernel/RicciFlow/Analysis/Heat/Evolving/CoefficientRegularity.lean)
+
+### Time-dependent heat kernels
+
+**Selected results formalized in Lean**  
+Bennett Chow and the RicciFlow contributors
+
+A parametrix gives a first approximation to a fundamental solution. The correction estimates must control its error in time.
+
+[GitHub repository](../projects/Parametrix/README.md) · [Source in Lean](../projects/Parametrix/RicciFlow/Analysis/Heat/Evolving/Kernel.lean)
+
+### Conjugate heat kernels under smooth convergence
+
+**Selected results formalized in Lean**  
+Bennett Chow and Peng Lu
+
+Peng Lu’s compactness argument applies to conjugate heat kernels along smoothly converging pointed closed Ricci flows. The application must establish that convergence.
+
+[GitHub repository](../projects/HeatLimits/README.md) · [Source in Lean](../projects/HeatLimits/RicciFlow/VolumeDichotomy/PengLuCompactnessTheorem.lean#L36)
+
+### Pointed entropy and the heat kernel
+
+**Selected results formalized in Lean**  
+Bennett Chow and Peng Lu
+
+In Bamler’s entropy estimates, averaging the pointed W entropy over scales relates it to Nash entropy. The source derives a bound from a lower bound on Nash entropy at a given scale.
+
+[GitHub repository](../projects/BamlerI/README.md) · [Source in Lean](../projects/BamlerI/RicciFlow/Bamler/Entropy/PointedPerelmanAverage.lean#L127)
+
+### Distances between probability measures
+
+**Selected results formalized in Lean**  
+Ayush Khaitan, Bennett Chow and Peng Lu
+
+Measures on two time slices are compared through a common metric space. This supporting library develops estimates for mean distance and variance.
+
+[GitHub repository](../projects/Ayush/README.md) · [Source in Lean](../projects/Ayush/RicciFlow/MeasureTheory/MetricMeanDistance/Kernel.lean)
+
+### Compactness of metric flows
+
+**Selected results formalized in Lean**  
+Bennett Chow, Peng Lu and Ayush Khaitan
+
+The library develops Bamler’s compactness argument for super Ricci flows. The Stacks edition gives a guided selection with the assumptions and checks for individual results.
+
+[GitHub repository](../projects/Compactness/README.md) · [Source in Lean](../projects/Compactness/RicciFlow/Bamler/MetricFlow/PairFutureContinuousVaryingFull.lean)
+
+### Regular points in limits of Ricci flows
+
+**Selected results formalized in Lean**  
+Bennett Chow and Peng Lu, with supporting code by Ayush Khaitan
+
+Bamler’s structure theory asks where a limiting metric flow admits smooth space-time charts. This development treats parts of that problem.
+
+[GitHub repository](../projects/Bamler/README.md) · [Source in Lean](../projects/Bamler/RicciFlow/Bamler/Spacetime/InteriorManifold.lean)
+
+### Noncollapsed limits of closed flows
+
+**Selected results formalized in Lean**  
+Bennett Chow, Peng Lu and Ayush Khaitan
+
+The source organizes estimates on closed flows used in Bamler’s structure theory. The full structure theorem remains a separate goal.
+
+[GitHub repository](../projects/ClosedFlow/README.md) · [Source in Lean](../projects/ClosedFlow/RicciFlow/Bamler/Skeleton.lean)
+
+### Cylindrical flows
+
+**Definitions and statements**  
+Bennett Chow and the RicciFlow contributors
+
+The file states conditions on the data for the cylindrical-flow argument of Bamler and Lai. Existence and geometric identification of the data are separate questions.
+
+[GitHub repository](../projects/BamlerLai/README.md) · [Source in Lean](../projects/BamlerLai/Skeleton.lean)
+
+### Bryant blow-ups at a first singular time
+
+**Conditional Lean result**  
+GenericTypeI contributors
+
+The proposed conclusion concerns three-dimensional Ricci flow. The implication in this edition assumes eight manuscript results and three further hypotheses. It requires a separate development version of the geometry library.
+
+[GitHub repository](../projects/TypeI/README.md) · [Source in Lean](../projects/TypeI/GenericTypeI/Main.lean#L5827)
+
+[Source credits and versions](../projects/CREDITS.md)

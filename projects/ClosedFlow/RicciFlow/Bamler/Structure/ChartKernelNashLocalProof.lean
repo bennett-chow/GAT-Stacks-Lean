@@ -1,0 +1,140 @@
+/-
+Copyright (c) 2026 Bennett Chow. All rights reserved.
+No license is granted by this file.
+Authors: Bennett Chow (Claude-assisted)
+-/
+import RicciFlow.Bamler.Structure.ChartKernelNashLocal
+
+/-! # The local Nash form from the chart Gaussian asymptotics
+
+`chartKernelNashLocal_of_asymptotics` proves `ChartKernelNashLocalStatement`
+(`ChartKernelNashLocal.lean`) from `ChartKernelGaussianAsymptoticsStatement`
+(`LimitNashBlowupGaussianAt.lean`) and `exists_gaussTruncMoment_ge`, following the plan in the
+docstring of `ChartKernelNashLocal.lean`: with `ε = η/3`, take `R ≥ D(ε)` with
+`gaussTruncMoment m R ≥ m/2 - ε`; concentration and mass `≤ 1` give `ν(Sᶜ) ≤ ε`, and the
+pointwise bound `f ≥ d²/(4τ) - ε` on `S` with the inner moment bound give `∫_S f ≥ m/2 - 3ε`.
+-/
+
+set_option autoImplicit false
+noncomputable section
+open Set Filter MeasureTheory
+open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open RicciFlow.Analysis.Heat.SmoothKernel (IsConjugateHeatOn borelOf borelSpace_borelOf)
+open RicciFlow.Analysis.Heat.BlowUp (densityMeasure)
+open scoped Topology ENNReal NNReal Manifold ContDiff
+
+namespace RicciFlow.Bamler.Structure
+
+attribute [local instance] borelOf
+
+/-- `gaussTruncMoment n` is monotone in the radius. -/
+theorem gaussTruncMoment_mono (n : ℕ) {R R' : ℝ} (h : R ≤ R') :
+    gaussTruncMoment n R ≤ gaussTruncMoment n R' := by
+  unfold gaussTruncMoment
+  refine setIntegral_mono_set
+    (integrable_norm_sq_div_four_gaussianHeatMeasure n).integrableOn
+    (ae_of_all _ fun y => by positivity)
+    (Eventually.of_forall (Metric.ball_subset_ball h))
+
+/-- **The local Nash form of the chart Gaussian asymptotics**, from
+`ChartKernelGaussianAsymptoticsStatement`. -/
+theorem chartKernelNashLocal_of_asymptotics (h : ChartKernelGaussianAsymptoticsStatement) :
+    ChartKernelNashLocalStatement := by
+  intro m hm M _ _ _ _ _ g J hJ hRF t hJt p v hheat hnn hmass hconc η hη
+  have := borelSpace_borelOf M
+  set ε : ℝ := η / 3 with hεdef
+  have hε : 0 < ε := by positivity
+  obtain ⟨D, hD, τ₀, hτ₀, hc⟩ := hconc ε hε
+  obtain ⟨R₁, hR₁, hG⟩ := exists_gaussTruncMoment_ge m hε
+  set R : ℝ := max D R₁ with hRdef
+  have hR : 0 < R := lt_max_of_lt_left hD
+  obtain ⟨τ₁', hτ₁', hA⟩ :=
+    h m hm g J hJ hRF t hJt p v hheat hnn hmass hconc R ε hε
+  obtain ⟨δ, hδ, hδJ⟩ := Metric.mem_nhds_iff.1 hJt
+  refine ⟨R, hR, min (min τ₀ τ₁') δ, lt_min (lt_min hτ₀ hτ₁') hδ, fun τ hτ hτ1 => ?_⟩
+  have hτ0 : τ < τ₀ := (hτ1.trans_le (min_le_left _ _)).trans_le (min_le_left _ _)
+  have hτ1' : τ < τ₁' := (hτ1.trans_le (min_le_left _ _)).trans_le (min_le_right _ _)
+  have hτδ : τ < δ := hτ1.trans_le (min_le_right _ _)
+  have hsJ : t - τ ∈ J := hδJ (by
+    rw [Metric.mem_ball, Real.dist_eq, abs_sub_comm, abs_of_pos (by linarith)]; linarith)
+  have hst : t - τ < t := by linarith
+  obtain ⟨hpt, -, hmom⟩ := hA τ hτ hτ1'
+  set ν := densityMeasure g v (t - τ) with hν
+  set S := riemannianBallOf (g (t - τ)) p (R * Real.sqrt τ) with hS
+  have hSm : MeasurableSet S := by
+    refine (isOpen_lt ?_ continuous_const).measurableSet
+    unfold riemannianEDistOf
+    exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist (g (t - τ)) p
+  have hdcont : Continuous fun q => riemannianEDistOf (g (t - τ)) p q := by
+    unfold riemannianEDistOf
+    exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist (g (t - τ)) p
+  -- mass bounds
+  have hconcS : 1 - ENNReal.ofReal ε ≤ ν S := by
+    have h1 := hc (t - τ) hsJ (by linarith) hst
+    rw [sub_sub_cancel] at h1
+    exact h1.trans (measure_mono (riemannianBallOf_mono _ _
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _))))
+  have hunion : ν S + ν Sᶜ = ν univ := measure_add_measure_compl hSm
+  have huniv : ν univ ≤ 1 := hmass (t - τ) hsJ hst
+  have hSfin : ν S ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top
+    ((measure_mono (subset_univ S)).trans huniv)
+  have hcompl : ν Sᶜ ≤ ENNReal.ofReal ε := by
+    have h1 : ν Sᶜ ≤ 1 - ν S :=
+      ENNReal.le_sub_of_add_le_left hSfin (hunion.le.trans huniv)
+    refine h1.trans ?_
+    rw [tsub_le_iff_left]
+    rw [tsub_le_iff_left] at hconcS
+    rwa [add_comm]
+  refine ⟨hcompl.trans (ENNReal.ofReal_le_ofReal (by linarith)), ?_⟩
+  -- the integral
+  have hνS : ν.real S ≤ 1 := by
+    have : ν S ≤ 1 := (measure_mono (subset_univ S)).trans huniv
+    exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using this)
+  have hνS0 : 0 ≤ ν.real S := measureReal_nonneg
+  set d : M → ℝ := fun q => (riemannianEDistOf (g (t - τ)) p q).toReal ^ 2 / (4 * τ) with hd
+  set f : M → ℝ := fun q =>
+    -Real.log (v (t - τ) q) - (m : ℝ) / 2 * Real.log (4 * Real.pi * τ) with hf
+  have hvm : Measurable (v (t - τ)) :=
+    ((hheat (t - τ) hsJ (t - τ) le_rfl hst).sliceSmooth (t - τ)
+      ⟨le_rfl, le_rfl⟩).continuous.measurable
+  have hdm : Measurable d :=
+    ((hdcont.measurable.ennreal_toReal).pow_const 2).div_const _
+  have hfm : Measurable f :=
+    (hvm.log.neg).sub_const _
+  have hdbd : ∀ q ∈ S, ‖d q‖ ≤ (R * Real.sqrt τ) ^ 2 / (4 * τ) := by
+    intro q hq
+    have h0 : 0 ≤ (riemannianEDistOf (g (t - τ)) p q).toReal := ENNReal.toReal_nonneg
+    have h1 : (riemannianEDistOf (g (t - τ)) p q).toReal ≤ R * Real.sqrt τ :=
+      ENNReal.toReal_le_of_le_ofReal (by positivity) (le_of_lt hq)
+    rw [Real.norm_of_nonneg (by positivity)]
+    change (riemannianEDistOf (g (t - τ)) p q).toReal ^ 2 / (4 * τ) ≤ _
+    gcongr
+  have hdi : IntegrableOn d S ν :=
+    Measure.integrableOn_of_bounded hSfin hdm.aestronglyMeasurable
+      ((ae_restrict_iff' hSm).2 (ae_of_all _ hdbd))
+  have hfi : IntegrableOn f S ν := by
+    refine Measure.integrableOn_of_bounded (M := (R * Real.sqrt τ) ^ 2 / (4 * τ) + ε) hSfin
+      hfm.aestronglyMeasurable ((ae_restrict_iff' hSm).2 (ae_of_all _ fun q hq => ?_))
+    have h1 := (hpt q hq).2
+    have h2 := hdbd q hq
+    rw [Real.norm_eq_abs] at h2 ⊢
+    have h3 : |f q| ≤ |f q - d q| + |d q| := by
+      calc |f q| = |(f q - d q) + d q| := by ring_nf
+        _ ≤ _ := abs_add_le _ _
+    have h4 : |f q - d q| ≤ ε := h1
+    linarith
+  have hconst : IntegrableOn (fun _ => ε) S ν := integrableOn_const hSfin
+  have hlow : ∫ q in S, (d q - ε) ∂ν ≤ ∫ q in S, f q ∂ν := by
+    refine setIntegral_mono_on (hdi.sub hconst) hfi hSm fun q hq => ?_
+    have h1 := (hpt q hq).2
+    have h4 : |f q - d q| ≤ ε := h1
+    have := neg_abs_le (f q - d q)
+    linarith
+  rw [integral_sub hdi hconst, setIntegral_const, smul_eq_mul] at hlow
+  have hmono := gaussTruncMoment_mono m (le_max_right D R₁ : R₁ ≤ R)
+  have hmom' : gaussTruncMoment m R - ε ≤ ∫ q in S, d q ∂ν := hmom
+  have hεS : ν.real S * ε ≤ ε := by nlinarith
+  change (m : ℝ) / 2 - η ≤ ∫ q in S, f q ∂ν
+  linarith
+
+end RicciFlow.Bamler.Structure

@@ -1,0 +1,14 @@
+import RicciFlow.Bamler.Structure.CentredLimitWindowComponentSurvivalGenSplit
+
+/-! Axiom check for job J340: (A-Gen) split. -/
+
+open RicciFlow.Bamler.Structure
+
+#print axioms isOpen_windowSurvivorSetGen
+#print axioms centredLimitWindowComponentSurvivalGen_of_children
+#print axioms centredWindowSurvivorTranslateGen
+#print axioms centredLimitWindowComponentClosedGen_of_spacetimeSplitting
+#print axioms centredLimitWindowComponentSurvivalGen_of_splitting_levelClosed
+#print axioms centredLimitWindowComponentClosedGen_of_levelClosed
+#print axioms centredLimitWindowComponentSurvivalGen_of_levelClosed
+#print axioms centredLimitWindowLevelSurvivalGen_of_levelClosed

@@ -1,0 +1,4 @@
+import Continuation.SignatureConnectionTraceJet.HessianTrace
+import Continuation.SignatureConnectionTraceJet.ProductJet
+import Continuation.SignatureConnectionTraceJet.SlotTrace
+import Continuation.SignatureConnectionTraceJet.LaplacianTrace

@@ -1,0 +1,114 @@
+import Continuation.DiracCurvatureIndex.All
+import Continuation.DiracCurvatureVolume.All
+import Continuation.DiracCurvatureSmooth.All
+import Continuation.DiracCurvatureDeRham.All
+import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ZeroDim
+
+/-! The index theorem requires only the original compact closed tangent Spin manifold. -/
+noncomputable section
+open Bundle MeasureTheory
+open scoped Manifold ContDiff
+namespace Smoothability.SpinSpinCCompatibility
+
+variable {H : Type} [TopologicalSpace H]
+  {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 4)) H} [I.Boundaryless]
+  {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [T2Space M] [Nonempty M]
+
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+example (s : TangentSpinLift I M) :
+    (s.positiveSpinorH1Dirac.toLinearMap.index : ℝ) =
+      (1 / (192 * Real.pi ^ 2)) * ∫ p,
+        let e := (s.frameProjection
+          (⟨p, (1 : spinGroup (TauCeti.realCliffordForm 4 0))⟩ : s.TotalSpace)).frame
+        s.tangentCurvatureTraceFourForm p (fun i => e (Pi.single i 1)) ∂s.metricVolume :=
+  positiveSpinorH1Dirac_index_eq_curvature_integral (s := s)
+
+omit [I.Boundaryless] [CompactSpace M] [Nonempty M] in
+example (s : TangentSpinLift I M) (x : M) :
+    let _ : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 4)) :=
+      .of_finrank_pos (by rw [s.modelRank]; decide)
+    let _ : RiemannianBundle (TangentSpace I : M → Type) := ⟨s.metric.toRiemannianMetric⟩
+    let _ : Fact (Module.finrank ℝ (TangentSpace I x) = 4) := ⟨s.modelRank⟩
+    let e := (s.frameProjection
+      (⟨x, (1 : spinGroup (TauCeti.realCliffordForm 4 0))⟩ : s.TotalSpace)).frame
+    (s.tangentCurvatureTraceFourForm x).toAlternatingMap =
+      s.tangentCurvatureTraceFourForm x (fun i => e (Pi.single i 1)) •
+        (s.orientation x).volumeForm :=
+  s.tangentCurvatureTraceFourForm_eq_smul_volumeForm_principal_frame x
+
+end Smoothability.SpinSpinCCompatibility
+
+example (f : (EuclideanSpace ℝ (Fin 0)) [⋀^Fin 0]→ₗ[ℝ] ℝ) :
+    let _ : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 0)) = 0) := ⟨by simp⟩
+    let b := EuclideanSpace.basisFun (Fin 0) ℝ
+    f = f b • b.toBasis.orientation.volumeForm := by
+  let _ : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 0)) = 0) := ⟨by simp⟩
+  exact f.eq_smul_volumeForm _ (EuclideanSpace.basisFun (Fin 0) ℝ) rfl
+
+section CurvatureSmoothConsumer
+variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
+  {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+example (s : Smoothability.TangentSpinLift I M) :
+    s.tangentCurvatureTraceSmoothFourForm.IsClosed ∧
+      (s.tangentCurvatureTraceSmoothFourForm).1 =
+        (fun x => s.tangentCurvatureTraceFourForm x) :=
+  ⟨s.tangentCurvatureTraceSmoothFourForm_isClosed,
+    s.tangentCurvatureTraceSmoothFourForm_toRoughForm⟩
+end CurvatureSmoothConsumer
+
+example (φ : TauCeti.RoughForm 𝓘(ℝ, EuclideanSpace ℝ (Fin 0))
+    (EuclideanSpace ℝ (Fin 0)) ℝ 0) : TauCeti.mextDeriv φ = 0 :=
+  TauCeti.mextDeriv_eq_zero_of_finrank_le φ (by simp)
+
+example (f : ℝ → (EuclideanSpace ℝ (Fin 0)) [⋀^Fin 0]→L[ℝ] ℝ) :
+    ContMDiff 𝓘(ℝ) 𝓘(ℝ, (EuclideanSpace ℝ (Fin 0)) [⋀^Fin 0]→L[ℝ] ℝ) ∞ f ↔
+      ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞ (fun t => f t (EuclideanSpace.basisFun (Fin 0) ℝ)) :=
+  ContinuousAlternatingMap.contMDiff_iff_apply_basis
+    (EuclideanSpace.basisFun (Fin 0) ℝ).toBasis
+
+section NativeClassConsumer
+variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
+  {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  [CompactSpace M] [BoundarylessManifold I M]
+
+example (s : Smoothability.TangentSpinLift I M) :
+    let _ : FiniteDimensional ℝ F := .of_finrank_pos (by rw [s.modelRank]; decide)
+    ∀ o : TauCeti.Manifold.Orientation I M (Fin 4),
+      TauCeti.deRhamCohomology.integralₗ o s.tangentCurvatureTraceDeRhamClass =
+        TauCeti.integralTopForm o (fun x => s.tangentCurvatureTraceFourForm x) :=
+  s.integralₗ_tangentCurvatureTraceDeRhamClass
+end NativeClassConsumer
+
+section ZeroDimConsumer
+local notation "E₀" => EuclideanSpace ℝ (Fin 0)
+private local instance : MeasurableSpace E₀ := borel E₀
+private local instance : BorelSpace E₀ := ⟨rfl⟩
+
+example :
+    ∃ c : TauCeti.deRhamCohomology 𝓘(ℝ, E₀) E₀ 0,
+      TauCeti.deRhamCohomology.integralₗ
+        (TauCeti.Manifold.Orientation.model
+          (EuclideanSpace.basisFun (Fin 0) ℝ).toBasis.orientation (by simp)) c = 1 := by
+  let b := (EuclideanSpace.basisFun (Fin 0) ℝ).toBasis
+  let o := TauCeti.Manifold.Orientation.model (I := 𝓘(ℝ, E₀)) b.orientation (by simp)
+  let φ : TauCeti.SmoothForm 𝓘(ℝ, E₀) E₀ ℝ 0 :=
+    ⟨TauCeti.RoughForm.ofFunction 𝓘(ℝ, E₀) (fun _ => (1 : ℝ)),
+      (TauCeti.isSmoothForm_ofFunction_iff).mpr contMDiff_const⟩
+  have hφ : φ ∈ TauCeti.closedForms 𝓘(ℝ, E₀) E₀ 0 :=
+    (TauCeti.mem_closedForms _ _).mpr
+      (TauCeti.mextDeriv_eq_zero_of_finrank_le φ.1 (by simp))
+  refine ⟨TauCeti.deRhamCohomology.mk 𝓘(ℝ, E₀) 0 ⟨φ, hφ⟩, ?_⟩
+  rw [TauCeti.deRhamCohomology.integralₗ_mk]
+  change TauCeti.integralTopForm o (TauCeti.RoughForm.ofFunction _ (fun _ => (1 : ℝ))) = 1
+  rw [TauCeti.integralTopForm_ofFunction_zeroDim o b (fun _ => (1 : ℝ)) (0 : E₀)
+    (by intro y _; exact Set.mem_singleton_iff.mpr (Subsingleton.elim _ _))]
+  simp only [o, TauCeti.Manifold.Orientation.orientationAt_model, mul_one]
+  convert congrArg (fun u : ℤˣ => ((u : ℤ) : ℝ))
+    (Orientation.signBasis_orientation b) using 1 <;> first | rfl | norm_num
+end ZeroDimConsumer

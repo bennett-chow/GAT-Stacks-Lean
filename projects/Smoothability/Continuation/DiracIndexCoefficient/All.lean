@@ -1,0 +1,3 @@
+import Continuation.DiracIndexCoefficient.PolynomialShift
+import Continuation.DiracIndexCoefficient.GaussianCoefficient
+import Continuation.DiracIndexCoefficient.NativeIndex

@@ -1,0 +1,12 @@
+import RicciFlow.Bamler.Structure.SpacetimeWorldlinePullbackDistortionSplit
+
+/-! Axiom check for job J445 (`SpacetimeWorldlinePullbackDistortionSplit.lean`). -/
+
+open RicciFlow.Bamler.Structure
+
+#print axioms spacetimeWorldlinePullbackDistortion_of_chartDistortion
+#print axioms spacetimeSliceBackwardLocalLipschitz_of_chartDistortion
+#print axioms regularParabolicBallSliceDepth_of_pullbackDistortion
+#print axioms regularParabolicBallSliceDepth_of_chartDistortion
+#print axioms nashRowLimitCurvatureRadiusFloor'_of_rebase_exit_pullbackDistortion
+#print axioms nashRowLimitCurvatureRadiusFloor'_of_rebase_exit_chartDistortion

@@ -1,0 +1,6 @@
+import DifferentialGeometry.Topology.ThreeManifold.Poincare
+
+#check DifferentialGeometry.Topology.poincare_conjecture
+#check DifferentialGeometry.Topology.smooth_poincare_conjecture
+#print axioms DifferentialGeometry.Topology.poincare_conjecture
+#print axioms DifferentialGeometry.Topology.smooth_poincare_conjecture

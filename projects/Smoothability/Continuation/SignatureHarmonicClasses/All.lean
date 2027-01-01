@@ -1,0 +1,8 @@
+import Continuation.SignatureHarmonicClasses.Classes
+import Continuation.SignatureHarmonicClasses.Star
+import Continuation.SignatureHarmonicClasses.Minimum
+import Continuation.SignatureHarmonicClasses.WedgePairing
+import Continuation.SignatureHarmonicClasses.Pairing
+import Continuation.SignatureHarmonicClasses.Involution
+import Continuation.SignatureHarmonicClasses.Finite
+import Continuation.SignatureHarmonicClasses.Inertia

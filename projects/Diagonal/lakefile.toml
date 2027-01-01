@@ -1,0 +1,14 @@
+name = "IndexTheory"
+version = "0.1.0"
+defaultTargets = ["IndexTheory"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "DifferentialGeometry"
+git = "https://github.com/qinz1yang/differential-geometry.git"
+rev = "7db0890ae8b8a4803caf7d81b52bf70c072591c5"
+
+[[lean_lib]]
+name = "IndexTheory"

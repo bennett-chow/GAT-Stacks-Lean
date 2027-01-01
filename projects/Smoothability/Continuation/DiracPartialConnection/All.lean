@@ -1,0 +1,4 @@
+import Continuation.DiracPartialConnection.BundleOperations
+import Continuation.DiracPartialConnection.PartialConnection
+import Continuation.DiracPartialConnection.LocalTrace
+import Continuation.DiracPartialConnection.PartialLaplacian

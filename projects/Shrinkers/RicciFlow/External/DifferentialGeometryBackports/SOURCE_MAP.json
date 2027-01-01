@@ -1,0 +1,174 @@
+{
+  "repository": "https://github.com/qinz1yang/differential-geometry",
+  "revision": "fd2f07fba4c6c102ba626c59153ad98da8f0d442",
+  "files": [
+    {
+      "source_module": "DifferentialGeometry.Topology.MetricSpace.LipschitzCompactness",
+      "module": "RicciFlow.Topology.MetricSpace.LipschitzCompactness",
+      "path": "lean/RicciFlow/Topology/MetricSpace/LipschitzCompactness.lean",
+      "source_sha256": "49d63b23a1709eda5939e69c0052d88f44eb38d2bbb7113733ff550034bd2972",
+      "sha256": "8730a1c168a2ddd3adb45666a08c18bf000af4541441189326b987f11eaa57da",
+      "changes": "Upstream attribution, Apache license/header metadata and module documentation added; only imports and one long-line whitespace wrap changed; original declaration/context/proof tokens preserved."
+    },
+    {
+      "source_module": "DifferentialGeometry.Geometry.Metric.Distance.Neighborhood",
+      "module": "RicciFlow.Geometry.Metric.Distance.Neighborhood",
+      "path": "lean/RicciFlow/Geometry/Metric/Distance/Neighborhood.lean",
+      "source_sha256": "38a5347debee57c6ca7c1590532a59ff08d4721f878edce1615b8c9395e249d1",
+      "sha256": "904419f4543471ed0dbe1de2d315f12d98a566daf41f1fd0b0f739b052c8f6f9",
+      "changes": "Upstream attribution, Apache license/header metadata and module documentation added; only imports and one long-line whitespace wrap changed; original declaration/context/proof tokens preserved."
+    },
+    {
+      "source_module": "DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPortHGI",
+      "module": "RicciFlow.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPortHGI",
+      "path": "lean/RicciFlow/Geometry/Metric/Convergence/DerivativeNorm/LocalDiffeomorphPortHGI.lean",
+      "source_sha256": "97fd1e232c3bbab056856cf28f24f63735cb3a3306f8de8c6777a9c16f7156bd",
+      "sha256": "7706e6afa4ef2b9da60f780133d120d3ecd9038271f88cff74be1437cf105a47",
+      "changes": "Upstream attribution, Apache license/header metadata and module documentation added; only imports and one long-line whitespace wrap changed; original declaration/context/proof tokens preserved."
+    },
+    {
+      "source_module": "DifferentialGeometry.Geometry.Metric.Convergence.FiniteOrderNorm",
+      "module": "RicciFlow.Geometry.Metric.Convergence.FiniteOrderNorm",
+      "path": "lean/RicciFlow/Geometry/Metric/Convergence/FiniteOrderNorm.lean",
+      "source_sha256": "7ed60e10ccd39972f3a59d84652c8fccde90427d356e62433332b3b7d18af53e",
+      "sha256": "bcf520a642ab4efe565ab3d56659eb67fd8368cd6e875eb7c9fe81af0a4e6a28",
+      "changes": "Upstream attribution, Apache license/header metadata and module documentation added; only imports and one long-line whitespace wrap changed; original declaration/context/proof tokens preserved."
+    },
+    {
+      "source_module": "DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.GeneralHGI",
+      "module": "RicciFlow.Geometry.Metric.Convergence.DerivativeNorm.GeneralHGI",
+      "path": "lean/RicciFlow/Geometry/Metric/Convergence/DerivativeNorm/GeneralHGI.lean",
+      "source_sha256": "f15d346343d6b05a0880e3df59ba0b13d2b97cdcd876a7278f0e92383476a633",
+      "sha256": "c38a61170d22e19f8aabf9a143460cb02672948ec82d29a3776328f4bf33ba7f",
+      "changes": "Upstream attribution, Apache license/header metadata and module documentation added; only imports and one long-line whitespace wrap changed; original declaration/context/proof tokens preserved."
+    },
+    {
+      "source_module": "DifferentialGeometry.Geometry.Metric.Comparison.InverseHGI",
+      "module": "RicciFlow.Geometry.Metric.Comparison.InverseHGI",
+      "path": "lean/RicciFlow/Geometry/Metric/Comparison/InverseHGI.lean",
+      "source_sha256": "2363cd72b5adfd515de9eff0e033b55d495cfbbfb937c976d3ea0b280ce0e8d0",
+      "sha256": "5f464afda0e39d321f0c9e811464b470d20a03ea78967f7b012d6845d1582b9c",
+      "changes": "Upstream attribution, Apache license/header metadata and module documentation added; only imports and one long-line whitespace wrap changed; original declaration/context/proof tokens preserved."
+    },
+    {
+      "source_module": "DifferentialGeometry.Geometry.Metric.Comparison.BallCaptureHGI",
+      "module": "RicciFlow.Geometry.Metric.Comparison.BallCaptureHGI",
+      "path": "lean/RicciFlow/Geometry/Metric/Comparison/BallCaptureHGI.lean",
+      "source_sha256": "0d0234bb01ec456679c75000d7400d295d7792da4224be4f002c0907dfbeb1e7",
+      "sha256": "e56451f914aa1e8621faa855c8866ff87aa9ae041777cd6305b099e963b7e6d2",
+      "changes": "Upstream attribution, Apache license/header metadata and module documentation added; only imports and one long-line whitespace wrap changed; original declaration/context/proof tokens preserved."
+    },
+    {
+      "source_module": "DifferentialGeometry.Geometry.Measure.LocalIsometryOn",
+      "module": "RicciFlow.Geometry.Measure.LocalIsometryOn",
+      "path": "lean/RicciFlow/Geometry/Measure/LocalIsometryOn.lean",
+      "source_sha256": "38b83d047d0bf5a701b5e674ddce685c9af4fd95ef095d88a64c39e68c02ded5",
+      "sha256": "e86aa7c2c2e3d11cbd745b58d26773c70a555707b3fd73ee28e5ca48c49029c5",
+      "changes": "Upstream attribution, Apache license/header metadata and module documentation added; only imports and one long-line whitespace wrap changed; original declaration/context/proof tokens preserved."
+    },
+    {
+      "source_module": "DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanVolumeChain_O14",
+      "module": "RicciFlow.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanVolumeChain_O14",
+      "path": "lean/RicciFlow/Geometry/Flow/RicciFlow/LongTime/Ch12/KcanVolumeChain_O14.lean",
+      "source_sha256": "dc4098091de3abc8db780c98d51d1841d4b717b328c58cacf7256281fc4e8254",
+      "sha256": "30ed8eb5b68a6a5ecd61d7251310c906db32de18e0f52a38a4e8ffae972e4332",
+      "changes": "Upstream attribution, Apache license/header metadata and module documentation added; only imports and one long-line whitespace wrap changed; original declaration/context/proof tokens preserved."
+    },
+    {
+      "source_module": "DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm",
+      "module": "RicciFlow.Geometry.Curvature.Bounds.SectionalNorm",
+      "path": "lean/RicciFlow/Geometry/Curvature/Bounds/SectionalNorm.lean",
+      "source_sha256": "b456c738ed6720f5f945c4fa5257f83ea712d7262583600c3015ac9b1749751e",
+      "sha256": "a5a7dec3e342b5e62c239a7833daa6722a79164038f9fd36171bb01483b0729e",
+      "changes": "Upstream attribution, Apache license/header metadata and module documentation added; only imports and one long-line whitespace wrap changed; original declaration/context/proof tokens preserved."
+    },
+    {
+      "source_module": "DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence",
+      "module": "RicciFlow.Analysis.Calculus.MapConvergence.EventualCongruence",
+      "path": "lean/RicciFlow/Analysis/Calculus/MapConvergence/EventualCongruence.lean",
+      "source_sha256": "179c6629b57f91f5644d6dba8075376be0ba328f55551244b5a835f8aa4ac17f",
+      "sha256": "ee2607e36630c8b7b4be472b2187cc49cd5b5db9f06fbbc6e3d682d4806d690d",
+      "changes": "Upstream attribution, Apache license/header metadata and module documentation added; only imports and one long-line whitespace wrap changed; original declaration/context/proof tokens preserved."
+    }
+  ],
+  "modified_II_imports": [
+    {
+      "module": "RicciFlow.Bamler.MetricFlow.ParabolicLimitExtension",
+      "path": "lean/RicciFlow/Bamler/MetricFlow/ParabolicLimitExtension.lean",
+      "original_sha256": "dc6dbb88ae4affad37a7b8cd4db35cd7241f53e3e7d646688b4dadf10b474770",
+      "sha256": "f711dc36d098d6d72c1c927a03271b929c51a272a1608ab39f045bb7cfeb9217",
+      "changes": "only imports for missing upstream leaf closure remapped to project module locations"
+    },
+    {
+      "module": "RicciFlow.Bamler.MetricFlow.SliceMetricDistance",
+      "path": "lean/RicciFlow/Bamler/MetricFlow/SliceMetricDistance.lean",
+      "original_sha256": "a4ca00ef64e843ec19b3de6800d47ad8b15a43ab9807658e4ff279944d0871e8",
+      "sha256": "f60b3229c80cc00010cf9354147f41297f0af9db2dfca725b3b3dcebc50bd4d1",
+      "changes": "only imports for missing upstream leaf closure remapped to project module locations"
+    },
+    {
+      "module": "RicciFlow.Bamler.MetricFlow.ChartRealization",
+      "path": "lean/RicciFlow/Bamler/MetricFlow/ChartRealization.lean",
+      "original_sha256": "320c4f214326d4e64d4b953626a23384446c9acc31462d9418223169c7a7db9c",
+      "sha256": "e898c0494587a770cfcfe5f83f7632f3410e853420087903bb7994128ad67b94",
+      "changes": "only imports for missing upstream leaf closure remapped to project module locations"
+    },
+    {
+      "module": "RicciFlow.Geometry.Flow.RicciFlow.LocalFlowLimitAdapterBishopGromov",
+      "path": "lean/RicciFlow/Geometry/Flow/RicciFlow/LocalFlowLimitAdapterBishopGromov.lean",
+      "original_sha256": "11e5c3a3ee285b658b8b8227dca5054a617504767636f238ea4aaacb3064e314",
+      "sha256": "d22c7f358fb35aa774fb369ffad44c7e93b32248774f85500cb93f47ad1e8781",
+      "changes": "only imports for missing upstream leaf closure remapped to project module locations"
+    },
+    {
+      "module": "RicciFlow.Bamler.MetricFlow.ConvergenceChartLocalIdentificationGeneric",
+      "path": "lean/RicciFlow/Bamler/MetricFlow/ConvergenceChartLocalIdentificationGeneric.lean",
+      "original_sha256": "f6a5762b00f49e4748086712efb0bf92a9e3ec6d836f51953cfcd8c5f9f3a7b8",
+      "sha256": "747ec017fed36358c4370b50225fefe7e47b9f0ca9896c4dd33c07429ab24907",
+      "changes": "only imports for missing upstream leaf closure remapped to project module locations"
+    },
+    {
+      "module": "RicciFlow.Bamler.MetricFlow.ConvergenceChartTransition",
+      "path": "lean/RicciFlow/Bamler/MetricFlow/ConvergenceChartTransition.lean",
+      "original_sha256": "b91fdd7ce497194538eb4e5f7e3ff920f7f991791593464e652a1b44285761a6",
+      "sha256": "fb3bc773a7b28bc7a537c5d47b1a0d93f385a54707feade6d0703b2b72fc2398",
+      "changes": "only imports for missing upstream leaf closure remapped to project module locations"
+    },
+    {
+      "module": "RicciFlow.Bamler.MetricFlow.ConvergenceChartAdapter",
+      "path": "lean/RicciFlow/Bamler/MetricFlow/ConvergenceChartAdapter.lean",
+      "original_sha256": "962baac1da52ab457e356f5346567c40bbe096f459bf9d718cee2cdb3f061711",
+      "sha256": "5031518bc6403265fbda767a04980be7f603e3611486519ea78a972dd65cd149",
+      "changes": "only imports for missing upstream leaf closure remapped to project module locations"
+    },
+    {
+      "module": "RicciFlow.Bamler.MetricFlow.ConvergenceChartZeroDimConjugate",
+      "path": "lean/RicciFlow/Bamler/MetricFlow/ConvergenceChartZeroDimConjugate.lean",
+      "original_sha256": "41ef89e11f397799d1c6e1951d9e5728dfc44019138625bf5ca45f576f521cae",
+      "sha256": "78b52d4619c5568ff5b7bf8b5140c7346c6989a0a4e235f058567c925ea58acc",
+      "changes": "only imports for missing upstream leaf closure remapped to project module locations"
+    },
+    {
+      "module": "RicciFlow.Geometry.Flow.RicciFlow.LocalFlowLimitTwoSidedStatic",
+      "path": "lean/RicciFlow/Geometry/Flow/RicciFlow/LocalFlowLimitTwoSidedStatic.lean",
+      "original_sha256": "a12e692ca269c69032ea704c9abcea5ee879b8f6b26dc221a57e18a301183578",
+      "sha256": "280c4b2603225754f775581831eaaf0a12b4a46005a1534879213abcde85bc00",
+      "changes": "only imports for missing upstream leaf closure remapped to project module locations"
+    },
+    {
+      "module": "RicciFlow.Bamler.MetricFlow.Lemma923RStarDensity",
+      "path": "lean/RicciFlow/Bamler/MetricFlow/Lemma923RStarDensity.lean",
+      "original_sha256": "3b1bd58449c230845821231716454576962c90fc12ae29722bd37caed1360c64",
+      "sha256": "af234b841eb9df0b2b5b475c81f577a0460d1039e6a3ed4e851306c292412276",
+      "changes": "only imports for missing upstream leaf closure remapped to project module locations"
+    },
+    {
+      "module": "RicciFlow.Bamler.MetricFlow.ParabolicLimitExtensionVolume",
+      "path": "lean/RicciFlow/Bamler/MetricFlow/ParabolicLimitExtensionVolume.lean",
+      "original_sha256": "f49227acaececdad56ae02bdfb25ee29a35a939de627427b71b612dafefc9869",
+      "sha256": "3120855a3f7cdcff68240ad8a5c7629b009e204ea9e8e18de85cc0403536888e",
+      "changes": "only imports for missing upstream leaf closure remapped to project module locations"
+    }
+  ],
+  "pinned_dependency_unchanged": "10ddf1ae376ca4679fbeca5631e37de9f1a32342"
+}

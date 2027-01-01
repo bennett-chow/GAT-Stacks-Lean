@@ -1,0 +1,26 @@
+import IndexTheory.FredholmOrientation.ComplexStabilizerNeighborhood
+import IndexTheory.FredholmOrientation.CommonNeighborhoodStabilizer
+import IndexTheory.FredholmOrientation.InvariantNeighborhood
+import IndexTheory.FredholmOrientation.CommonNeighborhoodData
+import IndexTheory.FredholmOrientation.ConnectedActionOrientation
+import IndexTheory.FredholmOrientation.ActualField
+import IndexTheory.FredholmOrientation.RecenteredDerivativeField
+import IndexTheory.FredholmOrientation.PhaseOrientationCoordinates
+import IndexTheory.FredholmOrientation.FiniteCurvatureData
+import IndexTheory.FredholmOrientation.IndexStrata
+import IndexTheory.FredholmOrientation.PhaseModelDimension
+import IndexTheory.FredholmOrientation.OrbitCancelledField
+import IndexTheory.FredholmOrientation.PhysicalSelfPhase
+import IndexTheory.FredholmOrientation.RegularActualField
+import IndexTheory.FredholmOrientation.EquivariantActualField
+import IndexTheory.FredholmOrientation.OrbitSectionDescent
+import IndexTheory.FredholmOrientation.OrientationCoverAction
+import IndexTheory.FredholmOrientation.KernelOrbitQuotient
+import IndexTheory.FredholmOrientation.DescendedOrientationSection
+import IndexTheory.FredholmOrientation.QuotientActualField
+import Mathlib.Tactic.Linter
+
+/-! Verified independent orientation, neighborhood, orbit cancellation and
+quotient-descent core. The literal SW assembly is a separate entry point. -/
+
+#lint- only unusedArguments simpNF checkType synTaut

@@ -1,0 +1,4 @@
+import Continuation.DiracFirstCurvatureJet.ScalarWeightJet
+import Continuation.DiracFirstCurvatureJet.QuadraticRecurrence
+import Continuation.DiracFirstCurvatureJet.GradedRecurrence
+import Continuation.DiracFirstCurvatureJet.NativeCurvature

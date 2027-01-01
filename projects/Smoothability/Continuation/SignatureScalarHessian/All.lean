@@ -1,0 +1,8 @@
+import Continuation.SignatureScalarHessian.CotangentScalar
+import Continuation.SignatureScalarHessian.CotangentConnection
+import Continuation.SignatureScalarHessian.ScalarHessian
+import Continuation.SignatureScalarHessian.Comparison
+import Continuation.SignatureScalarHessian.Symmetry
+import Continuation.SignatureScalarHessian.Germ
+import Continuation.SignatureScalarHessian.TrivialAlong
+import Continuation.SignatureScalarHessian.AlongCurve

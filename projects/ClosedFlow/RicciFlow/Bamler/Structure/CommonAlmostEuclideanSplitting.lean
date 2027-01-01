@@ -1,0 +1,198 @@
+/-
+Copyright (c) 2026 Bennett Chow. All rights reserved.
+No license is granted by this file.
+Authors: Bennett Chow (Codex-assisted)
+-/
+import RicciFlow.Bamler.Structure.CommonSplittingParameters
+import RicciFlow.Bamler.Structure.PotentialDifferenceCommonEnergySeparation
+import RicciFlow.Bamler.Structure.PotentialDifferenceCommonHeatError
+import RicciFlow.Bamler.Structure.WeakSplittingFromEnergySeparation
+import RicciFlow.Bamler.Structure.WeakSplittingMonotonicity
+
+/-! # Unit-scale almost Euclidean splitting from common-time transport
+
+Bamler III, arXiv:2009.03243v2, `Prop_almost_split_Rk`, in the current
+compact connected positive-dimensional boundaryless setting. Parabolic
+scaling and component restriction are separate interfaces.
+-/
+
+set_option autoImplicit false
+noncomputable section
+open Set MeasureTheory Manifold DifferentialGeometry
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Entropy
+open RicciFlow.Analysis.Heat.Evolving RicciFlow.Bamler.Entropy
+open scoped Manifold ContDiff ENNReal
+
+namespace RicciFlow.Bamler.Structure
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [CompactSpace M] [ConnectedSpace M]
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+/-- Original selfsimilar poles with actual common-time transport
+bounds and earlier Wasserstein separation produce an actual weak
+(k+1,epsilon,1)-splitting map. All thresholds are chosen before the pole
+family and are uniform in k<=n and its cardinality. The endpoint k=n supplies the
+dimension obstruction needed by the later covering argument. -/
+theorem exists_weakSplittingMap_of_common_transport_poles
+    {ι : Type*} [Fintype ι] {J : RealTimeInterval}
+    {S : SolutionOn (I := I) (M := M) J} {K : KernelFunction M}
+    {a b δ Y D ε ℓ D₀ w : ℝ} (U : ι → ℝ) (p : ι → M) (i₀ : ι) (k : ℕ)
+    (h : ∀ i, IsAlmostSelfsimilar S K (U i) δ 1 (p i))
+    (hS : IsSolutionOn S) (hK : IsEvolvingHeatKernel S.base.metric a b K)
+    (hg : MetricFamilyLocallySmoothOn S.base.metric a b)
+    (hflow : Ioo a b ⊆ J.regular) (hcarrier : Icc a b ⊆ J.carrier)
+    (ha : a ≤ splittingStart (U i₀) δ 1) (hUb : ∀ i, U i ≤ b)
+    (hε : 0 < ε) (hℓ : ℓ ∈ Ioc (0 : ℝ) 1) (hk : k ≤ Module.finrank ℝ E)
+    (horder : ∀ i, U i₀ ≤ U i)
+    (hgap : ∀ i, U i - U i₀ ≤ potentialSeparationPoleGap (Module.finrank ℝ E) * ℓ ^ 2)
+    (hDsep : potentialSeparationDistanceThreshold (Module.finrank ℝ E) Y ≤ D₀)
+    (hcard : potentialCommonSplittingCardinalityThreshold (Module.finrank ℝ E) Y D *
+      (ℓ⁻¹) ^ k ≤ (Fintype.card ι : ℝ))
+    (hsmall : δ ≤ potentialCommonSplittingSelfsimilarThreshold (Module.finrank ℝ E) Y D ε ℓ)
+    (hanchor : ∀ i, -Y ≤ pointedNashEntropy S.base.metric K (U i - 1) (U i) (p i))
+    (hw : w ∈ Icc (U i₀ - 2) (U i₀)) :
+    let hav : a ≤ U i₀ - 10 := by
+      have hδsep : δ ≤ potentialSeparationCommonThreshold
+          (Module.finrank ℝ E) Y D (1 / 2) (ℓ ^ 2) :=
+        ((hsmall.trans (min_le_right _ _)).trans (min_le_right _ _)).trans (min_le_left _ _)
+      have hδ10 : δ ≤ 1 / 10 := ((hδsep.trans (min_le_left _ _)).trans
+        (min_le_right _ _)).trans (min_le_left _ _)
+      have hinv := inv_anti₀ (h i₀).epsilon_pos hδ10
+      norm_num at hinv
+      have hh : a ≤ U i₀ - δ⁻¹ := by
+        simpa only [splittingStart, one_pow, mul_one] using ha
+      linarith only [hh, hinv]
+    let haw : a ≤ w := hav.trans (by linarith only [hw.1])
+    (∀ i, (riemannianWassersteinOne (S.base.metric w)
+      (conjugateKernelProbability S.base.metric K hK haw hw.2 (hUb i₀) (p i₀))
+      (conjugateKernelProbability S.base.metric K hK haw (hw.2.trans (horder i))
+        (hUb i) (p i))).toReal ≤ D) →
+    let havℓ : a ≤ U i₀ - 2 * ℓ ^ 2 := by
+      have hh : ℓ ^ 2 ≤ 1 := by simpa using pow_le_pow_left₀ hℓ.1.le hℓ.2 2
+      exact hav.trans (by linarith only [hh])
+    let hvℓT : U i₀ - 2 * ℓ ^ 2 ≤ U i₀ := by nlinarith only [sq_nonneg ℓ]
+    Pairwise (fun i j => D₀ * ℓ ≤
+      (riemannianWassersteinOne (S.base.metric (U i₀ - 2 * ℓ ^ 2))
+        (conjugateKernelProbability S.base.metric K hK havℓ
+          (hvℓT.trans (horder i)) (hUb i) (p i))
+        (conjugateKernelProbability S.base.metric K hK havℓ
+          (hvℓT.trans (horder j)) (hUb j) (p j))).toReal) →
+    ∃ y : Fin (k + 1) → ℝ → M → ℝ,
+      IsWeakSplittingMap S.base.metric K (U i₀) ε 1 (p i₀) y := by
+  classical
+  dsimp only
+  intro hD hseparation
+  let n := Module.finrank ℝ E
+  let T := U i₀
+  let A := 1 + |(1 + 2 * potentialDifferenceLargeBudgetBound n Y D (1 / 2) 1 2)|
+  let θ := min ε (1 / 2)
+  let η := weakSplittingErrorTolerance (n + 1) A ℓ θ
+  let C := weakSplittingCoefficientSumBound (n + 1) A ℓ
+  let u := fun i => kernelPotentialDifference S.base.metric K T (U i) 1 (p i₀) (p i)
+  have hA : 0 < A := by
+    dsimp only [A]
+    linarith only [abs_nonneg ((1 + 2 * potentialDifferenceLargeBudgetBound n Y D (1 / 2) 1 2))]
+  have hθ : θ ∈ Ioc (0 : ℝ) (1 / 2) := ⟨lt_min hε (by norm_num), min_le_right _ _⟩
+  have hθ₁ : θ ∈ Ioc (0 : ℝ) 1 := ⟨hθ.1, hθ.2.trans (by norm_num)⟩
+  have hηspec := weakSplittingErrorTolerance_spec (n + 1) A ℓ hθ₁
+  have hη : 0 < η := hηspec.1
+  have hcaps : δ ≤ θ ∧
+      δ ≤ potentialDifferenceHessianThreshold n Y D (1 / 2) 1 2 1 ∧
+      δ ≤ potentialSeparationCommonThreshold n Y D (1 / 2) (ℓ ^ 2) ∧
+      δ ≤ potentialDifferenceCommonInnerThreshold n Y D (1 / 2) θ η ∧
+      δ ≤ potentialDifferenceSmallBudgetThreshold n Y D (1 / 2) θ θ⁻¹ η := by
+    simpa only [potentialCommonSplittingSelfsimilarThreshold, θ, le_min_iff] using hsmall
+  obtain ⟨hδθ, hδbase, hδsep, hδinner, hδheat⟩ := hcaps
+  have has : a ≤ T - θ⁻¹ := by
+    have hh := ha.trans (sub_le_sub_left (mul_le_mul_of_nonneg_right
+      (inv_anti₀ (h i₀).epsilon_pos hδθ) (sq_nonneg (1 : ℝ))) T)
+    simpa only [splittingStart, one_pow, mul_one] using hh
+  have hdT : T - θ < T := sub_lt_self T hθ.1
+  have hlength : θ ≤ θ⁻¹ := hθ₁.2.trans ((one_le_inv₀ hθ.1).mpr hθ₁.2)
+  have hρ : ℓ ^ 2 ∈ Ioc (0 : ℝ) 1 :=
+    ⟨sq_pos_of_pos hℓ.1, by simpa using pow_le_pow_left₀ hℓ.1.le hℓ.2 2⟩
+  have htimegap (i : ι) : |T - U i| ≤ 1 := by
+    have hβ : potentialSeparationPoleGap n ≤ 1 / 10 := min_le_left _ _
+    have hh : U i - T ≤ 1 := (hgap i).trans
+      ((mul_le_mul_of_nonneg_left hρ.2 (potentialSeparationPoleGap_pos n).le).trans (by
+        simpa only [mul_one] using hβ.trans (by norm_num)))
+    rw [abs_of_nonpos (sub_nonpos.mpr (horder i))]
+    linarith only [hh]
+  have hu (i : ι) : ContMDiffOn (𝓘(ℝ).prod I) 𝓘(ℝ) ∞ (Function.uncurry (u i))
+      (Icc (T - θ⁻¹) (T - θ) ×ˢ univ) :=
+    (kernelPotentialDifference_contMDiffOn hK (hUb i₀) (hUb i) 1 (p i₀) (p i)).mono
+      (prod_mono (fun t ht => ⟨has.trans ht.1,
+        lt_min (ht.2.trans_lt hdT) ((ht.2.trans_lt hdT).trans_le (horder i))⟩) Subset.rfl)
+  have henergy (i : ι) : (∫ t in (T - 2)..(T - 1), ∫ x,
+      normGradSqFun (S.base.metric t) (u i t) x
+        ∂conjugateKernelMeasure S.base.metric K T (p i₀) t) ≤ A ^ 2 := by
+    have hh := (h i₀).kernelPotentialDifference_gradient_energy_of_common_transport
+      (β := 1 / 2) (h i) hS hK hg
+      hflow hcarrier ha (hUb i₀) (hUb i) (by norm_num) (horder i) hδbase
+      (hanchor i₀) (hanchor i) ((htimegap i).trans (by norm_num))
+      (by simpa only [one_div, inv_inv] using hw) (hD i)
+    apply hh.2.trans
+    dsimp only [A]
+    nlinarith only [le_abs_self ((1 + 2 * potentialDifferenceLargeBudgetBound n Y D (1 / 2) 1 2)),
+      abs_nonneg ((1 + 2 * potentialDifferenceLargeBudgetBound n Y D (1 / 2) 1 2)),
+      sq_nonneg |(1 + 2 * potentialDifferenceLargeBudgetBound n Y D (1 / 2) 1 2)|]
+  have hsep : Pairwise (fun i j => ℓ ^ 2 ≤ ∫ t in (T - 2)..(T - 1), ∫ x,
+      normGradSqFun (S.base.metric t) (fun y => u i t y - u j t y) x
+        ∂conjugateKernelMeasure S.base.metric K T (p i₀) t) := by
+    intro i j hij
+    apply (h i₀).kernelPotentialDifference_gradient_energy_ge_of_common_transport
+      (β := 1 / 2) (h i) (h j) hS hK hg
+      hflow hcarrier ha (hUb i₀) (hUb i) (hUb j) (by norm_num) hρ (horder i) (horder j)
+      hDsep hδsep (hanchor i₀) (hanchor i) (hanchor j) (hgap i) (hgap j)
+      (by simpa only [one_div, inv_inv] using hw) (hD i) (hD j)
+    simpa only [Real.sqrt_sq hℓ.1.le] using hseparation hij
+  have hheat (i : ι) : (∫ t in (T - θ⁻¹)..(T - θ), ∫ x,
+      |deriv (fun r => u i r x) t - laplacian (LeviCivita (S.base.metric t))
+        (S.base.metric t) (u i t) x| ∂conjugateKernelMeasure S.base.metric K T (p i₀) t) ≤
+          η := by
+    exact ((h i₀).kernelPotentialDifference_heat_error_le_of_common_transport
+      (β := 1 / 2) (h i) hS hK hg
+      hflow hcarrier ha (hUb i₀) (hUb i) (by norm_num) hθ.1 hη hlength (horder i) hδheat
+      (hanchor i₀) (hanchor i) ((htimegap i).trans (by norm_num))
+      (by simpa only [one_div, inv_inv] using hw) (hD i)).2
+  have hpair (i j : ι) : ∃ q : ℝ, (∫ t in (T - θ⁻¹)..(T - θ), ∫ x,
+      |(S.base.metric t).inner x (gradientFun (S.base.metric t) (u i t) x)
+        (gradientFun (S.base.metric t) (u j t) x) - q|
+          ∂conjugateKernelMeasure S.base.metric K T (p i₀) t) ≤ η := by
+    obtain ⟨q, _, _, _, hq⟩ :=
+      (h i₀).kernelPotentialDifference_gradient_inner_of_common_transport
+        (β := 1 / 2) (h i) (h j) hS hK hg hflow hcarrier ha (hUb i₀) (hUb i) (hUb j)
+        (by norm_num) hθ₁ hη (horder i) (horder j) hδinner
+        (hanchor i₀) (hanchor i) (hanchor j) ((htimegap i).trans (by norm_num))
+        ((htimegap j).trans (by norm_num)) (by simpa only [one_div, inv_inv] using hw)
+        (hD i) (hD j)
+    exact ⟨q, hq⟩
+  let m := Nat.ceil ((16 * A / ℓ + 1) ^ k) + 1
+  let B := InnerProductSpace.orthonormalCoefficientBound A ℓ (k + 1)
+  have hcoef : (m : ℝ) * B ≤ C :=
+    selected_coefficient_sum_bound_le (Nat.lt_succ_of_le hk) hA hℓ.1
+  have hcoef0 : 0 ≤ (m : ℝ) * B := mul_nonneg (Nat.cast_nonneg _)
+    (InnerProductSpace.orthonormalCoefficientBound_nonneg A ℓ (k + 1))
+  have hheatBudget : (m : ℝ) * B * η ≤ θ :=
+    (mul_le_mul_of_nonneg_right hcoef hη.le).trans hηspec.2.1
+  have hfactor : 0 ≤ 1 + (θ⁻¹ - θ) := by
+    have hh := (one_le_inv₀ hθ.1).mpr hθ₁.2
+    linarith only [hh, hθ₁.2]
+  have hgramBudget : ((m : ℝ) * B) ^ 2 * (1 + (θ⁻¹ - θ)) * η ≤ θ :=
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ hcoef0 hcoef 2) hfactor) hη.le).trans hηspec.2.2
+  obtain ⟨y, hy⟩ := exists_weakSplittingMap_of_energy_separation hK hg has (hUb i₀) hθ
+    hη.le (p i₀) u hu k hA hℓ.1 henergy hsep
+    (RicciFlow.Combinatorics.ceil_scaled_power_lt_of_cardinality
+      (show 0 ≤ 16 * A by positivity) hk hℓ hcard)
+    hheat hpair hheatBudget hgramBudget
+  exact ⟨y, hy.mono hθ.1 (min_le_left _ _)⟩
+
+end RicciFlow.Bamler.Structure

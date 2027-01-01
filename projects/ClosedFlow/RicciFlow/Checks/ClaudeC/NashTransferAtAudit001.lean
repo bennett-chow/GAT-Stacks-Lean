@@ -1,0 +1,30 @@
+import RicciFlow.Bamler.Structure.LimitNashCenterBallGaussianNull
+
+/-! Axiom audit of the §2.3 Nash-entropy transfer over the per-limit small-scale statement and
+of the unprimed centre-ball Gaussian over the null condition (Claude C). -/
+
+open RicciFlow.Bamler.Structure
+
+#print NoncollapsedRFLimitNullAt
+#print Box210NullEveryStatement
+#print ChartKernelGaussianAsymptoticsStatement
+#check @noncollapsedRFLimitNullAt_of_nullEvery
+#print axioms noncollapsedRFLimitNullAt_of_nullEvery
+#check @limitNashSmallScaleRegular_of_null_smallAt
+#print axioms limitNashSmallScaleRegular_of_null_smallAt
+#check @rfLimitNashTransfer_of_null_smallAt
+#print axioms rfLimitNashTransfer_of_null_smallAt
+#check @limitNashSmallScaleRegularAt_of_gaussian
+#print axioms limitNashSmallScaleRegularAt_of_gaussian
+#check @rfLimitNashTransfer_of_null_gaussian
+#print axioms rfLimitNashTransfer_of_null_gaussian
+#check @noncollapsedRFLimitRegularDim_of_nullEvery
+#print axioms noncollapsedRFLimitRegularDim_of_nullEvery
+#check @limitNashCenterBallGaussian_of_null_at
+#print axioms limitNashCenterBallGaussian_of_null_at
+#check @limitNashCenterBallGaussian_of_null_gaussian
+#print axioms limitNashCenterBallGaussian_of_null_gaussian
+#check @limitNashLocalGaussian_of_null_gaussian
+#print axioms limitNashLocalGaussian_of_null_gaussian
+#check @limitNashSmallScaleRegular_of_null_gaussian
+#print axioms limitNashSmallScaleRegular_of_null_gaussian

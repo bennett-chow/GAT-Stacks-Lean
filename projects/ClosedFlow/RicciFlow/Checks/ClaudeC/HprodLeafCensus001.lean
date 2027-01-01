@@ -1,0 +1,98 @@
+import RicciFlow.Bamler.Structure.CalibratedLineIntegralCurveProof
+import RicciFlow.Bamler.Structure.CentredLimitParallelLinesChildren
+import RicciFlow.Bamler.Structure.CentredLimitSpacetimeSplittingSplitChildren
+import RicciFlow.Bamler.Structure.CentredLimitWindowComponentClosedSplitting
+import RicciFlow.Bamler.Structure.CentredLimitWindowComponentSurvivalChildren
+import RicciFlow.Bamler.Structure.CentredLimitWindowCoordinateReachProof
+import RicciFlow.Bamler.Structure.CentredLimitWindowFiberCompactLeaves
+import RicciFlow.Bamler.Structure.CentredLimitWindowFiberConstancyChildren
+import RicciFlow.Bamler.Structure.CentredLimitWindowFiberOriginProof
+import RicciFlow.Bamler.Structure.CentredLimitWindowFiberStepChildren
+import RicciFlow.Bamler.Structure.CentredLimitWindowLevelChartChildren
+import RicciFlow.Bamler.Structure.CentredLimitWindowLevelMembershipProof
+import RicciFlow.Bamler.Structure.CentredLimitWindowLevelNbhdSurvivalChildren
+import RicciFlow.Bamler.Structure.CentredLimitWindowLevelSurvivalChildren
+import RicciFlow.Bamler.Structure.CentredLimitWindowLinesFromSplitting
+import RicciFlow.Bamler.Structure.CentredLimitWindowLinkCoordSupScaleProof
+import RicciFlow.Bamler.Structure.CentredLimitWindowLinkDriftChildren
+import RicciFlow.Bamler.Structure.CentredLimitWindowLinkEarlyDriftChildren
+import RicciFlow.Bamler.Structure.CentredLimitWindowLinkRateProof
+import RicciFlow.Bamler.Structure.CentredLimitWindowLinkTransportProof
+import RicciFlow.Bamler.Structure.FlatIsometricActionGeneratorChildren
+import RicciFlow.Bamler.Structure.FlatIsometricActionMoveBoundChildren
+import RicciFlow.Bamler.Structure.FlatKillingActionGrowthChildren
+import RicciFlow.Bamler.Structure.FlatKillingActionGrowthProof
+import RicciFlow.Bamler.Structure.OrthonormalGradientLipschitzProof
+import RicciFlow.Bamler.Structure.ParallelGradientTranslationProof
+import RicciFlow.Bamler.Structure.Thm1550CompletenessTwoChildren
+import RicciFlow.Bamler.Structure.Thm1550EntropyLineConstancyChildren
+import RicciFlow.Bamler.Structure.Thm1550EntropyLineConstancyLineChildren
+import RicciFlow.Bamler.Structure.Thm1550EntropyLocalLinesClosed
+import RicciFlow.Bamler.Structure.Thm1550KernelIdentityOverCoefficients
+import RicciFlow.Bamler.Structure.Thm1550RowSliceChartGradientIdentityProof
+import RicciFlow.Bamler.Structure.Thm1550RowSliceChartLocalChildren
+import RicciFlow.Bamler.Structure.Thm1550RowSliceCoefficientChildren
+import RicciFlow.Bamler.Structure.UnitLineExtensionProof
+
+/-! # hprod leaf census (Lane C): the α assembly `centredLimitFlatTranslationSlice_of_children''`
+and its tracked closing chain. Pins every closer, prints axioms of each (the proved leaves must be
+`sorryAx`-free), and pins every open frozen leaf Statement. Table: scratchpad
+`hprod-leaf-census.txt`. -/
+
+set_option linter.style.longLine false
+
+open RicciFlow.Bamler.Structure
+
+#print axioms centredLimitFlatTranslationSlice_of_children''
+#print axioms centredLimitWindowCoordinateReach
+#print axioms thm1550EntropyLocalLines
+#print axioms unitLineExtension
+#print axioms calibratedLineIntegralCurve
+#print axioms parallelGradientTranslation
+#print axioms orthonormalGradientLipschitz
+#print axioms centredLimitWindowLinkTransport
+#print axioms centredLimitWindowLinkTimeLipschitz
+#print axioms centredLimitWindowLevelMembership
+#print axioms centredLimitWindowGradientLines'_of_spacetimeSplitting
+#print axioms centredLimitSpacetimeSplitting_of_children
+#print axioms thm1550Completeness_of_children
+#print axioms thm1550EntropyLineConstancy_of_lineChildren
+#print axioms thm1550KernelIdentity_of_coefficients
+#print axioms thm1550RowSliceGradientConvergence_of_children
+#print axioms thm1550RowSliceGradientChartLocal_of_rowChildren
+#print axioms thm1550RowSliceLaplacianConvergence_of_children
+#print axioms thm1550RowSliceLaplacianChartLocal_of_rowChildren
+#print axioms centredLimitWindowFiberOrigin_of_children'
+#print axioms centredLimitWindowFiberConstancy_of_children
+#print axioms centredLimitWindowLinkDrift_of_children
+#print axioms centredLimitWindowLinkEarlyDrift_of_rateDecay
+#print axioms centredLimitWindowFiberClosed_of_stepLocal
+#print axioms centredLimitWindowLevelSurvival_of_children
+#print axioms centredLimitWindowLevelChart_of_children
+#print axioms centredLimitWindowLevelNbhdSurvival_of_children
+#print axioms centredLimitWindowComponentSurvival_of_children
+#print axioms centredLimitWindowComponentClosed_of_spacetimeSplitting
+#print axioms centredLimitWindowFiberCompact'_of_moveBound
+#print axioms flatIsometricActionMoveBound_of_children
+#print axioms flatIsometricActionGenerator_of_children
+#print axioms flatKillingActionGrowth_of_children
+#check @Thm1550LineTruncIntegrableStatement
+#check @Thm1550LineTruncDeltaLimitStatement
+#check @Thm1550LineTruncCutoffLimitStatement
+#check @Thm1550LineKernelDerivStatement
+#check @Thm1550LineTruncSlopeStatement
+#check @Thm1550RowSliceChartSplitJetStatement
+#check @Thm1550RowSliceChartGradientIdentityStatement
+#check @RsclChartLaplacianZeroStatement
+#check @Thm1550RowSliceChartMetricC1Statement
+#check @Thm1550RowSliceChartLaplacianIdentityStatement
+#check @CentredPastTiedLimitStatement
+#check @CentredPastTiedLinesStatement
+#check @PastSplittingActionStatement
+#check @CentredLimitWindowLinkRateDecayStatement
+#check @CentredLimitWindowFiberStepLocalStatement
+#check @CentredWindowSurvivorTranslateStatement
+#check @CentredWindowLevelSurvivorClosedStatement
+#check @FlatIsometricActionOrbitDifferentiableStatement
+#check @FlatIsometricActionVelocitySmoothStatement
+#check @FlatKillingFieldGrowthStatement

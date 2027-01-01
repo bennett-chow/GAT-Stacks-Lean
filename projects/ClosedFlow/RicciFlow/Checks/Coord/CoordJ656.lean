@@ -1,0 +1,9 @@
+import RicciFlow.Bamler.Structure.WeakBckwdsFlatDevelopmentWAEarlyFarRewiring
+
+/-! Axiom check for job J656 (hDevWA early-far rewiring). -/
+
+#print axioms RicciFlow.Bamler.Structure.weakBckwdsDevSlabFarLimitFlatSliceEarly_of_regularBallEarly
+#print axioms RicciFlow.Bamler.Structure.weakBckwdsDevSlabFarLimitFlatRegionEarly_of_bandSurvival
+#print axioms RicciFlow.Bamler.Structure.weakBckwdsDevSlabLimitEarly_of_flatRegionEarly
+#print axioms RicciFlow.Bamler.Structure.weakBckwdsDevEarlyKernelSeparation_ge_of_test
+#print axioms RicciFlow.Bamler.Structure.weakBckwdsFlatDevelopmentWA_of_bandEightLeavesEarlyFar

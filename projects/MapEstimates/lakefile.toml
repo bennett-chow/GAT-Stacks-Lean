@@ -1,0 +1,24 @@
+name = "HarmonicMaps"
+version = "0.1.0"
+keywords = ["math", "harmonic-maps", "quantitative-stratification"]
+defaultTargets = ["HarmonicMaps"]
+
+[leanOptions]
+autoImplicit = false
+linter.defProp = true
+pp.unicode.fun = true
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header.license = "No redistribution license has been selected."
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c55e6e786f49471c72fbddbec5415808896aec1e"
+
+[[require]]
+name = "DifferentialGeometry"
+git = "https://github.com/qinz1yang/differential-geometry.git"
+rev = "10ddf1ae376ca4679fbeca5631e37de9f1a32342"
+
+[[lean_lib]]
+name = "HarmonicMaps"

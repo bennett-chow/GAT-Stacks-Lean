@@ -1,0 +1,5 @@
+import Continuation.SignatureHeatEquation.Basis
+import Continuation.SignatureHeatEquation.Weights
+import Continuation.SignatureHeatEquation.Derivative
+import Continuation.SignatureHeatEquation.Differentiability
+import Continuation.SignatureHeatEquation.Native

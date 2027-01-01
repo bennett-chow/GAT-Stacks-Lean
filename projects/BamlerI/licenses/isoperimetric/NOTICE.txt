@@ -1,0 +1,7 @@
+Jonathan Ho, isoperimetric (2025).
+https://github.com/hojonathanho/isoperimetric
+Pinned upstream commit 29768f8beeaf17295cdf3853d37da35d7e2b0a5f.
+Files Basic, PrekopaLeindler, BrunnMinkowski and Isoperimetric adapted under
+Apache-2.0. Port changes: namespace, imports, current pinned Lean/Mathlib API
+compatibility and proof/linter repairs. Original author attribution preserved.
+The upstream endpoint concerns outer volume growth, not Hausdorff boundary area.

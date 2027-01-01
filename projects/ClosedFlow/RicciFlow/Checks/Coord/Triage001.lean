@@ -1,0 +1,41 @@
+import RicciFlow.Analysis.Heat.Evolving.KernelExpectationInterior
+import RicciFlow.Bamler.Structure.CentredPastSliceRigidityChildren
+import RicciFlow.Bamler.Structure.CentredWindowLevelFlowOutTimeSliceProof
+import RicciFlow.Bamler.Structure.OriginalSuppliedKernelEntropyRegularity
+import RicciFlow.Bamler.Structure.RegularChartWorldlineUniqueProof
+import RicciFlow.Bamler.Structure.Thm1550LineSliceGreenIdentityChildren
+import RicciFlow.Bamler.Structure.Thm1550LineSliceGreenIdentityProof
+import RicciFlow.Bamler.Structure.Thm1550LineSliceGreenIdentitySmoothProof
+import RicciFlow.Bamler.Structure.Thm1560RowTransplantPinchJacobianProof
+import RicciFlow.Bamler.Structure.WeakBckwdsDevNoExpansionCaptureProof
+import RicciFlow.Bamler.Structure.WeakBckwdsDevNoExpansionCaptureProofFloor
+import RicciFlow.Bamler.Structure.WeakBckwdsDevNoExpansionCurvBallPseudo
+import RicciFlow.Bamler.Structure.WeakBckwdsDevNoExpansionFarLimitProof
+import RicciFlow.Bamler.Structure.WeakBckwdsDevRowSliceQuantityAveraging
+import RicciFlow.Bamler.Structure.WeakBckwdsDevRowSliceQuantityBracketL1
+import RicciFlow.Bamler.Structure.WeakBckwdsDevRowSliceQuantityOfLocal
+
+/-! Coordinator triage (2026-12-09): axioms of the in-flight modules
+left uncommitted on 2026-11-30. -/
+
+open RicciFlow.Analysis.Heat.Evolving RicciFlow.Bamler.Structure
+
+#print axioms conjugateKernelMeasure_integral_hasDerivAt_of_interior_smooth
+#print axioms limitRowPastSliceRigidity_of_children
+#print axioms centredPastTiedLines_of_rigidity
+#print axioms centredWindowLevelFlowOutTimeSlice
+#print axioms exists_small_entropy_original_curvature_radius_bound
+#print axioms exists_small_entropy_original_curvature_control
+#print axioms regularChart_worldline_eq_of_eq
+#print axioms thm1550_lineSliceGreen_pointwise
+#print axioms thm1550LineSliceGreenIdentity_of_children
+#print axioms thm1550CutWeightChartSmooth
+#print axioms thm1560RowTransplantPinchJacobian
+#print axioms weakBckwdsDevNoExpansionCapture_of_children
+#print axioms weakBckwdsDevNoExpansionCapture_of_curv
+#print axioms weakBckwdsDevNoExpansionCurvBall_of_initialGeometry
+#print axioms weakBckwdsDevNoExpansionFarLimit_of_row
+#print axioms abs_le_of_window_lintegral_le
+#print axioms weakBckwdsDevRowSliceBracketWindowL1Small'
+#print axioms weakBckwdsDevRowSliceQuantitySmall'_of_local
+#print axioms weakBckwdsDevRowSliceBracketSmall'_of_local

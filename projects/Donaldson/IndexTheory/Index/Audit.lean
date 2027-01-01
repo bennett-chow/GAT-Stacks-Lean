@@ -1,0 +1,12226 @@
+import IndexTheory.Index
+import IndexTheory.Index.ActualChartTransport
+import IndexTheory.Index.BanachCompactError
+import IndexTheory.Index.CharacteristicNumbers4
+import IndexTheory.Index.CirclePhaseSlice
+import IndexTheory.Index.CliffordCoordinateAlgebra4
+import IndexTheory.Index.CliffordKernelSecondOrderBound4
+import IndexTheory.Index.CliffordSecondOrder4
+import IndexTheory.Index.CliffordSecondOrderReduction4
+import IndexTheory.Index.CliffordSymbol
+import IndexTheory.Index.ClosedBilinearRange
+import IndexTheory.Index.ClosedLpRange
+import IndexTheory.Index.CodifferentialLocalH1
+import IndexTheory.Index.CodifferentialPairing
+import IndexTheory.Index.CommonDiracChartCutoffs4
+import IndexTheory.Index.CompactErrorEstimate
+import IndexTheory.Index.CompactFiberCriticalValues
+import IndexTheory.Index.CompactPerturbationFredholm
+import IndexTheory.Index.ComplexLocalThomClass
+import IndexTheory.Index.ComplexSmoothSections
+import IndexTheory.Index.ConnectionAdapter
+import IndexTheory.Index.ConvexifiedWeightEnergy
+import IndexTheory.Index.CoordinateCliffordEllipticity4
+import IndexTheory.Index.CoordinateCometricBounds4
+import IndexTheory.Index.CorrectedTransport
+import IndexTheory.Index.CotangentH3SupBound
+import IndexTheory.Index.CoulombH4SameSubsequence4
+import IndexTheory.Index.CountableCriticalValues
+import IndexTheory.Index.CovectorH4ChartReality4
+import IndexTheory.Index.CovectorH4LocalC1
+import IndexTheory.Index.CovectorH4Transition4
+import IndexTheory.Index.CovectorSmoothTransition4
+import IndexTheory.Index.CurvatureTrace
+import IndexTheory.Index.CutoffCaccioppoli
+import IndexTheory.Index.CutoffPrincipal4
+import IndexTheory.Index.CutoffReciprocal4
+import IndexTheory.Index.CutoffSymbolChart4
+import IndexTheory.Index.DenseBCFLpAgreement
+import IndexTheory.Index.DenseClassicalChart
+import IndexTheory.Index.DenseComplexClassicalExtension
+import IndexTheory.Index.DenseContinuousChart
+import IndexTheory.Index.DifferentiatedWeakEquation
+import IndexTheory.Index.DivergencePrincipal
+import IndexTheory.Index.DonaldsonAdapter
+import IndexTheory.Index.DonaldsonBlueprintConsumer
+import IndexTheory.Index.DonaldsonCohomologyVanishing
+import IndexTheory.Index.DonaldsonGeometricChoices
+import IndexTheory.Index.DonaldsonModTwoLift
+import IndexTheory.Index.EquivariantImplicitGraph
+import IndexTheory.Index.EquivariantOrthogonalRightInverse
+import IndexTheory.Index.EquivariantRadialLink
+import IndexTheory.Index.EquivariantRadialRegularity
+import IndexTheory.Index.EquivariantRadiusPhaseChart
+import IndexTheory.Index.EuclideanH4Upper
+import IndexTheory.Index.EuclideanH5Upper
+import IndexTheory.Index.ExpandedWeightedEnergy
+import IndexTheory.Index.ExponentialPrincipal
+import IndexTheory.Index.FifthJetCoordinates
+import IndexTheory.Index.FiniteCokernelSurjectivity
+import IndexTheory.Index.FiniteFirstOrderComposition
+import IndexTheory.Index.FiniteFunctionAssembly
+import IndexTheory.Index.FiniteGradientConvexification
+import IndexTheory.Index.FiniteH3GraphAssembly
+import IndexTheory.Index.FiniteH4GraphAssembly
+import IndexTheory.Index.FiniteLpPointwiseClosure
+import IndexTheory.Index.FiniteMixedProducts
+import IndexTheory.Index.FiniteWordEmbeddings
+import IndexTheory.Index.FirstDifferentiatedRhsSecondJets
+import IndexTheory.Index.FirstDifferentiatedRhsThirdJets
+import IndexTheory.Index.FirstJetFifthCoordinateIdentity
+import IndexTheory.Index.FirstJetH1Estimate
+import IndexTheory.Index.FirstJetH3Estimate
+import IndexTheory.Index.FirstJetLift
+import IndexTheory.Index.FirstJetScalarMultiplier
+import IndexTheory.Index.FirstOrderCancellation
+import IndexTheory.Index.FirstOrderCancellationL2
+import IndexTheory.Index.FirstOrderClassicalDistribution
+import IndexTheory.Index.FirstOrderGraphMollification
+import IndexTheory.Index.FirstOrderKernelMoment
+import IndexTheory.Index.FirstOrderRemainderBound
+import IndexTheory.Index.FirstOrderSmoothCommutator
+import IndexTheory.Index.FirstOrderWeakPartials
+import IndexTheory.Index.FixedAntiFixed
+import IndexTheory.Index.FixedGeometryWordProducts
+import IndexTheory.Index.FourthJetReciprocal
+import IndexTheory.Index.FourthJetScalarMultiplier
+import IndexTheory.Index.FourthMatrixProduct
+import IndexTheory.Index.FredholmAnnihilatorExtension
+import IndexTheory.Index.FredholmCriticalValues
+import IndexTheory.Index.FredholmFamily
+import IndexTheory.Index.FredholmNormalForm
+import IndexTheory.Index.FredholmRealification
+import IndexTheory.Index.FredholmRealizationComparison
+import IndexTheory.Index.FredholmRestrictedParameter
+import IndexTheory.Index.GeometricChoices4
+import IndexTheory.Index.GeometricGradientConvexification
+import IndexTheory.Index.GeometricKernelBound4
+import IndexTheory.Index.GeometricKernelSquare4
+import IndexTheory.Index.GradedTrace
+import IndexTheory.Index.GraphAmbientRealConjugation
+import IndexTheory.Index.H1GraphMollifier
+import IndexTheory.Index.H2GraphMollifier
+import IndexTheory.Index.H3ContinuousChart
+import IndexTheory.Index.H3GraphMollifier
+import IndexTheory.Index.H3GraphSupport
+import IndexTheory.Index.H4GraphMollifier
+import IndexTheory.Index.H4GraphSupport
+import IndexTheory.Index.HermitianChartZeroConverse
+import IndexTheory.Index.HermitianConditionalZeroPropagation
+import IndexTheory.Index.HermitianDefiningClassicalJets
+import IndexTheory.Index.HermitianFiniteClassicalChart
+import IndexTheory.Index.HermitianFiniteDerivativeSup
+import IndexTheory.Index.HermitianFiniteZeroCover
+import IndexTheory.Index.HermitianH3ActualContinuousChart
+import IndexTheory.Index.HermitianH3DefiningSup
+import IndexTheory.Index.HermitianLocalZeroTransport
+import IndexTheory.Index.HermitianSectionChartAE
+import IndexTheory.Index.HermitianSectionChartCover
+import IndexTheory.Index.HermitianSectionChartL2
+import IndexTheory.Index.HermitianSectionChartReconstruction
+import IndexTheory.Index.HermitianSectionChartTestReconstruction
+import IndexTheory.Index.HermitianSectionDefiningH3Norm
+import IndexTheory.Index.HermitianSectionH1
+import IndexTheory.Index.HermitianSectionH2
+import IndexTheory.Index.HermitianSectionH2Rellich
+import IndexTheory.Index.HermitianSectionH3
+import IndexTheory.Index.HermitianSectionH3ClosedRange
+import IndexTheory.Index.HermitianSectionH3Rellich
+import IndexTheory.Index.HermitianSectionH4
+import IndexTheory.Index.HermitianSectionH4Rellich
+import IndexTheory.Index.HermitianSectionH5
+import IndexTheory.Index.HermitianSectionH5Rellich
+import IndexTheory.Index.HermitianSectionL2
+import IndexTheory.Index.HermitianSectionL2Overlap
+import IndexTheory.Index.HermitianSectionLocalL2
+import IndexTheory.Index.HermitianSectionLocalizedReconstruction
+import IndexTheory.Index.HermitianSectionNestedCutoff
+import IndexTheory.Index.HermitianSectionRellich
+import IndexTheory.Index.HermitianSectionScalarMultiplier
+import IndexTheory.Index.HermitianSectionWordNorm
+import IndexTheory.Index.HodgeStar4
+import IndexTheory.Index.HopfHyperplane
+import IndexTheory.Index.HopfProjectiveLineClass
+import IndexTheory.Index.JointDenseExtension
+import IndexTheory.Index.KernelCaccioppoli4
+import IndexTheory.Index.KernelL2Operator
+import IndexTheory.Index.KernelRealScalarSystem4
+import IndexTheory.Index.KernelUncutC1Neighborhood4
+import IndexTheory.Index.KernelUncutNeighborhood4
+import IndexTheory.Index.L2ApproximateIdentity
+import IndexTheory.Index.L2ScalarWeight
+import IndexTheory.Index.LevelSetFredholmCriticalValues
+import IndexTheory.Index.LocalDensities4
+import IndexTheory.Index.LocalGlobalFirstOrderDistribution
+import IndexTheory.Index.LocalMetricFrame
+import IndexTheory.Index.LocalWeightFourthJets
+import IndexTheory.Index.LocalWeightThirdJets
+import IndexTheory.Index.LpPointwiseClosure
+import IndexTheory.Index.ManifoldFredholmCriticalValues
+import IndexTheory.Index.ManifoldPontryagin
+import IndexTheory.Index.MatrixWeakDerivative
+import IndexTheory.Index.MetricComplexCotangent
+import IndexTheory.Index.MetricComplexTwoFormCore4
+import IndexTheory.Index.MetricComplexTwoFormModel4
+import IndexTheory.Index.MetricCotangentCodifferentialH1
+import IndexTheory.Index.MetricCotangentCompletedWords
+import IndexTheory.Index.MetricCotangentConjugationScalar
+import IndexTheory.Index.MetricCotangentFiniteRelocalization
+import IndexTheory.Index.MetricCotangentFiniteWordBounds
+import IndexTheory.Index.MetricCotangentH1Real
+import IndexTheory.Index.MetricCotangentH2Real
+import IndexTheory.Index.MetricCotangentH3Real
+import IndexTheory.Index.MetricCotangentH4Real
+import IndexTheory.Index.MetricCotangentH4RealRellich
+import IndexTheory.Index.MetricCotangentImaginaryH2
+import IndexTheory.Index.MetricCotangentImaginaryH3
+import IndexTheory.Index.MetricCotangentImaginaryH4
+import IndexTheory.Index.MetricCotangentImaginaryLow
+import IndexTheory.Index.MetricCotangentL2Real
+import IndexTheory.Index.MetricCotangentOrderedRelocalization
+import IndexTheory.Index.MetricFrameAdapter
+import IndexTheory.Index.MetricIndexDensities4
+import IndexTheory.Index.MetricPontryaginForm
+import IndexTheory.Index.MetricSignatureCurvature4
+import IndexTheory.Index.MetricTransitionTransport
+import IndexTheory.Index.MetricTwoFormH3WordReconstruction4
+import IndexTheory.Index.MetricTwoFormRange4
+import IndexTheory.Index.MixedFrameCotangent
+import IndexTheory.Index.ModTwoCocycleLifting
+import IndexTheory.Index.MovingFrames4
+import IndexTheory.Index.MultiplicationTransport
+import IndexTheory.Index.NormalMetricCoframe
+import IndexTheory.Index.OrderedThirdMorrey
+import IndexTheory.Index.OrderedWordNorm
+import IndexTheory.Index.PairedOperatorFredholm
+import IndexTheory.Index.PositiveMetricCoframe
+import IndexTheory.Index.PositiveNormalCoframe
+import IndexTheory.Index.PotentialComparison
+import IndexTheory.Index.QuadraticBilinearCalculus
+import IndexTheory.Index.QuadraticPolarization4
+import IndexTheory.Index.RealJointDenseExtension
+import IndexTheory.Index.RealScalarSystem4
+import IndexTheory.Index.ReciprocalFirstOrder
+import IndexTheory.Index.RegularPhaseSlice
+import IndexTheory.Index.RoughH1DiracFamily4
+import IndexTheory.Index.RoughH1Linearization4
+import IndexTheory.Index.RoughH1Peetre4
+import IndexTheory.Index.RoughH1SmoothFamily4
+import IndexTheory.Index.RoughH1TransposeGraph4
+import IndexTheory.Index.RoughH4Assembly4
+import IndexTheory.Index.RoughH4CoefficientL2Family4
+import IndexTheory.Index.RoughH4CompletedGain4
+import IndexTheory.Index.RoughH4CompletedIndex4
+import IndexTheory.Index.RoughH4ConditionalComparisonInferred4
+import IndexTheory.Index.RoughH4Inhomogeneous4
+import IndexTheory.Index.RoughH4NamedIndex4
+import IndexTheory.Index.RoughH4NegativeFacade4
+import IndexTheory.Index.RoughH4PositiveFacade4
+import IndexTheory.Index.RoughH4ProductRealization4
+import IndexTheory.Index.RoughH4UniformAssembly4
+import IndexTheory.Index.RoughH5OneStepGain4
+import IndexTheory.Index.RoughVariationL2Adjoint4
+import IndexTheory.Index.ScalarPrincipalCutoff
+import IndexTheory.Index.ScalarSystemEnergy
+import IndexTheory.Index.SecondDifferentiatedWeakEquation
+import IndexTheory.Index.SecondJetScalarMultiplier
+import IndexTheory.Index.SecondMatrixProduct
+import IndexTheory.Index.ShiftedPotential
+import IndexTheory.Index.SignatureCurvature4
+import IndexTheory.Index.SignedKernelL2
+import IndexTheory.Index.SmoothFiberRellich
+import IndexTheory.Index.SmoothH3Assembly
+import IndexTheory.Index.SmoothRealCodifferential4
+import IndexTheory.Index.SmoothRealCovectorPoisson4
+import IndexTheory.Index.SmoothRealCovectorSharp4
+import IndexTheory.Index.SmoothTensorPotential
+import IndexTheory.Index.SpinCBundleCliffordCompatibility4
+import IndexTheory.Index.SpinCBundleConnection4
+import IndexTheory.Index.SpinCBundleConnectionLaplacian4
+import IndexTheory.Index.SpinCBundleConnectionSmooth4
+import IndexTheory.Index.SpinCBundleCore4
+import IndexTheory.Index.SpinCBundleDirac4
+import IndexTheory.Index.SpinCBundleDiracComposition4
+import IndexTheory.Index.SpinCBundleDiracSmooth4
+import IndexTheory.Index.SpinCBundleSquareTransport4
+import IndexTheory.Index.SpinCBundleSymbol4
+import IndexTheory.Index.SpinCBundleVariation4
+import IndexTheory.Index.SpinCBundleVariationWeitzenbock4
+import IndexTheory.Index.SpinCBundleWeitzenbock4
+import IndexTheory.Index.SpinCCliffordFaithfulness4
+import IndexTheory.Index.SpinCCocycleRefinement4
+import IndexTheory.Index.SpinCCocycleTwist4
+import IndexTheory.Index.SpinCCover4
+import IndexTheory.Index.SpinCDefect4
+import IndexTheory.Index.SpinCDefectGeometry4
+import IndexTheory.Index.SpinCDeterminantConnection4
+import IndexTheory.Index.SpinCDeterminantCurvature4
+import IndexTheory.Index.SpinCDeterminantCurvatureDescent4
+import IndexTheory.Index.SpinCGroup4
+import IndexTheory.Index.SpinCIntrinsicCurvatureAction4
+import IndexTheory.Index.SpinCKernel4
+import IndexTheory.Index.SpinCLeviCivita4
+import IndexTheory.Index.SpinCLocalLift4
+import IndexTheory.Index.SpinCRotor4
+import IndexTheory.Index.SpinCTransition4
+import IndexTheory.Index.SpinCartanDiracSquare4
+import IndexTheory.Index.SpinCliffordCompatibility4
+import IndexTheory.Index.SpinConnection4
+import IndexTheory.Index.SpinCurvature4
+import IndexTheory.Index.SpinLocalDirac4
+import IndexTheory.Index.SpinManifoldDiracSquare4
+import IndexTheory.Index.SpinMetricDiracSquare4
+import IndexTheory.Index.SpinRepresentation4
+import IndexTheory.Index.SpinWeitzenbock4
+import IndexTheory.Index.SpinorChartCoefficientExtension4
+import IndexTheory.Index.SpinorChartCoefficients4
+import IndexTheory.Index.SpinorChartCutoffCompatibility4
+import IndexTheory.Index.SpinorChartFormalTranspose4
+import IndexTheory.Index.SpinorChartGraphReconstruction4
+import IndexTheory.Index.SpinorChartH1GraphReconstruction4
+import IndexTheory.Index.SpinorChartH2GraphReconstruction4
+import IndexTheory.Index.SpinorChartH3GraphReconstruction4
+import IndexTheory.Index.SpinorChartH4GraphReconstruction4
+import IndexTheory.Index.SpinorChartWeightedDistribution4
+import IndexTheory.Index.SpinorClassicalCutoffDirac4
+import IndexTheory.Index.SpinorClassicalCutoffDiracC1_4
+import IndexTheory.Index.SpinorClassicalCutoffKernel4
+import IndexTheory.Index.SpinorClassicalReferenceExpression4
+import IndexTheory.Index.SpinorCliffordCurrent4
+import IndexTheory.Index.SpinorCompletedH1Chart4
+import IndexTheory.Index.SpinorConditionalGlobalZero4
+import IndexTheory.Index.SpinorConnectionEnergy4
+import IndexTheory.Index.SpinorConnectionH1Bound4
+import IndexTheory.Index.SpinorConnectionH1Equivalence4
+import IndexTheory.Index.SpinorCovariantIntegration4
+import IndexTheory.Index.SpinorCutoffSupport4
+import IndexTheory.Index.SpinorDefiningH5FirstJetAE4
+import IndexTheory.Index.SpinorDiracEnergy4
+import IndexTheory.Index.SpinorDiracH1Bound4
+import IndexTheory.Index.SpinorDiracPeetre4
+import IndexTheory.Index.SpinorDiracVariationCompact4
+import IndexTheory.Index.SpinorEvaluation4
+import IndexTheory.Index.SpinorFibers4
+import IndexTheory.Index.SpinorFiniteGraphAssembly4
+import IndexTheory.Index.SpinorFiniteMixedFrameFields4
+import IndexTheory.Index.SpinorFiniteWordBounds4
+import IndexTheory.Index.SpinorFirstJetH1Image4
+import IndexTheory.Index.SpinorFirstJetH2Image4
+import IndexTheory.Index.SpinorFirstJetH3Image4
+import IndexTheory.Index.SpinorFirstJetImage4
+import IndexTheory.Index.SpinorFourthWordBounds4
+import IndexTheory.Index.SpinorGeometricFredholm4
+import IndexTheory.Index.SpinorGreen4
+import IndexTheory.Index.SpinorH1ChartDerivatives4
+import IndexTheory.Index.SpinorH1ChartL4Four
+import IndexTheory.Index.SpinorH1Dirac4
+import IndexTheory.Index.SpinorH1Extension4
+import IndexTheory.Index.SpinorH1LocalProducts4
+import IndexTheory.Index.SpinorH2ChartDerivatives4
+import IndexTheory.Index.SpinorH2ChartL8Four
+import IndexTheory.Index.SpinorH2Dirac4
+import IndexTheory.Index.SpinorH2FirstJetL4Four
+import IndexTheory.Index.SpinorH2GraphCompletion4
+import IndexTheory.Index.SpinorH2LocalWeakProducts4
+import IndexTheory.Index.SpinorH2Realization4
+import IndexTheory.Index.SpinorH3ChartDerivatives4
+import IndexTheory.Index.SpinorH3ContinuousChart4
+import IndexTheory.Index.SpinorH3Dirac4
+import IndexTheory.Index.SpinorH3FredholmRealization4
+import IndexTheory.Index.SpinorH3GraphCompletion4
+import IndexTheory.Index.SpinorH3InhomogeneousRegularity4
+import IndexTheory.Index.SpinorH3Realization4
+import IndexTheory.Index.SpinorH3SupBound4
+import IndexTheory.Index.SpinorH3UpperRealization4
+import IndexTheory.Index.SpinorH4ChartDerivatives4
+import IndexTheory.Index.SpinorH4Dirac4
+import IndexTheory.Index.SpinorH4FredholmRealization4
+import IndexTheory.Index.SpinorH4GraphCompletion4
+import IndexTheory.Index.SpinorH4Realization4
+import IndexTheory.Index.SpinorH4UpperRealization4
+import IndexTheory.Index.SpinorH5Dirac4
+import IndexTheory.Index.SpinorH5GraphCompletion4
+import IndexTheory.Index.SpinorH5PositiveOutput4
+import IndexTheory.Index.SpinorH5UpperBound4
+import IndexTheory.Index.SpinorL2Space4
+import IndexTheory.Index.SpinorLocalReferenceGraphApproximation4
+import IndexTheory.Index.SpinorMixedFrameCommonCover4
+import IndexTheory.Index.SpinorMixedFrameCutoffVariation4
+import IndexTheory.Index.SpinorMixedFrameSmoothness4
+import IndexTheory.Index.SpinorNestedH5FirstJetAE4
+import IndexTheory.Index.SpinorOrderedCutoffH4Bounds4
+import IndexTheory.Index.SpinorPerturbedH1Domain4
+import IndexTheory.Index.SpinorPerturbedH2Domain4
+import IndexTheory.Index.SpinorPerturbedH2Peetre4
+import IndexTheory.Index.SpinorPerturbedH2Realization4
+import IndexTheory.Index.SpinorPerturbedH3Domain4
+import IndexTheory.Index.SpinorPerturbedH4Domain4
+import IndexTheory.Index.SpinorPerturbedH5Domain4
+import IndexTheory.Index.SpinorPerturbedPeetre4
+import IndexTheory.Index.SpinorPositiveLocalReferenceGraphApproximation4
+import IndexTheory.Index.SpinorQuadratic4
+import IndexTheory.Index.SpinorQuadraticAmbientSelection4
+import IndexTheory.Index.SpinorQuadraticAmbientStructure4
+import IndexTheory.Index.SpinorQuadraticCompletedCalculus4
+import IndexTheory.Index.SpinorQuadraticCompletedRange4
+import IndexTheory.Index.SpinorQuadraticDerivativeCompact4
+import IndexTheory.Index.SpinorQuadraticDescent4
+import IndexTheory.Index.SpinorQuadraticFixedH3Bound4
+import IndexTheory.Index.SpinorQuadraticH3Bound4
+import IndexTheory.Index.SpinorQuadraticH3Completion4
+import IndexTheory.Index.SpinorQuadraticSmoothRange4
+import IndexTheory.Index.SpinorQuadraticSmoothSection4
+import IndexTheory.Index.SpinorQuadraticWordBounds4
+import IndexTheory.Index.SpinorReal4GlobalZero4
+import IndexTheory.Index.SpinorReferenceFifthJetBound4
+import IndexTheory.Index.SpinorReferenceFirstJetH4LiftBound4
+import IndexTheory.Index.SpinorReferenceGraphApproximation4
+import IndexTheory.Index.SpinorReferenceH1Domain4
+import IndexTheory.Index.SpinorReferenceH1GraphApproximation4
+import IndexTheory.Index.SpinorReferenceH2Domain4
+import IndexTheory.Index.SpinorReferenceH2GraphApproximation4
+import IndexTheory.Index.SpinorReferenceH2Localization4
+import IndexTheory.Index.SpinorReferenceH3ChartComposition4
+import IndexTheory.Index.SpinorReferenceH3Domain4
+import IndexTheory.Index.SpinorReferenceH3GraphApproximation4
+import IndexTheory.Index.SpinorReferenceH3Localization4
+import IndexTheory.Index.SpinorReferenceH3SupportedLocalization4
+import IndexTheory.Index.SpinorReferenceH4Domain4
+import IndexTheory.Index.SpinorReferenceH4GraphApproximation4
+import IndexTheory.Index.SpinorReferenceH4Localization4
+import IndexTheory.Index.SpinorReferenceH4NegativeChartComposition4
+import IndexTheory.Index.SpinorReferenceH4PositiveChartComposition4
+import IndexTheory.Index.SpinorReferenceH4SupportedLocalization4
+import IndexTheory.Index.SpinorReferenceH5Domain4
+import IndexTheory.Index.SpinorRoughH1Chart4
+import IndexTheory.Index.SpinorRoughH4Chart4
+import IndexTheory.Index.SpinorRoughPotentialC1_4
+import IndexTheory.Index.SpinorRoughVariationChartAE4
+import IndexTheory.Index.SpinorRoughVariationH4ChartAE4
+import IndexTheory.Index.SpinorSmoothH2Peetre4
+import IndexTheory.Index.SpinorSmoothH3Peetre4
+import IndexTheory.Index.SpinorSmoothH4Peetre4
+import IndexTheory.Index.SpinorSmoothH5Peetre4
+import IndexTheory.Index.SpinorSmoothVariationChartAE4
+import IndexTheory.Index.SpinorSupportedH1Convergence4
+import IndexTheory.Index.SpinorSupportedH1Reconstruction4
+import IndexTheory.Index.SpinorSupportedH2Convergence4
+import IndexTheory.Index.SpinorSupportedH2Reconstruction4
+import IndexTheory.Index.SpinorSupportedH3Convergence4
+import IndexTheory.Index.SpinorSupportedH3Reconstruction4
+import IndexTheory.Index.SpinorSupportedH4Convergence4
+import IndexTheory.Index.SpinorSupportedH4Reconstruction4
+import IndexTheory.Index.SpinorUnextendedKernelBuffer4
+import IndexTheory.Index.SpinorVariationFiniteProduct4
+import IndexTheory.Index.SpinorVariationFourthBilinear4
+import IndexTheory.Index.SpinorVariationFourthProduct4
+import IndexTheory.Index.SpinorVariationGreen4
+import IndexTheory.Index.SpinorVariationH1JointRealization4
+import IndexTheory.Index.SpinorVariationH2JointRealization4
+import IndexTheory.Index.SpinorVariationH3Bound4
+import IndexTheory.Index.SpinorVariationH3JointRealization4
+import IndexTheory.Index.SpinorVariationH4JointRealization4
+import IndexTheory.Index.SpinorVariationSmoothBilinear4
+import IndexTheory.Index.SpinorVariationUniform4
+import IndexTheory.Index.SpinorWeakChartIntegrability4
+import IndexTheory.Index.SpinorWeakChartSummands4
+import IndexTheory.Index.SpinorWeakChartTranspose4
+import IndexTheory.Index.SpinorWeakDirac4
+import IndexTheory.Index.SpinorWeakGraphCompletion4
+import IndexTheory.Index.SpinorWeakKernelBuffer4
+import IndexTheory.Index.SpinorWeakKernelC1_4
+import IndexTheory.Index.SpinorWeakKernelClassicalLift4
+import IndexTheory.Index.SpinorWeakLocalization4
+import IndexTheory.Index.SpinorWeightedH1Preparation4
+import IndexTheory.Index.SpinorWeightedH2Preparation4
+import IndexTheory.Index.SpinorWeightedH3Preparation4
+import IndexTheory.Index.SpinorWeightedH4Preparation4
+import IndexTheory.Index.SpinorWordReconstruction4
+import IndexTheory.Index.SpinorZeroOrderH1Bound4
+import IndexTheory.Index.SpinorZeroOrderH2Bound4
+import IndexTheory.Index.SpinorZeroOrderH3Bound4
+import IndexTheory.Index.SpinorZeroOrderH4Bound4
+import IndexTheory.Index.SplitSubmersionLevelSet
+import IndexTheory.Index.SupportedMollification
+import IndexTheory.Index.SupportedTransition
+import IndexTheory.Index.TensorPotential
+import IndexTheory.Index.TensorPotentialOperator
+import IndexTheory.Index.ThirdJetScalarMultiplier
+import IndexTheory.Index.ThirdMatrixProduct
+import IndexTheory.Index.TopOrderMixedProducts
+import IndexTheory.Index.TransportedH4Piece
+import IndexTheory.Index.TwistIndexCharacteristic
+import IndexTheory.Index.TwoFormCoordinates4
+import IndexTheory.Index.TwoFormRepresentation4
+import IndexTheory.Index.TwoFormWedge4
+import IndexTheory.Index.TwoParameterFredholm
+import IndexTheory.Index.UniformSupportedMorrey
+import IndexTheory.Index.UnweightedGraphAdapter
+import IndexTheory.Index.UnweightedH1GraphAdapter
+import IndexTheory.Index.UnweightedH2GraphAdapter
+import IndexTheory.Index.UnweightedH3GraphAdapter
+import IndexTheory.Index.UnweightedH4GraphAdapter
+import IndexTheory.Index.VariablePrincipalIntegration
+import IndexTheory.Index.VariableRellichIdentity
+import IndexTheory.Index.VectorWeakDerivative
+import IndexTheory.Index.WeakCoefficientProduct
+import IndexTheory.Index.WeakMollifier
+import IndexTheory.Index.WeakPartialSupport
+import IndexTheory.Index.WeightedDivergence
+import IndexTheory.Index.WeightedDivergenceEnergy
+import IndexTheory.Index.WeightedFirstOrderDistribution
+import Mathlib.Tactic.Linter
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxHeartbeats 400000
+set_option synthInstance.maxSize 256
+set_option backward.isDefEq.respectTransparency false
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.deepTerms true
+set_option pp.proofs true
+set_option pp.maxSteps 1000000
+-- Inspection must name every generated declaration; production checks keep this linter.
+set_option linter.auxLemma false
+
+/-! Explicit public axiom closures and declaration linters. -/
+
+-- ActualChartTransport.lean
+#print axioms IndexTheory.Index.MetricCoefficientTransition.exists_actual_chart_matrix_transport
+
+-- BanachCompactError.lean
+#print axioms IndexTheory.Index.isClosed_range_of_banach_compact_error
+#print axioms IndexTheory.Index.isFredholm_of_banach_compact_error_of_finite_coker
+#print axioms IndexTheory.Index.range_domRestrict_ker_complement
+
+-- CharacteristicNumbers4.lean
+#print axioms IndexTheory.Index.aHatPolynomialThroughFour
+#print axioms IndexTheory.Index.aHatPolynomialThroughFour.eq_1
+#print axioms IndexTheory.Index.aHatPolynomialThroughFour_coeff_two
+#print axioms IndexTheory.Index.evaluate_aHatPolynomialThroughFour
+#print axioms IndexTheory.Index.evaluate_lPolynomialThroughFour
+#print axioms IndexTheory.Index.evaluate_real_aHatPolynomialThroughFour
+#print axioms IndexTheory.Index.evaluate_real_lPolynomialThroughFour
+#print axioms IndexTheory.Index.evaluate_real_spinCPolynomialThroughFour
+#print axioms IndexTheory.Index.evaluate_spinCPolynomialThroughFour
+#print axioms IndexTheory.Index.expHalfChernPolynomialThroughFour
+#print axioms IndexTheory.Index.expHalfChernPolynomialThroughFour.eq_1
+#print axioms IndexTheory.Index.lPolynomialThroughFour
+#print axioms IndexTheory.Index.lPolynomialThroughFour.eq_1
+#print axioms IndexTheory.Index.lPolynomialThroughFour_coeff_two
+#print axioms IndexTheory.Index.map_spinCPolynomialThroughFour_coeff_two
+#print axioms IndexTheory.Index.real_index_eq_twice_complex_index
+#print axioms IndexTheory.Index.spinCPolynomialThroughFour
+#print axioms IndexTheory.Index.spinCPolynomialThroughFour.eq_1
+#print axioms IndexTheory.Index.spinCPolynomialThroughFour_coeff_one
+#print axioms IndexTheory.Index.spinCPolynomialThroughFour_coeff_two
+#print axioms IndexTheory.Index.spinCPolynomialThroughFour_coeff_zero
+#print axioms IndexTheory.Index.spinC_index_identity_implies_divisibility
+#print axioms IndexTheory.Index.spinC_index_identity_negative_definite
+#print axioms IndexTheory.Index.spinC_index_identity_of_characteristic_numbers
+#print axioms IndexTheory.Index.spinC_index_identity_of_evaluated_polynomials
+#print axioms IndexTheory.Index.spinC_index_identity_of_real_characteristic_numbers
+#print axioms IndexTheory.Index.spinC_index_identity_of_real_evaluated_polynomials
+#print axioms IndexTheory.Index.sw_expected_dimension_negative_definite
+#print axioms IndexTheory.Index.sw_expected_dimension_of_index_and_betti_numbers
+
+-- CirclePhaseSlice.lean
+#print axioms IndexTheory.Index.CirclePhaseSlice.Chart
+#print axioms IndexTheory.Index.CirclePhaseSlice.Slice
+#print axioms IndexTheory.Index.CirclePhaseSlice.chartAction
+#print axioms IndexTheory.Index.CirclePhaseSlice.chartPhase
+#print axioms IndexTheory.Index.CirclePhaseSlice.chartPhaseScalar_contDiffAt
+#print axioms IndexTheory.Index.CirclePhaseSlice.chartPhase_action
+#print axioms IndexTheory.Index.CirclePhaseSlice.chartPhase_restore
+#print axioms IndexTheory.Index.CirclePhaseSlice.chartSet
+#print axioms IndexTheory.Index.CirclePhaseSlice.chartSet_circle
+#print axioms IndexTheory.Index.CirclePhaseSlice.connectionPhaseHomeomorph
+#print axioms IndexTheory.Index.CirclePhaseSlice.continuous_chartPhase
+#print axioms IndexTheory.Index.CirclePhaseSlice.continuous_normalize
+#print axioms IndexTheory.Index.CirclePhaseSlice.continuous_phase
+#print axioms IndexTheory.Index.CirclePhaseSlice.continuous_restore
+#print axioms IndexTheory.Index.CirclePhaseSlice.functional_normalizeScalar
+#print axioms IndexTheory.Index.CirclePhaseSlice.imaginaryFunctional
+#print axioms IndexTheory.Index.CirclePhaseSlice.imaginaryFunctional_apply
+#print axioms IndexTheory.Index.CirclePhaseSlice.imaginaryFunctional_normalVector
+#print axioms IndexTheory.Index.CirclePhaseSlice.imaginaryFunctional_orbit_direction
+#print axioms IndexTheory.Index.CirclePhaseSlice.invariantConnectionPhaseHomeomorph
+#print axioms IndexTheory.Index.CirclePhaseSlice.invariantPhaseHomeomorph
+#print axioms IndexTheory.Index.CirclePhaseSlice.invariant_mem_iff_slice
+#print axioms IndexTheory.Index.CirclePhaseSlice.isClosed_phaseHyperplane
+#print axioms IndexTheory.Index.CirclePhaseSlice.isOpen_chartSet
+#print axioms IndexTheory.Index.CirclePhaseSlice.isOpen_positiveSlice_in_hyperplane
+#print axioms IndexTheory.Index.CirclePhaseSlice.mem_chartSet_pairingFunctional
+#print axioms IndexTheory.Index.CirclePhaseSlice.mem_sliceSet_pairingFunctional
+#print axioms IndexTheory.Index.CirclePhaseSlice.norm_phaseScalar
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalRightInverse
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalRightInverse_rightInverse
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalVector
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalVector.eq_1
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalize
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalizeScalar
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalizeScalar.eq_1
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalizeScalar_circle
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalizeScalar_contDiffAt
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalizeScalar_contDiffOn
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalizeScalar_eq_self
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalizeScalar_mem_sliceSet
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalize_action
+#print axioms IndexTheory.Index.CirclePhaseSlice.normalize_restore
+#print axioms IndexTheory.Index.CirclePhaseSlice.orbit_direction_transverse
+#print axioms IndexTheory.Index.CirclePhaseSlice.pairingFunctional
+#print axioms IndexTheory.Index.CirclePhaseSlice.phase
+#print axioms IndexTheory.Index.CirclePhaseSlice.phaseHomeomorph
+#print axioms IndexTheory.Index.CirclePhaseSlice.phaseHomeomorph_action
+#print axioms IndexTheory.Index.CirclePhaseSlice.phaseHyperplaneSplit
+#print axioms IndexTheory.Index.CirclePhaseSlice.phaseHyperplaneSplit_fst
+#print axioms IndexTheory.Index.CirclePhaseSlice.phaseScalar
+#print axioms IndexTheory.Index.CirclePhaseSlice.phaseScalar.eq_1
+#print axioms IndexTheory.Index.CirclePhaseSlice.phaseScalar_contDiffAt
+#print axioms IndexTheory.Index.CirclePhaseSlice.phaseScalar_eq_one_of_positive
+#print axioms IndexTheory.Index.CirclePhaseSlice.phaseScalar_mul_circle
+#print axioms IndexTheory.Index.CirclePhaseSlice.phase_coe
+#print axioms IndexTheory.Index.CirclePhaseSlice.phase_smul_normalizeScalar
+#print axioms IndexTheory.Index.CirclePhaseSlice.restore
+#print axioms IndexTheory.Index.CirclePhaseSlice.restore_phase_normalize
+#print axioms IndexTheory.Index.CirclePhaseSlice.sliceHyperplaneHomeomorph
+#print axioms IndexTheory.Index.CirclePhaseSlice.sliceSet
+#print axioms IndexTheory.Index.CirclePhaseSlice.sliceSet.eq_1
+#print axioms IndexTheory.Index.CirclePhaseSlice.sliceSet_subset_chartSet
+
+-- CliffordCoordinateAlgebra4.lean
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_negative_contraction
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_negative_norm_square
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_negative_positive_square
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_positive_contraction
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_positive_negative_square
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_positive_norm_square
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.coordinateCovector
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.dualFrame
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.dualFrame.eq_1
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.dualFrame_apply
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.negative_contraction
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.negative_positive_square
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.norm_negative_square
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.norm_positive_square
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.positive_contraction
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.positive_negative_square
+
+-- CliffordKernelSecondOrderBound4.lean
+#print axioms IndexTheory.Index.Spin4.CliffordKernelSecondOrderBound4.negative_kernel_bound
+#print axioms IndexTheory.Index.Spin4.CliffordKernelSecondOrderBound4.positive_kernel_bound
+
+-- CliffordSecondOrder4.lean
+#print axioms IndexTheory.Index.Spin4.CliffordSecondOrder4.negative_positive_anticomm
+#print axioms IndexTheory.Index.Spin4.CliffordSecondOrder4.negative_principal_hessian
+#print axioms IndexTheory.Index.Spin4.CliffordSecondOrder4.positive_negative_anticomm
+#print axioms IndexTheory.Index.Spin4.CliffordSecondOrder4.positive_principal_hessian
+
+-- CliffordSecondOrderReduction4.lean
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.firstOrder.eq_1
+#print axioms IndexTheory.Index.Spin4.CliffordSecondOrderReduction4.lowerRemainder
+#print axioms IndexTheory.Index.Spin4.CliffordSecondOrderReduction4.negative_composition
+#print axioms IndexTheory.Index.Spin4.CliffordSecondOrderReduction4.negative_kernel_reduction
+#print axioms IndexTheory.Index.Spin4.CliffordSecondOrderReduction4.positive_composition
+#print axioms IndexTheory.Index.Spin4.CliffordSecondOrderReduction4.positive_kernel_reduction
+
+-- CliffordSymbol.lean
+#print axioms IndexTheory.Index.cliffordSymbol
+#print axioms IndexTheory.Index.cliffordSymbol.eq_1
+#print axioms IndexTheory.Index.cliffordSymbolInverse
+#print axioms IndexTheory.Index.cliffordSymbolInverse.eq_1
+#print axioms IndexTheory.Index.cliffordSymbol_anticomm
+#print axioms IndexTheory.Index.cliffordSymbol_bivector_commutator
+#print axioms IndexTheory.Index.cliffordSymbol_image_isUnit
+#print axioms IndexTheory.Index.cliffordSymbol_inverse_mul
+#print axioms IndexTheory.Index.cliffordSymbol_isUnit
+#print axioms IndexTheory.Index.cliffordSymbol_mul_injective
+#print axioms IndexTheory.Index.cliffordSymbol_mul_inverse
+#print axioms IndexTheory.Index.cliffordSymbol_spinPlane_sign
+#print axioms IndexTheory.Index.cliffordSymbol_sq
+#print axioms IndexTheory.Index.negativeMetricQuadraticForm
+#print axioms IndexTheory.Index.negativeMetricQuadraticForm.eq_1
+#print axioms IndexTheory.Index.negativeMetricQuadraticForm_apply
+#print axioms IndexTheory.Index.representedCliffordSymbol
+#print axioms IndexTheory.Index.representedCliffordSymbol.eq_1
+#print axioms IndexTheory.Index.representedCliffordSymbolEquiv
+#print axioms IndexTheory.Index.representedCliffordSymbol_injective
+#print axioms IndexTheory.Index.representedCliffordSymbol_sq
+
+-- ClosedBilinearRange.lean
+#print axioms IndexTheory.Index.ClosedBilinearRange.mem_of_dense
+#print axioms IndexTheory.Index.ClosedBilinearRange.norm_restrict_le
+#print axioms IndexTheory.Index.ClosedBilinearRange.restrict
+#print axioms IndexTheory.Index.ClosedBilinearRange.restrict_apply
+#print axioms IndexTheory.Index.ClosedBilinearRange.restrict_unique
+
+-- ClosedLpRange.lean
+#print axioms IndexTheory.Index.ClosedLpRange.aeRangeSubmodule
+#print axioms IndexTheory.Index.ClosedLpRange.ae_mem_of_tendsto_L2
+#print axioms IndexTheory.Index.ClosedLpRange.isClosed_aeRangeSubmodule
+#print axioms IndexTheory.Index.ClosedLpRange.isClosed_pullbackRange
+#print axioms IndexTheory.Index.ClosedLpRange.mem_aeRangeSubmodule
+#print axioms IndexTheory.Index.ClosedLpRange.mem_pullbackRange
+#print axioms IndexTheory.Index.ClosedLpRange.pullbackRange
+#print axioms IndexTheory.Index.ClosedLpRange.pullbackRange.eq_1
+
+-- CodifferentialLocalH1.lean
+#print axioms IndexTheory.Index.CodifferentialLocalH1.exists_cutoff_L2_bound
+#print axioms IndexTheory.Index.CodifferentialLocalH1.exists_cutoff_divergence_formula
+#print axioms IndexTheory.Index.CodifferentialLocalH1.exists_original_H1_bound
+#print axioms IndexTheory.Index.HermitianSectionL2.toSection.eq_1
+#print axioms IndexTheory.Index.SmoothRealCodifferential4.smoothDeltaL2.eq_1
+
+-- CodifferentialPairing.lean
+#print axioms IndexTheory.Index.CodifferentialPairing.real_L2_pairing
+#print axioms IndexTheory.Index.CodifferentialPairing.real_fiber_pairing
+#print axioms IndexTheory.Index.CodifferentialPairing.scalarTestL2
+#print axioms IndexTheory.Index.CodifferentialPairing.scalarTestL2_ae
+#print axioms IndexTheory.Index.CodifferentialPairing.smooth_weak_adjoint
+
+-- CommonDiracChartCutoffs4.lean
+#print axioms IndexTheory.Index.Spin4.CommonDiracChartCutoffs4.exists_common_cutoffs
+
+-- CompactErrorEstimate.lean
+#print axioms IndexTheory.Index.antilipschitz_ker_orthogonal_of_compact_error
+#print axioms IndexTheory.Index.antilipschitz_of_injective_compact_error
+#print axioms IndexTheory.Index.compactError_graph_antilipschitz
+#print axioms IndexTheory.Index.finiteDimensional_ker_of_compact_error
+#print axioms IndexTheory.Index.finiteDimensional_of_compact_norm_bound
+#print axioms IndexTheory.Index.isClosed_range_of_compact_error
+#print axioms IndexTheory.Index.isFredholm_of_compact_error_of_finite_coker
+#print axioms IndexTheory.Index.range_domRestrict_ker_orthogonal
+
+-- CompactFiberCriticalValues.lean
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.criticalValueSlab
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.criticalValueSlab.eq_1
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.criticalValueSlab_closed_nowhereDense
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.criticalValueSlab_closed_nowhereDense_of_contDiffOn
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.fiberDerivative
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.fiberDerivative_parameterRestriction
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.fiberImage
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.interior_criticalValueSlab_eq_empty
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.interior_fiberImage_eq_empty
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.isClosed_criticalValueSlab
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.isClosed_fiberImage
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.isNowhereDense_fiberImage
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.isOpen_surjective_finiteTarget
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.mem_criticalValueSlab
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.mem_fiberImage
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.parameterRestriction
+#print axioms IndexTheory.Index.CompactFiberCriticalValues.surjective_normalDerivative_iff
+
+-- CompactPerturbationFredholm.lean
+#print axioms IndexTheory.Index.finiteDimensional_of_compact_open_map
+#print axioms IndexTheory.Index.index_add_compact
+#print axioms IndexTheory.Index.isCompactOperator_of_hasFiniteRange
+#print axioms IndexTheory.Index.isFredholm_add_compact
+#print axioms IndexTheory.Index.isFredholm_of_compact_parametrix
+#print axioms IndexTheory.Index.norm_le_compact_parametrix_error
+
+-- ComplexLocalThomClass.lean
+#print axioms ContinuousLinearEquiv.restrictScalars.congr_simp
+#print axioms IndexTheory.Index.ComplexLocalThomClass.augmentation_cap_normalizedClass
+#print axioms IndexTheory.Index.ComplexLocalThomClass.cap_normalizedClass
+#print axioms IndexTheory.Index.ComplexLocalThomClass.cap_normalizedClass_eq_vertex
+#print axioms IndexTheory.Index.ComplexLocalThomClass.eq_normalizedClass_iff
+#print axioms IndexTheory.Index.ComplexLocalThomClass.linearEquiv_mapsTo_punctured
+#print axioms IndexTheory.Index.ComplexLocalThomClass.localCapEquiv
+#print axioms IndexTheory.Index.ComplexLocalThomClass.localCapEquiv_apply
+#print axioms IndexTheory.Index.ComplexLocalThomClass.localClassEquiv
+#print axioms IndexTheory.Index.ComplexLocalThomClass.localClassEquiv_apply
+#print axioms IndexTheory.Index.ComplexLocalThomClass.localClassEquiv_invariant_of_det_pos
+#print axioms IndexTheory.Index.ComplexLocalThomClass.localClassEquiv_normalizedClass
+#print axioms IndexTheory.Index.ComplexLocalThomClass.localClassEquiv_smul_normalizedClass
+#print axioms IndexTheory.Index.ComplexLocalThomClass.localGenerator
+#print axioms IndexTheory.Index.ComplexLocalThomClass.localGenerator_invariant_of_det_pos
+#print axioms IndexTheory.Index.ComplexLocalThomClass.normalizedClass
+#print axioms IndexTheory.Index.ComplexLocalThomClass.normalizedClass_invariant_complex_scalar
+#print axioms IndexTheory.Index.ComplexLocalThomClass.normalizedClass_invariant_of_det_pos
+#print axioms IndexTheory.Index.ComplexLocalThomClass.normalizedClass_ne_zero
+#print axioms IndexTheory.Index.ComplexLocalThomClass.puncturedPlane
+#print axioms IndexTheory.Index.ComplexLocalThomClass.relativeCohomologyMap_eq_id_of_det_pos
+#print axioms IndexTheory.Index.ComplexLocalThomClass.relativeHomologyMap_eq_id_of_det_pos
+#print axioms IndexTheory.Index.ComplexLocalThomClass.scalarEquiv
+#print axioms IndexTheory.Index.ComplexLocalThomClass.scalarEquiv.congr_simp
+#print axioms IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_apply
+#print axioms IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_integralRelativeCohomologyMap
+#print axioms IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_integralRelativeHomologyMap
+#print axioms IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_mapsTo_punctured
+#print axioms IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_real_det
+#print axioms IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_real_det_pos
+
+-- ComplexSmoothSections.lean
+#print axioms IndexTheory.Index.ComplexSmoothSections.complexModule
+#print axioms IndexTheory.Index.ComplexSmoothSections.complexSMul
+#print axioms IndexTheory.Index.ComplexSmoothSections.complex_smul_apply
+#print axioms IndexTheory.Index.ComplexSmoothSections.contMDiffWithinAt_complex_smul
+#print axioms IndexTheory.Index.ComplexSmoothSections.contMDiff_complex_smul
+#print axioms IndexTheory.Index.ComplexSmoothSections.evaluation
+#print axioms IndexTheory.Index.ComplexSmoothSections.realComplexScalarTower
+
+-- ConnectionAdapter.lean
+#print axioms IndexTheory.Index.connectionFormCurvatureEnd
+#print axioms IndexTheory.Index.connectionFormCurvatureEnd.eq_1
+#print axioms IndexTheory.Index.connectionFormCurvatureEnd_apply
+#print axioms IndexTheory.Index.connectionFormCurvatureTwoForm
+#print axioms IndexTheory.Index.connectionFormCurvatureTwoForm_apply
+#print axioms IndexTheory.Index.connectionFormCurvature_gauge
+#print axioms IndexTheory.Index.connectionFormCurvature_naturality
+#print axioms IndexTheory.Index.contDiffAt_modelConnectionForm
+#print axioms IndexTheory.Index.modelConnectionCurvature
+#print axioms IndexTheory.Index.modelConnectionCurvature_coordChange
+#print axioms IndexTheory.Index.modelConnectionForm
+#print axioms IndexTheory.Index.modelConnectionForm.congr_simp
+#print axioms IndexTheory.Index.modelConnectionForm.eq_1
+#print axioms IndexTheory.Index.modelConnectionForm_coordChange
+#print axioms IndexTheory.Index.modelCurvatureMatrix
+#print axioms IndexTheory.Index.modelCurvatureMatrix.congr_simp
+#print axioms IndexTheory.Index.modelCurvatureMatrix.eq_1
+#print axioms IndexTheory.Index.modelCurvatureMatrix_coordChange
+#print axioms IndexTheory.Index.modelCurvatureMatrix_trace_pair_coordChange
+#print axioms IndexTheory.Index.modelCurvatureTwoFormMatrix
+#print axioms IndexTheory.Index.modelCurvatureTwoFormMatrix.congr_simp
+#print axioms IndexTheory.Index.modelCurvatureTwoFormMatrix_apply
+#print axioms IndexTheory.Index.modelCurvatureTwoFormMatrix_coordChange
+#print axioms IndexTheory.Index.modelPontryaginFourFormAt
+#print axioms IndexTheory.Index.modelPontryaginFourFormAt.congr_simp
+#print axioms IndexTheory.Index.modelPontryaginFourFormAt_coordChange
+#print axioms IndexTheory.Index.pontryaginForm4_apply_eq_modelPontryaginFourFormAt
+
+-- ConvexifiedWeightEnergy.lean
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.derivative_energy_negativeExponential
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.derivative_negativeExponential
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.directional_energy_negativeExponential
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.energy_differentiableAt
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.energy_negativeExponential
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.energy_smoothAt
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.exists_leading_threshold
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.exists_uniform_leading_threshold
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.field_negativeExponential
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.field_pairing_self
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.leading_coefficient_lower_bound
+#print axioms IndexTheory.Index.ConvexifiedWeightEnergy.negativeExponential
+
+-- CoordinateCliffordEllipticity4.lean
+#print axioms IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.contDiffAt_coordinateCovector
+#print axioms IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.coordinateCovector_eq_adjoint
+#print axioms IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.coordinateCovector_isInvertible
+#print axioms IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.dualFrame_apply_coord
+#print axioms IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.dualFrame_eq_adjoint
+#print axioms IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.exists_actual_chiral_lower_bounds
+#print axioms IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.exists_coordinateCovector_lower_bound
+#print axioms IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.exists_local_uniform_lower_bound
+#print axioms IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.frameTransport
+#print axioms IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.frameTransport_isInvertible
+
+-- CoordinateCometricBounds4.lean
+#print axioms IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.coordinateCovector.eq_1
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.contDiffAt_coordinateGram
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.coordinateGram
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.coordinateGram_norm_square
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.coordinateGram_symmetric
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.exists_closedBall_bounds
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.exists_closedBall_chiral_bounds
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.exists_closedBall_gram_bounds
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.gram_norm_square
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.negativePrincipal_eq_coordinate
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.positivePrincipal_eq_coordinate
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.sum_coordinates
+
+-- CorrectedTransport.lean
+#print axioms IndexTheory.Index.CorrectedTransport.fieldDivergence
+#print axioms IndexTheory.Index.CorrectedTransport.fieldDivergence.eq_1
+#print axioms IndexTheory.Index.CorrectedTransport.first_integration_by_parts
+#print axioms IndexTheory.Index.CorrectedTransport.formal_skew_adjoint
+#print axioms IndexTheory.Index.CorrectedTransport.transport
+#print axioms IndexTheory.Index.CorrectedTransport.transport.eq_1
+
+-- CotangentH3SupBound.lean
+#print axioms IndexTheory.Index.CotangentH3SupBound.exists_covectorSizeSq_le_realH3
+#print axioms IndexTheory.Index.CotangentH3SupBound.exists_realH3_pointwise_bound
+
+-- CoulombH4SameSubsequence4.lean
+#print axioms IndexTheory.Index.Spin4.CoulombH4SameSubsequence4.positive_Coulomb_same_given_subsequence
+#print axioms IndexTheory.Index.Spin4.CoulombH4SameSubsequence4.positive_Coulomb_same_given_subsequence_project
+
+-- CountableCriticalValues.lean
+#print axioms IndexTheory.Index.CountableCriticalValues.common_regularValuesWithin_residual
+#print axioms IndexTheory.Index.CountableCriticalValues.criticalValuesWithin
+#print axioms IndexTheory.Index.CountableCriticalValues.criticalValuesWithin_normalMap_eq
+#print axioms IndexTheory.Index.CountableCriticalValues.dense_common_regularValuesWithin
+#print axioms IndexTheory.Index.CountableCriticalValues.exists_common_regularValueWithin_open
+#print axioms IndexTheory.Index.CountableCriticalValues.exists_compact_kernel_cover
+#print axioms IndexTheory.Index.CountableCriticalValues.fderiv_normalMap
+#print axioms IndexTheory.Index.CountableCriticalValues.isMeagre_criticalValueSlab_of_contDiffOn
+#print axioms IndexTheory.Index.CountableCriticalValues.isMeagre_criticalValuesWithin_normalMap
+#print axioms IndexTheory.Index.CountableCriticalValues.isMeagre_of_countable_chart_cover
+#print axioms IndexTheory.Index.CountableCriticalValues.isMeagre_of_countable_nowhereDense_chart_cover
+#print axioms IndexTheory.Index.CountableCriticalValues.normalMap
+#print axioms IndexTheory.Index.CountableCriticalValues.regularValuesWithin
+#print axioms IndexTheory.Index.CountableCriticalValues.regularValuesWithin_eq_compl
+#print axioms IndexTheory.Index.CountableCriticalValues.regularValuesWithin_mem_residual
+
+-- CovectorH4ChartReality4.lean
+#print axioms IndexTheory.Index.CovectorH4ChartReality4.chosen_chart_real
+#print axioms IndexTheory.Index.CovectorH4ChartReality4.continuous_representative_real
+
+-- CovectorH4LocalC1.lean
+#print axioms IndexTheory.Index.CovectorH4LocalC1.chosen_chart_contDiffAt
+#print axioms IndexTheory.Index.CovectorH4LocalC1.continuous_representative_contDiffAt
+
+-- CovectorH4Transition4.lean
+#print axioms IndexTheory.Index.CovectorH4Transition4.completed_transition
+
+-- CovectorSmoothTransition4.lean
+#print axioms IndexTheory.Index.CovectorSmoothTransition4.chart_transition_at
+#print axioms IndexTheory.Index.CovectorSmoothTransition4.chart_transition_at_image
+#print axioms IndexTheory.Index.CovectorSmoothTransition4.frameValue_transition
+
+-- CurvatureTrace.lean
+#print axioms IndexTheory.Index.bilinearMatrixTrace
+#print axioms IndexTheory.Index.bilinearMatrixTrace.eq_1
+#print axioms IndexTheory.Index.bilinearMatrixTrace_conjugate
+#print axioms IndexTheory.Index.bilinearMatrixTrace_left
+#print axioms IndexTheory.Index.bilinearMatrixTrace_right
+#print axioms IndexTheory.Index.scalarMatrixLeft
+#print axioms IndexTheory.Index.scalarMatrixLeft.eq_1
+#print axioms IndexTheory.Index.scalarMatrixLeft_assoc
+#print axioms IndexTheory.Index.scalarMatrixLeft_one
+#print axioms IndexTheory.Index.scalarMatrixLeft_right
+#print axioms IndexTheory.Index.scalarMatrixRight
+#print axioms IndexTheory.Index.scalarMatrixRight.eq_1
+#print axioms IndexTheory.Index.scalarMatrixRight_assoc
+#print axioms IndexTheory.Index.scalarMatrixRight_one
+
+-- CutoffCaccioppoli.lean
+#print axioms IndexTheory.Index.CutoffCaccioppoli.correction_norm_le
+#print axioms IndexTheory.Index.CutoffCaccioppoli.cutoff_contDiff
+#print axioms IndexTheory.Index.CutoffCaccioppoli.derivativeEnvelope
+#print axioms IndexTheory.Index.CutoffCaccioppoli.energyEnvelope
+#print axioms IndexTheory.Index.CutoffCaccioppoli.energyEnvelope_nonneg
+#print axioms IndexTheory.Index.CutoffCaccioppoli.exists_cutoff_caccioppoli
+#print axioms IndexTheory.Index.CutoffCaccioppoli.pointwise_cutoff_energy
+#print axioms IndexTheory.Index.CutoffCaccioppoli.weighted_derivative_bound
+
+-- CutoffPrincipal4.lean
+#print axioms IndexTheory.Index.Spin4.CutoffPrincipal4.cutoff_derivative_frame
+#print axioms IndexTheory.Index.Spin4.CutoffPrincipal4.negativeCutoffMatrix_eq_principal
+#print axioms IndexTheory.Index.Spin4.CutoffPrincipal4.positiveCutoffMatrix_eq_principal
+
+-- CutoffReciprocal4.lean
+#print axioms IndexTheory.Index.Spin4.CutoffReciprocal4.exists_negative_weak_kernel_uncut
+#print axioms IndexTheory.Index.Spin4.CutoffReciprocal4.exists_positive_weak_kernel_uncut
+#print axioms IndexTheory.Index.Spin4.CutoffReciprocal4.negative_uncut_equation
+#print axioms IndexTheory.Index.Spin4.CutoffReciprocal4.nonzeroCutoffDomain_subset_buffer
+#print axioms IndexTheory.Index.Spin4.CutoffReciprocal4.positive_uncut_equation
+
+-- CutoffSymbolChart4.lean
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.contDiffOn_negativeCutoffMatrix
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.contDiffOn_positiveCutoffMatrix
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.isOpen_nonzeroCutoffDomain
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.negativeCutoffMatrix
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.negativeCutoffMatrix_chartCoordinates
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.negativeCutoffMatrix_eq
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.negativeCutoffSymbolL2_chart_ae
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.negative_same_witness_correction
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.nonzeroCutoffDomain
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.positiveCutoffMatrix
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.positiveCutoffMatrix_chartCoordinates
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.positiveCutoffMatrix_eq
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.positiveCutoffSymbolL2_chart_ae
+#print axioms IndexTheory.Index.Spin4.CutoffSymbolChart4.positive_same_witness_correction
+
+-- DenseBCFLpAgreement.lean
+#print axioms IndexTheory.Index.DenseBCFLpAgreement.ae_eq_of_dense
+
+-- DenseClassicalChart.lean
+#print axioms IndexTheory.Index.DenseClassicalChart.contDiff_one_of_dense_charts
+#print axioms IndexTheory.Index.DenseClassicalChart.contDiff_two_of_dense_charts
+#print axioms IndexTheory.Index.DenseClassicalChart.hasFDerivAt_of_dense_charts
+
+-- DenseComplexClassicalExtension.lean
+#print axioms IndexTheory.Index.DenseComplexClassicalExtension.derivativeFamily
+#print axioms IndexTheory.Index.DenseComplexClassicalExtension.exists_C1_derivative_extension
+#print axioms IndexTheory.Index.DenseComplexClassicalExtension.exists_C2_derivative_extensions
+
+-- DenseContinuousChart.lean
+#print axioms IndexTheory.Index.DenseContinuousChart.exists_unique_continuous_ae_extension
+
+-- DifferentiatedWeakEquation.lean
+#print axioms IndexTheory.Index.DifferentiatedWeakEquation.exists_Lp_differentiated_rhs
+#print axioms IndexTheory.Index.DifferentiatedWeakEquation.memLp_differentiated_rhs
+#print axioms IndexTheory.Index.DifferentiatedWeakEquation.weakEquation_differentiated
+#print axioms IndexTheory.Index.MatrixPartialSwap.integral_partial_matrix_weak_swap
+
+-- DivergencePrincipal.lean
+#print axioms IndexTheory.Index.DivergencePrincipal.correction
+#print axioms IndexTheory.Index.DivergencePrincipal.correction.eq_1
+#print axioms IndexTheory.Index.DivergencePrincipal.divergence
+#print axioms IndexTheory.Index.DivergencePrincipal.divergence.eq_1
+#print axioms IndexTheory.Index.DivergencePrincipal.divergence_eq
+#print axioms IndexTheory.Index.DivergencePrincipal.formal_self_adjoint
+#print axioms IndexTheory.Index.DivergencePrincipal.integration_energy
+
+-- DonaldsonAdapter.lean
+#print axioms IndexTheory.Index.negative_index_identity_for_intersectionForm
+#print axioms IndexTheory.Index.swIndexBound_of_closed_index_inputs
+
+-- DonaldsonBlueprintConsumer.lean
+#print axioms IndexTheory.Index.characteristic_twist_difference_for_intersectionForm
+#print axioms IndexTheory.Index.donaldsonGoal_of_calibrated_SW_input
+
+-- DonaldsonCohomologyVanishing.lean
+#print axioms IndexTheory.Index.capThreeOneLinearEquiv
+#print axioms IndexTheory.Index.capThreeOneLinearEquiv_apply
+#print axioms IndexTheory.Index.capThreeOneLinearMap
+#print axioms IndexTheory.Index.cap_three_one_bijective
+#print axioms IndexTheory.Index.integralH3_eq_zero
+#print axioms IndexTheory.Index.integralH3_eq_zero_of_fundamentalClass4
+#print axioms IndexTheory.Index.integralH3_subsingleton
+#print axioms IndexTheory.Index.integralH3_subsingleton_of_fundamentalClass4
+
+-- DonaldsonGeometricChoices.lean
+#print axioms IndexTheory.Index.euclideanModelOrientation4
+#print axioms IndexTheory.Index.exists_calibratedGeometricChoices_for_fundamentalClass4
+#print axioms IndexTheory.Index.exists_geometricChoices_for_fundamentalClass4
+#print axioms IndexTheory.Index.swBoundGoal_of_calibratedGeometricChoices
+
+-- DonaldsonModTwoLift.lean
+#print axioms IndexTheory.Index.exists_integralTwoCocycle_lift_of_fundamentalClass4
+#print axioms IndexTheory.Index.exists_integralTwoCocycle_lift_on_donaldsonManifold
+
+-- EquivariantImplicitGraph.lean
+#print axioms IndexTheory.Index.EquivariantImplicitGraph.exists_equivariant_graph
+#print axioms IndexTheory.Index.EquivariantImplicitGraph.exists_equivariant_parametrization
+#print axioms IndexTheory.Index.EquivariantImplicitGraph.fderiv_equivariant_at_zero
+#print axioms IndexTheory.Index.EquivariantImplicitGraph.kernelAction
+#print axioms IndexTheory.Index.EquivariantImplicitGraph.kernelAction_coe
+#print axioms IndexTheory.Index.EquivariantImplicitGraph.kernelProjection_action_norm
+#print axioms IndexTheory.Index.EquivariantImplicitGraph.kernelProjection_equivariant
+
+-- EquivariantOrthogonalRightInverse.lean
+#print axioms IndexTheory.Index.EquivariantOrthogonalRightInverse.action_mem_orthogonal
+#print axioms IndexTheory.Index.EquivariantOrthogonalRightInverse.apply_rightInverse
+#print axioms IndexTheory.Index.EquivariantOrthogonalRightInverse.comp_rightInverse
+#print axioms IndexTheory.Index.EquivariantOrthogonalRightInverse.eq_of_orthogonal_of_map_eq
+#print axioms IndexTheory.Index.EquivariantOrthogonalRightInverse.exists_equivariant_parametrization_of_surjective
+#print axioms IndexTheory.Index.EquivariantOrthogonalRightInverse.orthogonalEquiv
+#print axioms IndexTheory.Index.EquivariantOrthogonalRightInverse.orthogonalRestriction_bijective
+#print axioms IndexTheory.Index.EquivariantOrthogonalRightInverse.rightInverse
+#print axioms IndexTheory.Index.EquivariantOrthogonalRightInverse.rightInverse_equivariant
+#print axioms IndexTheory.Index.EquivariantOrthogonalRightInverse.rightInverse_mem_orthogonal
+#print axioms IndexTheory.Index.EquivariantOrthogonalRightInverse.rightInverse_unique
+
+-- EquivariantRadialLink.lean
+#print axioms IndexTheory.Index.EquivariantRadialLink.ambientCircleAction
+#print axioms IndexTheory.Index.EquivariantRadialLink.ambientOrbitSetoid
+#print axioms IndexTheory.Index.EquivariantRadialLink.ambientOrbitSetoid_eq_orbitRel
+#print axioms IndexTheory.Index.EquivariantRadialLink.compactSpace_of_kernelSphere
+#print axioms IndexTheory.Index.EquivariantRadialLink.continuous_action_of_weightOne_homeomorph
+#print axioms IndexTheory.Index.EquivariantRadialLink.exists_projective_radialLink
+#print axioms IndexTheory.Index.EquivariantRadialLink.exists_radialLink_homeomorph
+#print axioms IndexTheory.Index.EquivariantRadialLink.exists_weightOne_radialLink
+#print axioms IndexTheory.Index.EquivariantRadialLink.free_of_weightOne_homeomorph
+#print axioms IndexTheory.Index.EquivariantRadialLink.invariant_of_weightOne_homeomorph
+#print axioms IndexTheory.Index.EquivariantRadialLink.kernelSphereCoordinates
+#print axioms IndexTheory.Index.EquivariantRadialLink.parametrizedLinkHomeomorph
+#print axioms IndexTheory.Index.EquivariantRadialLink.radialLink
+#print axioms IndexTheory.Index.EquivariantRadialLink.weightOneQuotientHomeomorph
+
+-- EquivariantRadialRegularity.lean
+#print axioms IndexTheory.Index.EquivariantRadialRegularity.contDiff_radiusSq
+#print axioms IndexTheory.Index.EquivariantRadialRegularity.exists_radius_rightInverse
+#print axioms IndexTheory.Index.EquivariantRadialRegularity.exists_regular_equivariant_parametrization
+#print axioms IndexTheory.Index.EquivariantRadialRegularity.parametrization_tangent_identities
+#print axioms IndexTheory.Index.EquivariantRadialRegularity.radiusSq
+#print axioms IndexTheory.Index.EquivariantRadialRegularity.radiusSq_derivative_on_radial_tangent
+#print axioms IndexTheory.Index.EquivariantRadialRegularity.tangentMap
+#print axioms IndexTheory.Index.EquivariantRadialRegularity.tangentMap_coe
+
+-- EquivariantRadiusPhaseChart.lean
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.chartEquationRightInverse
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.chartEquationRightInverse_spec
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.contDiffOn_radiusParametrization
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.exists_IFT_radius_phase_charts
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.exists_IFT_radius_phase_charts_of_initial_split
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.exists_radius_phase_chart
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.invariant_derivative_orbit_zero
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.isOpen_radiusHalfspaceDomain
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.phaseCorrected
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.phaseCorrected.eq_1
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.phaseCorrected_identities
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.radiusHalfspaceHomeomorph
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.radiusParametrization
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.radiusParametrization.eq_1
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.radiusParametrization_coordinates
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.radiusPhaseEquation
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.radiusPhaseEquation.eq_1
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.radiusPhaseEquation_fderiv
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.radiusPhaseEquation_split
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.tripleRightInverse
+#print axioms IndexTheory.Index.EquivariantRadiusPhaseChart.triple_comp_rightInverse
+
+-- EuclideanH4Upper.lean
+#print axioms IndexTheory.Index.EuclideanH4Upper.exists_firstOrder_third_output_bound
+
+-- EuclideanH5Upper.lean
+#print axioms IndexTheory.Index.EuclideanH5Upper.exists_firstOrder_fourth_output_bound
+#print axioms IndexTheory.Index.EuclideanH5Upper.inputFamily
+#print axioms IndexTheory.Index.EuclideanH5Upper.inputFamily.eq_1
+
+-- ExpandedWeightedEnergy.lean
+#print axioms IndexTheory.Index.ExpandedWeightedEnergy.integrated_expansion
+#print axioms IndexTheory.Index.ExpandedWeightedEnergy.multiplier_cross
+
+-- ExponentialPrincipal.lean
+#print axioms IndexTheory.Index.ExponentialPrincipal.conjugation
+#print axioms IndexTheory.Index.ExponentialPrincipal.drift
+#print axioms IndexTheory.Index.ExponentialPrincipal.drift.eq_1
+#print axioms IndexTheory.Index.ExponentialPrincipal.energy
+#print axioms IndexTheory.Index.ExponentialPrincipal.energy.eq_1
+#print axioms IndexTheory.Index.ExponentialPrincipal.first_exp
+#print axioms IndexTheory.Index.ExponentialPrincipal.principal_exp
+#print axioms IndexTheory.Index.ExponentialPrincipal.second_exp
+
+-- FifthJetCoordinates.lean
+#print axioms IndexTheory.Index.HermitianSectionH4.fourthDerivativeCoordinatesLinear.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionH5.fifthDerivativeCoordinatesLinear
+#print axioms IndexTheory.Index.HermitianSectionH5.fifthDerivativeCoordinates_memLp
+#print axioms IndexTheory.Index.HermitianSectionH5.fifthDerivativeL2Linear
+#print axioms IndexTheory.Index.HermitianSectionH5.fourthDerivativeCoordinates_contDiff
+
+-- FiniteCokernelSurjectivity.lean
+#print axioms ContinuousLinearMap.FredholmPackage.quasiInverse.eq_1
+#print axioms IndexTheory.Index.exists_rightInverse_coprod_of_fredholm_annihilator
+#print axioms IndexTheory.Index.exists_rightInverse_coprod_of_fredholm_surjective
+#print axioms IndexTheory.Index.fredholmPackage_quasiInverse_on_range
+#print axioms IndexTheory.Index.isClosed_range_coprod_of_fredholm
+#print axioms IndexTheory.Index.surjective_coprod_of_fredholm_annihilator
+
+-- FiniteFirstOrderComposition.lean
+#print axioms IndexTheory.Index.FiniteFirstOrderComposition.directional_second
+#print axioms IndexTheory.Index.FiniteFirstOrderComposition.directional_second_comm
+#print axioms IndexTheory.Index.FiniteFirstOrderComposition.fderiv_firstOrder
+#print axioms IndexTheory.Index.FiniteFirstOrderComposition.firstOrder_comp
+
+-- FiniteFunctionAssembly.lean
+#print axioms IndexTheory.Index.FiniteFunctionAssembly.exists_graph_sequence
+#print axioms IndexTheory.Index.FiniteFunctionAssembly.sum_eq_of_injective
+#print axioms IndexTheory.Index.FiniteFunctionAssembly.tendsto_of_map_sum
+
+-- FiniteGradientConvexification.lean
+#print axioms IndexTheory.Index.FiniteGradientConvexification.abs_inner_le_gradientEnergy
+#print axioms IndexTheory.Index.FiniteGradientConvexification.cubic_bound
+#print axioms IndexTheory.Index.FiniteGradientConvexification.errorEnvelope
+#print axioms IndexTheory.Index.FiniteGradientConvexification.field
+#print axioms IndexTheory.Index.FiniteGradientConvexification.field.eq_1
+#print axioms IndexTheory.Index.FiniteGradientConvexification.gradientEnergy
+#print axioms IndexTheory.Index.FiniteGradientConvexification.gradientEnergy.eq_1
+#print axioms IndexTheory.Index.FiniteGradientConvexification.gradientError
+#print axioms IndexTheory.Index.FiniteGradientConvexification.gradientError_bound
+#print axioms IndexTheory.Index.FiniteGradientConvexification.mixed_cubic_bound
+#print axioms IndexTheory.Index.FiniteGradientConvexification.principal_identity
+#print axioms IndexTheory.Index.FiniteGradientConvexification.principal_lower
+#print axioms IndexTheory.Index.FiniteGradientConvexification.rank_one
+#print axioms IndexTheory.Index.FiniteGradientConvexification.scaled_young
+
+-- FiniteH3GraphAssembly.lean
+#print axioms IndexTheory.Index.Spin4.FiniteH3GraphAssembly4.negative_finite_H3_graph_assembly
+#print axioms IndexTheory.Index.Spin4.FiniteH3GraphAssembly4.positive_finite_H3_graph_assembly
+
+-- FiniteH4GraphAssembly.lean
+#print axioms IndexTheory.Index.Spin4.FiniteH4GraphAssembly4.negative_finite_H4_graph_assembly
+#print axioms IndexTheory.Index.Spin4.FiniteH4GraphAssembly4.positive_finite_H4_graph_assembly
+
+-- FiniteLpPointwiseClosure.lean
+#print axioms IndexTheory.Index.FiniteLpPointwiseClosure.ae_eq_of_dense
+#print axioms IndexTheory.Index.FiniteLpPointwiseClosure.ae_eq_of_tendsto_L2
+#print axioms IndexTheory.Index.FiniteLpPointwiseClosure.exists_common_subsequence
+
+-- FiniteMixedProducts.lean
+#print axioms IndexTheory.Index.FiniteMixedProducts.apply_L4_bound
+#print axioms IndexTheory.Index.FiniteMixedProducts.apply_sup_L2_bound
+#print axioms IndexTheory.Index.FiniteMixedProducts.exists_uniform_bilinear_ordered_product_bound
+#print axioms IndexTheory.Index.FiniteMixedProducts.exists_uniform_mixed_word_bound
+#print axioms IndexTheory.Index.FiniteMixedProducts.exists_uniform_ordered_product_bound
+#print axioms IndexTheory.Index.FiniteMixedProducts.l2Size
+#print axioms IndexTheory.Index.FiniteMixedProducts.orderedPartial_clm
+#print axioms IndexTheory.Index.FiniteMixedProducts.wordL2Bound_clm
+
+-- FiniteWordEmbeddings.lean
+#print axioms IndexTheory.Index.FiniteWordEmbeddings.WordL2Bound
+#print axioms IndexTheory.Index.FiniteWordEmbeddings.exists_uniform_word_L4
+#print axioms IndexTheory.Index.FiniteWordEmbeddings.exists_uniform_word_sup
+#print axioms IndexTheory.Index.FiniteWordEmbeddings.orderedPartial_snoc
+#print axioms IndexTheory.Index.FiniteWordEmbeddings.tsupport_orderedPartial_subset
+
+-- FirstDifferentiatedRhsSecondJets.lean
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsSecondJets.exists_firstRhs_second_weak_jets
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsSecondJets.firstRhsSecondPartial
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsSecondJets.hasWeakPartialDeriv_firstRhsPartial
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsSecondJets.hasWeakPartialDeriv_productPartial
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsSecondJets.memLp_firstRhsPartial_and_secondPartial
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsSecondJets.memLp_productPartial_and_secondProduct
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsSecondJets.secondProduct
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsSecondJets.secondProduct.eq_1
+
+-- FirstDifferentiatedRhsThirdJets.lean
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsThirdJets.exists_firstRhs_third_weak_jets
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsThirdJets.firstRhsThirdPartial
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsThirdJets.hasWeakPartialDeriv_firstRhsSecondPartial
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsThirdJets.hasWeakPartialDeriv_secondProduct
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsThirdJets.memLp_firstRhsSecondPartial_and_thirdPartial
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsThirdJets.memLp_secondProduct_and_thirdProduct
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsThirdJets.thirdProduct
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsThirdJets.thirdProduct.eq_1
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsThirdJets.thirdProduct_apply
+
+-- FirstJetFifthCoordinateIdentity.lean
+#print axioms IndexTheory.Index.FifthJetLiftIdentity.firstJetLift_fourthDerivativeL2
+#print axioms IndexTheory.Index.HermitianSectionH5.fifthDerivativeL2Linear.eq_1
+
+-- FirstJetH1Estimate.lean
+#print axioms IndexTheory.Index.FirstJetH1Estimate.derivative_firstJet_expression
+#print axioms IndexTheory.Index.FirstJetH1Estimate.exists_firstJet_image_derivative_bound
+#print axioms IndexTheory.Index.FirstJetH1Estimate.exists_firstJet_image_derivative_bound.match_1_1
+
+-- FirstJetH3Estimate.lean
+#print axioms IndexTheory.Index.FirstJetH3Estimate.exists_firstJet_image_thirdDerivative_bound
+#print axioms IndexTheory.Index.FirstJetH3Estimate.exists_firstJet_image_thirdDerivative_bound.match_1_1
+
+-- FirstJetLift.lean
+#print axioms IndexTheory.Index.FirstJetLift.exists_firstJetLift_norm_le_derivative
+#print axioms IndexTheory.Index.FirstJetLift.firstJetLift
+#print axioms IndexTheory.Index.FirstJetLift.firstJetLift.congr_simp
+#print axioms IndexTheory.Index.FirstJetLift.firstJetLift.eq_1
+#print axioms IndexTheory.Index.FirstJetLift.firstJetLift_chartL2
+#print axioms IndexTheory.Index.FirstJetLift.firstJetLift_coordinates
+#print axioms IndexTheory.Index.FirstJetLift.firstJetLift_derivativeL2
+#print axioms IndexTheory.Index.FirstJetLift.firstJetLift_fixed
+#print axioms IndexTheory.Index.FirstJetLift.firstJetModel
+#print axioms IndexTheory.Index.FirstJetLift.firstJetModel.congr_simp
+#print axioms IndexTheory.Index.FirstJetLift.firstJetModel.eq_1
+#print axioms IndexTheory.Index.FirstJetLift.firstJetModel_contDiff
+#print axioms IndexTheory.Index.FirstJetLift.firstJetModel_hasCompactSupport
+#print axioms IndexTheory.Index.FirstJetLift.firstJetModel_inverse_support
+#print axioms IndexTheory.Index.FirstJetLift.firstJetModel_target
+#print axioms IndexTheory.Index.FirstJetLift.firstJetModel_tsupport
+#print axioms IndexTheory.Index.HermitianSectionH1.derivativeL2Linear.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionH2.secondDerivativeL2Linear.eq_1
+#print axioms IndexTheory.Index.Spin4.FirstJetBounds4.exists_negative_firstJetLift_L2_le_oldH1
+#print axioms IndexTheory.Index.Spin4.FirstJetBounds4.exists_negative_secondJet_le_firstJet_H1
+#print axioms IndexTheory.Index.Spin4.FirstJetBounds4.exists_positive_firstJetLift_L2_le_oldH1
+#print axioms IndexTheory.Index.Spin4.FirstJetBounds4.exists_positive_secondJet_le_firstJet_H1
+
+-- FirstJetScalarMultiplier.lean
+#print axioms IndexTheory.Index.FirstJetScalarMultiplier.inverseExtension_firstJet_identity
+#print axioms IndexTheory.Index.FirstJetScalarMultiplier.memLp_top_directional_multiplier
+#print axioms IndexTheory.Index.FirstJetScalarMultiplier.tendsto_add_eLpNorm
+#print axioms IndexTheory.Index.FirstJetScalarMultiplier.tendsto_firstJet_smul_eLpNorm
+#print axioms IndexTheory.Index.FirstJetScalarMultiplier.tendsto_inverseExtension_firstJet
+#print axioms IndexTheory.Index.FirstJetScalarMultiplier.tendsto_smul_eLpNorm
+
+-- FirstOrderCancellation.lean
+#print axioms IndexTheory.Index.FirstOrderCancellation.fderiv_weighted_coefficient_difference
+#print axioms IndexTheory.Index.FirstOrderCancellation.tendsto_zero_of_uniform_bound_of_smooth
+#print axioms IndexTheory.Index.FirstOrderCancellation.two_term_cancellation
+
+-- FirstOrderCancellationL2.lean
+#print axioms IndexTheory.Index.FirstOrderCancellationL2.absolute_mass_dilate
+#print axioms IndexTheory.Index.FirstOrderCancellationL2.coefficientKernel
+#print axioms IndexTheory.Index.FirstOrderCancellationL2.coefficientKernel.eq_1
+#print axioms IndexTheory.Index.FirstOrderCancellationL2.derivativeCoefficientKernel
+#print axioms IndexTheory.Index.FirstOrderCancellationL2.derivativeCoefficientKernel.eq_1
+#print axioms IndexTheory.Index.FirstOrderCancellationL2.exists_coefficient_kernel_linear_radius_bound
+#print axioms IndexTheory.Index.FirstOrderCancellationL2.exists_derivative_coefficient_kernel_uniform_bound
+#print axioms IndexTheory.Index.FirstOrderCancellationL2.first_moment_dilate
+#print axioms IndexTheory.Index.FirstOrderCancellationL2.lintegral_dilate_moments
+#print axioms IndexTheory.Index.FirstOrderCancellationL2.tendsto_coefficient_kernel_eLpNorm_zero
+
+-- FirstOrderClassicalDistribution.lean
+#print axioms IndexTheory.Index.FirstOrderClassicalDistribution.ae_eq_firstOrder_of_weakEquation
+#print axioms IndexTheory.Index.FirstOrderClassicalDistribution.ae_eq_firstOrder_of_weakEquationOn
+#print axioms IndexTheory.Index.FirstOrderClassicalDistribution.continuousOn_firstOrder
+#print axioms IndexTheory.Index.FirstOrderClassicalDistribution.continuous_firstOrder
+#print axioms IndexTheory.Index.FirstOrderClassicalDistribution.eqOn_firstOrder_of_weakEquationOn
+#print axioms IndexTheory.Index.FirstOrderClassicalDistribution.integrable_test_smul_on
+#print axioms IndexTheory.Index.FirstOrderClassicalDistribution.integral_coefficient_derivative
+#print axioms IndexTheory.Index.FirstOrderClassicalDistribution.integral_coefficient_derivative_on
+#print axioms IndexTheory.Index.FirstOrderClassicalDistribution.integral_firstOrder_test_on
+#print axioms IndexTheory.Index.FirstOrderClassicalDistribution.weakEquation_firstOrder
+
+-- FirstOrderGraphMollification.lean
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.WeakEquation
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.fderiv_mollify
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.fderiv_translated_kernel
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.firstOrder
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.firstOrder_mollify_sub_mollify
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.integrable_compact_clm_apply
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.integrable_scalar_coefficient
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.memLp_firstOrder_mollify
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.tendsto_firstOrder_mollify_sub
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.tendsto_graph_mollify_of_compact_coefficients
+#print axioms IndexTheory.Index.FirstOrderGraphMollification.weak_test_integrable
+
+-- FirstOrderKernelMoment.lean
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.coefficientDerivativeKernel
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.coefficientDerivativeKernel.eq_1
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.coefficientDerivativeKernel_enorm_le
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.dilateKernel
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.dilateKernel.eq_1
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.exists_uniform_coefficient_derivative_kernel_bound
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.exists_uniform_first_derivative_moment
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.fderiv_dilateKernel
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.first_derivative_moment_dilate
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.integrable_first_derivative_moment
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.integral_dilateKernel
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.lintegral_first_derivative_moment_dilate
+#print axioms IndexTheory.Index.FirstOrderKernelMoment.norm_mul_norm_fderiv_dilateKernel
+
+-- FirstOrderRemainderBound.lean
+#print axioms IndexTheory.Index.FirstOrderRemainderBound.coefficientWeight
+#print axioms IndexTheory.Index.FirstOrderRemainderBound.coefficientWeight.eq_1
+#print axioms IndexTheory.Index.FirstOrderRemainderBound.coefficientWeight_nonneg
+#print axioms IndexTheory.Index.FirstOrderRemainderBound.exists_closedBall_bound
+#print axioms IndexTheory.Index.FirstOrderRemainderBound.norm_lowerRemainder_le
+
+-- FirstOrderSmoothCommutator.lean
+#print axioms IndexTheory.Index.FirstOrderSmoothCommutator.derivative_firstOrder
+#print axioms IndexTheory.Index.FirstOrderSmoothCommutator.firstOrder_derivative
+#print axioms IndexTheory.Index.FirstOrderSmoothCommutator.mixed_partial_commute
+#print axioms IndexTheory.Index.Spin4.ChartFirstJetCommutator4.negativeChartExpression_firstJet
+#print axioms IndexTheory.Index.Spin4.ChartFirstJetCommutator4.positiveChartExpression_firstJet
+
+-- FirstOrderWeakPartials.lean
+#print axioms IndexTheory.Index.FirstOrderWeakPartials.ae_eq_first_partials_of_weakEquation
+#print axioms IndexTheory.Index.FirstOrderWeakPartials.integral_coefficient_weak_partial
+#print axioms IndexTheory.Index.FirstOrderWeakPartials.memLp_compact_coefficient_apply
+#print axioms IndexTheory.Index.FirstOrderWeakPartials.weakEquation_first_partials
+
+-- FixedAntiFixed.lean
+#print axioms IndexTheory.Index.FixedAntiFixed.antiFixedSubspace
+#print axioms IndexTheory.Index.FixedAntiFixed.antiFixedSubspace_complete
+#print axioms IndexTheory.Index.FixedAntiFixed.fixedSubspace
+#print axioms IndexTheory.Index.FixedAntiFixed.fixedSubspace_complete
+#print axioms IndexTheory.Index.FixedAntiFixed.isClosed_antiFixedSubspace
+#print axioms IndexTheory.Index.FixedAntiFixed.isClosed_fixedSubspace
+#print axioms IndexTheory.Index.FixedAntiFixed.mapAntiFixed
+#print axioms IndexTheory.Index.FixedAntiFixed.mapAntiFixed_apply_coe
+#print axioms IndexTheory.Index.FixedAntiFixed.mapFixed
+#print axioms IndexTheory.Index.FixedAntiFixed.mapFixed_apply_coe
+#print axioms IndexTheory.Index.FixedAntiFixed.map_mulIEquiv
+#print axioms IndexTheory.Index.FixedAntiFixed.mem_antiFixedSubspace
+#print axioms IndexTheory.Index.FixedAntiFixed.mem_fixedSubspace
+#print axioms IndexTheory.Index.FixedAntiFixed.mulIEquiv
+#print axioms IndexTheory.Index.FixedAntiFixed.mulIEquiv_apply_coe
+#print axioms IndexTheory.Index.FixedAntiFixed.mulIEquiv_symm_apply_coe
+
+-- FixedGeometryWordProducts.lean
+#print axioms IndexTheory.Index.FixedGeometryWordProducts.exists_fixed_word_bound
+#print axioms IndexTheory.Index.FixedGeometryWordProducts.exists_uniform_fixed_word_bound
+#print axioms IndexTheory.Index.FixedGeometryWordProducts.exists_uniform_geometric_joint_bound
+
+-- FourthJetReciprocal.lean
+#print axioms IndexTheory.Index.FourthJetReciprocal.inverseExtension_fourthJet_ae
+#print axioms IndexTheory.Index.FourthJetReciprocal.tendsto_inverseExtension_fourthJet
+#print axioms IndexTheory.Index.FourthJetScalarMultiplier.fourthProduct.eq_1
+
+-- FourthJetScalarMultiplier.lean
+#print axioms IndexTheory.Index.FourthJetScalarMultiplier.fourthProduct
+#print axioms IndexTheory.Index.FourthJetScalarMultiplier.fourthProduct_apply
+#print axioms IndexTheory.Index.FourthJetScalarMultiplier.fourth_smul_rule
+#print axioms IndexTheory.Index.FourthJetScalarMultiplier.memLp_fourthProduct
+#print axioms IndexTheory.Index.FourthJetScalarMultiplier.memLp_top_fourth_multiplier
+#print axioms IndexTheory.Index.FourthJetScalarMultiplier.memLp_top_ordered_scalar_jets
+#print axioms IndexTheory.Index.FourthJetScalarMultiplier.tendsto_fourthJet_smul_eLpNorm
+#print axioms IndexTheory.Index.FourthJetScalarMultiplier.withFirst
+#print axioms IndexTheory.Index.FourthJetScalarMultiplier.withoutFirst
+#print axioms IndexTheory.Index.FourthMatrixProduct.directional.eq_1
+
+-- FourthMatrixProduct.lean
+#print axioms IndexTheory.Index.FourthMatrixProduct.directional
+#print axioms IndexTheory.Index.FourthMatrixProduct.exists_fourthJet_bound
+#print axioms IndexTheory.Index.FourthMatrixProduct.exists_uniform_finite_fourth_product_bound
+#print axioms IndexTheory.Index.FourthMatrixProduct.exists_uniform_fourth_product_bound
+#print axioms IndexTheory.Index.FourthMatrixProduct.fourth_product_memLp
+#print axioms IndexTheory.Index.FourthMatrixProduct.fourth_product_rule
+#print axioms IndexTheory.Index.FourthMatrixProduct.fourth_product_toLp_le
+#print axioms IndexTheory.Index.FourthMatrixProduct.norm_fourth_product_le
+#print axioms IndexTheory.Index.FourthMatrixProduct.orderedJets
+#print axioms IndexTheory.Index.FourthMatrixProduct.orderedJets_memLp
+
+-- FredholmAnnihilatorExtension.lean
+#print axioms IndexTheory.Index.RealizationComparison.exists_weak_annihilator_extension
+
+-- FredholmCriticalValues.lean
+#print axioms IndexTheory.Index.CountableCriticalValues.normalMap.eq_1
+#print axioms IndexTheory.Index.FredholmCriticalValues.exists_common_regularValueWithin_open_of_fredholm
+#print axioms IndexTheory.Index.FredholmCriticalValues.exists_open_isMeagre_criticalValuesWithin
+#print axioms IndexTheory.Index.FredholmCriticalValues.isMeagre_criticalValuesWithin
+#print axioms IndexTheory.Index.FredholmCriticalValues.isMeagre_criticalValuesWithin_of_isLindelof
+#print axioms IndexTheory.Index.FredholmCriticalValues.isMeagre_criticalValuesWithin_of_separable
+#print axioms IndexTheory.Index.FredholmCriticalValues.regularValuesWithin_mem_residual_of_fredholm
+#print axioms IndexTheory.Index.FredholmCriticalValues.surjective_fderiv_comp_symm_iff
+#print axioms IndexTheory.Index.FredholmCriticalValues.surjective_fderiv_normalForm_iff
+#print axioms IndexTheory.Index.FredholmCriticalValues.surjective_fderiv_targetEquiv_iff
+
+-- FredholmFamily.lean
+#print axioms IndexTheory.Index.continuous_index_of_fredholm_family
+#print axioms IndexTheory.Index.index_eq_of_preconnected_fredholm_family
+
+-- FredholmNormalForm.lean
+#print axioms IndexTheory.Index.FredholmNormalForm.contDiffOn_coordinateMap
+#print axioms IndexTheory.Index.FredholmNormalForm.contDiffOn_remainder
+#print axioms IndexTheory.Index.FredholmNormalForm.coordinateMap
+#print axioms IndexTheory.Index.FredholmNormalForm.derivativeCoordinates
+#print axioms IndexTheory.Index.FredholmNormalForm.derivativeCoordinates.eq_1
+#print axioms IndexTheory.Index.FredholmNormalForm.derivativeCoordinates_apply
+#print axioms IndexTheory.Index.FredholmNormalForm.exists_coordinateChart
+#print axioms IndexTheory.Index.FredholmNormalForm.exists_open_product_in_target
+#print axioms IndexTheory.Index.FredholmNormalForm.exists_smooth_inverse_chart
+#print axioms IndexTheory.Index.FredholmNormalForm.exists_smooth_normalForm
+#print axioms IndexTheory.Index.FredholmNormalForm.hasFDerivAt_coordinateMap
+#print axioms IndexTheory.Index.FredholmNormalForm.kernelProjection
+#print axioms IndexTheory.Index.FredholmNormalForm.normalForm_eq
+#print axioms IndexTheory.Index.FredholmNormalForm.remainder
+#print axioms IndexTheory.Index.FredholmNormalForm.targetCoordinates
+
+-- FredholmRealification.lean
+#print axioms IndexTheory.Index.index_realification
+#print axioms IndexTheory.Index.isFredholm_realification
+#print axioms IndexTheory.Index.realificationCokerEquiv
+#print axioms IndexTheory.Index.realificationKernelEquiv
+
+-- FredholmRealizationComparison.lean
+#print axioms IndexTheory.Index.RealizationComparison.cokerEquiv
+#print axioms IndexTheory.Index.RealizationComparison.cokerEquiv_apply_mk
+#print axioms IndexTheory.Index.RealizationComparison.index_eq
+#print axioms IndexTheory.Index.RealizationComparison.isFredholm
+#print axioms IndexTheory.Index.RealizationComparison.ker_targetToCoker
+#print axioms IndexTheory.Index.RealizationComparison.kernelEquiv
+#print axioms IndexTheory.Index.RealizationComparison.kernelMap
+#print axioms IndexTheory.Index.RealizationComparison.kernelMap_apply
+#print axioms IndexTheory.Index.RealizationComparison.kernelMap_bijective
+#print axioms IndexTheory.Index.RealizationComparison.range_eq_comap
+#print axioms IndexTheory.Index.RealizationComparison.targetToCoker
+#print axioms IndexTheory.Index.RealizationComparison.targetToCoker_surjective
+
+-- FredholmRestrictedParameter.lean
+#print axioms IndexTheory.Index.RestrictedParameter.augmentedMap
+#print axioms IndexTheory.Index.RestrictedParameter.augmentedMap_apply
+#print axioms IndexTheory.Index.RestrictedParameter.isClosed_range_parameterProjection
+#print axioms IndexTheory.Index.RestrictedParameter.isFredholm_parameterProjection
+#print axioms IndexTheory.Index.RestrictedParameter.ker_parameterToCoker
+#print axioms IndexTheory.Index.RestrictedParameter.mem_range_parameterProjection
+#print axioms IndexTheory.Index.RestrictedParameter.parameterCokerEquiv
+#print axioms IndexTheory.Index.RestrictedParameter.parameterCokerEquiv_apply_mk
+#print axioms IndexTheory.Index.RestrictedParameter.parameterKernelEquiv
+#print axioms IndexTheory.Index.RestrictedParameter.parameterKernelIsometry
+#print axioms IndexTheory.Index.RestrictedParameter.parameterProjection
+#print axioms IndexTheory.Index.RestrictedParameter.parameterProjection_apply
+#print axioms IndexTheory.Index.RestrictedParameter.parameterProjection_closedComplemented_ker
+#print axioms IndexTheory.Index.RestrictedParameter.parameterProjection_index
+#print axioms IndexTheory.Index.RestrictedParameter.parameterToCoker
+#print axioms IndexTheory.Index.RestrictedParameter.parameterToCoker_surjective
+#print axioms IndexTheory.Index.RestrictedParameter.range_parameterProjection
+#print axioms IndexTheory.Index.RestrictedParameter.surjective_of_parameterProjection_surjective
+
+-- GeometricChoices4.lean
+#print axioms IndexTheory.Index.IsCalibratedFundamentalClass
+#print axioms IndexTheory.Index.eq_or_eq_neg_of_bijective_zsmul
+#print axioms IndexTheory.Index.exists_smoothMetric_calibratedFundamentalClass
+#print axioms IndexTheory.Index.exists_smoothMetric_of_compact
+#print axioms IndexTheory.Index.exists_smoothMetric_smoothOrientation
+#print axioms IndexTheory.Index.exists_smoothOrientation_calibratedFundamentalClass
+#print axioms IndexTheory.Index.exists_smoothOrientation_calibratedFundamentalClass_of_finrank_eq
+#print axioms IndexTheory.Index.exists_smoothOrientation_of_simplyConnected
+#print axioms IndexTheory.Index.normalizedChartLocalHomologyEquiv
+
+-- GeometricGradientConvexification.lean
+#print axioms IndexTheory.Index.GeometricGradientConvexification.derivative_weightField
+#print axioms IndexTheory.Index.GeometricGradientConvexification.exists_uniform_principal_lower
+#print axioms IndexTheory.Index.GeometricGradientConvexification.principalForm
+
+-- GeometricKernelBound4.lean
+#print axioms IndexTheory.Index.Spin4.GeometricKernelBound4.negative_system_bound
+#print axioms IndexTheory.Index.Spin4.GeometricKernelBound4.positive_system_bound
+#print axioms IndexTheory.Index.Spin4.KernelGeometricBound4.exists_negative_weak_kernel_system_neighborhood
+#print axioms IndexTheory.Index.Spin4.KernelGeometricBound4.exists_positive_weak_kernel_system_neighborhood
+
+-- GeometricKernelSquare4.lean
+#print axioms IndexTheory.Index.Spin4.CoordinateCometricBounds4.coordinateGram.eq_1
+#print axioms IndexTheory.Index.Spin4.GeometricKernelSquare4.negativeZeroth
+#print axioms IndexTheory.Index.Spin4.GeometricKernelSquare4.negativeZeroth.eq_1
+#print axioms IndexTheory.Index.Spin4.GeometricKernelSquare4.negative_kernel_square
+#print axioms IndexTheory.Index.Spin4.GeometricKernelSquare4.positiveZeroth
+#print axioms IndexTheory.Index.Spin4.GeometricKernelSquare4.positiveZeroth.eq_1
+#print axioms IndexTheory.Index.Spin4.GeometricKernelSquare4.positive_kernel_square
+#print axioms IndexTheory.Index.Spin4.KernelGeometricSquare4.exists_negative_weak_kernel_square_neighborhood
+#print axioms IndexTheory.Index.Spin4.KernelGeometricSquare4.exists_positive_weak_kernel_square_neighborhood
+
+-- GradedTrace.lean
+#print axioms IndexTheory.Index.sub_sq_eq_one_of_complementary_projections
+#print axioms IndexTheory.Index.trace_eq_zero_of_anticommuting_involution
+#print axioms IndexTheory.Index.trace_eq_zero_of_anticommuting_square
+#print axioms IndexTheory.Index.trace_eq_zero_of_exchanged_projections
+
+-- GraphAmbientRealConjugation.lean
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.ambient
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.ambient_fst
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.ambient_involutive
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.ambient_snd
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.involutiveEquiv
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.lpIsometry
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.lpIsometry_apply_ae
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.lpIsometry_involutive
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.mapsTo_closure_range
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.restrictInvariant
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.restrictInvariant_coe
+#print axioms IndexTheory.Index.GraphAmbientRealConjugation.restrictInvariant_involutive
+
+-- H1GraphMollifier.lean
+#print axioms IndexTheory.Index.CompactCoefficientLpLimit.tendsto_eLpNorm_compact_coefficient_apply
+#print axioms IndexTheory.Index.CompactCoefficientLpLimit.tendsto_eLpNorm_compact_coefficient_apply_Lp
+#print axioms IndexTheory.Index.H1GraphMollifier.exists_supported_local_h1_graph_mollification
+#print axioms IndexTheory.Index.H1GraphMollifier.tendsto_h1_graph_mollify
+#print axioms IndexTheory.Index.H1GraphMollifier.tendsto_partial_firstOrder_mollify_sub
+#print axioms IndexTheory.Index.H1GraphSupport.exists_mollified_graph_first_jet_support_buffer
+#print axioms IndexTheory.Index.H1GraphSupport.exists_supported_differentiated_rhs_family
+
+-- H2GraphMollifier.lean
+#print axioms IndexTheory.Index.H2GraphMollifier.exists_mollified_graph_second_jet_support_buffer
+#print axioms IndexTheory.Index.H2GraphMollifier.exists_supported_local_h2_graph_mollification
+#print axioms IndexTheory.Index.H2GraphMollifier.second_partial_mollify_eq
+#print axioms IndexTheory.Index.H2GraphMollifier.tendsto_h2_graph_mollify
+#print axioms IndexTheory.Index.H2GraphMollifier.tendsto_partial_coefficient_mollify_sub
+#print axioms IndexTheory.Index.H2GraphMollifier.tendsto_second_partial_firstOrder_mollify_sub
+#print axioms IndexTheory.Index.SecondDifferentiatedWeakEquation.firstRhsPartial.eq_1
+
+-- H3ContinuousChart.lean
+#print axioms IndexTheory.Index.H3ContinuousChart.exists_unique_continuous_chart_of_sup_bound
+
+-- H3GraphMollifier.lean
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsSecondJets.firstRhsSecondPartial.eq_1
+#print axioms IndexTheory.Index.H3GraphMollifier.tendsto_h3_graph_mollify
+#print axioms IndexTheory.Index.H3GraphMollifier.tendsto_second_partial_coefficient_mollify_sub
+#print axioms IndexTheory.Index.H3GraphMollifier.tendsto_third_partial_firstOrder_mollify_sub
+#print axioms IndexTheory.Index.H3GraphMollifier.third_partial_mollify_eq
+
+-- H3GraphSupport.lean
+#print axioms IndexTheory.Index.H3GraphSupport.exists_mollified_graph_third_jet_support_buffer
+#print axioms IndexTheory.Index.H3GraphSupport.exists_supported_local_h3_graph_mollification
+
+-- H4GraphMollifier.lean
+#print axioms IndexTheory.Index.FirstDifferentiatedRhsThirdJets.firstRhsThirdPartial.eq_1
+#print axioms IndexTheory.Index.H4GraphMollifier.fourth_partial_mollify_eq
+#print axioms IndexTheory.Index.H4GraphMollifier.tendsto_fourth_partial_firstOrder_mollify_sub
+#print axioms IndexTheory.Index.H4GraphMollifier.tendsto_h4_graph_mollify
+#print axioms IndexTheory.Index.H4GraphMollifier.tendsto_third_partial_coefficient_mollify_sub
+
+-- H4GraphSupport.lean
+#print axioms IndexTheory.Index.H4GraphSupport.exists_mollified_graph_fourth_jet_support_buffer
+#print axioms IndexTheory.Index.H4GraphSupport.exists_supported_local_h4_graph_mollification
+
+-- HermitianChartZeroConverse.lean
+#print axioms IndexTheory.Index.HermitianChartZeroConverse.ae_inverseChartImage_of_ae_chart
+#print axioms IndexTheory.Index.HermitianChartZeroConverse.inverseChartImage
+#print axioms IndexTheory.Index.HermitianChartZeroConverse.inverseChartImage_eq
+#print axioms IndexTheory.Index.HermitianChartZeroConverse.inverseChartImage_isOpen
+#print axioms IndexTheory.Index.HermitianChartZeroConverse.inverseChartImage_subset_source
+#print axioms IndexTheory.Index.HermitianChartZeroConverse.localL2_ae_zero_of_chart_zero
+
+-- HermitianConditionalZeroPropagation.lean
+#print axioms IndexTheory.Index.HermitianConditionalZeroPropagation.eq_univ_of_local_continuation
+#print axioms IndexTheory.Index.HermitianConditionalZeroPropagation.eq_zero_of_chart_continuation
+
+-- HermitianDefiningClassicalJets.lean
+#print axioms IndexTheory.Index.HermitianDefiningClassicalJets.exists_original_H4_value_firstJet
+#print axioms IndexTheory.Index.HermitianDefiningClassicalJets.exists_original_H5_value_firstJet
+
+-- HermitianFiniteClassicalChart.lean
+#print axioms IndexTheory.Index.HermitianFiniteClassicalChart.exists_actual_defining_H4_C1_chart
+#print axioms IndexTheory.Index.HermitianFiniteClassicalChart.exists_actual_defining_H5_C2_chart
+
+-- HermitianFiniteDerivativeSup.lean
+#print axioms IndexTheory.Index.HermitianFiniteDerivativeSup.exists_defining_firstDerivative_sup_le_H4
+#print axioms IndexTheory.Index.HermitianFiniteDerivativeSup.exists_defining_firstOperator_sup_le_H4
+#print axioms IndexTheory.Index.HermitianFiniteDerivativeSup.exists_defining_secondDerivative_sup_le_H5
+#print axioms IndexTheory.Index.HermitianFiniteDerivativeSup.exists_defining_secondOperator_sup_le_H5
+
+-- HermitianFiniteZeroCover.lean
+#print axioms IndexTheory.Index.HermitianFiniteZeroCover.eq_zero_of_finite_subdomain_cover
+#print axioms IndexTheory.Index.HermitianFiniteZeroCover.eq_zero_of_local_zero_neighborhoods
+
+-- HermitianH3ActualContinuousChart.lean
+#print axioms IndexTheory.Index.HermitianH3ActualContinuousChart.exists_actual_continuous_chart
+#print axioms IndexTheory.Index.HermitianH3ActualContinuousChart.exists_actual_cutoff_sup_bound
+
+-- HermitianH3DefiningSup.lean
+#print axioms IndexTheory.Index.HermitianH3DefiningSup.exists_cutoff_sup_le_third_jets
+#print axioms IndexTheory.Index.HermitianH3DefiningSup.exists_defining_chart_sup_le_H3
+#print axioms IndexTheory.Index.HermitianH3DefiningSup.exists_global_sup_le_H3
+#print axioms IndexTheory.Index.HermitianH3DefiningSup.pointwise_norm_le_sum_chart_bounds
+#print axioms IndexTheory.Index.HermitianH3DefiningSup.thirdJetCoordinate_norm_le
+
+-- HermitianLocalZeroTransport.lean
+#print axioms IndexTheory.Index.HermitianLocalZeroTransport.continuous_chart_eq_zero_of_local_zero
+#print axioms IndexTheory.Index.HermitianLocalZeroTransport.eq_zero_of_finite_local_ae_zero
+#print axioms IndexTheory.Index.HermitianLocalZeroTransport.localL2_ae_zero_off_baseSet
+#print axioms IndexTheory.Index.HermitianLocalZeroTransport.localL2_ae_zero_on_overlap
+
+-- HermitianSectionChartAE.lean
+#print axioms IndexTheory.Index.ChartModelMeasureTransport.ae_eq_comp_toEuclidean
+#print axioms IndexTheory.Index.ChartModelMeasureTransport.ae_eq_comp_toEuclidean_restrict
+#print axioms IndexTheory.Index.HermitianSectionChartAE.chartL2_ae
+#print axioms IndexTheory.Index.HermitianSectionChartAE.chartL2_ae_zero_off_cutoff_image
+#print axioms IndexTheory.Index.HermitianSectionChartAE.chartL2_eq_cutoffPullback_comp
+#print axioms IndexTheory.Index.HermitianSectionChartAE.chartL2_eq_cutoffPullback_localL2
+#print axioms IndexTheory.Index.HermitianSectionChartAE.chartL2_model_ae
+#print axioms IndexTheory.Index.HermitianSectionChartAE.cutoffPullback
+#print axioms IndexTheory.Index.HermitianSectionChartAE.cutoffPullback.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionChartAE.cutoffPullbackLinear
+#print axioms IndexTheory.Index.HermitianSectionChartAE.cutoffPullbackLinear_ae
+#print axioms IndexTheory.Index.HermitianSectionChartAE.cutoffPullback_ae
+#print axioms IndexTheory.Index.HermitianSectionChartAE.cutoffPushed_congr_ae
+#print axioms IndexTheory.Index.HermitianSectionChartAE.cutoffPushed_memLp
+#print axioms IndexTheory.Index.HermitianSectionChartAE.exists_cutoffPullbackLinear_norm_le
+#print axioms IndexTheory.Index.HermitianSectionChartAE.exists_cutoffPushed_eLpNorm_le
+#print axioms IndexTheory.Index.HermitianSectionChartAE.exists_cutoff_eLpNorm_le
+#print axioms IndexTheory.Index.HermitianSectionChartAE.exists_pushed_eLpNorm_le_of_measurable
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_add
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_measurable
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_smul
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_zero
+
+-- HermitianSectionChartCover.lean
+#print axioms IndexTheory.Index.HermitianSectionChartCover.exists_finite_chart_partition
+#print axioms IndexTheory.Index.HermitianSectionChartCover.exists_finite_chart_partition_of_nhds
+
+-- HermitianSectionChartL2.lean
+#print axioms DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw.eq_1
+#print axioms IndexTheory.Index.HermitianSectionChartL2.chartCoordinatesLinear
+#print axioms IndexTheory.Index.HermitianSectionChartL2.chartCoordinatesLinear.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionChartL2.chartCoordinatesLinear.eq_1
+#print axioms IndexTheory.Index.HermitianSectionChartL2.chartCoordinates_contDiff
+#print axioms IndexTheory.Index.HermitianSectionChartL2.chartCoordinates_fderiv_memLp
+#print axioms IndexTheory.Index.HermitianSectionChartL2.chartCoordinates_hasCompactSupport
+#print axioms IndexTheory.Index.HermitianSectionChartL2.chartCoordinates_memLp
+#print axioms IndexTheory.Index.HermitianSectionChartL2.chartL2
+#print axioms IndexTheory.Index.HermitianSectionChartL2.chartL2_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionChartL2.contDiff_pushed
+#print axioms IndexTheory.Index.HermitianSectionChartL2.contMDiff_cutoffCoordinates
+#print axioms IndexTheory.Index.HermitianSectionChartL2.cutoffCoordinates
+#print axioms IndexTheory.Index.HermitianSectionChartL2.cutoffCoordinates.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionChartL2.cutoffCoordinates.eq_1
+#print axioms IndexTheory.Index.HermitianSectionChartL2.cutoffCoordinatesLinear
+#print axioms IndexTheory.Index.HermitianSectionChartL2.cutoffCoordinates_tsupport
+#print axioms IndexTheory.Index.HermitianSectionChartL2.exists_chartCoordinates_norm_le
+#print axioms IndexTheory.Index.HermitianSectionChartL2.exists_pushed_eLpNorm_le
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed.eq_1
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_apply_of_mem
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_apply_of_notMem
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_fderiv_apply_memLp
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_hasCompactSupport
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_memLp
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_norm
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_support_subset
+#print axioms IndexTheory.Index.HermitianSectionChartL2.pushed_tsupport_subset
+#print axioms IndexTheory.Index.HermitianSectionChartL2.smoothChartL2
+#print axioms IndexTheory.Index.HermitianSectionChartL2.smoothChartL2CLM
+#print axioms IndexTheory.Index.HermitianSectionChartL2.smoothL2_norm_eq_eLpNorm_norm
+
+-- HermitianSectionChartReconstruction.lean
+#print axioms IndexTheory.Index.HermitianSectionChartL2.smoothChartL2.eq_1
+#print axioms IndexTheory.Index.HermitianSectionChartReconstruction.exists_eLpNorm_le_pushed
+#print axioms IndexTheory.Index.HermitianSectionChartReconstruction.exists_norm_le_sum_chart
+#print axioms IndexTheory.Index.HermitianSectionChartReconstruction.exists_smooth_norm_le_sum_chart
+#print axioms IndexTheory.Index.HermitianSectionChartReconstruction.norm_cutoffCoordinates
+#print axioms IndexTheory.Index.HermitianSectionChartReconstruction.norm_eq_sum_cutoffCoordinates
+
+-- HermitianSectionChartTestReconstruction.lean
+#print axioms IndexTheory.Index.ChartTestReconstruction.chartCoordinates_liftTest
+#print axioms IndexTheory.Index.ChartTestReconstruction.chartL2_liftTest
+#print axioms IndexTheory.Index.ChartTestReconstruction.chartL2_liftTest_ae
+#print axioms IndexTheory.Index.ChartTestReconstruction.liftTest
+#print axioms IndexTheory.Index.ChartTestReconstruction.liftTest_coordinates
+#print axioms IndexTheory.Index.ChartTestReconstruction.multiplierL2_liftTest
+#print axioms IndexTheory.Index.ChartTestReconstruction.smoothMultiplier_liftTest
+#print axioms IndexTheory.Index.ChartTestReconstruction.tendsto_liftTest
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTest.congr_simp
+
+-- HermitianSectionDefiningH3Norm.lean
+#print axioms IndexTheory.Index.HermitianSectionDefiningH3Norm.smoothEmbeddingH3_norm_le_L2_add_definingJets
+
+-- HermitianSectionH1.lean
+#print axioms IndexTheory.Index.HermitianSectionChartL2.chartL2.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionChartL2.smoothChartL2.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionH1.ChartAmbient
+#print axioms IndexTheory.Index.HermitianSectionH1.GraphAmbient
+#print axioms IndexTheory.Index.HermitianSectionH1.H1
+#print axioms IndexTheory.Index.HermitianSectionH1.clm_eLpNorm_tendsto_zero
+#print axioms IndexTheory.Index.HermitianSectionH1.clm_memLp
+#print axioms IndexTheory.Index.HermitianSectionH1.denseRange_inclusion
+#print axioms IndexTheory.Index.HermitianSectionH1.denseRange_smoothEmbeddingH1
+#print axioms IndexTheory.Index.HermitianSectionH1.derivativeCoordinatesLinear
+#print axioms IndexTheory.Index.HermitianSectionH1.derivativeL2Linear
+#print axioms IndexTheory.Index.HermitianSectionH1.exists_smooth_sequence
+#print axioms IndexTheory.Index.HermitianSectionH1.graphMap
+#print axioms IndexTheory.Index.HermitianSectionH1.graphMap.match_1
+#print axioms IndexTheory.Index.HermitianSectionH1.h1Complete
+#print axioms IndexTheory.Index.HermitianSectionH1.h1Submodule
+#print axioms IndexTheory.Index.HermitianSectionH1.inclusion
+#print axioms IndexTheory.Index.HermitianSectionH1.inclusion_eq_zero
+#print axioms IndexTheory.Index.HermitianSectionH1.inclusion_injective
+#print axioms IndexTheory.Index.HermitianSectionH1.inclusion_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH1.inclusion_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH1.partial_derivative_closable_l2
+#print axioms IndexTheory.Index.HermitianSectionH1.partial_derivative_closable_toLp
+#print axioms IndexTheory.Index.HermitianSectionH1.partial_derivative_closable_toLp_volume
+#print axioms IndexTheory.Index.HermitianSectionH1.smoothEmbeddingH1
+#print axioms IndexTheory.Index.HermitianSectionH1.smoothEmbeddingH1_injective
+#print axioms IndexTheory.Index.HermitianSectionH1.smoothEmbeddingH1_norm_sq
+
+-- HermitianSectionH2.lean
+#print axioms IndexTheory.Index.HermitianSectionH2.GraphAmbient
+#print axioms IndexTheory.Index.HermitianSectionH2.H2
+#print axioms IndexTheory.Index.HermitianSectionH2.SecondJetAmbient
+#print axioms IndexTheory.Index.HermitianSectionH2.denseRange_inclusion
+#print axioms IndexTheory.Index.HermitianSectionH2.denseRange_smoothEmbeddingH2
+#print axioms IndexTheory.Index.HermitianSectionH2.denseRange_toH1
+#print axioms IndexTheory.Index.HermitianSectionH2.derivativeCoordinates_contDiff
+#print axioms IndexTheory.Index.HermitianSectionH2.exists_smooth_sequence
+#print axioms IndexTheory.Index.HermitianSectionH2.graphMap
+#print axioms IndexTheory.Index.HermitianSectionH2.h2Complete
+#print axioms IndexTheory.Index.HermitianSectionH2.h2InnerProductSpace
+#print axioms IndexTheory.Index.HermitianSectionH2.h2Submodule
+#print axioms IndexTheory.Index.HermitianSectionH2.inclusion
+#print axioms IndexTheory.Index.HermitianSectionH2.inclusion_injective
+#print axioms IndexTheory.Index.HermitianSectionH2.inclusion_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH2.inclusion_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH2.secondDerivativeCoordinatesLinear
+#print axioms IndexTheory.Index.HermitianSectionH2.secondDerivativeCoordinates_memLp
+#print axioms IndexTheory.Index.HermitianSectionH2.secondDerivativeL2Linear
+#print axioms IndexTheory.Index.HermitianSectionH2.secondJetCoordinate
+#print axioms IndexTheory.Index.HermitianSectionH2.secondJetCoordinate_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH2.smoothEmbeddingH2
+#print axioms IndexTheory.Index.HermitianSectionH2.smoothEmbeddingH2_injective
+#print axioms IndexTheory.Index.HermitianSectionH2.smoothEmbeddingH2_norm_sq
+#print axioms IndexTheory.Index.HermitianSectionH2.toH1
+#print axioms IndexTheory.Index.HermitianSectionH2.toH1_eq_zero
+#print axioms IndexTheory.Index.HermitianSectionH2.toH1_injective
+#print axioms IndexTheory.Index.HermitianSectionH2.toH1_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH2.toH1_smoothEmbedding
+
+-- HermitianSectionH2Rellich.lean
+#print axioms IndexTheory.Index.HermitianSectionH1.graphMap.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionH2Rellich.bounded_h2_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH2Rellich.bounded_smooth_chartJets_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH2Rellich.bounded_smooth_chartJets_subsequence.match_1_1
+#print axioms IndexTheory.Index.HermitianSectionH2Rellich.bounded_smooth_h1_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH2Rellich.firstJet_coordinate_norm_le_H2
+#print axioms IndexTheory.Index.HermitianSectionH2Rellich.isCompactOperator_toH1
+#print axioms IndexTheory.Index.HermitianSectionH2Rellich.secondJet_coordinate_norm_le_H2
+#print axioms IndexTheory.Index.HermitianSectionH2Rellich.smoothEmbeddingH1_norm_le_L2_add_chartJets
+
+-- HermitianSectionH3.lean
+#print axioms IndexTheory.Index.HermitianSectionH3.GraphAmbient
+#print axioms IndexTheory.Index.HermitianSectionH3.H3
+#print axioms IndexTheory.Index.HermitianSectionH3.ThirdJetAmbient
+#print axioms IndexTheory.Index.HermitianSectionH3.denseRange_inclusion
+#print axioms IndexTheory.Index.HermitianSectionH3.denseRange_smoothEmbeddingH3
+#print axioms IndexTheory.Index.HermitianSectionH3.denseRange_toH2
+#print axioms IndexTheory.Index.HermitianSectionH3.exists_smooth_sequence
+#print axioms IndexTheory.Index.HermitianSectionH3.graphMap
+#print axioms IndexTheory.Index.HermitianSectionH3.h3Complete
+#print axioms IndexTheory.Index.HermitianSectionH3.h3InnerProductSpace
+#print axioms IndexTheory.Index.HermitianSectionH3.h3Submodule
+#print axioms IndexTheory.Index.HermitianSectionH3.inclusion
+#print axioms IndexTheory.Index.HermitianSectionH3.inclusion_injective
+#print axioms IndexTheory.Index.HermitianSectionH3.inclusion_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH3.inclusion_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH3.secondDerivativeCoordinates_contDiff
+#print axioms IndexTheory.Index.HermitianSectionH3.smoothEmbeddingH3
+#print axioms IndexTheory.Index.HermitianSectionH3.smoothEmbeddingH3_injective
+#print axioms IndexTheory.Index.HermitianSectionH3.smoothEmbeddingH3_norm_sq
+#print axioms IndexTheory.Index.HermitianSectionH3.thirdDerivativeCoordinatesLinear
+#print axioms IndexTheory.Index.HermitianSectionH3.thirdDerivativeCoordinates_memLp
+#print axioms IndexTheory.Index.HermitianSectionH3.thirdDerivativeL2Linear
+#print axioms IndexTheory.Index.HermitianSectionH3.thirdJetCoordinate
+#print axioms IndexTheory.Index.HermitianSectionH3.thirdJetCoordinate_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.HermitianSectionH3.thirdJetCoordinate_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH3.toH1
+#print axioms IndexTheory.Index.HermitianSectionH3.toH1_injective
+#print axioms IndexTheory.Index.HermitianSectionH3.toH1_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH3.toH1_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH3.toH2
+#print axioms IndexTheory.Index.HermitianSectionH3.toH2_eq_zero
+#print axioms IndexTheory.Index.HermitianSectionH3.toH2_injective
+#print axioms IndexTheory.Index.HermitianSectionH3.toH2_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH3.toH2_smoothEmbedding
+
+-- HermitianSectionH3ClosedRange.lean
+#print axioms IndexTheory.Index.HermitianSectionH3ClosedRange.allChartRange
+#print axioms IndexTheory.Index.HermitianSectionH3ClosedRange.allChartRange.eq_1
+#print axioms IndexTheory.Index.HermitianSectionH3ClosedRange.defining_chart_mem_of_mem
+#print axioms IndexTheory.Index.HermitianSectionH3ClosedRange.isClosed_allChartRange
+#print axioms IndexTheory.Index.HermitianSectionH3ClosedRange.mem_allChartRange
+
+-- HermitianSectionH3Rellich.lean
+#print axioms IndexTheory.Index.DenseCompactness.bounded_subsequence_of_dense_map
+#print axioms IndexTheory.Index.HermitianSectionH3Rellich.bounded_h3_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH3Rellich.bounded_smooth_h2_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH3Rellich.bounded_smooth_secondJets_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH3Rellich.isCompactOperator_toH2
+#print axioms IndexTheory.Index.HermitianSectionH3Rellich.secondJet_coordinate_norm_le_H3
+#print axioms IndexTheory.Index.HermitianSectionH3Rellich.thirdJet_coordinate_norm_le_H3
+
+-- HermitianSectionH4.lean
+#print axioms IndexTheory.Index.HermitianSectionH3.thirdDerivativeCoordinatesLinear.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionH4.FourthJetAmbient
+#print axioms IndexTheory.Index.HermitianSectionH4.GraphAmbient
+#print axioms IndexTheory.Index.HermitianSectionH4.H4
+#print axioms IndexTheory.Index.HermitianSectionH4.denseRange_inclusion
+#print axioms IndexTheory.Index.HermitianSectionH4.denseRange_smoothEmbeddingH4
+#print axioms IndexTheory.Index.HermitianSectionH4.denseRange_toH3
+#print axioms IndexTheory.Index.HermitianSectionH4.exists_smooth_sequence
+#print axioms IndexTheory.Index.HermitianSectionH4.fourthDerivativeCoordinatesLinear
+#print axioms IndexTheory.Index.HermitianSectionH4.fourthDerivativeCoordinates_memLp
+#print axioms IndexTheory.Index.HermitianSectionH4.fourthDerivativeL2Linear
+#print axioms IndexTheory.Index.HermitianSectionH4.fourthJetCoordinate
+#print axioms IndexTheory.Index.HermitianSectionH4.fourthJetCoordinate_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.HermitianSectionH4.fourthJetCoordinate_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH4.graphMap
+#print axioms IndexTheory.Index.HermitianSectionH4.h4Complete
+#print axioms IndexTheory.Index.HermitianSectionH4.h4InnerProductSpace
+#print axioms IndexTheory.Index.HermitianSectionH4.h4Submodule
+#print axioms IndexTheory.Index.HermitianSectionH4.inclusion
+#print axioms IndexTheory.Index.HermitianSectionH4.inclusion_injective
+#print axioms IndexTheory.Index.HermitianSectionH4.inclusion_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH4.inclusion_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH4.smoothEmbeddingH4
+#print axioms IndexTheory.Index.HermitianSectionH4.smoothEmbeddingH4_injective
+#print axioms IndexTheory.Index.HermitianSectionH4.smoothEmbeddingH4_norm_sq
+#print axioms IndexTheory.Index.HermitianSectionH4.thirdDerivativeCoordinates_contDiff
+#print axioms IndexTheory.Index.HermitianSectionH4.toH1
+#print axioms IndexTheory.Index.HermitianSectionH4.toH1_injective
+#print axioms IndexTheory.Index.HermitianSectionH4.toH1_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH4.toH1_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH4.toH3
+#print axioms IndexTheory.Index.HermitianSectionH4.toH3_eq_zero
+#print axioms IndexTheory.Index.HermitianSectionH4.toH3_injective
+#print axioms IndexTheory.Index.HermitianSectionH4.toH3_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH4.toH3_smoothEmbedding
+
+-- HermitianSectionH4Rellich.lean
+#print axioms IndexTheory.Index.HermitianSectionH4Rellich.bounded_h4_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH4Rellich.bounded_smooth_h3_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH4Rellich.bounded_smooth_thirdJets_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH4Rellich.fourthJet_coordinate_norm_le_H4
+#print axioms IndexTheory.Index.HermitianSectionH4Rellich.isCompactOperator_toH3
+#print axioms IndexTheory.Index.HermitianSectionH4Rellich.thirdJet_coordinate_norm_le_H4
+
+-- HermitianSectionH5.lean
+#print axioms IndexTheory.Index.HermitianSectionH5.FifthJetAmbient
+#print axioms IndexTheory.Index.HermitianSectionH5.GraphAmbient
+#print axioms IndexTheory.Index.HermitianSectionH5.H5
+#print axioms IndexTheory.Index.HermitianSectionH5.denseRange_inclusion
+#print axioms IndexTheory.Index.HermitianSectionH5.denseRange_smoothEmbeddingH5
+#print axioms IndexTheory.Index.HermitianSectionH5.denseRange_toH4
+#print axioms IndexTheory.Index.HermitianSectionH5.exists_smooth_sequence
+#print axioms IndexTheory.Index.HermitianSectionH5.fifthJetCoordinate
+#print axioms IndexTheory.Index.HermitianSectionH5.fifthJetCoordinate_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.HermitianSectionH5.fifthJetCoordinate_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH5.graphMap
+#print axioms IndexTheory.Index.HermitianSectionH5.h5Complete
+#print axioms IndexTheory.Index.HermitianSectionH5.h5InnerProductSpace
+#print axioms IndexTheory.Index.HermitianSectionH5.h5NormedAddCommGroup
+#print axioms IndexTheory.Index.HermitianSectionH5.h5NormedSpace
+#print axioms IndexTheory.Index.HermitianSectionH5.h5Submodule
+#print axioms IndexTheory.Index.HermitianSectionH5.inclusion
+#print axioms IndexTheory.Index.HermitianSectionH5.inclusion_injective
+#print axioms IndexTheory.Index.HermitianSectionH5.inclusion_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH5.inclusion_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH5.smoothEmbeddingH5
+#print axioms IndexTheory.Index.HermitianSectionH5.smoothEmbeddingH5_injective
+#print axioms IndexTheory.Index.HermitianSectionH5.smoothEmbeddingH5_norm_sq
+#print axioms IndexTheory.Index.HermitianSectionH5.toH1
+#print axioms IndexTheory.Index.HermitianSectionH5.toH1_injective
+#print axioms IndexTheory.Index.HermitianSectionH5.toH1_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH5.toH1_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionH5.toH4
+#print axioms IndexTheory.Index.HermitianSectionH5.toH4_eq_zero
+#print axioms IndexTheory.Index.HermitianSectionH5.toH4_injective
+#print axioms IndexTheory.Index.HermitianSectionH5.toH4_norm_le
+#print axioms IndexTheory.Index.HermitianSectionH5.toH4_smoothEmbedding
+
+-- HermitianSectionH5Rellich.lean
+#print axioms IndexTheory.Index.HermitianSectionH5Rellich.bounded_h5_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH5Rellich.bounded_smooth_fourthJets_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH5Rellich.bounded_smooth_h4_subsequence
+#print axioms IndexTheory.Index.HermitianSectionH5Rellich.fifthJet_coordinate_norm_le_H5
+#print axioms IndexTheory.Index.HermitianSectionH5Rellich.fourthJet_coordinate_norm_le_H5
+#print axioms IndexTheory.Index.HermitianSectionH5Rellich.isCompactOperator_toH4
+
+-- HermitianSectionL2.lean
+#print axioms IndexTheory.Index.HermitianSectionL2.L2Space
+#print axioms IndexTheory.Index.HermitianSectionL2.SmoothL2
+#print axioms IndexTheory.Index.HermitianSectionL2.UnitaryAtlas
+#print axioms IndexTheory.Index.HermitianSectionL2.UnitaryAtlas.casesOn
+#print axioms IndexTheory.Index.HermitianSectionL2.UnitaryAtlas.inner_trivializationAt
+#print axioms IndexTheory.Index.HermitianSectionL2.UnitaryAtlas.mk
+#print axioms IndexTheory.Index.HermitianSectionL2.UnitaryAtlas.rec
+#print axioms IndexTheory.Index.HermitianSectionL2.UnitaryAtlas.recOn
+#print axioms IndexTheory.Index.HermitianSectionL2.continuous_inner_sections
+#print axioms IndexTheory.Index.HermitianSectionL2.denseRange_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionL2.innerCore
+#print axioms IndexTheory.Index.HermitianSectionL2.innerIntegral
+#print axioms IndexTheory.Index.HermitianSectionL2.innerIntegral.eq_1
+#print axioms IndexTheory.Index.HermitianSectionL2.innerIntegral_self_eq_zero
+#print axioms IndexTheory.Index.HermitianSectionL2.integrable_inner
+#print axioms IndexTheory.Index.HermitianSectionL2.l2CompleteSpace
+#print axioms IndexTheory.Index.HermitianSectionL2.l2InnerProductSpace
+#print axioms IndexTheory.Index.HermitianSectionL2.l2NormedAddCommGroup
+#print axioms IndexTheory.Index.HermitianSectionL2.norm_smoothEmbedding_sq
+#print axioms IndexTheory.Index.HermitianSectionL2.smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionL2.smoothEmbedding_injective
+#print axioms IndexTheory.Index.HermitianSectionL2.smoothL2AddCommGroup
+#print axioms IndexTheory.Index.HermitianSectionL2.smoothL2ComplexModule
+#print axioms IndexTheory.Index.HermitianSectionL2.smoothL2InnerProductSpace
+#print axioms IndexTheory.Index.HermitianSectionL2.smoothL2NormedAddCommGroup
+#print axioms IndexTheory.Index.HermitianSectionL2.toSection
+
+-- HermitianSectionL2Overlap.lean
+#print axioms Bundle.Trivialization.coordChangeL.eq_1
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.chartOverlap
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.chartOverlap.eq_1
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.chartTransition
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.chartTransition.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.chartTransition_aestronglyMeasurable
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.chartTransition_eq_id_of_notMem
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.chartTransition_linearMapAt
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.chartTransition_measurable
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.localL2_overlap
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.localL2_overlap_ae
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.multiplier
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.multiplier.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.multiplierCLM
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.multiplierCLM.eq_1
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.multiplierCLM_ae
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.multiplier_memLp
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.multiplier_norm_le
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.norm_chartTransition_apply
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.norm_chartTransition_le
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.overlapMultiplier
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.overlapMultiplier.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.overlapMultiplier.eq_1
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.overlapMultiplier_ae
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.overlapMultiplier_norm_le
+#print axioms IndexTheory.Index.HermitianSectionL2Overlap.smoothCoordinates_overlap
+
+-- HermitianSectionLocalL2.lean
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.continuous_norm_section
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.coordinates
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.coordinates.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.coordinates.eq_1
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.coordinates_measurable
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.coordinates_memLp
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.coordinates_norm_le
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.eq_zero_of_localL2_eq_zero
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.inner_localL2_of_supported
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.inner_smoothCoordinates_of_supported
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.localL2
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.localL2.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.localL2_joint_injective
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.localL2_norm_le
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.localL2_smoothEmbedding
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.norm_le_localL2_sum
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.norm_trivializationAt
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.smoothCoordinates
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.smoothCoordinates.congr_simp
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.smoothCoordinatesCLM
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.smoothCoordinates_norm_le
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.smoothCoordinates_norm_sq
+#print axioms IndexTheory.Index.HermitianSectionLocalL2.smooth_norm_le_chart_sum
+
+-- HermitianSectionLocalizedReconstruction.lean
+#print axioms IndexTheory.Index.LocalizedReconstruction.exists_multiplierL2_norm_le_chart
+#print axioms IndexTheory.Index.LocalizedReconstruction.exists_smoothMultiplier_norm_le_chart
+#print axioms IndexTheory.Index.LocalizedReconstruction.tendsto_of_chart_tendsto
+#print axioms IndexTheory.Index.LocalizedReconstruction.tendsto_zero_of_chart_tendsto_zero
+
+-- HermitianSectionNestedCutoff.lean
+#print axioms IndexTheory.Index.NestedChartCutoff.exists_finite_nested_chart_partition
+#print axioms IndexTheory.Index.NestedChartCutoff.exists_nested_chart_cutoff
+#print axioms IndexTheory.Index.NestedChartCutoff.exists_smooth_cutoff_of_compact_subset
+
+-- HermitianSectionRellich.lean
+#print axioms IndexTheory.Index.HermitianSectionRellich.bounded_h1_subsequence
+#print axioms IndexTheory.Index.HermitianSectionRellich.bounded_smooth_chart_subsequence
+#print axioms IndexTheory.Index.HermitianSectionRellich.bounded_smooth_global_subsequence
+#print axioms IndexTheory.Index.HermitianSectionRellich.graph_coordinate_norm_le
+#print axioms IndexTheory.Index.HermitianSectionRellich.isCompactOperator_inclusion
+
+-- HermitianSectionScalarMultiplier.lean
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.exists_uniform_smoothMultiplier_bound
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.inner_multiplierL2
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.inner_smoothMultiplier
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.localL2_multiplierL2_ae
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.multiplierL2
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.multiplierL2.congr_simp
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.multiplierL2_smooth
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.norm_multiplierL2_le
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.norm_smoothMultiplier_le
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.smoothMultiplier
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.smoothMultiplier.congr_simp
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.smoothMultiplier_apply
+#print axioms IndexTheory.Index.HermitianScalarMultiplier.sum_multiplierL2
+
+-- HermitianSectionWordNorm.lean
+#print axioms IndexTheory.Index.HermitianSectionWordNorm.defining_orderedJetNorm_le_H4
+#print axioms IndexTheory.Index.HermitianSectionWordNorm.defining_scalar_weakSobolev_le_H4
+#print axioms IndexTheory.Index.HermitianSectionWordNorm.defining_word_eLpNorm_le_H4
+
+-- HodgeStar4.lean
+#print axioms IndexTheory.Index.HodgeStar4.bivectorBasis
+#print axioms IndexTheory.Index.HodgeStar4.bivectorBasis.eq_1
+#print axioms IndexTheory.Index.HodgeStar4.bivectorBasis_apply
+#print axioms IndexTheory.Index.HodgeStar4.bivectorBasis_inner
+#print axioms IndexTheory.Index.HodgeStar4.chiralEquiv
+#print axioms IndexTheory.Index.HodgeStar4.coordinates_musical
+#print axioms IndexTheory.Index.HodgeStar4.coordinates_musical_hodge
+#print axioms IndexTheory.Index.HodgeStar4.degree_eq
+#print axioms IndexTheory.Index.HodgeStar4.exterior_inner
+#print axioms IndexTheory.Index.HodgeStar4.finrank_antiSelfDual
+#print axioms IndexTheory.Index.HodgeStar4.finrank_selfDual
+#print axioms IndexTheory.Index.HodgeStar4.hodge
+#print axioms IndexTheory.Index.HodgeStar4.hodge.congr_simp
+#print axioms IndexTheory.Index.HodgeStar4.hodgeIsometry
+#print axioms IndexTheory.Index.HodgeStar4.hodge_isSymmetric
+#print axioms IndexTheory.Index.HodgeStar4.hodge_norm
+#print axioms IndexTheory.Index.HodgeStar4.hodge_sq
+#print axioms IndexTheory.Index.HodgeStar4.inner_bijective
+#print axioms IndexTheory.Index.HodgeStar4.inner_eq_dotProduct
+#print axioms IndexTheory.Index.HodgeStar4.inner_hodge
+#print axioms IndexTheory.Index.HodgeStar4.inner_hodge_basis
+#print axioms IndexTheory.Index.HodgeStar4.inner_hodge_hodge
+#print axioms IndexTheory.Index.HodgeStar4.inner_selfDual_antiSelfDual
+#print axioms IndexTheory.Index.HodgeStar4.matrix_hodge
+#print axioms IndexTheory.Index.HodgeStar4.pairIndex
+#print axioms IndexTheory.Index.HodgeStar4.pairIndex.eq_1
+#print axioms IndexTheory.Index.HodgeStar4.repr_eq_inner
+#print axioms IndexTheory.Index.HodgeStar4.repr_hodge
+#print axioms IndexTheory.Index.HodgeStar4.topIndex
+#print axioms IndexTheory.Index.HodgeStar4.volume
+#print axioms IndexTheory.Index.HodgeStar4.volume_topVector
+#print axioms LinearMap.BilinForm.exteriorPower.eq_1
+
+-- HopfHyperplane.lean
+#print axioms IndexTheory.Index.HopfHyperplane.affineChartPoint
+#print axioms IndexTheory.Index.HopfHyperplane.affineChartPoint_affineCoordinate
+#print axioms IndexTheory.Index.HopfHyperplane.affineComplementHomeomorph
+#print axioms IndexTheory.Index.HopfHyperplane.affineComplementHomeomorph_apply_mk
+#print axioms IndexTheory.Index.HopfHyperplane.affineCoordinate
+#print axioms IndexTheory.Index.HopfHyperplane.affineCoordinate_affineChartPoint
+#print axioms IndexTheory.Index.HopfHyperplane.affineRepresentative
+#print axioms IndexTheory.Index.HopfHyperplane.affineRepresentative.eq_1
+#print axioms IndexTheory.Index.HopfHyperplane.affineRepresentative_affineChartPoint
+#print axioms IndexTheory.Index.HopfHyperplane.affineRepresentative_coordinate
+#print axioms IndexTheory.Index.HopfHyperplane.affineRepresentative_eq_of_mk_eq
+#print axioms IndexTheory.Index.HopfHyperplane.affineRepresentative_mk
+#print axioms IndexTheory.Index.HopfHyperplane.affineRepresentative_ne_zero
+#print axioms IndexTheory.Index.HopfHyperplane.continuous_affineChartPoint
+#print axioms IndexTheory.Index.HopfHyperplane.continuous_affineCoordinate
+#print axioms IndexTheory.Index.HopfHyperplane.continuous_affineRepresentative
+#print axioms IndexTheory.Index.HopfHyperplane.continuous_dualHopfSection
+#print axioms IndexTheory.Index.HopfHyperplane.continuous_hyperplaneInclusion
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection_affineChartPoint_eq_zero_iff
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection_apply
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection_complex_id_ne_zero
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection_complex_id_zeroLocus
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection_coordinate
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection_eq_zero_iff
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection_eq_zero_iff_at
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection_eq_zero_iff_mem_range
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection_ne_zero_iff
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection_ne_zero_of_injective
+#print axioms IndexTheory.Index.HopfHyperplane.dualHopfSection_zeroLocus
+#print axioms IndexTheory.Index.HopfHyperplane.exists_coordinate_one
+#print axioms IndexTheory.Index.HopfHyperplane.hyperplaneInclusion
+#print axioms IndexTheory.Index.HopfHyperplane.hyperplaneInclusion_injective
+#print axioms IndexTheory.Index.HopfHyperplane.hyperplaneInclusion_isClosedEmbedding
+#print axioms IndexTheory.Index.HopfHyperplane.hyperplaneInclusion_isEmbedding
+#print axioms IndexTheory.Index.HopfHyperplane.hyperplaneRangeHomeomorph
+#print axioms IndexTheory.Index.HopfHyperplane.hyperplaneSphereInclusion
+#print axioms IndexTheory.Index.HopfHyperplane.hyperplaneSphereInclusion_isInducing
+#print axioms IndexTheory.Index.HopfHyperplane.hyperplaneSphereInclusion_saturated
+#print axioms IndexTheory.Index.HopfHyperplane.hyperplaneZeroLocusHomeomorph
+#print axioms IndexTheory.Index.HopfHyperplane.hyperplaneZeroLocusHomeomorph_apply_coe
+#print axioms IndexTheory.Index.HopfHyperplane.isClosed_dualHopfSection_zeroLocus
+#print axioms IndexTheory.Index.HopfHyperplane.isClosed_range_hyperplaneInclusion
+#print axioms IndexTheory.Index.HopfHyperplane.mem_range_hyperplaneInclusion
+#print axioms IndexTheory.Index.HopfHyperplane.mk_affineRepresentative
+#print axioms IndexTheory.Index.HopfHyperplane.mk_mem_chartDomain
+#print axioms IndexTheory.Index.HopfHyperplane.nonvanishingComplementHomeomorph
+#print axioms IndexTheory.Index.HopfHyperplane.projection_hyperplaneSphereInclusion
+#print axioms IndexTheory.Index.HopfHyperplane.range_hyperplaneInclusion
+
+-- HopfProjectiveLineClass.lean
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.ProjectiveLine
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.chart_cover
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.complementContractible
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.complementHomeomorph
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.complementHomeomorph_symm_coe
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.continuous_localInclusion
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.firstChartHomeomorph
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.firstChartHomeomorph_symm_coe
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.firstCoordinate
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.firstCoordinate.eq_1
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.firstKernelHomeomorph
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.hyperplaneClass
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.hyperplaneClass_cap
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.hyperplaneClass_cap_augmentation
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.hyperplaneClass_ne_zero
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.hyperplaneComplement
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.infinity
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.infinity.eq_1
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.infinity_mem_firstChart
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.infinity_not_mem_secondChart
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.isClosed_infinity
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.isOpenEmbedding_localInclusion
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localChart
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localChart_mapsTo_punctured
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localExcisionEquiv
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localExcisionEquiv_apply
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localInclusion
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localInclusion.eq_1
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localInclusion_image_zero
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localInclusion_mapsTo_punctured
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localInclusion_preimage_infinity
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localInclusion_preimage_secondChart
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localInclusion_range
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.localInclusion_zero
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.not_mem_secondChart_iff
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.projectiveLineClassEquiv
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.projectiveLineClassEquiv_hyperplaneClass
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.projectiveLineClassEquiv_smul_hyperplaneClass
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.projectiveLineHomologyClass
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.projectiveLineHomologyClass_restriction
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.relativeHyperplaneClass
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.relativeHyperplaneClass_cap
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.relativeHyperplaneClass_pullback
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.relativeHyperplaneGenerator
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.relativeToAbsoluteEquiv
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.secondChartHomeomorph
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.secondChartHomeomorph_symm_coe
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.secondChart_eq_compl_infinity
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.secondCoordinate
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.secondCoordinate.eq_1
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.secondKernelHomeomorph
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.secondSection_zeroLocus
+#print axioms IndexTheory.Index.HopfProjectiveLineClass.secondSection_zero_iff
+
+-- JointDenseExtension.lean
+#print axioms IndexTheory.Index.JointDenseExtension.eq_of_dense
+#print axioms IndexTheory.Index.JointDenseExtension.exists_unique_extension
+#print axioms IndexTheory.Index.JointDenseExtension.lower_map_eq_of_dense
+
+-- KernelCaccioppoli4.lean
+#print axioms IndexTheory.Index.Spin4.KernelCaccioppoli4.negative_actual_kernel_caccioppoli
+#print axioms IndexTheory.Index.Spin4.KernelCaccioppoli4.positive_actual_kernel_caccioppoli
+
+-- KernelL2Operator.lean
+#print axioms IndexTheory.Index.KernelL2Operator.exists_integralKernelCLM
+#print axioms IndexTheory.Index.KernelL2Operator.exists_twoTerm_family_tendsto_zero
+#print axioms IndexTheory.Index.KernelL2Operator.tendsto_twoTerm_eLpNorm_zero
+#print axioms IndexTheory.Index.KernelL2Operator.twoTerm
+#print axioms IndexTheory.Index.KernelL2Operator.twoTerm.eq_1
+
+-- KernelRealScalarSystem4.lean
+#print axioms IndexTheory.Index.Spin4.KernelRealScalarSystem4.exists_negative_weak_kernel_real_system_neighborhood
+#print axioms IndexTheory.Index.Spin4.KernelRealScalarSystem4.exists_positive_weak_kernel_real_system_neighborhood
+
+-- KernelUncutC1Neighborhood4.lean
+#print axioms IndexTheory.Index.Spin4.KernelUncutC1Neighborhood4.coefficient_uncut_chart_ae
+#print axioms IndexTheory.Index.Spin4.KernelUncutC1Neighborhood4.exists_negative_weak_kernel_uncut_C1_neighborhood
+#print axioms IndexTheory.Index.Spin4.KernelUncutC1Neighborhood4.exists_positive_weak_kernel_uncut_C1_neighborhood
+
+-- KernelUncutNeighborhood4.lean
+#print axioms IndexTheory.Index.Spin4.KernelUncutNeighborhood4.chart_point_mem_nonzeroCutoffDomain
+#print axioms IndexTheory.Index.Spin4.KernelUncutNeighborhood4.exists_negative_weak_kernel_uncut_neighborhood
+#print axioms IndexTheory.Index.Spin4.KernelUncutNeighborhood4.exists_positive_weak_kernel_uncut_neighborhood
+
+-- L2ApproximateIdentity.lean
+#print axioms IndexTheory.Index.L2ApproximateIdentity.contDiff_dilateKernel
+#print axioms IndexTheory.Index.L2ApproximateIdentity.contDiff_mollify
+#print axioms IndexTheory.Index.L2ApproximateIdentity.continuous_dilateKernel
+#print axioms IndexTheory.Index.L2ApproximateIdentity.dilateKernel_nonneg
+#print axioms IndexTheory.Index.L2ApproximateIdentity.exists_mollifierCLM
+#print axioms IndexTheory.Index.L2ApproximateIdentity.exists_mollifier_family_tendsto
+#print axioms IndexTheory.Index.L2ApproximateIdentity.hasCompactSupport_dilateKernel
+#print axioms IndexTheory.Index.L2ApproximateIdentity.hasCompactSupport_mollify
+#print axioms IndexTheory.Index.L2ApproximateIdentity.integrable_mollify_row
+#print axioms IndexTheory.Index.L2ApproximateIdentity.mollify
+#print axioms IndexTheory.Index.L2ApproximateIdentity.mollify_congr_ae
+#print axioms IndexTheory.Index.L2ApproximateIdentity.mollify_eq_convolution
+#print axioms IndexTheory.Index.L2ApproximateIdentity.norm_mollify_sub_le
+#print axioms IndexTheory.Index.L2ApproximateIdentity.scalar_kernel_bound
+#print axioms IndexTheory.Index.L2ApproximateIdentity.support_dilateKernel_subset_ball
+#print axioms IndexTheory.Index.L2ApproximateIdentity.support_mollify_subset_ball
+#print axioms IndexTheory.Index.L2ApproximateIdentity.tendsto_mollify_sub_eLpNorm
+#print axioms IndexTheory.Index.L2ApproximateIdentity.tendsto_mollify_sub_eLpNorm_of_smooth
+#print axioms IndexTheory.Index.L2ApproximateIdentity.tsupport_mollify_subset_of_ae_support
+
+-- L2ScalarWeight.lean
+#print axioms IndexTheory.Index.L2ScalarWeight.inverseMultiplier_weighted
+#print axioms IndexTheory.Index.L2ScalarWeight.memLp_top_compactExtension
+#print axioms IndexTheory.Index.L2ScalarWeight.memLp_top_inverseExtension
+#print axioms IndexTheory.Index.L2ScalarWeight.memLp_weighted_of_ae_support
+#print axioms IndexTheory.Index.L2ScalarWeight.multiplier
+#print axioms IndexTheory.Index.L2ScalarWeight.multiplier_ae
+#print axioms IndexTheory.Index.L2ScalarWeight.multiplier_toLp
+#print axioms IndexTheory.Index.L2ScalarWeight.tendsto_inverseMultiplier
+#print axioms IndexTheory.Index.L2ScalarWeight.tendsto_multiplier
+
+-- LevelSetFredholmCriticalValues.lean
+#print axioms IndexTheory.Index.LevelSetFredholmCriticalValues.common_regularValuesWithin_mem_residual
+#print axioms IndexTheory.Index.LevelSetFredholmCriticalValues.criticalValuesWithin
+#print axioms IndexTheory.Index.LevelSetFredholmCriticalValues.exists_common_regularValue_open
+#print axioms IndexTheory.Index.LevelSetFredholmCriticalValues.exists_open_isMeagre_criticalValuesWithin
+#print axioms IndexTheory.Index.LevelSetFredholmCriticalValues.isMeagre_criticalValuesWithin
+#print axioms IndexTheory.Index.LevelSetFredholmCriticalValues.isMeagre_criticalValuesWithin_of_isLindelof
+#print axioms IndexTheory.Index.LevelSetFredholmCriticalValues.regularValuesWithin
+#print axioms IndexTheory.Index.LevelSetFredholmCriticalValues.regularValuesWithin_eq_compl
+#print axioms IndexTheory.Index.LevelSetFredholmCriticalValues.regularValuesWithin_mem_residual
+#print axioms IndexTheory.Index.LevelSetFredholmCriticalValues.restrictedDerivative
+
+-- LocalDensities4.lean
+#print axioms IndexTheory.Index.aHatDensityForm4
+#print axioms IndexTheory.Index.aHatDensityForm4.eq_1
+#print axioms IndexTheory.Index.eight_spinCDensityForm4
+#print axioms IndexTheory.Index.signatureDensityForm4
+#print axioms IndexTheory.Index.signatureDensityForm4.eq_1
+#print axioms IndexTheory.Index.signatureDensityForm4_eq_of_pointwise_conjugate
+#print axioms IndexTheory.Index.spinCDensityForm4
+#print axioms IndexTheory.Index.spinCDensityForm4.eq_1
+#print axioms IndexTheory.Index.spinCDensityForm4_eq_of_pointwise_conjugate
+
+-- LocalGlobalFirstOrderDistribution.lean
+#print axioms IndexTheory.Index.LocalGlobalWeakEquation.compactExtension_weak_test_integrable
+#print axioms IndexTheory.Index.LocalGlobalWeakEquation.weakEquation_compactExtension_of_local_tests
+#print axioms IndexTheory.Index.LocalGlobalWeakEquation.weakEquation_of_local_tests
+#print axioms IndexTheory.Index.LocalGlobalWeakEquation.weakEquation_of_local_tests_cutoff
+#print axioms IndexTheory.Index.WeakEquationCoefficientCongruence.weakEquation_of_agree_on_support
+
+-- LocalMetricFrame.lean
+#print axioms DifferentialGeometry.Geometry.Connection.chartESectionRepr.eq_1
+#print axioms DifferentialGeometry.Geometry.Curvature.riemannSec.eq_1
+#print axioms IndexTheory.Index.MetricTangentCoframe
+#print axioms IndexTheory.Index.MetricTangentCoframe.inner_symm
+#print axioms IndexTheory.Index.MetricTangentCoframe.inner_symm_continuousLinearEquiv
+#print axioms IndexTheory.Index.MetricTangentCoframe.inner_symm_left
+#print axioms IndexTheory.Index.MetricTangentCoframe.toContinuousLinearEquiv
+#print axioms IndexTheory.Index.MetricTangentCoframe.transition
+#print axioms IndexTheory.Index.MetricTangentCoframe.transition_apply
+#print axioms IndexTheory.Index.MetricTangentCoframe.transition_det_eq_one_of_orientation_eq
+#print axioms IndexTheory.Index.center_mem_metricChartFrameDomain
+#print axioms IndexTheory.Index.chartConnectionCurvature_comp
+#print axioms IndexTheory.Index.chartConnectionCurvature_congr_of_eventuallyEq
+#print axioms IndexTheory.Index.chartConnectionCurvature_eq_riemannOp
+#print axioms IndexTheory.Index.chartConnectionCurvature_inverseChart_eq_riemannOp
+#print axioms IndexTheory.Index.chartConnectionForm_comp
+#print axioms IndexTheory.Index.chartConnectionForm_congr_of_eventuallyEq
+#print axioms IndexTheory.Index.chartConnectionForm_covariantDerivative
+#print axioms IndexTheory.Index.chartCurvatureTwoFormMatrix.eq_1
+#print axioms IndexTheory.Index.contDiffAt_alternating_of_pointwise
+#print axioms IndexTheory.Index.contDiffAt_connectionFormCurvatureEnd
+#print axioms IndexTheory.Index.contDiffAt_connectionFormCurvatureTwoForm
+#print axioms IndexTheory.Index.contDiffAt_connectionFormCurvature_apply
+#print axioms IndexTheory.Index.contDiffAt_frameChartDirection
+#print axioms IndexTheory.Index.contDiffAt_metricChartFrame_apply
+#print axioms IndexTheory.Index.contDiffAt_metricModelFrame_apply
+#print axioms IndexTheory.Index.contDiffAt_metricParametrizedCartanFrameConnection
+#print axioms IndexTheory.Index.contDiffAt_metricParametrizedFrameCurvatureTwoFormMatrix
+#print axioms IndexTheory.Index.contDiffAt_metricParametrizedFramePontryaginFourFormAt
+#print axioms IndexTheory.Index.contDiffAt_modelCartanFrameConnection
+#print axioms IndexTheory.Index.contDiffAt_parametrizedCartanFrameConnection
+#print axioms IndexTheory.Index.contDiffAt_parametrizedCoframeCoordinates
+#print axioms IndexTheory.Index.contDiffAt_parametrizedCoframeTransition
+#print axioms IndexTheory.Index.contDiffAt_parametrizedFrameCurvatureTwoFormMatrix
+#print axioms IndexTheory.Index.contDiffAt_parametrizedFramePontryaginFourFormAt
+#print axioms IndexTheory.Index.contDiffOn_metricPontryaginFourForm_pullback
+#print axioms IndexTheory.Index.contMDiffOn_metricChartCoframe
+#print axioms IndexTheory.Index.defaultMetricTangentCoframe
+#print axioms IndexTheory.Index.exists_local_metricCoframe
+#print axioms IndexTheory.Index.exists_local_metricParametrizedCartanFrame
+#print axioms IndexTheory.Index.exists_local_parametrizedCartanFrame
+#print axioms IndexTheory.Index.exists_open_parametrizedCoframeTransition_det_eq_one
+#print axioms IndexTheory.Index.frameChartDirection
+#print axioms IndexTheory.Index.frameChartDirection.congr_simp
+#print axioms IndexTheory.Index.frameChartDirection.eq_1
+#print axioms IndexTheory.Index.frameChartDirection_center
+#print axioms IndexTheory.Index.isOpen_metricChartFrameDomain
+#print axioms IndexTheory.Index.linearIsometryEquiv_det_eq_one_or_neg_one
+#print axioms IndexTheory.Index.linearIsometryEquiv_transition_det_eq_one_of_orientation_eq
+#print axioms IndexTheory.Index.metricChartFrame
+#print axioms IndexTheory.Index.metricChartFrame.eq_1
+#print axioms IndexTheory.Index.metricChartFrameDomain
+#print axioms IndexTheory.Index.metricChartFrameEquiv
+#print axioms IndexTheory.Index.metricChartFrameEquiv.eq_1
+#print axioms IndexTheory.Index.metricChartFrameEquiv_apply
+#print axioms IndexTheory.Index.metricChartFrame_center
+#print axioms IndexTheory.Index.metricChartFrame_connection_apply
+#print axioms IndexTheory.Index.metricChartFrame_torsionFree
+#print axioms IndexTheory.Index.metricChartFrame_torsionFree_center
+#print axioms IndexTheory.Index.metricChartFrame_torsionFree_matrix
+#print axioms IndexTheory.Index.metricCoframeBasis
+#print axioms IndexTheory.Index.metricCoframeBasis_inner
+#print axioms IndexTheory.Index.metricCurvatureTwoFormMatrixAt.congr_simp
+#print axioms IndexTheory.Index.metricModelCartanFrameConnection_apply
+#print axioms IndexTheory.Index.metricModelCartanFrameCurvature_eq_riemannOp
+#print axioms IndexTheory.Index.metricModelFrame
+#print axioms IndexTheory.Index.metricModelFrame.eq_1
+#print axioms IndexTheory.Index.metricModelFrameCurvatureTwoFormMatrix_eq_metricCurvature
+#print axioms IndexTheory.Index.metricModelFramePontryaginFourFormAt_eq_metricPontryaginFourForm
+#print axioms IndexTheory.Index.metricModelFrame_torsionFree
+#print axioms IndexTheory.Index.metricModelFrame_torsionFree_matrix
+#print axioms IndexTheory.Index.metricParametrizedCartanFrameConnection
+#print axioms IndexTheory.Index.metricParametrizedCartanFrameConnection.congr_simp
+#print axioms IndexTheory.Index.metricParametrizedCartanFrameConnection_mem_skewAdjoint
+#print axioms IndexTheory.Index.metricParametrizedCartanFrameConnection_of_baseFrame
+#print axioms IndexTheory.Index.metricParametrizedCartanFrameCurvature_comp
+#print axioms IndexTheory.Index.metricParametrizedCartanFrameCurvature_coordChange
+#print axioms IndexTheory.Index.metricParametrizedCartanFrameCurvature_eq_riemannOp
+#print axioms IndexTheory.Index.metricParametrizedCartanFrameCurvature_eq_riemannOp_model
+#print axioms IndexTheory.Index.metricParametrizedFrameCurvatureTwoFormMatrix
+#print axioms IndexTheory.Index.metricParametrizedFrameCurvatureTwoFormMatrix.congr_simp
+#print axioms IndexTheory.Index.metricParametrizedFrameCurvatureTwoFormMatrix_eq_metricCurvature
+#print axioms IndexTheory.Index.metricParametrizedFrameCurvatureTwoFormMatrix_eq_metricCurvature_model
+#print axioms IndexTheory.Index.metricParametrizedFramePontryaginFourFormAt
+#print axioms IndexTheory.Index.metricParametrizedFramePontryaginFourFormAt_eq_metricPontryaginFourForm
+#print axioms IndexTheory.Index.metricParametrizedFramePontryaginFourFormAt_eq_metricPontryaginFourForm_model
+#print axioms IndexTheory.Index.metricTangentInnerProductSpace
+#print axioms IndexTheory.Index.metricTangentIsContMDiffRiemannianBundle
+#print axioms IndexTheory.Index.metricTangentNormedAddCommGroup
+#print axioms IndexTheory.Index.metricTangent_LeviCivita_isMetricCompatible
+#print axioms IndexTheory.Index.mfderiv_inverseChart_frameChartDirection
+#print axioms IndexTheory.Index.mfderiv_inverseChart_metricChartFrame
+#print axioms IndexTheory.Index.modelCartanFrameCurvature_eq_riemannOp
+#print axioms IndexTheory.Index.modelCartanFrame_covariantDerivative
+#print axioms IndexTheory.Index.parametrizedCartanFrameConnection
+#print axioms IndexTheory.Index.parametrizedCartanFrameConnection.congr_simp
+#print axioms IndexTheory.Index.parametrizedCartanFrameConnection.eq_1
+#print axioms IndexTheory.Index.parametrizedCartanFrameConnection_apply
+#print axioms IndexTheory.Index.parametrizedCartanFrameConnection_chartTransition
+#print axioms IndexTheory.Index.parametrizedCartanFrameConnection_comp
+#print axioms IndexTheory.Index.parametrizedCartanFrameConnection_frameTransition
+#print axioms IndexTheory.Index.parametrizedCartanFrameConnection_gauge
+#print axioms IndexTheory.Index.parametrizedCartanFrameConnection_mem_skewAdjoint
+#print axioms IndexTheory.Index.parametrizedCartanFrameConnection_of_baseFrame
+#print axioms IndexTheory.Index.parametrizedCartanFrameCurvature_chartTransition
+#print axioms IndexTheory.Index.parametrizedCartanFrameCurvature_comp
+#print axioms IndexTheory.Index.parametrizedCartanFrameCurvature_coordChange
+#print axioms IndexTheory.Index.parametrizedCartanFrameCurvature_eq_chartCurvature
+#print axioms IndexTheory.Index.parametrizedCartanFrameCurvature_eq_riemannOp
+#print axioms IndexTheory.Index.parametrizedCartanFrameCurvature_gauge
+#print axioms IndexTheory.Index.parametrizedCartanFrameCurvature_mem_skewAdjoint
+#print axioms IndexTheory.Index.parametrizedCoframeCoordinates
+#print axioms IndexTheory.Index.parametrizedCoframeCoordinates.congr_simp
+#print axioms IndexTheory.Index.parametrizedCoframeCoordinates.eq_1
+#print axioms IndexTheory.Index.parametrizedCoframeTransition
+#print axioms IndexTheory.Index.parametrizedCoframeTransition.eq_1
+#print axioms IndexTheory.Index.parametrizedCoframeTransition_det_eventually_eq
+#print axioms IndexTheory.Index.parametrizedCoframeTransition_orientation_eventually_eq
+#print axioms IndexTheory.Index.parametrizedCoframeTransition_self
+#print axioms IndexTheory.Index.parametrizedCoframeTransition_symm
+#print axioms IndexTheory.Index.parametrizedCoframeTransition_trans
+#print axioms IndexTheory.Index.parametrizedFrameCurvatureTwoFormMatrix
+#print axioms IndexTheory.Index.parametrizedFrameCurvatureTwoFormMatrix.congr_simp
+#print axioms IndexTheory.Index.parametrizedFrameCurvatureTwoFormMatrix.eq_1
+#print axioms IndexTheory.Index.parametrizedFrameCurvatureTwoFormMatrix_comp
+#print axioms IndexTheory.Index.parametrizedFrameCurvatureTwoFormMatrix_eq_chart
+#print axioms IndexTheory.Index.parametrizedFramePontryaginFourFormAt
+#print axioms IndexTheory.Index.parametrizedFramePontryaginFourFormAt_comp
+#print axioms IndexTheory.Index.parametrizedFramePontryaginFourFormAt_eq_chart
+#print axioms IndexTheory.Index.parametrizedFramePontryaginFourFormAt_frameIndependent
+#print axioms IndexTheory.Index.positiveMetricTangentCoframe
+#print axioms IndexTheory.Index.positiveMetricTangentCoframe_orientation
+
+-- LocalWeightFourthJets.lean
+#print axioms IndexTheory.Index.LocalWeightFourthJets.exists_weighted_fourth_jets
+#print axioms IndexTheory.Index.LocalWeightFourthJets.fourthProduct
+#print axioms IndexTheory.Index.LocalWeightFourthJets.fourthProduct.eq_1
+
+-- LocalWeightThirdJets.lean
+#print axioms IndexTheory.Index.LocalWeightThirdJets.exists_weighted_third_jets
+
+-- LpPointwiseClosure.lean
+#print axioms IndexTheory.Index.LpPointwiseClosure.ae_eq_of_dense
+#print axioms IndexTheory.Index.LpPointwiseClosure.ae_eq_of_tendsto_L2
+#print axioms IndexTheory.Index.LpPointwiseClosure.ae_eq_of_two_dense
+#print axioms IndexTheory.Index.LpPointwiseClosure.memLp_of_ae_L2
+
+-- ManifoldFredholmCriticalValues.lean
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.common_regularValues_mem_residual
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.criticalValues
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.dense_common_regularValues
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.exists_common_regularValue_open
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.isFredholm_fderiv_in_chart
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.isLindelof_chart_target
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.isMeagre_criticalValues
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.regularValues
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.regularValues_eq_compl
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.regularValues_mem_residual
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.surjective_fderiv_chart_iff
+#print axioms IndexTheory.Index.ManifoldFredholmCriticalValues.surjective_mfderiv_of_surjective_fderiv_chart
+
+-- ManifoldPontryagin.lean
+#print axioms IndexTheory.Index.chartConnectionCurvature_coordChange
+#print axioms IndexTheory.Index.chartConnectionForm
+#print axioms IndexTheory.Index.chartConnectionForm.congr_simp
+#print axioms IndexTheory.Index.chartConnectionForm.eq_1
+#print axioms IndexTheory.Index.chartConnectionForm_coordChange
+#print axioms IndexTheory.Index.chartCurvatureMatrix
+#print axioms IndexTheory.Index.chartCurvatureMatrix.congr_simp
+#print axioms IndexTheory.Index.chartCurvatureMatrix.eq_1
+#print axioms IndexTheory.Index.chartCurvatureMatrix_coordChange
+#print axioms IndexTheory.Index.chartCurvatureMatrix_trace_pair_coordChange
+#print axioms IndexTheory.Index.chartCurvatureTwoFormMatrix
+#print axioms IndexTheory.Index.chartCurvatureTwoFormMatrix.congr_simp
+#print axioms IndexTheory.Index.chartCurvatureTwoFormMatrix_apply
+#print axioms IndexTheory.Index.chartCurvatureTwoFormMatrix_coordChange
+#print axioms IndexTheory.Index.chartPontryaginFourFormAt
+#print axioms IndexTheory.Index.chartPontryaginFourFormAt_coordChange
+#print axioms IndexTheory.Index.contDiffAt_chartConnectionForm
+#print axioms IndexTheory.Index.contDiffAt_inverseChartConnectionForm
+#print axioms IndexTheory.Index.inverseChartPontryaginFourFormAt_coordChange
+
+-- MatrixWeakDerivative.lean
+#print axioms IndexTheory.Index.MatrixWeakDerivative.integrable_matrix_weak_terms
+#print axioms IndexTheory.Index.MatrixWeakDerivative.integral_matrix_weak_partial
+
+-- MetricComplexCotangent.lean
+#print axioms IndexTheory.Index.MetricComplexCotangent.C4
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.L2Space
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.SmoothComplexOneForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.baseSet
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.casesOn
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.coframe
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.complexCore
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.complexCore_coordChange_inner
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection_apply
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection_eq_self_iff
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection_involutive
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection_localTriv
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection_norm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.contMDiffAt_coordinates
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.contMDiffOn_inverse
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.contMDiffOn_realTransition
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.contMDiffVectorBundle
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.coordinates_transition
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.ctorIdx
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fiberEquiv
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fiberEquiv_norm_sq
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fiberInnerProductSpace
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fiberNormedAddCommGroup
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fiber_finrank
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromComplexForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromComplexForm_toComplexForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromRealForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromRealForm_add
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromRealForm_norm_sq
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromRealForm_norm_sq_coframe
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromRealForm_real_smul
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.imagPartForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.imagPartForm_fromRealForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.imaginarySection_norm_sq
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.imaginarySection_original
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.indexAt
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.isOpen_baseSet
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.localTriv_fiberEquiv
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.localTriv_fromRealForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mapForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mem_baseSet_at
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mk
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mk.inj
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mk.injEq
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mk.noConfusion
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mk.sizeOf_spec
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.noConfusion
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.noConfusionType
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realCore
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realCoreIsContMDiff
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realCore_sameFiberBundleCore
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realL2
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realL2_injective
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realL2_norm_sq
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realPartForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realPartForm_fromRealForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realSmoothEquiv
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realSmoothLinear
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realSmoothLinear.eq_1
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realSmoothLinear_injective
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realTransition
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realTransition.eq_1
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realTransition_comp
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realTransition_self
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realVectorBundle
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.rec
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.recOn
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.smoothFormEquiv
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.toComplexForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.toComplexForm_fromComplexForm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.transitionIsometry
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.transitionIsometry_clm
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.trivializationAt_baseSet
+#print axioms IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.unitaryAtlas
+#print axioms IndexTheory.Index.MetricComplexCotangent.R4
+#print axioms IndexTheory.Index.MetricComplexCotangent.combine
+#print axioms IndexTheory.Index.MetricComplexCotangent.combine.eq_1
+#print axioms IndexTheory.Index.MetricComplexCotangent.combine_parts
+#print axioms IndexTheory.Index.MetricComplexCotangent.complexify
+#print axioms IndexTheory.Index.MetricComplexCotangent.complexifyL
+#print axioms IndexTheory.Index.MetricComplexCotangent.complexifyL_apply
+#print axioms IndexTheory.Index.MetricComplexCotangent.complexify_apply
+#print axioms IndexTheory.Index.MetricComplexCotangent.complexify_comp
+#print axioms IndexTheory.Index.MetricComplexCotangent.complexify_id
+#print axioms IndexTheory.Index.MetricComplexCotangent.complexify_inner
+#print axioms IndexTheory.Index.MetricComplexCotangent.complexify_norm
+#print axioms IndexTheory.Index.MetricComplexCotangent.coordinates
+#print axioms IndexTheory.Index.MetricComplexCotangent.coordinates.eq_1
+#print axioms IndexTheory.Index.MetricComplexCotangent.coordinatesEquiv
+#print axioms IndexTheory.Index.MetricComplexCotangent.coordinates_eq_combine_sharp
+#print axioms IndexTheory.Index.MetricComplexCotangent.coordinates_evaluation
+#print axioms IndexTheory.Index.MetricComplexCotangent.evaluation
+#print axioms IndexTheory.Index.MetricComplexCotangent.evaluation_coordinates
+#print axioms IndexTheory.Index.MetricComplexCotangent.imagPart
+#print axioms IndexTheory.Index.MetricComplexCotangent.imagPart.eq_1
+#print axioms IndexTheory.Index.MetricComplexCotangent.imagPart_combine
+#print axioms IndexTheory.Index.MetricComplexCotangent.modelEvaluation
+#print axioms IndexTheory.Index.MetricComplexCotangent.modelEvaluation.eq_1
+#print axioms IndexTheory.Index.MetricComplexCotangent.modelEvaluation_apply
+#print axioms IndexTheory.Index.MetricComplexCotangent.modelEvaluation_single
+#print axioms IndexTheory.Index.MetricComplexCotangent.norm_combine_sq
+#print axioms IndexTheory.Index.MetricComplexCotangent.realPart
+#print axioms IndexTheory.Index.MetricComplexCotangent.realPart.eq_1
+#print axioms IndexTheory.Index.MetricComplexCotangent.realPart_combine
+
+-- MetricComplexTwoFormCore4.lean
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.SmoothComplexTwoForm
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.action
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.action.eq_1
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.action_apply
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.action_inner
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.action_mul
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.action_norm
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.action_one
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.complexCore
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.contMDiffOn_action
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.contMDiffVectorBundle
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.coordinates.eq_1
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.coordinatesEquiv.congr_simp
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.coordinates_action
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.fiberEquiv
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.fiberEquiv_norm_sq
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.fiberInnerProductSpace
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.fiberNormedAddCommGroup
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.fromComplexForm
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.from_toComplexForm
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.localTriv_fiberEquiv
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.realCore
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.realCoreIsContMDiff
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.realCore_sameFiberBundleCore
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.realVectorBundle
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.tangentCoordinatesEquiv
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.tangentCoordinatesEquiv_apply
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.toComplexForm
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.to_fromComplexForm
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.unitaryAtlas
+
+-- MetricComplexTwoFormModel4.lean
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.C6
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.coordinates
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.coordinatesEquiv
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.coordinatesEquiv_apply
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.coordinatesEquiv_symm_apply
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.coordinates_evaluation
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.coordinates_norm_eq
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.coordinates_norm_sq
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.coordinates_norm_sq_exterior
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.evaluation
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.evaluation_coordinates
+#print axioms IndexTheory.Index.MetricComplexTwoForm4.quadratic_norm_sq
+
+-- MetricCotangentCodifferentialH1.lean
+#print axioms IndexTheory.Index.MetricCotangentCodifferentialH1.delta1
+#print axioms IndexTheory.Index.MetricCotangentCodifferentialH1.delta1_smooth
+#print axioms IndexTheory.Index.MetricCotangentCodifferentialH1.delta1_smooth_ae
+#print axioms IndexTheory.Index.MetricCotangentCodifferentialH1.delta1_unique
+#print axioms IndexTheory.Index.MetricCotangentCodifferentialH1.delta1_weak_adjoint
+#print axioms IndexTheory.Index.MetricCotangentCodifferentialH1.exists_delta1_bound
+
+-- MetricCotangentCompletedWords.lean
+#print axioms IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord
+#print axioms IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord_smooth
+#print axioms IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord_unique
+#print axioms IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord_zero_ae_chartL2
+#print axioms IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord_zero_chartL2
+#print axioms IndexTheory.Index.MetricCotangentCompletedWords.exists_original_smooth_word_approximation
+#print axioms IndexTheory.Index.MetricCotangentCompletedWords.exists_uniform_cutoffWord_norm
+#print axioms IndexTheory.Index.MetricCotangentCompletedWords.exists_uniform_cutoff_word_extensions
+#print axioms IndexTheory.Index.MetricCotangentCompletedWords.smoothWordL2
+#print axioms IndexTheory.Index.SmoothOrderedWordLinear.orderedPartial_add
+#print axioms IndexTheory.Index.SmoothOrderedWordLinear.orderedPartial_smul
+#print axioms IndexTheory.Index.SmoothOrderedWordLinear.orderedPartial_snoc
+
+-- MetricCotangentConjugationScalar.lean
+#print axioms IndexTheory.Index.MetricCotangentConjugationScalar.conjugationH1_complex_smul
+#print axioms IndexTheory.Index.MetricCotangentConjugationScalar.conjugationH2_complex_smul
+#print axioms IndexTheory.Index.MetricCotangentConjugationScalar.conjugationH3_complex_smul
+#print axioms IndexTheory.Index.MetricCotangentConjugationScalar.conjugationH4_complex_smul
+
+-- MetricCotangentFiniteRelocalization.lean
+#print axioms IndexTheory.Index.MetricCotangentFiniteRelocalization.chart_partition_sum
+#print axioms IndexTheory.Index.MetricCotangentFiniteRelocalization.exists_actual_cutoff_H4_bound
+
+-- MetricCotangentFiniteWordBounds.lean
+#print axioms IndexTheory.Index.MetricCotangentFiniteWordBounds.exists_actual_word_bound
+#print axioms IndexTheory.Index.MetricCotangentFiniteWordBounds.originalSmoothH4Size
+#print axioms IndexTheory.Index.MetricCotangentFiniteWordBounds.originalSmoothH4Size_real
+
+-- MetricCotangentH1Real.lean
+#print axioms IndexTheory.Index.MetricCotangentH1Real.ComplexH1
+#print axioms IndexTheory.Index.MetricCotangentH1Real.chartCoordinates_conjugate
+#print axioms IndexTheory.Index.MetricCotangentH1Real.chartDerivative_conjugate
+#print axioms IndexTheory.Index.MetricCotangentH1Real.conjugationH1
+#print axioms IndexTheory.Index.MetricCotangentH1Real.conjugationH1_involutive
+#print axioms IndexTheory.Index.MetricCotangentH1Real.conjugationH1_smooth
+#print axioms IndexTheory.Index.MetricCotangentH1Real.cutoffCoordinates_conjugate
+#print axioms IndexTheory.Index.MetricCotangentH1Real.denseRange_realSmoothH1
+#print axioms IndexTheory.Index.MetricCotangentH1Real.derivativeL2_conjugate_norm
+#print axioms IndexTheory.Index.MetricCotangentH1Real.exists_original_projected_H1_sequence
+#print axioms IndexTheory.Index.MetricCotangentH1Real.inclusion_conjugationH1
+#print axioms IndexTheory.Index.MetricCotangentH1Real.isClosed_realH1Subspace
+#print axioms IndexTheory.Index.MetricCotangentH1Real.mem_realH1Subspace
+#print axioms IndexTheory.Index.MetricCotangentH1Real.modelConjugation
+#print axioms IndexTheory.Index.MetricCotangentH1Real.modelConjugation_apply
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realH1CompleteSpace
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realH1InnerProductSpace
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realH1Subspace
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realH1_inner
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realInclusion
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realInclusion_injective
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realInclusion_norm_le
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realInclusion_original
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realInclusion_smooth
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realProjectionH1
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realProjectionH1_eq_self
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realProjectionH1_smooth
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realSmoothH1
+#print axioms IndexTheory.Index.MetricCotangentH1Real.realSmoothH1_injective
+#print axioms IndexTheory.Index.MetricCotangentH1Real.smoothChartL2_conjugate_norm
+#print axioms IndexTheory.Index.MetricCotangentH1Real.smoothH1_conjugate_norm
+#print axioms IndexTheory.Index.MetricCotangentH1Real.trivialization_conjugate
+
+-- MetricCotangentH2Real.lean
+#print axioms IndexTheory.Index.MetricCotangentH2Real.ComplexH2
+#print axioms IndexTheory.Index.MetricCotangentH2Real.chartSecondDerivative_conjugate
+#print axioms IndexTheory.Index.MetricCotangentH2Real.conjugationH2
+#print axioms IndexTheory.Index.MetricCotangentH2Real.conjugationH2_involutive
+#print axioms IndexTheory.Index.MetricCotangentH2Real.conjugationH2_smooth
+#print axioms IndexTheory.Index.MetricCotangentH2Real.denseRange_realSmoothH2
+#print axioms IndexTheory.Index.MetricCotangentH2Real.exists_original_projected_H2_sequence
+#print axioms IndexTheory.Index.MetricCotangentH2Real.inclusion_conjugationH2
+#print axioms IndexTheory.Index.MetricCotangentH2Real.isClosed_realH2Subspace
+#print axioms IndexTheory.Index.MetricCotangentH2Real.mem_realH2Subspace
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realH2CompleteSpace
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realH2InnerProductSpace
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realH2Subspace
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realH2_inner
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realInclusion
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realInclusion_eq_realH1
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realInclusion_injective
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realInclusion_norm_le
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realInclusion_original
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realInclusion_smooth
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realProjectionH2
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realProjectionH2_eq_self
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realProjectionH2_smooth
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realSmoothH2
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realSmoothH2_injective
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realToH1
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realToH1_injective
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realToH1_norm_le
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realToH1_original
+#print axioms IndexTheory.Index.MetricCotangentH2Real.realToH1_smooth
+#print axioms IndexTheory.Index.MetricCotangentH2Real.secondDerivativeL2_conjugate_norm
+#print axioms IndexTheory.Index.MetricCotangentH2Real.secondJetCoordinate_conjugationH2
+#print axioms IndexTheory.Index.MetricCotangentH2Real.secondJetCoordinate_real
+#print axioms IndexTheory.Index.MetricCotangentH2Real.smoothH2_conjugate_norm
+#print axioms IndexTheory.Index.MetricCotangentH2Real.toH1_conjugationH2
+
+-- MetricCotangentH3Real.lean
+#print axioms IndexTheory.Index.MetricCotangentH3Real.ComplexH3
+#print axioms IndexTheory.Index.MetricCotangentH3Real.chartThirdDerivative_conjugate
+#print axioms IndexTheory.Index.MetricCotangentH3Real.conjugationH3
+#print axioms IndexTheory.Index.MetricCotangentH3Real.conjugationH3_involutive
+#print axioms IndexTheory.Index.MetricCotangentH3Real.conjugationH3_smooth
+#print axioms IndexTheory.Index.MetricCotangentH3Real.denseRange_realSmoothH3
+#print axioms IndexTheory.Index.MetricCotangentH3Real.exists_original_projected_H3_sequence
+#print axioms IndexTheory.Index.MetricCotangentH3Real.inclusion_conjugationH3
+#print axioms IndexTheory.Index.MetricCotangentH3Real.isClosed_realH3Subspace
+#print axioms IndexTheory.Index.MetricCotangentH3Real.mem_realH3Subspace
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realH3CompleteSpace
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realH3InnerProductSpace
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realH3Subspace
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realH3_inner
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realInclusion
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realInclusion_eq_realH2
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realInclusion_injective
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realInclusion_norm_le
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realInclusion_original
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realInclusion_smooth
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realProjectionH3
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realProjectionH3_eq_self
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realProjectionH3_smooth
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realSmoothH3
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realSmoothH3_injective
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realToH2
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realToH2_injective
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realToH2_norm_le
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realToH2_original
+#print axioms IndexTheory.Index.MetricCotangentH3Real.realToH2_smooth
+#print axioms IndexTheory.Index.MetricCotangentH3Real.smoothH3_conjugate_norm
+#print axioms IndexTheory.Index.MetricCotangentH3Real.thirdDerivativeL2_conjugate_norm
+#print axioms IndexTheory.Index.MetricCotangentH3Real.thirdJetCoordinate_conjugationH3
+#print axioms IndexTheory.Index.MetricCotangentH3Real.thirdJetCoordinate_real
+#print axioms IndexTheory.Index.MetricCotangentH3Real.toH2_conjugationH3
+
+-- MetricCotangentH4Real.lean
+#print axioms IndexTheory.Index.HermitianSectionH1.derivativeCoordinatesLinear.eq_1
+#print axioms IndexTheory.Index.HermitianSectionH2.secondDerivativeCoordinatesLinear.eq_1
+#print axioms IndexTheory.Index.HermitianSectionH3.thirdDerivativeCoordinatesLinear.eq_1
+#print axioms IndexTheory.Index.MetricCotangentH4Real.ComplexH4
+#print axioms IndexTheory.Index.MetricCotangentH4Real.chartFourthDerivative_conjugate
+#print axioms IndexTheory.Index.MetricCotangentH4Real.conjugationH4
+#print axioms IndexTheory.Index.MetricCotangentH4Real.conjugationH4_involutive
+#print axioms IndexTheory.Index.MetricCotangentH4Real.conjugationH4_smooth
+#print axioms IndexTheory.Index.MetricCotangentH4Real.denseRange_realSmoothH4
+#print axioms IndexTheory.Index.MetricCotangentH4Real.exists_original_projected_H4_sequence
+#print axioms IndexTheory.Index.MetricCotangentH4Real.fourthDerivativeL2_conjugate_norm
+#print axioms IndexTheory.Index.MetricCotangentH4Real.fourthJetCoordinate_conjugationH4
+#print axioms IndexTheory.Index.MetricCotangentH4Real.fourthJetCoordinate_real
+#print axioms IndexTheory.Index.MetricCotangentH4Real.inclusion_conjugationH4
+#print axioms IndexTheory.Index.MetricCotangentH4Real.isClosed_realH4Subspace
+#print axioms IndexTheory.Index.MetricCotangentH4Real.mem_realH4Subspace
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realH4CompleteSpace
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realH4InnerProductSpace
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realH4Subspace
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realH4_inner
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realInclusion
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realInclusion_eq_realH1
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realInclusion_eq_realH3
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realInclusion_injective
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realInclusion_norm_le
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realInclusion_original
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realInclusion_smooth
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realProjectionH4
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realProjectionH4_eq_self
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realProjectionH4_smooth
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realSmoothH4
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realSmoothH4_injective
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realToH1
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realToH1_injective
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realToH1_norm_le
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realToH1_original
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realToH1_smooth
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realToH3
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realToH3_injective
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realToH3_norm_le
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realToH3_original
+#print axioms IndexTheory.Index.MetricCotangentH4Real.realToH3_smooth
+#print axioms IndexTheory.Index.MetricCotangentH4Real.smoothH4_conjugate_norm
+#print axioms IndexTheory.Index.MetricCotangentH4Real.toH3_conjugationH4
+
+-- MetricCotangentH4RealRellich.lean
+#print axioms IndexTheory.Index.MetricCotangentH4RealRellich.bounded_realH4_subsequence
+#print axioms IndexTheory.Index.MetricCotangentH4RealRellich.isCompactOperator_realToH3
+
+-- MetricCotangentImaginaryH2.lean
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.denseRange_imaginarySmoothH2
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryH2CompleteSpace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryH2InnerProductSpace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryH2Subspace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryH2_inner
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_eq_lower
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_mulI
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_norm_le
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_smooth
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginarySmoothH2
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginarySmoothH2_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginarySmoothH2_norm
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginarySmoothH2_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1_mulI
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1_norm_le
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1_smooth
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.mem_imaginaryH2Subspace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.realToImaginaryH2
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH2.realToImaginaryH2_original
+
+-- MetricCotangentImaginaryH3.lean
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.denseRange_imaginarySmoothH3
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryH3CompleteSpace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryH3InnerProductSpace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryH3Subspace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryH3_inner
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_eq_lower
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_mulI
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_norm_le
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_smooth
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginarySmoothH3
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginarySmoothH3_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginarySmoothH3_norm
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginarySmoothH3_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2_mulI
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2_norm_le
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2_smooth
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.mem_imaginaryH3Subspace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.realToImaginaryH3
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH3.realToImaginaryH3_original
+
+-- MetricCotangentImaginaryH4.lean
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.denseRange_imaginarySmoothH4
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryH4CompleteSpace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryH4InnerProductSpace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryH4Subspace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryH4_inner
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_eq_lower
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_mulI
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_norm_le
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_smooth
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginarySmoothH4
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginarySmoothH4_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginarySmoothH4_norm
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginarySmoothH4_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3_mulI
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3_norm_le
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3_smooth
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.isCompactOperator_imaginaryToH3
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.mem_imaginaryH4Subspace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.realToImaginaryH4
+#print axioms IndexTheory.Index.MetricCotangentImaginaryH4.realToImaginaryH4_original
+
+-- MetricCotangentImaginaryLow.lean
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.denseRange_imaginarySmoothH1
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.denseRange_imaginarySmoothL2
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryH1CompleteSpace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryH1InnerProductSpace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryH1Subspace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryH1_inner
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion_mulI
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion_norm_le
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion_smooth
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryL2CompleteSpace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryL2InnerProductSpace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryL2Subspace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryL2_inner
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothH1
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothH1_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothH1_norm
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothH1_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothL2
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothL2_injective
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothL2_norm_sq
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothL2_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.mem_imaginaryH1Subspace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.mem_imaginaryL2Subspace
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.realToImaginaryH1
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.realToImaginaryH1_original
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.realToImaginaryL2
+#print axioms IndexTheory.Index.MetricCotangentImaginaryLow.realToImaginaryL2_original
+
+-- MetricCotangentL2Real.lean
+#print axioms IndexTheory.Index.MetricCotangentL2Real.conjugateSection_add
+#print axioms IndexTheory.Index.MetricCotangentL2Real.conjugateSection_complex_smul
+#print axioms IndexTheory.Index.MetricCotangentL2Real.conjugateSection_l2_norm
+#print axioms IndexTheory.Index.MetricCotangentL2Real.conjugateSection_real_smul
+#print axioms IndexTheory.Index.MetricCotangentL2Real.conjugation
+#print axioms IndexTheory.Index.MetricCotangentL2Real.conjugation_complex_smul
+#print axioms IndexTheory.Index.MetricCotangentL2Real.conjugation_involutive
+#print axioms IndexTheory.Index.MetricCotangentL2Real.conjugation_realProjection
+#print axioms IndexTheory.Index.MetricCotangentL2Real.conjugation_smooth
+#print axioms IndexTheory.Index.MetricCotangentL2Real.denseRange_realSmoothEmbedding
+#print axioms IndexTheory.Index.MetricCotangentL2Real.exists_original_projected_sequence
+#print axioms IndexTheory.Index.MetricCotangentL2Real.fromReal_realPart_apply
+#print axioms IndexTheory.Index.MetricCotangentL2Real.fromReal_realPart_eq_average
+#print axioms IndexTheory.Index.MetricCotangentL2Real.isClosed_realSubspace
+#print axioms IndexTheory.Index.MetricCotangentL2Real.mem_realSubspace
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realL2_mem
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realProjection
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realProjectionToSubspace
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realProjection_apply
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realProjection_eq_self
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realProjection_idempotent
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realProjection_norm_le
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realProjection_smooth
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realSmoothEmbedding
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realSmoothEmbedding_injective
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realSmoothEmbedding_norm_sq
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realSubspace
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realSubspaceCompleteSpace
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realSubspaceInnerProductSpace
+#print axioms IndexTheory.Index.MetricCotangentL2Real.realSubspace_inner
+#print axioms IndexTheory.Index.MetricCotangentL2Real.smoothConjugate
+#print axioms IndexTheory.Index.MetricCotangentL2Real.smoothConjugation
+
+-- MetricCotangentOrderedRelocalization.lean
+#print axioms IndexTheory.Index.MetricCotangentOrderedRelocalization.chart_imag_eq_shifted_real
+#print axioms IndexTheory.Index.MetricCotangentOrderedRelocalization.exists_actual_cutoff_components_H4_bound
+#print axioms IndexTheory.Index.MetricCotangentOrderedRelocalization.exists_actual_cutoff_ordered_H4_bound
+
+-- MetricFrameAdapter.lean
+#print axioms IndexTheory.Index.cartanFrameConnection
+#print axioms IndexTheory.Index.cartanFrameConnection.eq_1
+#print axioms IndexTheory.Index.cartanFrameConnection_apply
+#print axioms IndexTheory.Index.cartanFrameConnection_inner_skew
+#print axioms IndexTheory.Index.cartanFrameConnection_mem_skewAdjoint
+#print axioms IndexTheory.Index.cartanFrame_covariantDerivative
+#print axioms IndexTheory.Index.connectionFormCurvatureEnd_mem_skewAdjoint
+#print axioms IndexTheory.Index.contDiff_modelCartanFrameConnection
+#print axioms IndexTheory.Index.modelCartanFrameConnection
+#print axioms IndexTheory.Index.modelCartanFrameCurvature_mem_skewAdjoint
+
+-- MetricIndexDensities4.lean
+#print axioms IndexTheory.Index.metricCurvatureTraceWedge_apply
+#print axioms IndexTheory.Index.metricCurvatureTwoFormMatrixAt_coordinates
+#print axioms IndexTheory.Index.metricCurvatureTwoFormMatrixAt_skew
+#print axioms IndexTheory.Index.metricPontryaginFourForm_apply
+#print axioms IndexTheory.Index.metricSignatureDensityForm4
+#print axioms IndexTheory.Index.metricSignatureDensityForm4_apply
+
+-- MetricPontryaginForm.lean
+#print axioms IndexTheory.Index.curvatureTracePermutation
+#print axioms IndexTheory.Index.curvatureTracePermutation.eq_1
+#print axioms IndexTheory.Index.curvatureTraceTensor
+#print axioms IndexTheory.Index.curvatureTraceTensor.eq_1
+#print axioms IndexTheory.Index.curvatureTraceTensor_apply
+#print axioms IndexTheory.Index.curvatureTraceWedge_eq_six_alternatization
+#print axioms IndexTheory.Index.differentialFiveForm_eq_zero_of_finrank_four
+#print axioms IndexTheory.Index.metricCurvatureTraceTensor
+#print axioms IndexTheory.Index.metricCurvatureTraceTensor_apply_inBasis
+#print axioms IndexTheory.Index.metricCurvatureTraceTensor_eq_traceTensor
+#print axioms IndexTheory.Index.metricCurvatureTwoFormAt
+#print axioms IndexTheory.Index.metricCurvatureTwoFormAt.congr_simp
+#print axioms IndexTheory.Index.metricCurvatureTwoFormAt_apply
+#print axioms IndexTheory.Index.metricCurvatureTwoFormMatrixAt
+#print axioms IndexTheory.Index.metricCurvatureTwoFormMatrixAt.eq_1
+#print axioms IndexTheory.Index.metricPontryaginFourForm
+#print axioms IndexTheory.Index.metricPontryaginFourForm_closed
+#print axioms IndexTheory.Index.metricPontryaginFourForm_eq_curvaturePolynomial
+#print axioms IndexTheory.Index.pontryaginPolynomial_eq_alternatization
+#print axioms IndexTheory.Index.twoForm_wedge_eq_six_alternatization
+
+-- MetricSignatureCurvature4.lean
+#print axioms IndexTheory.CurvatureCoordinates4.fullTensorNormSq.eq_1
+#print axioms IndexTheory.CurvatureCoordinates4.ricciNormSq.eq_1
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.algebraicCoefficients
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.basis_repr_eq_inner
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.coefficients
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.coefficients.congr_simp
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.curvatureTensor_algebraicCoefficients
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.curvatureTensor_algebraicCoefficients_slots
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.curvatureTensor_coefficients
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.curvatureTensor_coefficients_eq_inner_riemannOp
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.curvatureTensor_coefficients_slots
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.fullTensorNormSq_coefficients
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.fullTensorNormSq_eq_four_matrix_sum
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.fullTensorNormSq_eq_tensor_sum
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.matrix_algebraicCoefficients
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.matrix_coefficients
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.metricRm_isAlgCurvForm
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.ricciNormSq_coefficients
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.ricciNormSq_eq_sum
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.ricci_coefficients
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.ricci_coefficients_eq_metricRicciAt
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.scalar_coefficients
+#print axioms IndexTheory.Index.MetricSignatureCurvature4.tangentCurvature_coefficients_eq_toMatrix
+
+-- MetricTransitionTransport.lean
+#print axioms IndexTheory.Index.MetricCoefficientTransition.contDiffOn_entry
+#print axioms IndexTheory.Index.MetricCoefficientTransition.entry
+#print axioms IndexTheory.Index.MetricCoefficientTransition.exists_actual_entry_transport_bound
+#print axioms IndexTheory.Index.MetricCoefficientTransition.exists_actual_matrix_transport_bound
+#print axioms IndexTheory.Index.MetricCoefficientTransition.extendedEntry
+#print axioms IndexTheory.Index.MetricCoefficientTransition.extendedEntry_action_on
+#print axioms IndexTheory.Index.MetricCoefficientTransition.extendedEntry_eventuallyEq
+#print axioms IndexTheory.Index.MetricCoefficientTransition.frameDomain
+#print axioms IndexTheory.Index.MetricCoefficientTransition.isOpen_frameDomain
+#print axioms IndexTheory.Index.MetricCoefficientTransition.mem_frameDomain
+#print axioms IndexTheory.Index.MetricCoefficientTransition.realTransition_apply_row
+
+-- MetricTwoFormH3WordReconstruction4.lean
+#print axioms IndexTheory.Index.MetricTwoFormH3WordReconstruction4.exists_H3_norm_le_defining_words
+
+-- MetricTwoFormRange4.lean
+#print axioms IndexTheory.Index.MetricTwoFormRange4.action_mem
+#print axioms IndexTheory.Index.MetricTwoFormRange4.conjugation
+#print axioms IndexTheory.Index.MetricTwoFormRange4.conjugation_action
+#print axioms IndexTheory.Index.MetricTwoFormRange4.conjugation_apply
+#print axioms IndexTheory.Index.MetricTwoFormRange4.imaginarySelfDual
+#print axioms IndexTheory.Index.MetricTwoFormRange4.imaginarySelfDualComplete
+#print axioms IndexTheory.Index.MetricTwoFormRange4.isClosed_imaginarySelfDual
+#print axioms IndexTheory.Index.MetricTwoFormRange4.mem_imaginarySelfDual
+#print axioms IndexTheory.Index.MetricTwoFormRange4.polarization_mem
+#print axioms IndexTheory.Index.MetricTwoFormRange4.quadratic_mem
+#print axioms IndexTheory.Index.MetricTwoFormRange4.starOperator
+#print axioms IndexTheory.Index.MetricTwoFormRange4.starOperator_action
+#print axioms IndexTheory.Index.MetricTwoFormRange4.starOperator_apply
+#print axioms IndexTheory.Index.MetricTwoFormRange4.starOperator_matrix
+
+-- MixedFrameCotangent.lean
+#print axioms IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap
+#print axioms IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_apply
+#print axioms IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_apply_coordinate
+#print axioms IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_apply_sum
+#print axioms IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_coordinates
+#print axioms IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_localTriv_fromRealForm
+#print axioms IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_localTriv_fromRealForm_eq
+#print axioms IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_real_covector
+
+-- ModTwoCocycleLifting.lean
+#print axioms IndexTheory.Index.exists_integralTwoCocycle_lift
+#print axioms IndexTheory.Index.integralCocycleThree_exact_of_subsingleton
+#print axioms IndexTheory.Index.integralSingularCoboundary_comp_eq_zero
+#print axioms IndexTheory.Index.modTwoCoefficientReduction
+#print axioms IndexTheory.Index.modTwoCoefficientReduction_apply
+#print axioms IndexTheory.Index.modTwoCoefficientReduction_eq_zero_iff
+#print axioms IndexTheory.Index.modTwoCoefficientReduction_surjective
+#print axioms IndexTheory.Index.modTwoSingularCoboundary
+#print axioms IndexTheory.Index.modTwoSingularCoboundary_comp_eq_zero
+#print axioms IndexTheory.Index.modTwoSingularCochain
+#print axioms IndexTheory.Index.modTwoSingularCoefficients
+#print axioms IndexTheory.Index.reduceModTwoCochain
+#print axioms IndexTheory.Index.reduceModTwoCochain_apply
+#print axioms IndexTheory.Index.reduceModTwoCochain_coboundary
+#print axioms IndexTheory.Index.reduceModTwoCochain_eq_zero_iff
+#print axioms IndexTheory.Index.reduceModTwoCochain_surjective
+#print axioms IndexTheory.Index.two_zsmul_integralCochain_injective
+#print axioms IndexTheory.Index.two_zsmul_integralCoefficient_injective
+
+-- MovingFrames4.lean
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative.congr_simp
+#print axioms IndexTheory.Index.cartanCurvature4
+#print axioms IndexTheory.Index.cartanCurvature4.eq_1
+#print axioms IndexTheory.Index.cartanCurvature4_skew
+#print axioms IndexTheory.Index.pontryaginForm4
+#print axioms IndexTheory.Index.pontryaginForm4.eq_1
+#print axioms IndexTheory.Index.pontryaginForm4_cartan_of_skew
+#print axioms IndexTheory.Index.pontryaginForm4_conjugate
+#print axioms IndexTheory.Index.pontryaginForm4_eq_of_pointwise_conjugate
+#print axioms IndexTheory.Index.pontryaginForm4_of_skew
+#print axioms IndexTheory.Index.traceWedgeSquare4
+#print axioms IndexTheory.Index.traceWedgeSquare4.eq_1
+#print axioms IndexTheory.Index.traceWedgeSquare4_conjugate
+#print axioms IndexTheory.Index.traceWedgeSquare4_of_skew
+#print axioms IndexTheory.Index.twoFormWedgeBilinear
+#print axioms IndexTheory.Index.upperWedgeSquares4
+#print axioms IndexTheory.Index.upperWedgeSquares4.eq_1
+
+-- MultiplicationTransport.lean
+#print axioms IndexTheory.Index.MultiplicationTransport.directional
+#print axioms IndexTheory.Index.MultiplicationTransport.directional.eq_1
+#print axioms IndexTheory.Index.MultiplicationTransport.multiplication_commutator
+#print axioms IndexTheory.Index.MultiplicationTransport.transport_product
+#print axioms IndexTheory.Index.MultiplicationTransport.weighted_commutator
+#print axioms IndexTheory.Index.MultiplicationTransport.weighted_commutator_inner
+
+-- NormalMetricCoframe.lean
+#print axioms IndexTheory.Index.exists_local_normal_coframe
+#print axioms IndexTheory.Index.exists_local_normal_metricCoframe
+#print axioms IndexTheory.Index.exists_local_normal_metricParametrizedCartanFrame
+#print axioms IndexTheory.Index.exists_local_normal_parametrizedCartanFrame
+#print axioms IndexTheory.Index.parametrizedCartanFrame_firstJet_eq_riemannOp_of_zero
+
+-- OrderedThirdMorrey.lean
+#print axioms IndexTheory.Index.OrderedThirdMorrey.exists_uniform_sup_le_ordered_third_L2
+#print axioms IndexTheory.Index.OrderedThirdMorrey.operator_L2_norm_le_sum
+#print axioms IndexTheory.Index.OrderedThirdMorrey.third_operator_apply
+
+-- OrderedWordNorm.lean
+#print axioms DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm.eq_1
+#print axioms IndexTheory.Index.OrderedWordNorm.classicalPartial_comp
+#print axioms IndexTheory.Index.OrderedWordNorm.complex_norm_le_sum_real_imag
+#print axioms IndexTheory.Index.OrderedWordNorm.contDiff_orderedPartial
+#print axioms IndexTheory.Index.OrderedWordNorm.eLpNorm_complex_le_sum_real_imag
+#print axioms IndexTheory.Index.OrderedWordNorm.hasCompactSupport_orderedPartial
+#print axioms IndexTheory.Index.OrderedWordNorm.memLp_orderedPartial
+#print axioms IndexTheory.Index.OrderedWordNorm.orderedJetNorm
+#print axioms IndexTheory.Index.OrderedWordNorm.orderedJetNorm.eq_1
+#print axioms IndexTheory.Index.OrderedWordNorm.orderedJetNorm_le_weakSobolev_components
+#print axioms IndexTheory.Index.OrderedWordNorm.orderedPartial
+#print axioms IndexTheory.Index.OrderedWordNorm.orderedPartial.match_1
+#print axioms IndexTheory.Index.OrderedWordNorm.orderedPartial_eLpNorm_le_weak_components
+#print axioms IndexTheory.Index.OrderedWordNorm.orderedPartial_four
+#print axioms IndexTheory.Index.OrderedWordNorm.weakPartial_comp_ae
+#print axioms IndexTheory.Index.OrderedWordNorm.weakPartial_comp_eLpNorm_le
+#print axioms IndexTheory.Index.OrderedWordNorm.weakSobolev_comp_le
+
+-- PairedOperatorFredholm.lean
+#print axioms IndexTheory.Index.formalPairingCokerEquivKernel
+#print axioms IndexTheory.Index.formalPairingKernelEquivRangeOrthogonal
+#print axioms IndexTheory.Index.formalPairingKernelToRangeOrthogonal
+#print axioms IndexTheory.Index.index_eq_kernel_difference_of_formal_pairing
+#print axioms IndexTheory.Index.isFredholm_of_formal_pairing_compact_error
+#print axioms IndexTheory.Index.mem_ker_of_formal_pairing_annihilator
+
+-- PositiveMetricCoframe.lean
+#print axioms DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv.congr_simp
+#print axioms IndexTheory.Index.exists_local_positive_metricCoframe
+#print axioms IndexTheory.Index.exists_local_positive_metricCoframe_prescribed
+#print axioms IndexTheory.Index.exists_open_metricCoframe_orientation_eq
+
+-- PositiveNormalCoframe.lean
+#print axioms IndexTheory.Index.exists_local_positive_normal_metricCoframe
+#print axioms IndexTheory.Index.exists_local_positive_normal_metricCoframe_prescribed
+
+-- PotentialComparison.lean
+#print axioms IndexTheory.Index.potentialResolvent.congr_simp
+#print axioms IndexTheory.Index.potentialResolvent_range
+#print axioms IndexTheory.Index.potentialResolvent_sub
+#print axioms IndexTheory.Index.potentialWeakSolution_comparison
+
+-- QuadraticBilinearCalculus.lean
+#print axioms IndexTheory.Index.QuadraticBilinearCalculus.contDiff_diagonal
+#print axioms IndexTheory.Index.QuadraticBilinearCalculus.hasFDerivAt_diagonal
+#print axioms IndexTheory.Index.QuadraticBilinearCalculus.norm_bilinear_le
+#print axioms IndexTheory.Index.QuadraticBilinearCalculus.norm_difference_le
+#print axioms IndexTheory.Index.QuadraticBilinearCalculus.norm_remainder_le
+#print axioms IndexTheory.Index.QuadraticBilinearCalculus.remainder
+
+-- QuadraticPolarization4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticPolarization4.polarization
+#print axioms IndexTheory.Index.Spin4.QuadraticPolarization4.polarization_apply
+#print axioms IndexTheory.Index.Spin4.QuadraticPolarization4.polarization_diagonal
+#print axioms IndexTheory.Index.Spin4.QuadraticPolarization4.polarization_norm_le
+#print axioms IndexTheory.Index.Spin4.QuadraticPolarization4.polarization_symmetric
+
+-- RealJointDenseExtension.lean
+#print axioms IndexTheory.Index.RealJointDenseExtension.eq_of_dense
+#print axioms IndexTheory.Index.RealJointDenseExtension.exists_unique_extension
+#print axioms IndexTheory.Index.RealJointDenseExtension.lower_map_eq_of_dense
+
+-- RealScalarSystem4.lean
+#print axioms IndexTheory.Index.Spin4.RealScalarSystem4.actual_gram_control
+#print axioms IndexTheory.Index.Spin4.RealScalarSystem4.coordinateDomain_finrank
+#print axioms IndexTheory.Index.Spin4.RealScalarSystem4.finite_smooth_closedBall_control
+#print axioms IndexTheory.Index.Spin4.RealScalarSystem4.first_derivative_transport
+#print axioms IndexTheory.Index.Spin4.RealScalarSystem4.negativeRealCoordinates
+#print axioms IndexTheory.Index.Spin4.RealScalarSystem4.norm_first_derivative_transport
+#print axioms IndexTheory.Index.Spin4.RealScalarSystem4.norm_scalar_hessian_transport
+#print axioms IndexTheory.Index.Spin4.RealScalarSystem4.positiveRealCoordinates
+#print axioms IndexTheory.Index.Spin4.RealScalarSystem4.second_derivative_transport
+#print axioms IndexTheory.Index.Spin4.RealScalarSystem4.transport_system_bound
+
+-- ReciprocalFirstOrder.lean
+#print axioms IndexTheory.Index.ReciprocalFirstOrder.fderiv_reciprocal_apply
+#print axioms IndexTheory.Index.ReciprocalFirstOrder.firstOrder_smul
+#print axioms IndexTheory.Index.ReciprocalFirstOrder.reciprocal_cancellation
+
+-- RegularPhaseSlice.lean
+#print axioms IndexTheory.Index.RegularPhaseSlice.exists_regular_phase_chart
+#print axioms IndexTheory.Index.RegularPhaseSlice.exists_restricted_rightInverse
+#print axioms IndexTheory.Index.RegularPhaseSlice.hasDerivAt_orbit
+#print axioms IndexTheory.Index.RegularPhaseSlice.jointRightInverse
+#print axioms IndexTheory.Index.RegularPhaseSlice.jointRightInverse_apply
+#print axioms IndexTheory.Index.RegularPhaseSlice.joint_comp_rightInverse
+#print axioms IndexTheory.Index.RegularPhaseSlice.orbitVector
+#print axioms IndexTheory.Index.RegularPhaseSlice.orbitVector_mem_derivative_kernel
+#print axioms IndexTheory.Index.RegularPhaseSlice.phaseEquation
+#print axioms IndexTheory.Index.RegularPhaseSlice.phaseEquation.congr_simp
+#print axioms IndexTheory.Index.RegularPhaseSlice.phaseEquation_fderiv
+#print axioms IndexTheory.Index.RegularPhaseSlice.phaseEquation_split
+#print axioms IndexTheory.Index.RegularPhaseSlice.phaseFunctional
+#print axioms IndexTheory.Index.RegularPhaseSlice.phaseFunctional.congr_simp
+#print axioms IndexTheory.Index.RegularPhaseSlice.phaseFunctional_apply
+#print axioms IndexTheory.Index.RegularPhaseSlice.phaseFunctional_orbitVector
+#print axioms IndexTheory.Index.RegularPhaseSlice.phase_restricted_split
+
+-- RoughH1DiracFamily4.lean
+#print axioms IndexTheory.Index.RoughH1DiracFamily4.isCompactOperator_negative_variation
+#print axioms IndexTheory.Index.RoughH1DiracFamily4.isCompactOperator_positive_variation
+#print axioms IndexTheory.Index.RoughH1DiracFamily4.negativeH1Dirac
+#print axioms IndexTheory.Index.RoughH1DiracFamily4.negativeH1Dirac_smooth_coefficient
+#print axioms IndexTheory.Index.RoughH1DiracFamily4.positiveH1Dirac
+#print axioms IndexTheory.Index.RoughH1DiracFamily4.positiveH1Dirac_isFredholm
+#print axioms IndexTheory.Index.RoughH1DiracFamily4.positiveH1Dirac_same_index
+#print axioms IndexTheory.Index.RoughH1DiracFamily4.positiveH1Dirac_smooth_coefficient
+
+-- RoughH1Linearization4.lean
+#print axioms IndexTheory.Index.RoughH1Linearization4.exists_uniform_increment_remainder_bound
+#print axioms IndexTheory.Index.RoughH1Linearization4.negative_increment_identity
+#print axioms IndexTheory.Index.RoughH1Linearization4.positive_increment_identity
+
+-- RoughH1Peetre4.lean
+#print axioms IndexTheory.Index.RoughH1Peetre4.exists_uniform_H1_Peetre_on_coefficient_ball
+
+-- RoughH1SmoothFamily4.lean
+#print axioms IndexTheory.Index.RoughH1SmoothFamily4.negative_joint_contDiff
+#print axioms IndexTheory.Index.RoughH1SmoothFamily4.negative_joint_derivative
+#print axioms IndexTheory.Index.RoughH1SmoothFamily4.positive_joint_contDiff
+#print axioms IndexTheory.Index.RoughH1SmoothFamily4.positive_joint_derivative
+
+-- RoughH1TransposeGraph4.lean
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.isClosed_negativeTransposeGraph
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.isClosed_positiveTransposeGraph
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.mem_negativeTransposeGraph_iff_H1
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.mem_negativeTransposeGraph_reference
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.mem_negativeTransposeGraph_tests
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.mem_positiveTransposeGraph_iff_H1
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.mem_positiveTransposeGraph_reference
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.mem_positiveTransposeGraph_tests
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.negativeGraphShift
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.negativeTransposeGraph
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.negativeTransposeGraph_smooth_coefficient
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.positiveGraphShift
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.positiveTransposeGraph
+#print axioms IndexTheory.Index.RoughH1TransposeGraph4.positiveTransposeGraph_smooth_coefficient
+
+-- RoughH4Assembly4.lean
+#print axioms IndexTheory.Index.RoughH4Assembly4.exists_negative_H4_lifts_of_products
+#print axioms IndexTheory.Index.RoughH4Assembly4.exists_positive_H4_lifts_of_products
+
+-- RoughH4CoefficientL2Family4.lean
+#print axioms IndexTheory.Index.RoughH4CoefficientL2Family4.bounded_H4_coefficient_subsequence
+#print axioms IndexTheory.Index.RoughH4CoefficientL2Family4.exists_uniform_completed_variation_H4_bound
+#print axioms IndexTheory.Index.RoughH4CoefficientL2Family4.isCompactOperator_negativeVariationH4
+#print axioms IndexTheory.Index.RoughH4CoefficientL2Family4.isCompactOperator_positiveVariationH4
+#print axioms IndexTheory.Index.RoughH4CoefficientL2Family4.negativeVariationH4
+#print axioms IndexTheory.Index.RoughH4CoefficientL2Family4.negativeVariationH4_smooth
+#print axioms IndexTheory.Index.RoughH4CoefficientL2Family4.positiveVariationH4
+#print axioms IndexTheory.Index.RoughH4CoefficientL2Family4.positiveVariationH4_smooth
+#print axioms IndexTheory.Index.RoughH4CoefficientL2Family4.variationH4_inner
+
+-- RoughH4CompletedGain4.lean
+#print axioms IndexTheory.Index.RoughH4CompletedGain4.exists_uniform_negative_H4_lifts
+#print axioms IndexTheory.Index.RoughH4CompletedGain4.exists_uniform_positive_H4_lifts
+
+-- RoughH4CompletedIndex4.lean
+#print axioms IndexTheory.Index.RoughH4CompletedIndex4.positiveH4Dirac_fredholm_and_index
+
+-- RoughH4ConditionalComparisonInferred4.lean
+#print axioms IndexTheory.Index.RoughH4ConditionalComparison4.FredholmIndexAgreement
+#print axioms IndexTheory.Index.RoughH4ConditionalComparison4.positiveH4Dirac_fredholm_and_index
+
+-- RoughH4Inhomogeneous4.lean
+#print axioms IndexTheory.Index.RoughH4Inhomogeneous4.negative_inhomogeneous_regularity
+#print axioms IndexTheory.Index.RoughH4Inhomogeneous4.positive_inhomogeneous_regularity
+
+-- RoughH4NamedIndex4.lean
+#print axioms IndexTheory.Index.RoughH4NamedIndex4.positiveH4Dirac_fredholm_and_index
+
+-- RoughH4NegativeFacade4.lean
+#print axioms IndexTheory.Index.RoughH4CompletedOperator4.negativeH4Dirac
+#print axioms IndexTheory.Index.RoughH4CompletedOperator4.negativeH4Dirac_eq_chosen_core
+#print axioms IndexTheory.Index.RoughH4CompletedOperator4.negativeH4Dirac_inclusion
+
+-- RoughH4PositiveFacade4.lean
+#print axioms IndexTheory.Index.RoughH4CompletedOperator4.positiveH4Dirac
+#print axioms IndexTheory.Index.RoughH4CompletedOperator4.positiveH4Dirac_eq_chosen_core
+#print axioms IndexTheory.Index.RoughH4CompletedOperator4.positiveH4Dirac_inclusion
+
+-- RoughH4ProductRealization4.lean
+#print axioms IndexTheory.Index.RoughH4ProductRealization4.negativeH4Dirac
+#print axioms IndexTheory.Index.RoughH4ProductRealization4.negativeH4Dirac_inclusion
+#print axioms IndexTheory.Index.RoughH4ProductRealization4.positiveH4Dirac
+#print axioms IndexTheory.Index.RoughH4ProductRealization4.positiveH4Dirac_inclusion
+
+-- RoughH4UniformAssembly4.lean
+#print axioms IndexTheory.Index.RoughH4UniformAssembly4.exists_uniform_negative_H4_lifts_of_products
+#print axioms IndexTheory.Index.RoughH4UniformAssembly4.exists_uniform_positive_H4_lifts_of_products
+
+-- RoughH5OneStepGain4.lean
+#print axioms IndexTheory.Index.RoughH5OneStepGain4.exists_uniform_negative_H5_lifts
+#print axioms IndexTheory.Index.RoughH5OneStepGain4.exists_uniform_positive_H5_lifts
+
+-- RoughVariationL2Adjoint4.lean
+#print axioms IndexTheory.Index.RoughVariationL2Adjoint4.negativeVariationH3_inner
+#print axioms IndexTheory.Index.RoughVariationL2Adjoint4.variationH3_inner
+#print axioms IndexTheory.Index.SpinorVariationH3Bound4.negativeVariationH3.congr_simp
+#print axioms IndexTheory.Index.SpinorVariationH3Bound4.positiveVariationH3.congr_simp
+
+-- ScalarPrincipalCutoff.lean
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.cutoff_system_bound
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.envelope
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.error
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.error.eq_1
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.error_eqOn_zero_of_const
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.error_zero_of_eventually_const
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.error_zero_of_notMem_tsupport
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.exists_closedBall_error_bound
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.norm_error_le_envelope
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.principal
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.principal.eq_1
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.principal_cutoff
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.second_smul
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.support_error_subset
+#print axioms IndexTheory.Index.ScalarPrincipalCutoff.support_error_subset_transition
+
+-- ScalarSystemEnergy.lean
+#print axioms IndexTheory.Index.ScalarSystemEnergy.compact_support_energy
+#print axioms IndexTheory.Index.ScalarSystemEnergy.integral_gram_coercivity
+#print axioms IndexTheory.Index.ScalarSystemEnergy.vector_gram_lower_bound
+#print axioms IndexTheory.Index.ScalarSystemEnergy.vector_gram_lower_bound_inner
+#print axioms IndexTheory.Index.ScalarSystemEnergy.vector_gram_lower_bound_of_isometry
+
+-- SecondDifferentiatedWeakEquation.lean
+#print axioms IndexTheory.Index.SecondDifferentiatedWeakEquation.exists_Lp_firstRhs_and_partial
+#print axioms IndexTheory.Index.SecondDifferentiatedWeakEquation.exists_Lp_twice_differentiated_rhs
+#print axioms IndexTheory.Index.SecondDifferentiatedWeakEquation.firstRhs
+#print axioms IndexTheory.Index.SecondDifferentiatedWeakEquation.firstRhsPartial
+#print axioms IndexTheory.Index.SecondDifferentiatedWeakEquation.hasWeakPartialDeriv_firstRhs
+#print axioms IndexTheory.Index.SecondDifferentiatedWeakEquation.memLp_firstRhs_and_partial
+#print axioms IndexTheory.Index.SecondDifferentiatedWeakEquation.secondRhs
+#print axioms IndexTheory.Index.WeakJetLinear.sub
+#print axioms IndexTheory.Index.WeakJetLinear.sum
+
+-- SecondJetScalarMultiplier.lean
+#print axioms IndexTheory.Index.SecondJetScalarMultiplier.inverseExtension_secondJet_identity
+#print axioms IndexTheory.Index.SecondJetScalarMultiplier.memLp_top_second_multiplier
+#print axioms IndexTheory.Index.SecondJetScalarMultiplier.second_smul_rule
+#print axioms IndexTheory.Index.SecondJetScalarMultiplier.tendsto_inverseExtension_secondJet
+#print axioms IndexTheory.Index.SecondJetScalarMultiplier.tendsto_secondJet_smul_eLpNorm
+
+-- SecondMatrixProduct.lean
+#print axioms IndexTheory.Index.SecondMatrixProduct.exists_secondJet_bound
+#print axioms IndexTheory.Index.SecondMatrixProduct.second_product_rule
+#print axioms IndexTheory.Index.SecondMatrixProduct.second_product_toLp_le
+
+-- ShiftedPotential.lean
+#print axioms IndexTheory.Index.completedPotential_isSelfAdjoint
+#print axioms IndexTheory.Index.completedPotential_norm_le
+#print axioms IndexTheory.Index.potentialEnergyEquiv
+#print axioms IndexTheory.Index.potentialEnergyEquiv.congr_simp
+#print axioms IndexTheory.Index.potentialEnergyEquiv_inner
+#print axioms IndexTheory.Index.potentialEnergyForm
+#print axioms IndexTheory.Index.potentialEnergyForm.congr_simp
+#print axioms IndexTheory.Index.potentialEnergyForm.eq_1
+#print axioms IndexTheory.Index.potentialEnergyForm_apply
+#print axioms IndexTheory.Index.potentialEnergyForm_isCoercive
+#print axioms IndexTheory.Index.potentialEnergyForm_lower_bound
+#print axioms IndexTheory.Index.potentialEnergyForm_symmetric
+#print axioms IndexTheory.Index.potentialResolvent
+#print axioms IndexTheory.Index.potentialResolvent_apply
+#print axioms IndexTheory.Index.potentialResolvent_injective
+#print axioms IndexTheory.Index.potentialResolvent_inner_self
+#print axioms IndexTheory.Index.potentialResolvent_isCompactOperator
+#print axioms IndexTheory.Index.potentialResolvent_isSelfAdjoint
+#print axioms IndexTheory.Index.potentialResolvent_nonnegative
+#print axioms IndexTheory.Index.potentialResolvent_norm_le
+#print axioms IndexTheory.Index.potentialWeakSolution
+#print axioms IndexTheory.Index.potentialWeakSolution.congr_simp
+#print axioms IndexTheory.Index.potentialWeakSolution.eq_1
+#print axioms IndexTheory.Index.potentialWeakSolution_equation
+#print axioms IndexTheory.Index.potentialWeakSolution_norm_le
+#print axioms IndexTheory.Index.potentialWeakSolution_unique
+#print axioms IndexTheory.Index.shiftedPotential
+#print axioms IndexTheory.Index.shiftedPotential_apply
+#print axioms IndexTheory.Index.shiftedPotential_nonnegative
+
+-- SignatureCurvature4.lean
+#print axioms IndexTheory.CurvatureCoordinates4.scalar.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.chiralBasis
+#print axioms IndexTheory.Index.SignatureCurvature4.chiralBasis.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.chiralBasis_transpose_mul
+#print axioms IndexTheory.Index.SignatureCurvature4.chiralStar
+#print axioms IndexTheory.Index.SignatureCurvature4.chiralStar.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.coordinatesOf
+#print axioms IndexTheory.Index.SignatureCurvature4.coordinatesOf.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.curvatureAction
+#print axioms IndexTheory.Index.SignatureCurvature4.curvatureAction.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.curvatureTensor
+#print axioms IndexTheory.Index.SignatureCurvature4.curvatureTensor.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.curvatureTensor_tensorCoordinates
+#print axioms IndexTheory.Index.SignatureCurvature4.deltaW
+#print axioms IndexTheory.Index.SignatureCurvature4.deltaW.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.deltaW_eq_wedge_sum
+#print axioms IndexTheory.Index.SignatureCurvature4.matrixOfTensor
+#print axioms IndexTheory.Index.SignatureCurvature4.matrix_coordinatesOf
+#print axioms IndexTheory.Index.SignatureCurvature4.normSq
+#print axioms IndexTheory.Index.SignatureCurvature4.normSq.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.orderedCurvatureTrace
+#print axioms IndexTheory.Index.SignatureCurvature4.orderedCurvatureTrace.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.orderedCurvatureTrace_eq
+#print axioms IndexTheory.Index.SignatureCurvature4.orderedCurvatureTrace_eq_full_sum
+#print axioms IndexTheory.Index.SignatureCurvature4.ricci
+#print axioms IndexTheory.Index.SignatureCurvature4.ricci.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.ricci_eq_contraction
+#print axioms IndexTheory.Index.SignatureCurvature4.scalar_eq_trace_ricci
+#print axioms IndexTheory.Index.SignatureCurvature4.star_chiralBasis
+#print axioms IndexTheory.Index.SignatureCurvature4.surviving_coefficient
+#print axioms IndexTheory.Index.SignatureCurvature4.tangentCurvature
+#print axioms IndexTheory.Index.SignatureCurvature4.tensorCoordinates
+#print axioms IndexTheory.Index.SignatureCurvature4.toChiral
+#print axioms IndexTheory.Index.SignatureCurvature4.toChiral.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.toChiral_weitzenbockE_minus
+#print axioms IndexTheory.Index.SignatureCurvature4.toChiral_weitzenbockE_plus
+#print axioms IndexTheory.Index.SignatureCurvature4.trace_star_curvature_squared
+#print axioms IndexTheory.Index.SignatureCurvature4.trace_star_weitzenbockE
+#print axioms IndexTheory.Index.SignatureCurvature4.trace_star_weitzenbockE_squared
+#print axioms IndexTheory.Index.SignatureCurvature4.trace_weylMinus
+#print axioms IndexTheory.Index.SignatureCurvature4.trace_weylPlus
+#print axioms IndexTheory.Index.SignatureCurvature4.weitzenbockE
+#print axioms IndexTheory.Index.SignatureCurvature4.weitzenbockE.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.weitzenbockE_commutes_star
+#print axioms IndexTheory.Index.SignatureCurvature4.weylMinus
+#print axioms IndexTheory.Index.SignatureCurvature4.weylMinus.eq_1
+#print axioms IndexTheory.Index.SignatureCurvature4.weylPlus
+#print axioms IndexTheory.Index.SignatureCurvature4.weylPlus.eq_1
+
+-- SignedKernelL2.lean
+#print axioms IndexTheory.Index.SignedKernelL2.lintegral_weighted_sq_le
+#print axioms IndexTheory.Index.SignedKernelL2.schur_ae_integrable
+#print axioms IndexTheory.Index.SignedKernelL2.schur_integral_sq_le
+#print axioms IndexTheory.Index.SignedKernelL2.schur_memLp_and_sq_bound
+#print axioms IndexTheory.Index.SignedKernelL2.weighted_lintegral_sq_le
+
+-- SmoothFiberRellich.lean
+#print axioms IndexTheory.Index.SmoothFiberRellich.chosen_weakGrad_ae_actual
+#print axioms IndexTheory.Index.SmoothFiberRellich.smooth_rellich_Lp
+#print axioms IndexTheory.Index.SmoothFiberRellich.smooth_rellich_Lp_finite
+#print axioms IndexTheory.Index.SmoothFiberRellich.smooth_rellich_coordinates
+#print axioms IndexTheory.Index.SmoothFiberRellich.smooth_rellich_euclidean
+#print axioms IndexTheory.Index.SmoothFiberRellich.smooth_rellich_fiber
+#print axioms IndexTheory.Index.SmoothFiberRellich.smooth_rellich_norm
+
+-- SmoothH3Assembly.lean
+#print axioms IndexTheory.Index.HermitianSectionH3.thirdDerivativeL2Linear.eq_1
+#print axioms IndexTheory.Index.SmoothH3Assembly.firstJetLift_secondDerivativeL2
+#print axioms IndexTheory.Index.SmoothH3Assembly.smoothEmbeddingH3_norm_le_H2_add_thirdJets
+
+-- SmoothRealCodifferential4.lean
+#print axioms DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction.eq_1
+#print axioms IndexTheory.Index.SmoothRealCodifferential4.delta0
+#print axioms IndexTheory.Index.SmoothRealCodifferential4.delta0_add
+#print axioms IndexTheory.Index.SmoothRealCodifferential4.delta0_contMDiff
+#print axioms IndexTheory.Index.SmoothRealCodifferential4.delta0_differential
+#print axioms IndexTheory.Index.SmoothRealCodifferential4.delta0_eq_neg_divergence
+#print axioms IndexTheory.Index.SmoothRealCodifferential4.delta0_memLp
+#print axioms IndexTheory.Index.SmoothRealCodifferential4.delta0_smul
+#print axioms IndexTheory.Index.SmoothRealCodifferential4.integral_delta0_mul
+#print axioms IndexTheory.Index.SmoothRealCodifferential4.smoothDeltaL2
+#print axioms IndexTheory.Index.SmoothRealCodifferential4.smoothDeltaL2_ae
+
+-- SmoothRealCovectorPoisson4.lean
+#print axioms IndexTheory.Index.SmoothRealCovectorPoisson4.exists_smooth_divergence_decomposition
+#print axioms IndexTheory.Index.SmoothRealCovectorPoisson4.exists_unique_meanZero_divergence_correction
+
+-- SmoothRealCovectorSharp4.lean
+#print axioms IndexTheory.Index.SmoothRealCovectorSharp4.contMDiff_metricCovectorSharp
+#print axioms IndexTheory.Index.SmoothRealCovectorSharp4.divergence_sharp_cutoffDifferential
+#print axioms IndexTheory.Index.SmoothRealCovectorSharp4.divergence_sharp_sub_cutoffDifferential
+#print axioms IndexTheory.Index.SmoothRealCovectorSharp4.integral_divergence_sharp_eq_zero
+#print axioms IndexTheory.Index.SmoothRealCovectorSharp4.metricCovectorSharp_cutoffDifferential_eq_gradFun
+#print axioms IndexTheory.Index.SmoothRealCovectorSharp4.metricCovectorSharp_eq_metricSharp
+#print axioms IndexTheory.Index.SmoothRealCovectorSharp4.metricCovectorSharp_eq_sum
+#print axioms IndexTheory.Index.SmoothRealCovectorSharp4.sharpSection
+#print axioms IndexTheory.Index.SmoothRealCovectorSharp4.sharpSection_apply
+#print axioms IndexTheory.Index.SmoothRealCovectorSharp4.sharpSection_cutoffDifferential_eq_gradG
+#print axioms IndexTheory.Index.SmoothRealCovectorSharp4.sharpSection_sub
+
+-- SmoothTensorPotential.lean
+#print axioms DifferentialGeometry.Analysis.Spectral.ccOperatorFieldComp.congr_simp
+#print axioms IndexTheory.Index.tensorFieldCoreAction
+#print axioms IndexTheory.Index.tensorFieldCoreAction_exists_bound
+#print axioms IndexTheory.Index.tensorFieldCoreContinuous
+#print axioms IndexTheory.Index.tensorFieldCoreContinuous_symmetric
+#print axioms IndexTheory.Index.tensorFieldPotential
+#print axioms IndexTheory.Index.tensorFieldPotential.congr_simp
+#print axioms IndexTheory.Index.tensorFieldPotentialEnergyForm_smooth
+#print axioms IndexTheory.Index.tensorFieldPotential_apply_coe
+#print axioms IndexTheory.Index.tensorFieldPotential_isSelfAdjoint
+#print axioms IndexTheory.Index.tensorFieldResolvent
+#print axioms IndexTheory.Index.tensorFieldResolvent_injective
+#print axioms IndexTheory.Index.tensorFieldResolvent_isCompactOperator
+#print axioms IndexTheory.Index.tensorFieldResolvent_isSelfAdjoint
+#print axioms IndexTheory.Index.tensorFieldResolvent_nonnegative
+#print axioms IndexTheory.Index.tensorFieldSymmetric
+
+-- SpinCBundleCliffordCompatibility4.lean
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.contMDiffAt_metricCliffordMinus
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.contMDiffAt_metricCliffordPlus
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.contMDiffAt_metricCoframe_section
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.contMDiff_metricCliffordMinus
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.contMDiff_metricCliffordPlus
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.geometricCovariantDerivative_cliffordMinus
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.geometricCovariantDerivative_cliffordMinus_at
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.geometricCovariantDerivative_cliffordPlus
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.geometricCovariantDerivative_cliffordPlus_at
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.local_negative_connection_clifford
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.local_positive_connection_clifford
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.manifold_spinConnection_clifford_compatible
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.mdifferentiableAt_chiralProductMinus
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.mdifferentiableAt_chiralProductPlus
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.metricCliffordMinus
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.metricCliffordMinus_localTriv
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.metricCliffordPlus
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.metricCliffordPlus_localTriv
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.mvfderiv_cliffordProduct
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.negativeCliffordAction
+#print axioms IndexTheory.Index.Spin4.BundleCliffordCompatibility4.positiveCliffordAction
+
+-- SpinCBundleConnection4.lean
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.contMDiffOn_tangentAction
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.casesOn
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.ctorIdx
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.determinantCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.determinantCovariantDerivative_localFormula
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.determinantForm
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.determinantOperatorForm
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.determinantOperatorForm_overlap
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.determinant_imaginary
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.determinant_overlap
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.matrixForm
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.matrixForm_overlap
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.mk
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.mk.inj
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.mk.injEq
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.mk.noConfusion
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.mk.sizeOf_spec
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeCovariantDerivative_complex_leibniz
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeCovariantDerivative_localFormula
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeCovariantDerivative_metric
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeForm
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeForm.eq_1
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeForm_inner
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeForm_overlap
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.noConfusion
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.noConfusionType
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveCovariantDerivative_complex_leibniz
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveCovariantDerivative_localFormula
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveCovariantDerivative_metric
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveForm
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveForm.eq_1
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveForm_inner
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveForm_overlap
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.rec
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.recOn
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.tangentForm
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.tangent_overlap
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.tangent_skew
+#print axioms IndexTheory.Index.Spin4.coreChartCoordinates
+#print axioms IndexTheory.Index.Spin4.coreChartCoordinates_overlap
+#print axioms IndexTheory.Index.Spin4.coreChartCoordinates_selected
+#print axioms IndexTheory.Index.Spin4.coreChartCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.coreChartCovariantDerivative_apply
+#print axioms IndexTheory.Index.Spin4.coreChartCovariantDerivative_localFormula
+#print axioms IndexTheory.Index.Spin4.mdifferentiableAt_coreChartCoordinates
+#print axioms IndexTheory.Index.Spin4.spinCMatrix_connection_transition_mvfderiv
+#print axioms IndexTheory.Index.Spin4.spinCTangentLogDerivative.eq_1
+
+-- SpinCBundleConnectionLaplacian4.lean
+#print axioms CovariantDerivative.hessian.congr_simp
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTrace
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTrace.congr_simp
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTraceInCoframe
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTraceInCoframe.eq_1
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTraceInCoframe_eq
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTrace_eq
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.coreChartCovariantDerivative_hessian_localFormula
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.geometricNegativeConnectionLaplacian_localFormula
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.geometricPositiveConnectionLaplacian_localFormula
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.leviCivita_frame_correction
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localConnectionLaplacian
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localConnectionLaplacian_eq_cartan
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localCovariantDerivative.eq_1
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localCovariantDerivative_congr
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.negativeConnectionLaplacian
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.negativeConnectionLaplacian.eq_1
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.negativeConnectionLaplacian_eq
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.negativeConnectionLaplacian_localFormula
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.positiveConnectionLaplacian
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.positiveConnectionLaplacian.eq_1
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.positiveConnectionLaplacian_eq
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.positiveConnectionLaplacian_localFormula
+
+-- SpinCBundleConnectionSmooth4.lean
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.Helpers.contMDiffAt_cotangent_of_metricFrame
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.Helpers.contMDiffAt_hom_of_orthonormalFrame
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.contMDiffAt_mvfderiv_hom
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.contMDiff_coreChartCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.contMDiff_negativeCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.contMDiff_positiveCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.geometricNegativeConnection_contMDiff
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.geometricPositiveConnection_contMDiff
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.negativeCovariantDerivative_contMDiff
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.negativeCovariantDerivative_hessian_apply
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.positiveCovariantDerivative_contMDiff
+#print axioms IndexTheory.Index.Spin4.BundleConnectionSmooth4.positiveCovariantDerivative_hessian_apply
+#print axioms IndexTheory.Index.Spin4.coreChartCovariantDerivative.congr_simp
+
+-- SpinCBundleCore4.lean
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.MatchesCoframes
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.baseSet
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordMinus
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordMinus_localTriv
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordPlus
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordPlus_localTriv
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.casesOn
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.chiralSymbolMinus_overlap
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.chiralSymbolPlus_overlap
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.contMDiffOn_determinant
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.contMDiffOn_matrix
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.contMDiffOn_negativeAction
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.contMDiffOn_positiveAction
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.ctorIdx
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.determinantContMDiffVectorBundle
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.determinantCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.determinantCore_coordChange_eq_positiveDet
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.determinantFiber_finrank
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.determinantRealCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.determinantRealCoreIsContMDiff
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.determinantRealCore_sameFiberBundleCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.determinantRealVectorBundle
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.indexAt
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.isOpen_baseSet
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.mem_baseSet_at
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.mk
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.mk.inj
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.mk.injEq
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.mk.noConfusion
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.mk.sizeOf_spec
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeContMDiffVectorBundle
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeCore_coordChange_det
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeCore_coordChange_inner
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeFiberInnerProductSpace
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeFiberNormedAddCommGroup
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeFiber_finrank
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeLocalTriv_inner
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeRealCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeRealCoreIsContMDiff
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeRealCore_sameFiberBundleCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.negativeRealVectorBundle
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.noConfusion
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.noConfusionType
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveContMDiffVectorBundle
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveCore_coordChange_det
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveCore_coordChange_inner
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveFiberInnerProductSpace
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveFiberNormedAddCommGroup
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveFiber_finrank
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveLocalTriv_inner
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveRealCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveRealCoreIsContMDiff
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveRealCore_sameFiberBundleCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.positiveRealVectorBundle
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.rec
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.recOn
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.transition
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.transition_comp
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.transition_self
+#print axioms IndexTheory.Index.Spin4.negativeActionMatrixCLM
+#print axioms IndexTheory.Index.Spin4.negativeActionMatrixCLM_spinC
+#print axioms IndexTheory.Index.Spin4.positiveActionMatrixCLM
+#print axioms IndexTheory.Index.Spin4.positiveActionMatrixCLM_spinC
+
+-- SpinCBundleDirac4.lean
+#print axioms IndexTheory.Index.Spin4.MatchesMetricCoframes
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordMinus.eq_1
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordPlus.eq_1
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus.eq_1
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinusLinear
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinusLinear_apply
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus_add
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus_coframe
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus_complex_leibniz
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus_localFormula
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus_selectedFormula
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus.eq_1
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlusLinear
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlusLinear_apply
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus_add
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus_coframe
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus_complex_leibniz
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus_localFormula
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus_selectedFormula
+#print axioms IndexTheory.Index.Spin4.chiralContractionMinus_coframe
+#print axioms IndexTheory.Index.Spin4.chiralContractionMinus_orthonormal
+#print axioms IndexTheory.Index.Spin4.chiralContractionPlus_coframe
+#print axioms IndexTheory.Index.Spin4.chiralContractionPlus_orthonormal
+
+-- SpinCBundleDiracComposition4.lean
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.bundleDiracMinusPlus_local
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.bundleDiracMinus_eventually_local
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.bundleDiracPlusMinus_local
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.bundleDiracPlus_eventually_local
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.geometricDiracMinusPlus_local
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.geometricDiracPlusMinus_local
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.geometricForms
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.geometricForms_determinantConnection_eq
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.geometricForms_regularity
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracMinus
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracMinus.eq_1
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracMinus_congr
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracPlus
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracPlus.eq_1
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracPlus_congr
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.smoothBundleDiracMinusPlus_local
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.smoothBundleDiracPlusMinus_local
+
+-- SpinCBundleDiracSmooth4.lean
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4.casesOn
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4.determinant_smooth
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4.frame_smooth
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4.matrixForm_smooth
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4.mk
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4.negativeForm_smooth
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4.positiveForm_smooth
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4.rec
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4.recOn
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4.tangent_smooth
+#print axioms IndexTheory.Index.Spin4.contMDiffAt_mvfderiv_vector_apply
+#print axioms IndexTheory.Index.Spin4.contMDiff_bundleDiracMinus
+#print axioms IndexTheory.Index.Spin4.contMDiff_bundleDiracPlus
+#print axioms IndexTheory.Index.Spin4.smoothBundleDiracMinus
+#print axioms IndexTheory.Index.Spin4.smoothBundleDiracMinus_apply
+#print axioms IndexTheory.Index.Spin4.smoothBundleDiracPlus
+#print axioms IndexTheory.Index.Spin4.smoothBundleDiracPlus_apply
+
+-- SpinCBundleSquareTransport4.lean
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localConnectionLaplacian.eq_1
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.GermHelpers.frameConnectionLaplacian_coefficient_germ_congr
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.GermHelpers.frameDerivative_germ_congr
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.GermHelpers.frameHessian_coefficient_germ_congr
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.GermHelpers.localFrameDirac_germ_congr
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.GermHelpers.localFrameDirac_sq_germ_congr
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.chiralSymbolMinus_coe
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.chiralSymbolPlus_coe
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.fiberSymbol_axis
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localConnectionLaplacian_map
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localConnectionLaplacian_negative_coe
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localConnectionLaplacian_positive_coe
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localCovariantDerivative_map
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localDiracMinus_coe
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localDiracPlus_coe
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.mvfderiv_negative_coe
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.mvfderiv_positive_coe
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.negativeForm_coe
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.positiveForm_coe
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracMinusPlus_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracMinus_eventually_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracMinus_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracPlusMinus_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracPlus_eventually_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracPlus_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.connectionFormCovDeriv_inverseChart_metricFrame
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.fderiv_inverseChart_apply
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.fderiv_inverseChart_metricFrame
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.geometricDiracMinusPlus_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.geometricDiracPlusMinus_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.geometricNegativeLaplacian_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.geometricPositiveLaplacian_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.inverseChartPullback
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.inverseChartPullback.eq_1
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.inverseChartPullback_leviCivitaCartanForm
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.inverseChartPullback_metricFrame
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.localConnectionLaplacian_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.localDiracMinus_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.localDiracPlus_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.matrixConnectionPullback
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.matrixConnectionPullback.eq_1
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.matrixConnectionPullback_eq
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.matrixConnectionPullback_geometric_eq
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.mfderiv_inverseChart_frameTangentDerivative
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.negativeConnectionLaplacian_inverseChart
+#print axioms IndexTheory.Index.Spin4.BundleSquareTransport4.positiveConnectionLaplacian_inverseChart
+
+-- SpinCBundleSymbol4.lean
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus_real_commutator
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus_real_commutator
+#print axioms IndexTheory.Index.Spin4.bundleFourierSymbolMinus
+#print axioms IndexTheory.Index.Spin4.bundleFourierSymbolMinus.eq_1
+#print axioms IndexTheory.Index.Spin4.bundleFourierSymbolMinus_apply_plus
+#print axioms IndexTheory.Index.Spin4.bundleFourierSymbolPlus
+#print axioms IndexTheory.Index.Spin4.bundleFourierSymbolPlus.eq_1
+#print axioms IndexTheory.Index.Spin4.bundleFourierSymbolPlus_apply_minus
+#print axioms IndexTheory.Index.Spin4.bundleSymbolMinus
+#print axioms IndexTheory.Index.Spin4.bundleSymbolMinusEquiv
+#print axioms IndexTheory.Index.Spin4.bundleSymbolMinusEquiv_apply
+#print axioms IndexTheory.Index.Spin4.bundleSymbolMinus_apply_plus
+#print axioms IndexTheory.Index.Spin4.bundleSymbolMinus_eq_clifford
+#print axioms IndexTheory.Index.Spin4.bundleSymbolMinus_localTriv
+#print axioms IndexTheory.Index.Spin4.bundleSymbolPlus
+#print axioms IndexTheory.Index.Spin4.bundleSymbolPlusEquiv
+#print axioms IndexTheory.Index.Spin4.bundleSymbolPlusEquiv_apply
+#print axioms IndexTheory.Index.Spin4.bundleSymbolPlusEquiv_symm_apply
+#print axioms IndexTheory.Index.Spin4.bundleSymbolPlus_apply_minus
+#print axioms IndexTheory.Index.Spin4.bundleSymbolPlus_eq_clifford
+#print axioms IndexTheory.Index.Spin4.bundleSymbolPlus_localTriv
+#print axioms IndexTheory.Index.Spin4.metricCovectorSharp_ne_zero
+#print axioms IndexTheory.Index.Spin4.metricCovectorSharp_norm_sq
+#print axioms IndexTheory.Index.Spin4.norm_bundleSymbolMinus_sq
+#print axioms IndexTheory.Index.Spin4.norm_bundleSymbolPlus_sq
+#print axioms IndexTheory.Index.Spin4.smoothBundleDiracMinus_real_commutator
+#print axioms IndexTheory.Index.Spin4.smoothBundleDiracPlus_real_commutator
+
+-- SpinCBundleVariation4.lean
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant.congr_simp
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_determinantCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_determinantForm
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_matrixForm
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_negativeCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_negativeForm
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_positiveCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_positiveForm
+#print axioms IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_tangentForm
+#print axioms IndexTheory.Index.Spin4.SpinCFrameRegularity4.addDeterminant
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus_addDeterminant
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus_addDeterminant_sum
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus_addImaginary
+#print axioms IndexTheory.Index.Spin4.bundleDiracMinus_addImaginary_localFormula
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus_addDeterminant
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus_addDeterminant_sum
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus_addImaginary
+#print axioms IndexTheory.Index.Spin4.bundleDiracPlus_addImaginary_localFormula
+#print axioms IndexTheory.Index.Spin4.chiralSymbolMinus.eq_1
+#print axioms IndexTheory.Index.Spin4.chiralSymbolPlus.eq_1
+#print axioms IndexTheory.Index.Spin4.imaginaryOneForm
+#print axioms IndexTheory.Index.Spin4.imaginaryOneForm_apply
+#print axioms IndexTheory.Index.Spin4.imaginaryOneForm_imaginary
+#print axioms IndexTheory.Index.Spin4.imaginaryOneForm_imaginaryPart
+#print axioms IndexTheory.Index.Spin4.metricCovectorSharp
+#print axioms IndexTheory.Index.Spin4.metricCovectorSharp.congr_simp
+#print axioms IndexTheory.Index.Spin4.metricCovectorSharp_coframe
+#print axioms IndexTheory.Index.Spin4.metricCovectorSharp_inner
+#print axioms IndexTheory.Index.Spin4.negativeSpinorEvaluation.eq_1
+#print axioms IndexTheory.Index.Spin4.positiveSpinorEvaluation.eq_1
+
+-- SpinCBundleVariationWeitzenbock4.lean
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.SmoothRealOneForm
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.contDiffAt_inverseChartPullback_realOneForm
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.contDiffAt_perturbedDeterminantChartForm
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.contMDiffAt_imaginaryOneForm_apply
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.contMDiffAt_realOneForm_apply
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.determinantCovariantDerivative_chartConnectionForm
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.determinantCovariantDerivative_connectionForm
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.determinantCurvatureCoordinates_perturbed
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.exteriorDerivative_add_imaginary
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.imaginaryInclusion
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.imaginaryInclusion_apply
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.inverseChartPullback_addImaginary
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.inverseChartPullback_perturbedGeometricForms
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.matrixConnectionPullback_perturbed_eq
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbationExteriorDerivativeInFrame
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDeterminantChartForm
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDeterminantConnection_curvature
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDiracMinusPlus_weitzenbock
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDiracMinusPlus_weitzenbock_chart
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDiracPlusMinus_weitzenbock
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDiracPlusMinus_weitzenbock_chart
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedGeometricForms
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedGeometricForms_regularity
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.realExteriorDerivative
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.realExteriorDerivative.eq_1
+
+-- SpinCBundleWeitzenbock4.lean
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.Helpers.contDiffAt_inverseChartPullback_determinantForm
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.Helpers.determinantChartForm_inverseChart_eq
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.Helpers.determinantCurvatureCoordinates_inverseChartPullback
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.Helpers.inverseChartPullback_determinantForm_eventuallyEq
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.contDiffAt_negativeChartCoordinates
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.contDiffAt_positiveChartCoordinates
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureCoordinates_eq_actual
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureInFrame
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureInFrame_eq
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureInFrame_imaginary
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureInFrame_overlap
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.geometricDiracMinusPlus_weitzenbock
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.geometricDiracMinusPlus_weitzenbock_chart
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.geometricDiracPlusMinus_weitzenbock
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.geometricDiracPlusMinus_weitzenbock_chart
+
+-- SpinCCliffordFaithfulness4.lean
+#print axioms IndexTheory.Index.Spin4.realClifford4_finiteDimensional
+#print axioms IndexTheory.Index.Spin4.realClifford4_finrank
+#print axioms IndexTheory.Index.Spin4.representation_injective
+
+-- SpinCCocycleRefinement4.lean
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.baseSet
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.casesOn
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.circleCocycle
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.cocycle
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.cocycle_baseSet
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.cocycle_indexAt
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.cocycle_transition
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.ctorIdx
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.indexAt
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.isOpen_baseSet
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.matchesCoframes
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.matchesMetricCoframes
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mem_baseSet_at
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mk
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mk.inj
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mk.injEq
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mk.noConfusion
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mk.sizeOf_spec
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.noConfusion
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.noConfusionType
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.positive_metricCoframes
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.rec
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.recOn
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.smooth_metricCoframes
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.subset_baseSet
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.toIndex
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.baseSet
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.casesOn
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.commonRefinement
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.commonRefinement_baseSet
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.contMDiffOn_scalar
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.ctorIdx
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.indexAt
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.isOpen_baseSet
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mem_baseSet_at
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mk
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mk.inj
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mk.injEq
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mk.noConfusion
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mk.sizeOf_spec
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.noConfusion
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.noConfusionType
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.onCommonRefinement
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.onCommonRefinement_transition
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.rec
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.recOn
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.transition
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.transition_comp
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.transition_self
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.twistedCocycle
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.twistedCocycle_determinant
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.twistedCocycle_matchesMetricCoframes
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.twistedCocycle_positive_metricCoframes
+#print axioms IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.twistedCocycle_smooth_metricCoframes
+
+-- SpinCCocycleTwist4.lean
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.casesOn
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.contMDiffOn_scalar
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.ctorIdx
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineContMDiffVectorBundle
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineFiber_finrank
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineRealCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineRealCoreIsContMDiff
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineRealCore_sameFiberBundleCore
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineRealVectorBundle
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.mk
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.mk.inj
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.mk.injEq
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.mk.noConfusion
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.mk.sizeOf_spec
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.noConfusion
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.noConfusionType
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.rec
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.recOn
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.transition
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.transition_comp
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.transition_self
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.MatchesCoframes.eq_1
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.twist
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.twist_baseSet
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.twist_determinant
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.twist_determinantCore_coordChange
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.twist_indexAt
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.twist_matchesCoframes_iff
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.twist_matrix
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.twist_negativeCore_coordChange
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.twist_positiveCore_coordChange
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.twist_tangent
+#print axioms IndexTheory.Index.Spin4.SpinCCocycle4.twist_transition
+#print axioms IndexTheory.Index.Spin4.spinCCentralCircle_mul_comm
+#print axioms IndexTheory.Index.Spin4.spinCCentralCircle_mul_fiber
+#print axioms IndexTheory.Index.Spin4.spinCCentralCircle_mul_matrix
+
+-- SpinCCover4.lean
+#print axioms IndexTheory.Index.Spin4.spinCTangentIsometry_linearDet
+#print axioms IndexTheory.Index.Spin4.spinCTangentIsometry_range
+#print axioms IndexTheory.Index.Spin4.spinCTangentIsometry_surjective_positive
+#print axioms IndexTheory.Index.Spin4.spinReflectionPair
+#print axioms IndexTheory.Index.Spin4.spinReflectionPair_tangent
+#print axioms IndexTheory.Index.Spin4.spinTangentIsometry_linearDet
+#print axioms IndexTheory.Index.Spin4.spinTangentIsometry_range
+#print axioms IndexTheory.Index.Spin4.spinTangentIsometry_surjective_positive
+#print axioms IndexTheory.Index.Spin4.unitClifford
+#print axioms IndexTheory.Index.Spin4.unitClifford_conjugate
+
+-- SpinCDefect4.lean
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.cancels
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.casesOn
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.contMDiffOn_scalar
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.ctorIdx
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.mk
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.mk.inj
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.mk.injEq
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.mk.noConfusion
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.mk.sizeOf_spec
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.noConfusion
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.noConfusionType
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.rec
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.recOn
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.scalar
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.baseSet
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.casesOn
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.circleDefect
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.circleDefect_matrix_entry
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.circleDefect_quadruple
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.circleDefect_spec
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.circleDefect_unique
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.contMDiffOn_circleDefect
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.contMDiffOn_matrix
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.corrected
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.corrected_determinant
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.corrected_spinor
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.corrected_tangent
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.corrected_transition
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.ctorIdx
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.indexAt
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.isOpen_baseSet
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mem_baseSet_at
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk.congr_simp
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk.inj
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk.injEq
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk.noConfusion
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk.sizeOf_spec
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.noConfusion
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.noConfusionType
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.rec
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.recOn
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.tangent_comp
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.transition
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.cochainLifts
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.cochainLifts.eq_1
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.cochainLifts_defect
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.corrected_triple
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.defect
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.defect.eq_1
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.defectScalar
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.defectScalar_central_cochain
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.defectScalar_factor
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.defectScalar_quadruple
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.defectScalar_spec
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.defect_tangent
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.inverseCochainCorrection
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.inverseCochainCorrection_recovers
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.kernelScalar
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.kernelScalar.eq_1
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.kernelScalar_spec
+#print axioms IndexTheory.Index.Spin4.SpinCDefect4.kernelScalar_unique
+
+-- SpinCDefectGeometry4.lean
+#print axioms IndexTheory.Index.Spin4.SpinCDefectGeometry4.RawMatchesMetricCoframes
+#print axioms IndexTheory.Index.Spin4.SpinCDefectGeometry4.corrected_bundleSymbolMinus_localTriv
+#print axioms IndexTheory.Index.Spin4.SpinCDefectGeometry4.corrected_bundleSymbolPlus_localTriv
+#print axioms IndexTheory.Index.Spin4.SpinCDefectGeometry4.corrected_matchesMetricCoframes_iff
+
+-- SpinCDeterminantConnection4.lean
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.circleLogDerivative
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.circleLogDerivative_imaginary
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.circleLogDerivative_mul
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.circle_star_eq_inv
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.contMDiffAt_complex_smul_cotangent
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.contMDiffAt_mvfderiv_apply
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.contMDiffAt_mvfderiv_hom
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.mvfderiv_clm_comp_apply
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.mvfderiv_complex_mul_apply
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.chosenPartition
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.chosenPartition_subordinate
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffAt_determinantForm
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffAt_logForm
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffAt_logForm_apply
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffAt_partitionForm
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffAt_partitionForm_apply
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffOn_determinantForm_apply
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffOn_partitionForm_apply
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.contMDiff_partitionConnection
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection_complex_leibniz
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection_contMDiff
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection_localFormula
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection_metric
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantCore_coordChange_inner
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantFiberInnerProductSpace
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantFiberNormedAddCommGroup
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantForm
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantForm_imaginary
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantForm_overlap
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantLocalTriv_inner
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantTransition
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.exists_subordinate_partition
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.logForm
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.logForm.eq_1
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.logForm_apply
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.logForm_comp
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.logForm_imaginary
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.mem_baseSet_of_mem_finsupport
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionConnection
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionConnection_complex_leibniz
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionConnection_contMDiff
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionConnection_localFormula
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionConnection_metric
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm.eq_1
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm_apply_finsum
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm_eq_finsum
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm_imaginary
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm_overlap
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionOperatorForm
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.partitionOperatorForm_overlap
+
+-- SpinCDeterminantCurvature4.lean
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection.congr_simp
+#print axioms IndexTheory.Index.Spin4.DeterminantConnection4.determinantForm.congr_simp
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.connectionFormCurvature_scalar
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.contDiffAt_determinantChartForm
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.coreChartCovariantDerivative_connectionForm
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvature
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvature.congr_simp
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvature.eq_1
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvatureTwoForm
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvatureTwoForm_apply
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvatureTwoForm_overlap
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvature_imaginary
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvature_overlap
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartForm
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartForm.congr_simp
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartForm_apply
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartForm_curvature
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartForm_operator
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantConnection_connectionForm
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.fderiv_imaginary_oneForm
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.scalarOperatorForm
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.scalarOperatorForm.eq_1
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.scalarOperatorForm_fderiv
+
+-- SpinCDeterminantCurvatureDescent4.lean
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvatureTwoForm.congr_simp
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.contDiffAt_determinantChartCurvatureTwoForm
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.contMDiff_determinantCurvatureTwoForm
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantChartCurvatureTwoForm_comp
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantChartCurvatureTwoForm_eq_intrinsic
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantChartCurvatureTwoForm_eq_riemannOp
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantChartCurvatureTwoForm_inverseChart
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureInFrame_eq_intrinsic
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureSection
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureTwoForm
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureTwoForm.congr_simp
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureTwoForm_inCoordinates
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureValue
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureValue.eq_1
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureValue_imaginary
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureValue_self
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinant_riemannOp_scalar
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinant_selected_triv_apply
+#print axioms IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinant_selected_triv_symm
+
+-- SpinCGroup4.lean
+#print axioms IndexTheory.Index.Spin4.CliffordSpin4
+#print axioms IndexTheory.Index.Spin4.CliffordSpinC4
+#print axioms IndexTheory.Index.Spin4.RealClifford4
+#print axioms IndexTheory.Index.Spin4.cliffordVector_injective
+#print axioms IndexTheory.Index.Spin4.negativeMatrix
+#print axioms IndexTheory.Index.Spin4.negativeMatrix.eq_1
+#print axioms IndexTheory.Index.Spin4.negativeMatrix_apply
+#print axioms IndexTheory.Index.Spin4.negativeSpinorEquiv.eq_1
+#print axioms IndexTheory.Index.Spin4.positiveMatrix
+#print axioms IndexTheory.Index.Spin4.positiveMatrix.eq_1
+#print axioms IndexTheory.Index.Spin4.positiveMatrix_apply
+#print axioms IndexTheory.Index.Spin4.positiveSpinorEquiv.eq_1
+#print axioms IndexTheory.Index.Spin4.representation_even_chirality
+#print axioms IndexTheory.Index.Spin4.representation_star
+#print axioms IndexTheory.Index.Spin4.spinCCentralCircle
+#print axioms IndexTheory.Index.Spin4.spinCCentralCircle_determinant
+#print axioms IndexTheory.Index.Spin4.spinCCentralCircle_fiber
+#print axioms IndexTheory.Index.Spin4.spinCCentralCircle_matrix
+#print axioms IndexTheory.Index.Spin4.spinCCentralCircle_tangent
+#print axioms IndexTheory.Index.Spin4.spinCDeterminant
+#print axioms IndexTheory.Index.Spin4.spinCDeterminantCover
+#print axioms IndexTheory.Index.Spin4.spinCDeterminant_mk
+#print axioms IndexTheory.Index.Spin4.spinCDiagonal
+#print axioms IndexTheory.Index.Spin4.spinCDiagonalSign
+#print axioms IndexTheory.Index.Spin4.spinCDiagonalSign_sq
+#print axioms IndexTheory.Index.Spin4.spinCDiagonal_normal
+#print axioms IndexTheory.Index.Spin4.spinCFiberLinearEquiv
+#print axioms IndexTheory.Index.Spin4.spinCFiberLinearEquiv_inner
+#print axioms IndexTheory.Index.Spin4.spinCFiberRepresentation
+#print axioms IndexTheory.Index.Spin4.spinCFiberRepresentation_apply
+#print axioms IndexTheory.Index.Spin4.spinCFiberRepresentation_chirality
+#print axioms IndexTheory.Index.Spin4.spinCFiberRepresentation_covariance
+#print axioms IndexTheory.Index.Spin4.spinCFiberRepresentation_mem_negative
+#print axioms IndexTheory.Index.Spin4.spinCFiberRepresentation_mem_positive
+#print axioms IndexTheory.Index.Spin4.spinCMatrixCover
+#print axioms IndexTheory.Index.Spin4.spinCMatrixRepresentation
+#print axioms IndexTheory.Index.Spin4.spinCMatrixRepresentation_chiral_det
+#print axioms IndexTheory.Index.Spin4.spinCMatrixRepresentation_chirality
+#print axioms IndexTheory.Index.Spin4.spinCMatrixRepresentation_covariance
+#print axioms IndexTheory.Index.Spin4.spinCMatrixRepresentation_mk
+#print axioms IndexTheory.Index.Spin4.spinCMatrixRepresentation_supertrace
+#print axioms IndexTheory.Index.Spin4.spinCNegativeEquiv
+#print axioms IndexTheory.Index.Spin4.spinCNegativeEquiv.eq_1
+#print axioms IndexTheory.Index.Spin4.spinCNegativeEquiv_det
+#print axioms IndexTheory.Index.Spin4.spinCPositiveEquiv
+#print axioms IndexTheory.Index.Spin4.spinCPositiveEquiv.eq_1
+#print axioms IndexTheory.Index.Spin4.spinCPositiveEquiv_det
+#print axioms IndexTheory.Index.Spin4.spinCTangentIsometry
+#print axioms IndexTheory.Index.Spin4.spinCTangentIsometry_det
+#print axioms IndexTheory.Index.Spin4.spinCTangentIsometry_mk
+#print axioms IndexTheory.Index.Spin4.spinMatrixRepresentation
+#print axioms IndexTheory.Index.Spin4.spinMatrixRepresentation_chiral_det
+#print axioms IndexTheory.Index.Spin4.spinMatrixRepresentation_chirality
+#print axioms IndexTheory.Index.Spin4.spinMatrixRepresentation_covariance
+#print axioms IndexTheory.Index.Spin4.spinMatrixRepresentation_negOne
+#print axioms IndexTheory.Index.Spin4.spinNegOne
+#print axioms IndexTheory.Index.Spin4.spinNegOne_coe
+#print axioms IndexTheory.Index.Spin4.spinNegOne_commute
+#print axioms IndexTheory.Index.Spin4.spinNegOne_sq
+#print axioms IndexTheory.Index.Spin4.spinTangentAction
+#print axioms IndexTheory.Index.Spin4.spinTangentAction_clifford
+#print axioms IndexTheory.Index.Spin4.spinTangentAction_mul
+#print axioms IndexTheory.Index.Spin4.spinTangentAction_norm
+#print axioms IndexTheory.Index.Spin4.spinTangentAction_one
+#print axioms IndexTheory.Index.Spin4.spinTangentAction_symbol
+#print axioms IndexTheory.Index.Spin4.spinTangentIsometry
+#print axioms IndexTheory.Index.Spin4.spinTangentIsometry_negOne
+#print axioms IndexTheory.Index.Spin4.spinTangentLinearEquiv
+#print axioms IndexTheory.Index.Spin4.supertrace_four_symbols
+#print axioms IndexTheory.Index.Spin4.symbol_injective
+
+-- SpinCIntrinsicCurvatureAction4.lean
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.negativeConnectionLaplacian.congr_simp
+#print axioms IndexTheory.Index.Spin4.BundleConnectionLaplacian4.positiveConnectionLaplacian.congr_simp
+#print axioms IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureInFrame.congr_simp
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.bundleTwoFormMinus
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.bundleTwoFormMinus_localTriv
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.bundleTwoFormPlus
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.bundleTwoFormPlus_localTriv
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.coframe_inverse_changeFrame
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.complexFormCoordinates
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.complexFormCoordinates.eq_1
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.complexFormCoordinates_changeFrame
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.complexFormCoordinates_coframe
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.contMDiffAt_metricTwoFormCoordinates
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.contMDiffAt_metricTwoFormMinus
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.contMDiffAt_metricTwoFormPlus
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.contMDiffAt_tangentTwoForm_apply
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.contMDiffAt_twoForm_apply
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.determinantCurvatureCoordinates_center
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.fiberTwoForm_chirality
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.fiberTwoForm_covariance
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.geometricDiracMinusPlus_intrinsic
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.geometricDiracPlusMinus_intrinsic
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.metricTwoFormMinus
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.metricTwoFormMinus_localTriv
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.metricTwoFormPlus
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.metricTwoFormPlus_localTriv
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.negativeTwoFormAction
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.negativeTwoFormActionCLM
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.negativeTwoFormAction_covariance
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.negativeTwoFormAction_overlap
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.positiveTwoFormAction
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.positiveTwoFormActionCLM
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.positiveTwoFormAction_covariance
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.positiveTwoFormAction_overlap
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.smoothTwoFormMinus
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.smoothTwoFormPlus
+#print axioms IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.tangentMatrix_inverse
+#print axioms IndexTheory.Index.TwoFormCoordinates4.changeFrame.eq_1
+#print axioms IndexTheory.Index.TwoFormWedge4.coordinates.eq_1
+
+-- SpinCKernel4.lean
+#print axioms IndexTheory.Index.Spin4.spinCCentralCircle_injective
+#print axioms IndexTheory.Index.Spin4.spinCDiagonalSign.eq_1
+#print axioms IndexTheory.Index.Spin4.spinCMatrixRepresentation_injective
+#print axioms IndexTheory.Index.Spin4.spinCTangentIsometry_eq_iff
+#print axioms IndexTheory.Index.Spin4.spinCTangentIsometry_eq_one_iff
+#print axioms IndexTheory.Index.Spin4.spinCTangentIsometry_ker
+#print axioms IndexTheory.Index.Spin4.spinMatrixRepresentation_injective
+#print axioms IndexTheory.Index.Spin4.spinNegOne_ne_one
+#print axioms IndexTheory.Index.Spin4.spinTangentIsometry_eq_iff
+#print axioms IndexTheory.Index.Spin4.spinTangentIsometry_eq_one_iff
+
+-- SpinCLeviCivita4.lean
+#print axioms IndexTheory.Index.Spin4.contMDiffAt_cartanFrameConnection_vector
+#print axioms IndexTheory.Index.Spin4.contMDiffAt_leviCivitaCartanForm_vector
+#print axioms IndexTheory.Index.Spin4.leviCivitaCartanForm
+#print axioms IndexTheory.Index.Spin4.leviCivitaCartanForm_apply
+#print axioms IndexTheory.Index.Spin4.leviCivitaCartanForm_covariantDerivative
+#print axioms IndexTheory.Index.Spin4.leviCivitaCartanForm_overlap
+#print axioms IndexTheory.Index.Spin4.leviCivitaCartanForm_skew
+#print axioms IndexTheory.Index.Spin4.leviCivitaSpinCConnectionForms
+#print axioms IndexTheory.Index.Spin4.leviCivitaSpinCConnectionForms_regularity
+
+-- SpinCLocalLift4.lean
+#print axioms IndexTheory.Index.Spin4.contDiffAt_spinFrameRemainder
+#print axioms IndexTheory.Index.Spin4.contDiffAt_spinFrameRotor_matrix
+#print axioms IndexTheory.Index.Spin4.contDiffAt_spinLocalLift_matrix
+#print axioms IndexTheory.Index.Spin4.eventually_spinLocalLiftDomain
+#print axioms IndexTheory.Index.Spin4.exists_local_spinC_lift
+#print axioms IndexTheory.Index.Spin4.exists_local_spin_lift
+#print axioms IndexTheory.Index.Spin4.exists_local_spin_lift_with_value
+#print axioms IndexTheory.Index.Spin4.isOpen_spinLocalLiftDomain
+#print axioms IndexTheory.Index.Spin4.orthogonalCLM
+#print axioms IndexTheory.Index.Spin4.positive_orthogonal_fix_first_three
+#print axioms IndexTheory.Index.Spin4.spinFrameRemainder
+#print axioms IndexTheory.Index.Spin4.spinFrameRemainder.eq_1
+#print axioms IndexTheory.Index.Spin4.spinFrameRemainder_det
+#print axioms IndexTheory.Index.Spin4.spinFrameRemainder_fixes
+#print axioms IndexTheory.Index.Spin4.spinFrameRemainder_one
+#print axioms IndexTheory.Index.Spin4.spinFrameRotor
+#print axioms IndexTheory.Index.Spin4.spinFrameRotor.eq_1
+#print axioms IndexTheory.Index.Spin4.spinFrameRotor_one
+#print axioms IndexTheory.Index.Spin4.spinLocalLift
+#print axioms IndexTheory.Index.Spin4.spinLocalLift.eq_1
+#print axioms IndexTheory.Index.Spin4.spinLocalLiftDomain
+#print axioms IndexTheory.Index.Spin4.spinLocalLiftDomain.eq_1
+#print axioms IndexTheory.Index.Spin4.spinLocalLiftDomain_one
+#print axioms IndexTheory.Index.Spin4.spinLocalLift_near_one
+#print axioms IndexTheory.Index.Spin4.spinLocalLift_one
+#print axioms IndexTheory.Index.Spin4.spinLocalLift_tangent
+
+-- SpinCRotor4.lean
+#print axioms IndexTheory.Index.Spin4.contDiffAt_spinCTangentCLM_of_matrix
+#print axioms IndexTheory.Index.Spin4.contDiffAt_spinRotorMatrix
+#print axioms IndexTheory.Index.Spin4.contDiffAt_spinRotorOrOne_matrix
+#print axioms IndexTheory.Index.Spin4.contDiffAt_spinTangentCLM_of_matrix
+#print axioms IndexTheory.Index.Spin4.reflection_normalize
+#print axioms IndexTheory.Index.Spin4.spinAdjointCLM
+#print axioms IndexTheory.Index.Spin4.spinCTangentCLM_from_matrix
+#print axioms IndexTheory.Index.Spin4.spinRotor
+#print axioms IndexTheory.Index.Spin4.spinRotor.eq_1
+#print axioms IndexTheory.Index.Spin4.spinRotorMatrix
+#print axioms IndexTheory.Index.Spin4.spinRotorOrOne
+#print axioms IndexTheory.Index.Spin4.spinRotorOrOne_eq
+#print axioms IndexTheory.Index.Spin4.spinRotorOrOne_matrix
+#print axioms IndexTheory.Index.Spin4.spinRotorOrOne_self
+#print axioms IndexTheory.Index.Spin4.spinRotor_fixes_orthogonal
+#print axioms IndexTheory.Index.Spin4.spinRotor_maps_unit
+#print axioms IndexTheory.Index.Spin4.spinRotor_matrix
+#print axioms IndexTheory.Index.Spin4.spinRotor_tangent
+#print axioms IndexTheory.Index.Spin4.spinSymbolLeftInverse
+#print axioms IndexTheory.Index.Spin4.spinSymbolLeftInverse_symbol
+#print axioms IndexTheory.Index.Spin4.spinTangentCLM
+
+-- SpinCTransition4.lean
+#print axioms Complex.ofRealHom.eq_1
+#print axioms IndexTheory.Index.Spin4.clifford_commutant_scalar
+#print axioms IndexTheory.Index.Spin4.clifford_contraction_orthonormal
+#print axioms IndexTheory.Index.Spin4.complexMatrixMulCLM
+#print axioms IndexTheory.Index.Spin4.fderiv_complexMatrix_det_two
+#print axioms IndexTheory.Index.Spin4.fderiv_complexMatrix_mul
+#print axioms IndexTheory.Index.Spin4.positiveMatrixCLM
+#print axioms IndexTheory.Index.Spin4.positiveMatrix_mul_right
+#print axioms IndexTheory.Index.Spin4.positiveTrace
+#print axioms IndexTheory.Index.Spin4.positiveTrace.eq_1
+#print axioms IndexTheory.Index.Spin4.positiveTrace_eq
+#print axioms IndexTheory.Index.Spin4.positiveTrace_spinCLogDerivative
+#print axioms IndexTheory.Index.Spin4.positiveTrace_spinCMatrix
+#print axioms IndexTheory.Index.Spin4.positiveTrace_spinC_conjugate
+#print axioms IndexTheory.Index.Spin4.spinCDeterminantLogDerivative
+#print axioms IndexTheory.Index.Spin4.spinCDeterminantLogDerivative.eq_1
+#print axioms IndexTheory.Index.Spin4.spinCLogDerivative
+#print axioms IndexTheory.Index.Spin4.spinCLogDerivative_clifford
+#print axioms IndexTheory.Index.Spin4.spinCLogDerivative_determinant
+#print axioms IndexTheory.Index.Spin4.spinCLogDerivative_eq_spinCMatrix
+#print axioms IndexTheory.Index.Spin4.spinCMatrix_conjugate
+#print axioms IndexTheory.Index.Spin4.spinCMatrix_connection_transition
+#print axioms IndexTheory.Index.Spin4.spinCMatrix_unique
+#print axioms IndexTheory.Index.Spin4.spinCTangentCLM
+#print axioms IndexTheory.Index.Spin4.spinCTangentCLM.eq_1
+#print axioms IndexTheory.Index.Spin4.spinCTangentConjugate
+#print axioms IndexTheory.Index.Spin4.spinCTangentConjugate_skew
+#print axioms IndexTheory.Index.Spin4.spinCTangentLogDerivative
+#print axioms IndexTheory.Index.Spin4.spinCTangentLogDerivative_skew
+#print axioms IndexTheory.Index.Spin4.spinCTransformDeterminantConnection
+#print axioms IndexTheory.Index.Spin4.spinCTransformDeterminantConnection_apply
+#print axioms IndexTheory.Index.Spin4.spinCTransformTangentConnection
+#print axioms IndexTheory.Index.Spin4.spinCTransformTangentConnection_apply
+#print axioms IndexTheory.Index.Spin4.spinCTwoFormAction
+#print axioms IndexTheory.Index.Spin4.spinCTwoFormAction.eq_1
+#print axioms IndexTheory.Index.Spin4.spinC_connection_covariantDerivative
+#print axioms IndexTheory.Index.Spin4.spinC_differentiated_covariance
+#print axioms IndexTheory.Index.Spin4.spinC_localFrameDirac_covariance
+#print axioms IndexTheory.Index.Spin4.spinC_twoFormClifford_conjugate
+#print axioms IndexTheory.Index.Spin4.spinC_twoFormClifford_covariance
+#print axioms IndexTheory.Index.Spin4.symbol_mul_exterior
+
+-- SpinCartanDiracSquare4.lean
+#print axioms IndexTheory.Index.Spin4.CartanTorsionFreeAt
+#print axioms IndexTheory.Index.Spin4.cliffordAction_coordinates
+#print axioms IndexTheory.Index.Spin4.cliffordAction_single
+#print axioms IndexTheory.Index.Spin4.covDeriv_frameTangentDerivative
+#print axioms IndexTheory.Index.Spin4.differentiableAt_tangentSpinConnection
+#print axioms IndexTheory.Index.Spin4.fderiv_localFrameDirac
+#print axioms IndexTheory.Index.Spin4.frameConnectionLaplacian
+#print axioms IndexTheory.Index.Spin4.frameConnectionLaplacian.eq_1
+#print axioms IndexTheory.Index.Spin4.frameDerivative
+#print axioms IndexTheory.Index.Spin4.frameDerivative.eq_1
+#print axioms IndexTheory.Index.Spin4.frameHessian
+#print axioms IndexTheory.Index.Spin4.frameHessian.eq_1
+#print axioms IndexTheory.Index.Spin4.frameHessian_antisymm
+#print axioms IndexTheory.Index.Spin4.frameTangentDerivative
+#print axioms IndexTheory.Index.Spin4.localFrameDirac_sq_cartan
+#print axioms IndexTheory.Index.Spin4.localFrameDirac_sq_hessian
+#print axioms IndexTheory.Index.Spin4.spinCAction_frameContraction
+#print axioms IndexTheory.Index.Spin4.tangentSpinConnection_curvature_contraction
+#print axioms IndexTheory.Index.Spin4.tangentSpinConnection_diracSquare_cartan
+#print axioms IndexTheory.Index.connectionFormCovDerivLinear
+#print axioms IndexTheory.Index.connectionFormCovDerivLinear_apply
+#print axioms IndexTheory.Index.connectionFormCovDeriv_variable_commutator
+#print axioms IndexTheory.Index.fderiv_connectionFormCovDeriv_variable
+
+-- SpinCliffordCompatibility4.lean
+#print axioms IndexTheory.Index.Spin4.cliffordAction
+#print axioms IndexTheory.Index.Spin4.cliffordAction_apply
+#print axioms IndexTheory.Index.Spin4.connectionFormCovDeriv_add_determinant
+#print axioms IndexTheory.Index.Spin4.fderiv_cliffordProduct
+#print axioms IndexTheory.Index.Spin4.localFrameDirac
+#print axioms IndexTheory.Index.Spin4.localFrameDirac.eq_1
+#print axioms IndexTheory.Index.Spin4.localFrameDirac_add_determinant
+#print axioms IndexTheory.Index.Spin4.matrixAction_complex_smul
+#print axioms IndexTheory.Index.Spin4.matrixAction_one
+#print axioms IndexTheory.Index.Spin4.matrixAction_smul_spinor
+#print axioms IndexTheory.Index.Spin4.matrixAction_symbolComplex
+#print axioms IndexTheory.Index.Spin4.spinCAction_cliffordAction
+#print axioms IndexTheory.Index.Spin4.spinCMatrix_symbol_commutator
+#print axioms IndexTheory.Index.Spin4.spinConnection_add_determinant
+#print axioms IndexTheory.Index.Spin4.tangentSpinConnection_clifford_compatible
+
+-- SpinConnection4.lean
+#print axioms IndexTheory.Index.Spin4.SpinCCoefficients
+#print axioms IndexTheory.Index.Spin4.differentiableAt_spinCoefficientForm
+#print axioms IndexTheory.Index.Spin4.fderiv_rotationConnection
+#print axioms IndexTheory.Index.Spin4.fderiv_spinCoefficientForm
+#print axioms IndexTheory.Index.Spin4.fderiv_spinConnection
+#print axioms IndexTheory.Index.Spin4.matrixAction
+#print axioms IndexTheory.Index.Spin4.matrixAction.eq_1
+#print axioms IndexTheory.Index.Spin4.matrixActionCLM
+#print axioms IndexTheory.Index.Spin4.matrixAction_add
+#print axioms IndexTheory.Index.Spin4.matrixAction_apply
+#print axioms IndexTheory.Index.Spin4.matrixAction_mul
+#print axioms IndexTheory.Index.Spin4.matrixAction_smul
+#print axioms IndexTheory.Index.Spin4.modelSpinConnection
+#print axioms IndexTheory.Index.Spin4.modelSpinConnection_curvature
+#print axioms IndexTheory.Index.Spin4.realEndMatrix
+#print axioms IndexTheory.Index.Spin4.realEndMatrix.eq_1
+#print axioms IndexTheory.Index.Spin4.realEndMatrixCLM
+#print axioms IndexTheory.Index.Spin4.realEndMatrix_comp
+#print axioms IndexTheory.Index.Spin4.realEndMatrix_skew
+#print axioms IndexTheory.Index.Spin4.realEndMatrix_toEuclideanLin
+#print axioms IndexTheory.Index.Spin4.rotationCoefficients
+#print axioms IndexTheory.Index.Spin4.rotationCoefficients_commutator
+#print axioms IndexTheory.Index.Spin4.rotationConnection
+#print axioms IndexTheory.Index.Spin4.rotationConnection_curvature
+#print axioms IndexTheory.Index.Spin4.skewMatrix_rotationCoefficients
+#print axioms IndexTheory.Index.Spin4.spinCAction
+#print axioms IndexTheory.Index.Spin4.spinCAction_eq
+#print axioms IndexTheory.Index.Spin4.spinCAction_inner
+#print axioms IndexTheory.Index.Spin4.spinCAction_lie
+#print axioms IndexTheory.Index.Spin4.spinCBracket
+#print axioms IndexTheory.Index.Spin4.spinCBracket.eq_1
+#print axioms IndexTheory.Index.Spin4.spinCMatrix
+#print axioms IndexTheory.Index.Spin4.spinCMatrix.eq_1
+#print axioms IndexTheory.Index.Spin4.spinCMatrixCLM
+#print axioms IndexTheory.Index.Spin4.spinCMatrix_conjTranspose
+#print axioms IndexTheory.Index.Spin4.spinCMatrix_lie
+#print axioms IndexTheory.Index.Spin4.spinCoefficientCurvature
+#print axioms IndexTheory.Index.Spin4.spinCoefficientCurvature.eq_1
+#print axioms IndexTheory.Index.Spin4.spinCoefficientForm
+#print axioms IndexTheory.Index.Spin4.spinConnection
+#print axioms IndexTheory.Index.Spin4.spinConnection.eq_1
+#print axioms IndexTheory.Index.Spin4.spinConnection_curvature
+#print axioms IndexTheory.Index.Spin4.spinConnection_curvature_explicit
+#print axioms IndexTheory.Index.Spin4.spinCovariantDerivative
+#print axioms IndexTheory.Index.Spin4.spinCovariantDerivative.eq_1
+#print axioms IndexTheory.Index.Spin4.spinCovariantDerivative_commutator
+#print axioms IndexTheory.Index.Spin4.spinCovariantDerivative_metric
+#print axioms IndexTheory.Index.Spin4.spinLiftCLM
+#print axioms IndexTheory.Index.Spin4.tangentSpinConnection
+#print axioms IndexTheory.Index.Spin4.tangentSpinConnection.eq_1
+#print axioms IndexTheory.Index.Spin4.tangentSpinConnection_curvature
+
+-- SpinCurvature4.lean
+#print axioms IndexTheory.Index.Spin4.bivector
+#print axioms IndexTheory.Index.Spin4.bivector.eq_1
+#print axioms IndexTheory.Index.Spin4.chirality_commutes_diracPotential
+#print axioms IndexTheory.Index.Spin4.chirality_commutes_twoFormClifford
+#print axioms IndexTheory.Index.Spin4.complexWedgeTop
+#print axioms IndexTheory.Index.Spin4.complexWedgeTop.eq_1
+#print axioms IndexTheory.Index.Spin4.complexWedgeTop_coordinates
+#print axioms IndexTheory.Index.Spin4.complexWedgeTop_real
+#print axioms IndexTheory.Index.Spin4.curvatureCoordinates
+#print axioms IndexTheory.Index.Spin4.curvatureCoordinates.eq_1
+#print axioms IndexTheory.Index.Spin4.diracPotential
+#print axioms IndexTheory.Index.Spin4.diracPotential.eq_1
+#print axioms IndexTheory.Index.Spin4.ordered_supertrace_spinCurvature
+#print axioms IndexTheory.Index.Spin4.skewBracket
+#print axioms IndexTheory.Index.Spin4.skewBracket.eq_1
+#print axioms IndexTheory.Index.Spin4.spinCurvature
+#print axioms IndexTheory.Index.Spin4.spinCurvature.eq_1
+#print axioms IndexTheory.Index.Spin4.spinCurvatureOrdered
+#print axioms IndexTheory.Index.Spin4.spinCurvatureOrdered.eq_1
+#print axioms IndexTheory.Index.Spin4.spinLift
+#print axioms IndexTheory.Index.Spin4.spinLift.eq_1
+#print axioms IndexTheory.Index.Spin4.spinLift_commutator
+#print axioms IndexTheory.Index.Spin4.spinLift_lie
+#print axioms IndexTheory.Index.Spin4.sum_supertrace_spinCurvatureOrdered
+#print axioms IndexTheory.Index.Spin4.sum_supertrace_spinCurvatureOrdered_eq
+#print axioms IndexTheory.Index.Spin4.sum_supertrace_spinCurvatureOrdered_form
+#print axioms IndexTheory.Index.Spin4.supertrace_diracPotential
+#print axioms IndexTheory.Index.Spin4.supertrace_diracPotential_sq
+#print axioms IndexTheory.Index.Spin4.supertrace_diracPotential_sq_form
+#print axioms IndexTheory.Index.Spin4.supertrace_scalar_add_twoForm_sq
+#print axioms IndexTheory.Index.Spin4.supertrace_spinCurvatureOrdered_sq
+#print axioms IndexTheory.Index.Spin4.supertrace_spinCurvature_sq
+#print axioms IndexTheory.Index.Spin4.supertrace_twoFormClifford
+#print axioms IndexTheory.Index.Spin4.supertrace_twoFormClifford_mul
+#print axioms IndexTheory.Index.Spin4.twoFormClifford
+#print axioms IndexTheory.Index.Spin4.twoFormClifford.eq_1
+#print axioms IndexTheory.Index.Spin4.twoFormClifford_eq
+
+-- SpinLocalDirac4.lean
+#print axioms IndexTheory.Index.Spin4.connectionFormCovDeriv_chirality
+#print axioms IndexTheory.Index.Spin4.connectionFormCovDeriv_smul
+#print axioms IndexTheory.Index.Spin4.determinantCurvatureCoordinates_imaginary
+#print axioms IndexTheory.Index.Spin4.diracPotential_determinantCurvature_hermitian
+#print axioms IndexTheory.Index.Spin4.fderiv_determinant_imaginary
+#print axioms IndexTheory.Index.Spin4.fderiv_fiberChirality
+#print axioms IndexTheory.Index.Spin4.frameChiralSymbolEquiv
+#print axioms IndexTheory.Index.Spin4.frameCliffordSymbol
+#print axioms IndexTheory.Index.Spin4.frameCliffordSymbol.eq_1
+#print axioms IndexTheory.Index.Spin4.frameCliffordSymbol_isUnit
+#print axioms IndexTheory.Index.Spin4.frameCovector
+#print axioms IndexTheory.Index.Spin4.frameCovector.eq_1
+#print axioms IndexTheory.Index.Spin4.frameCovector_ne_zero
+#print axioms IndexTheory.Index.Spin4.localFrameDirac_chirality
+#print axioms IndexTheory.Index.Spin4.localFrameDirac_congr_of_eventuallyEq
+#print axioms IndexTheory.Index.Spin4.localFrameDirac_leibniz
+#print axioms IndexTheory.Index.Spin4.localFrameDirac_leibniz_real
+#print axioms IndexTheory.Index.Spin4.localFrameDirac_mem_negative
+#print axioms IndexTheory.Index.Spin4.localFrameDirac_mem_positive
+#print axioms IndexTheory.Index.Spin4.matrixAction_clifford_chirality
+#print axioms IndexTheory.Index.Spin4.spinCMatrix_chirality
+#print axioms IndexTheory.Index.Spin4.spinConnection_chirality
+
+-- SpinManifoldDiracSquare4.lean
+#print axioms IndexTheory.Index.Spin4.chartMetricBasis4
+#print axioms IndexTheory.Index.Spin4.chartMetricBasis4.eq_1
+#print axioms IndexTheory.Index.Spin4.chartMetricBasis4_apply
+#print axioms IndexTheory.Index.Spin4.chartMetricChiralSymbolEquiv4
+#print axioms IndexTheory.Index.Spin4.chartMetricDirac4
+#print axioms IndexTheory.Index.Spin4.chartMetricDirac4_leibniz_real
+#print axioms IndexTheory.Index.Spin4.chartMetricDirac4_sq
+#print axioms IndexTheory.Index.Spin4.chartMetricDirac4_sq_expanded
+#print axioms IndexTheory.Index.Spin4.chartMetricDirections4
+#print axioms IndexTheory.Index.Spin4.chartMetricDirections4.eq_1
+#print axioms IndexTheory.Index.Spin4.chartMetricSpinConnection4
+#print axioms IndexTheory.Index.Spin4.chartMetricSpinLaplacian4
+#print axioms IndexTheory.Index.Spin4.chartMetricTangentConnection4
+#print axioms IndexTheory.Index.Spin4.chartMetricTangentConnection4.eq_1
+#print axioms IndexTheory.Index.Spin4.chartMetric_CartanTorsionFreeAt
+#print axioms IndexTheory.Index.Spin4.chartMetric_rotationCurvature
+#print axioms IndexTheory.Index.Spin4.exists_local_chartMetricDirac4_sq
+#print axioms IndexTheory.Index.Spin4.metricCoframeBasis_apply4
+#print axioms IndexTheory.Index.Spin4.metricCoframeBasis_repr4
+#print axioms IndexTheory.Index.metricChartFrameEquiv.congr_simp
+#print axioms IndexTheory.Index.metricCoframeBasis.eq_1
+
+-- SpinMetricDiracSquare4.lean
+#print axioms IndexTheory.Index.SignatureCurvature4.tangentCurvature.eq_1
+#print axioms IndexTheory.Index.Spin4.contDiffAt_metricFrameDirections4
+#print axioms IndexTheory.Index.Spin4.exists_local_metricFrameDirac4_sq
+#print axioms IndexTheory.Index.Spin4.frameTangentDerivative.eq_1
+#print axioms IndexTheory.Index.Spin4.matrixAction_neg_diracPotential
+#print axioms IndexTheory.Index.Spin4.metricCoframeBasis4
+#print axioms IndexTheory.Index.Spin4.metricCoframeBasis4.eq_1
+#print axioms IndexTheory.Index.Spin4.metricCoframeBasis4_apply
+#print axioms IndexTheory.Index.Spin4.metricCoframeBasis4_orthonormal
+#print axioms IndexTheory.Index.Spin4.metricCoframeBasis4_repr
+#print axioms IndexTheory.Index.Spin4.metricFrameDirac4
+#print axioms IndexTheory.Index.Spin4.metricFrameDirac4_sq
+#print axioms IndexTheory.Index.Spin4.metricFrameDirac4_sq_expanded
+#print axioms IndexTheory.Index.Spin4.metricFrameDirections4
+#print axioms IndexTheory.Index.Spin4.metricFrameDirections4.eq_1
+#print axioms IndexTheory.Index.Spin4.metricFrameDirections4_tangent
+#print axioms IndexTheory.Index.Spin4.metricFrame_CartanTorsionFreeAt
+#print axioms IndexTheory.Index.Spin4.metricFrame_rotationCurvature
+#print axioms IndexTheory.Index.Spin4.metricSpinConnection4
+#print axioms IndexTheory.Index.Spin4.metricSpinConnectionLaplacian4
+#print axioms IndexTheory.Index.Spin4.rotationCoefficients.eq_1
+
+-- SpinRepresentation4.lean
+#print axioms IndexTheory.Index.Spin4.SpinMatrix
+#print axioms IndexTheory.Index.Spin4.chirality
+#print axioms IndexTheory.Index.Spin4.chirality.eq_1
+#print axioms IndexTheory.Index.Spin4.chirality_anticomm
+#print axioms IndexTheory.Index.Spin4.chirality_commutes_pair
+#print axioms IndexTheory.Index.Spin4.chirality_conjTranspose
+#print axioms IndexTheory.Index.Spin4.chirality_eq
+#print axioms IndexTheory.Index.Spin4.chirality_sq
+#print axioms IndexTheory.Index.Spin4.clifford
+#print axioms IndexTheory.Index.Spin4.clifford.eq_1
+#print axioms IndexTheory.Index.Spin4.clifford_anticomm
+#print axioms IndexTheory.Index.Spin4.clifford_conjTranspose
+#print axioms IndexTheory.Index.Spin4.clifford_sq
+#print axioms IndexTheory.Index.Spin4.representation
+#print axioms IndexTheory.Index.Spin4.representation_basis
+#print axioms IndexTheory.Index.Spin4.representation_symbol
+#print axioms IndexTheory.Index.Spin4.supertrace
+#print axioms IndexTheory.Index.Spin4.supertrace.eq_1
+#print axioms IndexTheory.Index.Spin4.supertrace_add
+#print axioms IndexTheory.Index.Spin4.supertrace_clifford_pair
+#print axioms IndexTheory.Index.Spin4.supertrace_eq
+#print axioms IndexTheory.Index.Spin4.supertrace_one
+#print axioms IndexTheory.Index.Spin4.supertrace_smul
+#print axioms IndexTheory.Index.Spin4.supertrace_volume
+#print axioms IndexTheory.Index.Spin4.symbol
+#print axioms IndexTheory.Index.Spin4.symbol.eq_1
+#print axioms IndexTheory.Index.Spin4.symbolComplex
+#print axioms IndexTheory.Index.Spin4.symbolComplex.eq_1
+#print axioms IndexTheory.Index.Spin4.symbolComplex_sq
+#print axioms IndexTheory.Index.Spin4.symbol_sq
+
+-- SpinWeitzenbock4.lean
+#print axioms IndexTheory.Index.Spin4.clifford_double_sum
+#print axioms IndexTheory.Index.Spin4.determinantCurvatureCoordinates
+#print axioms IndexTheory.Index.Spin4.determinantCurvatureCoordinates.eq_1
+#print axioms IndexTheory.Index.Spin4.differentiableAt_frameCovDeriv
+#print axioms IndexTheory.Index.Spin4.diracCurvatureTerm
+#print axioms IndexTheory.Index.Spin4.diracCurvatureTerm.eq_1
+#print axioms IndexTheory.Index.Spin4.diracCurvatureTerm_eq
+#print axioms IndexTheory.Index.Spin4.diracCurvatureTerm_eq_neg_potential
+#print axioms IndexTheory.Index.Spin4.diracCurvatureTerm_metric
+#print axioms IndexTheory.Index.Spin4.fderiv_frameCovDeriv_normal
+#print axioms IndexTheory.Index.Spin4.localFrameDirac_sq_normal
+#print axioms IndexTheory.Index.Spin4.tangentSpinConnection_diracSquare_normal
+#print axioms IndexTheory.Index.Spin4.tangentSpinConnection_normal_apply
+#print axioms skewAdjoint.submodule.congr_simp
+
+-- SpinorChartCoefficientExtension4.lean
+#print axioms IndexTheory.Index.CoefficientExtension.compactCutoff
+#print axioms IndexTheory.Index.CoefficientExtension.compactCutoff.congr_simp
+#print axioms IndexTheory.Index.CoefficientExtension.compactCutoff_spec
+#print axioms IndexTheory.Index.CoefficientExtension.compactExtension
+#print axioms IndexTheory.Index.CoefficientExtension.compactExtension.eq_1
+#print axioms IndexTheory.Index.CoefficientExtension.compactExtension_eventuallyEq
+#print axioms IndexTheory.Index.CoefficientExtension.compactExtension_family_eventuallyEq
+#print axioms IndexTheory.Index.CoefficientExtension.contDiff_compactExtension
+#print axioms IndexTheory.Index.CoefficientExtension.exists_smooth_compact_cutoff
+#print axioms IndexTheory.Index.CoefficientExtension.exists_uniform_lipschitzWith_compactExtension
+#print axioms IndexTheory.Index.CoefficientExtension.fderiv_compactExtension_eventuallyEq
+#print axioms IndexTheory.Index.CoefficientExtension.hasCompactSupport_compactExtension
+#print axioms IndexTheory.Index.CoefficientExtension.tsupport_compactExtension_subset
+#print axioms IndexTheory.Index.CoefficientExtensionLipschitz.exists_lipschitzWith_of_smooth_compactSupport
+#print axioms IndexTheory.Index.CoefficientExtensionLipschitz.exists_uniform_lipschitzWith_of_smooth_compactSupport
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.contDiffOn_negativeCoefficientField
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.contDiffOn_positiveCoefficientField
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.exists_uniform_lipschitzWith_extendedCoefficients
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedCoefficients_agree_near
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedNegativeCoefficient
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedNegativeCoefficient_properties
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedNegativeExpression_eq_chartExpression_near
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedPositiveCoefficient
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedPositiveCoefficient_properties
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedPositiveExpression_eq_chartExpression_near
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.negativeCoefficientField
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.positiveCoefficientField
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.positiveCoefficientField.match_1
+
+-- SpinorChartCoefficients4.lean
+#print axioms IndexTheory.Index.ChartCoefficientAlgebra.fderiv_comp_equiv_symm_apply
+#print axioms IndexTheory.Index.ChartCoefficientAlgebra.principalCoefficient
+#print axioms IndexTheory.Index.ChartCoefficientAlgebra.principalCoefficient.eq_1
+#print axioms IndexTheory.Index.ChartCoefficientAlgebra.sum_directional_eq_coefficients
+#print axioms IndexTheory.Index.ChartCoefficientAlgebra.zeroOrderCoefficient
+#print axioms IndexTheory.Index.ChartCoefficientAlgebra.zeroOrderCoefficient.eq_1
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.chartCoefficientDomain
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.chartInverse
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.chartInverse.eq_1
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.contDiffAt_chartInverse_comp
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.contDiffAt_pushedFrameDirection
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.contDiffOn_negativePrincipalCoefficient
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.contDiffOn_negativeZerothCoefficient
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.contDiffOn_positivePrincipalCoefficient
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.contDiffOn_positiveZerothCoefficient
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.isOpen_chartCoefficientDomain
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.mem_chartCoefficientDomain
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.negativeChartExpression_eq_coefficients
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.negativePrincipalCoefficient
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.negativeZerothCoefficient
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.positiveChartExpression_eq_coefficients
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.positivePrincipalCoefficient
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.positiveZerothCoefficient
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.pushedFrameDirection
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.pushedFrameDirection.eq_1
+#print axioms IndexTheory.Index.Spin4.ChartCoefficients4.pushedFrameDirection_eq_mfderiv
+
+-- SpinorChartCutoffCompatibility4.lean
+#print axioms IndexTheory.Index.ChartCutoffCompatibility.chartCoordinates_smoothMultiplier
+#print axioms IndexTheory.Index.ChartCutoffCompatibility.chartL2_ae_zero_off_inner_of_fixed
+#print axioms IndexTheory.Index.ChartCutoffCompatibility.chartL2_eq_inner_of_fixed
+#print axioms IndexTheory.Index.ChartCutoffCompatibility.chartL2_multiplier
+#print axioms IndexTheory.Index.ChartCutoffCompatibility.exists_chart_test_region
+#print axioms IndexTheory.Index.Spin4.ChartCutoffCompatibility4.exists_outer_cutoff_chart_region
+#print axioms IndexTheory.Index.Spin4.ChartCutoffCompatibility4.negativeLocalizedPair_chart_ae_zero
+#print axioms IndexTheory.Index.Spin4.ChartCutoffCompatibility4.positiveLocalizedPair_chart_ae_zero
+
+-- SpinorChartFormalTranspose4.lean
+#print axioms IndexTheory.Index.ChartTestReconstruction.liftTest.eq_1
+#print axioms IndexTheory.Index.Spin4.ChartFormalTranspose4.CompactTest.negative_compact_test_match
+#print axioms IndexTheory.Index.Spin4.ChartFormalTranspose4.CompactTest.positive_compact_test_match
+#print axioms IndexTheory.Index.Spin4.ChartFormalTranspose4.chartWeight_pos
+#print axioms IndexTheory.Index.Spin4.ChartFormalTranspose4.contDiffOn_chartWeight
+#print axioms IndexTheory.Index.Spin4.ChartFormalTranspose4.negative_reference_formalTranspose_match
+#print axioms IndexTheory.Index.Spin4.ChartFormalTranspose4.positive_reference_formalTranspose_match
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest.eq_1
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest.eq_1
+#print axioms IndexTheory.Index.WeakEquationAETransport.weakEquationOn_congr_ae
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.transposeZero.congr_simp
+
+-- SpinorChartGraphReconstruction4.lean
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_chartL2
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_chartL2_ae
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_coordinates
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_fixed
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_memLp
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_tendsto
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_chartL2
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_chartL2_ae
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_coordinates
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_fixed
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_memLp
+#print axioms IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_tendsto
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartExpression.eq_1
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartExpression.eq_1
+
+-- SpinorChartH1GraphReconstruction4.lean
+#print axioms IndexTheory.Index.Spin4.ChartH1GraphReconstruction4.negative_h1_graph_of_chart_sequence
+#print axioms IndexTheory.Index.Spin4.ChartH1GraphReconstruction4.positive_h1_graph_of_chart_sequence
+
+-- SpinorChartH2GraphReconstruction4.lean
+#print axioms IndexTheory.Index.Spin4.ChartH2GraphReconstruction4.negative_h2_graph_of_chart_sequence
+#print axioms IndexTheory.Index.Spin4.ChartH2GraphReconstruction4.positive_h2_graph_of_chart_sequence
+
+-- SpinorChartH3GraphReconstruction4.lean
+#print axioms IndexTheory.Index.Spin4.ChartH3GraphReconstruction4.negative_h3_graph_of_chart_sequence
+#print axioms IndexTheory.Index.Spin4.ChartH3GraphReconstruction4.positive_h3_graph_of_chart_sequence
+
+-- SpinorChartH4GraphReconstruction4.lean
+#print axioms IndexTheory.Index.Spin4.ChartH4GraphReconstruction4.negative_h4_graph_of_chart_sequence
+#print axioms IndexTheory.Index.Spin4.ChartH4GraphReconstruction4.positive_h4_graph_of_chart_sequence
+
+-- SpinorChartWeightedDistribution4.lean
+#print axioms IndexTheory.Index.ChartWeightedDistribution.firstOrder_eq_zero_of_notMem_tsupport
+#print axioms IndexTheory.Index.ChartWeightedDistribution.integrable_comp_toEuclidean_iff
+#print axioms IndexTheory.Index.ChartWeightedDistribution.integral_comp_toEuclidean
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.chartWeight
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.contMDiff_density_mul_cutoff
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.integrable_minus_euclidean_raw_pairings
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.integrable_plus_euclidean_raw_pairings
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.memLp_chartWeight_negative_chartL2
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.memLp_chartWeight_positive_chartL2
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.minusTransposeGraph_euclidean_chartL2_test
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.minusTransposeGraph_euclidean_raw_test
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.minusTransposeGraph_weighted_weakEquationOn
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.negativeChartExpression_supported_eq
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.plusTransposeGraph_euclidean_chartL2_test
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.plusTransposeGraph_euclidean_raw_test
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.plusTransposeGraph_weighted_weakEquationOn
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.positiveChartExpression_supported_eq
+#print axioms IndexTheory.Index.Spin4.ChartWeightedDistribution4.test_support_comp_toEuclidean
+
+-- SpinorClassicalCutoffDirac4.lean
+#print axioms IndexTheory.Index.Spin4.ClassicalCutoffDirac4.exists_negative_pointwise_cutoff_equation
+#print axioms IndexTheory.Index.Spin4.ClassicalCutoffDirac4.exists_positive_pointwise_cutoff_equation
+
+-- SpinorClassicalCutoffDiracC1_4.lean
+#print axioms IndexTheory.Index.Spin4.ClassicalCutoffDiracC1_4.exists_negative_pointwise_cutoff_equation_C1
+#print axioms IndexTheory.Index.Spin4.ClassicalCutoffDiracC1_4.exists_positive_pointwise_cutoff_equation_C1
+
+-- SpinorClassicalCutoffKernel4.lean
+#print axioms IndexTheory.Index.Spin4.ClassicalCutoffKernel4.exists_negative_kernel_cutoff_residual
+#print axioms IndexTheory.Index.Spin4.ClassicalCutoffKernel4.exists_positive_kernel_cutoff_residual
+
+-- SpinorClassicalReferenceExpression4.lean
+#print axioms IndexTheory.Index.Spin4.ClassicalReferenceResidual4.exists_negative_H5_reference_expression
+#print axioms IndexTheory.Index.Spin4.ClassicalReferenceResidual4.exists_positive_H5_reference_expression
+
+-- SpinorCliffordCurrent4.lean
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.bundleCliffordMinus_inner
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.bundleCliffordPlus_inner
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.chiralSymbolMinus_inner
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.chiralSymbolPlus_inner
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.contMDiff_pairingCovector
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.contMDiff_pairingCurrent
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCovector
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCovectorSection
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCovector_apply
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCovector_eq_bundleCliffordPlus
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCovector_localTriv
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrent
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrent.eq_1
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrentSection
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrentSection_inner
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrent_coframe
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrent_inner
+#print axioms IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrent_localFormula
+
+-- SpinorCompletedH1Chart4.lean
+#print axioms IndexTheory.Index.Spin4.CompletedH1Chart4.negative_cutoff_output_ae
+#print axioms IndexTheory.Index.Spin4.CompletedH1Chart4.positive_cutoff_output_ae
+
+-- SpinorConditionalGlobalZero4.lean
+#print axioms IndexTheory.Index.Spin4.ConditionalKernelGlobalZero4.OrdinaryScalarPrincipalUCP4
+#print axioms IndexTheory.Index.Spin4.ConditionalKernelGlobalZero4.ScalarPrincipalLocalUCP
+#print axioms IndexTheory.Index.Spin4.ConditionalKernelGlobalZero4.negative_kernel_eq_zero_of_local_UCP
+#print axioms IndexTheory.Index.Spin4.ConditionalKernelGlobalZero4.positive_kernel_eq_zero_of_local_UCP
+
+-- SpinorConnectionEnergy4.lean
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.contMDiff_covariantEnergy
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.contMDiff_covariantPairingCurrent
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantEnergy
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantEnergy.eq_1
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantEnergy_coframe
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantEnergy_self
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCovector
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCovector.congr_simp
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCovector_apply
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrent
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrent.eq_1
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrentSection
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrentSection.congr_simp
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrent_coframe
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrent_inner
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.divergence_covariantPairingCurrent
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.integrable_connectionEnergyPairings
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.integral_connectionLaplacian_pairing
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.integral_negativeConnectionLaplacian_pairing
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.integral_negativeConnectionLaplacian_self
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.integral_positiveConnectionLaplacian_pairing
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.integral_positiveConnectionLaplacian_self
+#print axioms IndexTheory.Index.Spin4.ConnectionEnergy4.leviCivita_covariantPairingCurrent
+#print axioms IndexTheory.Index.defaultMetricTangentCoframe.congr_simp
+
+-- SpinorConnectionH1Bound4.lean
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartDerivative
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartDerivative.congr_simp
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartDerivative.eq_1
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartDerivative_tsupport
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartESectionRepr_chartTangentLift
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartTangentLift
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartTangentLift.congr_simp
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionEnergyNorm
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionEnergyNorm_eq_L2
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionEnergyNorm_nonneg
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionEnergyNorm_sq
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionGradientNorm
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionGradientNorm.eq_1
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionGradientNorm_coframe
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionGradientNorm_memLp
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionGradientNorm_nonneg
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.contMDiffAt_apply_of_metricFrame
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.contMDiffAt_chartTangentLift
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.contMDiffAt_inverseFrameCoefficient
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.contMDiff_chartDerivative
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.continuousOn_negativeCutoffDerivativeBound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.continuousOn_positiveCutoffDerivativeBound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.continuous_connectionGradientNorm
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.covariantDerivative_cutoff_apply
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.covariantEnergy_self_re_nonneg
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_inverseFrameCoefficientBound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_negative_H1_le_energy
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_negative_chartDerivative_cutoff_bound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_negative_derivativeL2_le_energy
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_positive_H1_le_energy
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_positive_chartDerivative_cutoff_bound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_positive_derivativeL2_le_energy
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.inverseFrameCoefficient
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.inverseFrameCoefficient.eq_1
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.memLp_sqrt_iff_integrable
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.negativeCutoffDerivativeBound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.norm_covariant_chartTangentLift_le
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.norm_covariant_frame_le_connectionGradientNorm
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.norm_negative_chartDerivative_cutoff_le
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.norm_positive_chartDerivative_cutoff_le
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.positiveCutoffDerivativeBound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.pushed_chartDerivative
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.smoothEmbeddingH1_uniform_bound_of_chart_bounds
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.sum_inverseFrameCoefficient
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.toReal_eLpNorm_sqrt_eq_sqrt_integral
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.toReal_eLpNorm_two_eq_sqrt_integral_norm_sq
+#print axioms IndexTheory.Index.Spin4.ConnectionH1Comparison4.toReal_eLpNorm_two_eq_sqrt_integral_sq
+
+-- SpinorConnectionH1Equivalence4.lean
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.connectionEnergyNorm_sum_le
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.connectionGradientNorm_cutoff_tsupport
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.connectionGradientNorm_eq_zero_of_eventually_zero
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.connectionGradientNorm_negative_cutoff_le
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.connectionGradientNorm_positive_cutoff_le
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_eLpNorm_le_pushed_of_continuous
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_negativeConnectionChartCoefficientBound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_negative_cutoff_energy_le_chart
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_negative_energy_le_H1
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_positiveConnectionChartCoefficientBound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_positive_cutoff_energy_le_chart
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_positive_energy_le_H1
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_two_sided_connection_H1_bound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.negativeConnectionChartCoefficientBound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.negative_norm_le_H1
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.positiveConnectionChartCoefficientBound
+#print axioms IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.positive_norm_le_H1
+
+-- SpinorCovariantIntegration4.lean
+#print axioms IndexTheory.Index.Spin4.GreenSpinor4.complexAction_decompose
+#print axioms IndexTheory.Index.Spin4.GreenSpinor4.contMDiff_inner_sections
+#print axioms IndexTheory.Index.Spin4.GreenSpinor4.integrable_negativeCovariantDerivative_pairings
+#print axioms IndexTheory.Index.Spin4.GreenSpinor4.integrable_positiveCovariantDerivative_pairings
+#print axioms IndexTheory.Index.Spin4.GreenSpinor4.integral_complexAction_eq_neg_divergence
+#print axioms IndexTheory.Index.Spin4.GreenSpinor4.integral_negativeCovariantDerivative_eq_neg
+#print axioms IndexTheory.Index.Spin4.GreenSpinor4.integral_negativeCovariantDerivative_pairing
+#print axioms IndexTheory.Index.Spin4.GreenSpinor4.integral_positiveCovariantDerivative_eq_neg
+#print axioms IndexTheory.Index.Spin4.GreenSpinor4.integral_positiveCovariantDerivative_pairing
+#print axioms IndexTheory.Index.Spin4.GreenSpinor4.mvfderiv_complex_clm
+
+-- SpinorCutoffSupport4.lean
+#print axioms IndexTheory.Index.Spin4.CutoffSupport4.multiplierL2_fixed
+#print axioms IndexTheory.Index.Spin4.CutoffSupport4.negativeCutoffSymbolL2_fixed
+#print axioms IndexTheory.Index.Spin4.CutoffSupport4.negativeCutoffSymbolSmooth_fixed
+#print axioms IndexTheory.Index.Spin4.CutoffSupport4.negativeLocalizedPair_fixed
+#print axioms IndexTheory.Index.Spin4.CutoffSupport4.positiveCutoffSymbolL2_fixed
+#print axioms IndexTheory.Index.Spin4.CutoffSupport4.positiveCutoffSymbolSmooth_fixed
+#print axioms IndexTheory.Index.Spin4.CutoffSupport4.positiveLocalizedPair_fixed
+#print axioms IndexTheory.Index.Spin4.CutoffSupport4.smoothMultiplier_fixed
+#print axioms IndexTheory.Index.Spin4.metricCovectorSharp.eq_1
+
+-- SpinorDefiningH5FirstJetAE4.lean
+#print axioms IndexTheory.Index.Spin4.DefiningClassicalFirstJets4.exists_negative_H5_classical_firstJet
+#print axioms IndexTheory.Index.Spin4.DefiningClassicalFirstJets4.exists_positive_H5_classical_firstJet
+
+-- SpinorDiracEnergy4.lean
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.contMDiff_negativePotential
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.contMDiff_positivePotential
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.continuous_geometricPotentialBound
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.continuous_negativeTwoFormOpNorm
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.continuous_positiveTwoFormOpNorm
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.exists_geometric_dirac_energy_bound
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.exists_uniform_geometricPotentialBound
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.geometricPotentialBound
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.geometricPotentialBound_nonneg
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.geometricSquareMinus_eq_laplacian_add_potential
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.geometricSquarePlus_eq_laplacian_add_potential
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.integrable_negativePotentialPairing
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.integrable_positivePotentialPairing
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.negativePotential
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.negativePotential.eq_1
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.negativeTwoFormOpNorm
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.negativeTwoFormOpNorm_local
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.negative_covariant_energy_le_of_bound
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.negative_dirac_energy_balance
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.norm_metricTwoFormMinus_le
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.norm_metricTwoFormPlus_le
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.norm_negativePotential_le
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.norm_positivePotential_le
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.positivePotential
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.positivePotential.eq_1
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.positiveTwoFormOpNorm
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.positiveTwoFormOpNorm_local
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.positive_covariant_energy_le_of_bound
+#print axioms IndexTheory.Index.Spin4.DiracEnergyEstimate4.positive_dirac_energy_balance
+
+-- SpinorDiracH1Bound4.lean
+#print axioms IndexTheory.Index.HermitianSectionH1.derivativeL2Linear.eq_1
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.bundleDiracMinus_cutoff_chartFormula
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.bundleDiracPlus_cutoff_chartFormula
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.contMDiff_sectionCoordinates
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.continuousOn_negativeChartCoefficientBound
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.continuousOn_positiveChartCoefficientBound
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.cutoffCoordinates_eq_trivialization_cutoff
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.eLpNorm_le_of_norm_le_add_sum
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.exists_negativeChartCoefficientBound
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.exists_norm_negativeTestOperator_cutoff_le
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.exists_norm_negativeTestOperator_le_H1
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.exists_norm_positiveTestOperator_cutoff_le
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.exists_norm_positiveTestOperator_le_H1
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.exists_positiveChartCoefficientBound
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.exists_smooth_norm_le_pushed_sectionCoordinates
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.fderiv_pushed_apply
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.mvfderiv_eq_fderiv_pushed
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.mvfderiv_inverseChart_eq_fderiv_pushed
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.negativeChartCoefficientBound
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.negativeChartCoefficientBound_nonneg
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.negativeCoordinates_cutoff_eventuallyEq
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.negativeCutoffSection
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.negativeCutoffSection.eq_1
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.norm_apply_le_norm_mul_sum_coordinate
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.norm_bundleDiracMinus_cutoff_le
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.norm_bundleDiracPlus_cutoff_le
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.norm_firstOrder_sum_le
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.norm_pushed_le_of_bound
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.norm_sectionCoordinates
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.norm_toLp_le_of_norm_le_add_sum
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.positiveChartCoefficientBound
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.positiveChartCoefficientBound_nonneg
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.positiveCoordinates_cutoff_eventuallyEq
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.positiveCutoffSection
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.positiveCutoffSection.eq_1
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.sectionCoordinates
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.sectionCoordinates.eq_1
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.sectionCoordinates_tsupport
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.sum_partition_smul
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.toReal_eLpNorm_le_of_norm_le_add_sum
+#print axioms IndexTheory.Index.Spin4.DiracChartEstimate4.tsupport_norm_cutoff_section
+
+-- SpinorDiracPeetre4.lean
+#print axioms IndexTheory.Index.Spin4.DiracPeetre4.exists_reference_H1_Peetre
+#print axioms IndexTheory.Index.Spin4.DiracPeetre4.reference_closed_ranges_finite_kernels
+#print axioms IndexTheory.Index.Spin4.DiracPeetre4.simultaneous_reference_smooth_Peetre
+#print axioms IndexTheory.Index.Spin4.DiracPeetre4.sqrt_energy_bound
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac.congr_simp
+
+-- SpinorDiracVariationCompact4.lean
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.continuous_covectorSizeSq
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.covectorSizeSq
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.covectorSizeSq.eq_1
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.covectorSizeSq_coframe
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.covectorSizeSq_nonneg
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.exists_uniform_covectorSizeSq
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.exists_uniform_variationL2_bound
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.exists_uniform_variationSmooth_bound
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.isCompactOperator_negativeH1Dirac_difference
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.isCompactOperator_positiveH1Dirac_difference
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.negativeH1Dirac_difference
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.negativeVariationL2
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.negativeVariationL2_smooth
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.negativeVariationL2_unique
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.negativeVariationSmooth
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.negativeVariationSmooth.congr_simp
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.negativeVariationSmooth_apply
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.norm_negativeVariationSmooth_apply_sq
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.norm_negativeVariationSmooth_le
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.norm_positiveVariationSmooth_apply_sq
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.norm_positiveVariationSmooth_le
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.positiveH1Dirac_difference
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.positiveVariationL2
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.positiveVariationL2_smooth
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.positiveVariationL2_unique
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.positiveVariationSmooth
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.positiveVariationSmooth.congr_simp
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.positiveVariationSmooth_apply
+
+-- SpinorEvaluation4.lean
+#print axioms IndexTheory.Index.Spin4.determinantVariationEvaluation
+#print axioms IndexTheory.Index.Spin4.determinantVariationEvaluation_bijective
+#print axioms IndexTheory.Index.Spin4.determinantVariationEvaluation_coe
+#print axioms IndexTheory.Index.Spin4.eq_zero_of_pairing_determinantVariation
+#print axioms IndexTheory.Index.Spin4.eq_zero_of_pairing_positiveSpinorEvaluation
+#print axioms IndexTheory.Index.Spin4.finrank_real_negativeSpinors
+#print axioms IndexTheory.Index.Spin4.finrank_real_positiveSpinors
+#print axioms IndexTheory.Index.Spin4.negativeSpinorEvaluation
+#print axioms IndexTheory.Index.Spin4.negativeSpinorEvaluation_bijective
+#print axioms IndexTheory.Index.Spin4.negativeSpinorEvaluation_coe
+#print axioms IndexTheory.Index.Spin4.negativeSpinorEvaluation_injective
+#print axioms IndexTheory.Index.Spin4.negativeSpinorEvaluation_norm_sq
+#print axioms IndexTheory.Index.Spin4.positiveSpinorEvaluation
+#print axioms IndexTheory.Index.Spin4.positiveSpinorEvaluationEquiv
+#print axioms IndexTheory.Index.Spin4.positiveSpinorEvaluation_bijective
+#print axioms IndexTheory.Index.Spin4.positiveSpinorEvaluation_coe
+#print axioms IndexTheory.Index.Spin4.positiveSpinorEvaluation_injective
+#print axioms IndexTheory.Index.Spin4.positiveSpinorEvaluation_norm
+#print axioms IndexTheory.Index.Spin4.positiveSpinorEvaluation_norm_sq
+
+-- SpinorFibers4.lean
+#print axioms IndexTheory.Index.Spin4.SpinorFiber
+#print axioms IndexTheory.Index.Spin4.bivector_conjTranspose
+#print axioms IndexTheory.Index.Spin4.chiralSymbolEquiv
+#print axioms IndexTheory.Index.Spin4.chiralSymbolMinus
+#print axioms IndexTheory.Index.Spin4.chiralSymbolPlus
+#print axioms IndexTheory.Index.Spin4.chirality_decomposition
+#print axioms IndexTheory.Index.Spin4.diracPotential_adjoint
+#print axioms IndexTheory.Index.Spin4.diracPotential_hermitian
+#print axioms IndexTheory.Index.Spin4.fiberChirality
+#print axioms IndexTheory.Index.Spin4.fiberChirality.eq_1
+#print axioms IndexTheory.Index.Spin4.fiberChirality_adjoint
+#print axioms IndexTheory.Index.Spin4.fiberChirality_apply
+#print axioms IndexTheory.Index.Spin4.fiberChirality_sq
+#print axioms IndexTheory.Index.Spin4.fiberRepresentation
+#print axioms IndexTheory.Index.Spin4.fiberRepresentation.eq_1
+#print axioms IndexTheory.Index.Spin4.fiberSupertrace
+#print axioms IndexTheory.Index.Spin4.fiberSupertrace_matrix
+#print axioms IndexTheory.Index.Spin4.fiberSymbol
+#print axioms IndexTheory.Index.Spin4.fiberSymbol.eq_1
+#print axioms IndexTheory.Index.Spin4.fiberSymbol_adjoint
+#print axioms IndexTheory.Index.Spin4.fiberSymbol_chirality_anticomm
+#print axioms IndexTheory.Index.Spin4.fiberSymbol_eq
+#print axioms IndexTheory.Index.Spin4.fiberSymbol_isUnit
+#print axioms IndexTheory.Index.Spin4.fiberSymbol_mem_negative
+#print axioms IndexTheory.Index.Spin4.fiberSymbol_mem_positive
+#print axioms IndexTheory.Index.Spin4.fiberSymbol_sq
+#print axioms IndexTheory.Index.Spin4.finrank_negativeSpinors
+#print axioms IndexTheory.Index.Spin4.finrank_positiveSpinors
+#print axioms IndexTheory.Index.Spin4.inner_positive_negative
+#print axioms IndexTheory.Index.Spin4.mem_negativeSpinors
+#print axioms IndexTheory.Index.Spin4.mem_positiveSpinors
+#print axioms IndexTheory.Index.Spin4.negativeEmbedding
+#print axioms IndexTheory.Index.Spin4.negativeEmbedding.eq_1
+#print axioms IndexTheory.Index.Spin4.negativeEmbedding_apply
+#print axioms IndexTheory.Index.Spin4.negativeProjection
+#print axioms IndexTheory.Index.Spin4.negativeProjection.eq_1
+#print axioms IndexTheory.Index.Spin4.negativeProjection_apply
+#print axioms IndexTheory.Index.Spin4.negativeSpinorEquiv
+#print axioms IndexTheory.Index.Spin4.negativeSpinorIsometry
+#print axioms IndexTheory.Index.Spin4.negativeSpinors
+#print axioms IndexTheory.Index.Spin4.negativeSpinors.eq_1
+#print axioms IndexTheory.Index.Spin4.norm_fiberSymbol_sq
+#print axioms IndexTheory.Index.Spin4.norm_negativeEmbedding
+#print axioms IndexTheory.Index.Spin4.norm_positiveEmbedding
+#print axioms IndexTheory.Index.Spin4.positiveEmbedding
+#print axioms IndexTheory.Index.Spin4.positiveEmbedding.eq_1
+#print axioms IndexTheory.Index.Spin4.positiveEmbedding_apply
+#print axioms IndexTheory.Index.Spin4.positiveProjection
+#print axioms IndexTheory.Index.Spin4.positiveProjection.eq_1
+#print axioms IndexTheory.Index.Spin4.positiveProjection_apply
+#print axioms IndexTheory.Index.Spin4.positiveSpinorEquiv
+#print axioms IndexTheory.Index.Spin4.positiveSpinorIsometry
+#print axioms IndexTheory.Index.Spin4.positiveSpinors
+#print axioms IndexTheory.Index.Spin4.positiveSpinors.eq_1
+#print axioms IndexTheory.Index.Spin4.spinLift_conjTranspose
+#print axioms IndexTheory.Index.Spin4.symbol_conjTranspose
+#print axioms IndexTheory.Index.Spin4.twoFormClifford_conjTranspose
+#print axioms IndexTheory.Index.Spin4.twoFormClifford_hermitian
+#print axioms Matrix.toLpLinAlgEquiv.eq_1
+
+-- SpinorFiniteGraphAssembly4.lean
+#print axioms IndexTheory.Index.Spin4.FiniteGraphAssembly4.negative_graph_approximation_of_local
+#print axioms IndexTheory.Index.Spin4.FiniteGraphAssembly4.positive_graph_approximation_of_local
+
+-- SpinorFiniteMixedFrameFields4.lean
+#print axioms IndexTheory.Index.Spin4.FiniteMixedFrameFields4.exists_finite_mixed_fields
+
+-- SpinorFiniteWordBounds4.lean
+#print axioms IndexTheory.Index.Spin4.SpinorFiniteWordBounds4.exists_arbitrary_cutoff_words_le_H1
+#print axioms IndexTheory.Index.Spin4.SpinorFiniteWordBounds4.exists_arbitrary_cutoff_words_le_H2
+#print axioms IndexTheory.Index.Spin4.SpinorFiniteWordBounds4.exists_arbitrary_cutoff_words_le_H3
+
+-- SpinorFirstJetH1Image4.lean
+#print axioms IndexTheory.Index.Spin4.FirstJetH1Image4.exists_firstJet_Dirac_H1_bound
+#print axioms IndexTheory.Index.Spin4.FirstJetH1Image4.exists_negative_firstJet_Dirac_H1_cutoff_bound
+#print axioms IndexTheory.Index.Spin4.FirstJetH1Image4.exists_positive_firstJet_Dirac_H1_cutoff_bound
+
+-- SpinorFirstJetH2Image4.lean
+#print axioms IndexTheory.Index.FirstJetH2Estimate.exists_firstJet_image_secondDerivative_bound
+#print axioms IndexTheory.Index.FirstJetH2Estimate.exists_firstJet_image_secondDerivative_bound.match_1_1
+#print axioms IndexTheory.Index.Spin4.FirstJetH2Image4.exists_firstJet_Dirac_H2_bound
+#print axioms IndexTheory.Index.Spin4.FirstJetH2Image4.exists_negative_firstJet_Dirac_H2_cutoff_bound
+#print axioms IndexTheory.Index.Spin4.FirstJetH2Image4.exists_positive_firstJet_Dirac_H2_cutoff_bound
+
+-- SpinorFirstJetH3Image4.lean
+#print axioms IndexTheory.Index.Spin4.FirstJetH3Image4.exists_negative_firstJet_Dirac_H3_cutoff_bound
+#print axioms IndexTheory.Index.Spin4.FirstJetH3Image4.exists_positive_firstJet_Dirac_H3_cutoff_bound
+#print axioms IndexTheory.Index.Spin4.FirstJetH3Image4.exists_uniform_firstJet_Dirac_H3_bound
+
+-- SpinorFirstJetImage4.lean
+#print axioms IndexTheory.Index.CutoffChartLift.exists_cutoff_liftTest
+#print axioms IndexTheory.Index.FirstOrderJetEstimate.contDiff_firstOrder
+#print axioms IndexTheory.Index.FirstOrderJetEstimate.exists_firstJet_image_bound
+#print axioms IndexTheory.Index.FirstOrderJetEstimate.exists_firstJet_image_bound.match_1_1
+#print axioms IndexTheory.Index.FirstOrderJetEstimate.memLp_firstOrder
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedNegativeCoefficient.congr_simp
+#print axioms IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedPositiveCoefficient.congr_simp
+#print axioms IndexTheory.Index.Spin4.FirstJetImage4.exists_firstJet_Dirac_bound
+#print axioms IndexTheory.Index.Spin4.FirstJetImage4.exists_negative_firstJet_Dirac_cutoff_bound
+#print axioms IndexTheory.Index.Spin4.FirstJetImage4.exists_positive_firstJet_Dirac_cutoff_bound
+#print axioms IndexTheory.Index.Spin4.FirstJetImage4.extendedNegativeExpression_eq_chartExpression_supported
+#print axioms IndexTheory.Index.Spin4.FirstJetImage4.extendedPositiveExpression_eq_chartExpression_supported
+#print axioms IndexTheory.Index.Spin4.FirstJetImage4.negative_cutoff_extended_coordinates
+#print axioms IndexTheory.Index.Spin4.FirstJetImage4.negative_firstJet_extended_coordinates
+#print axioms IndexTheory.Index.Spin4.FirstJetImage4.positive_cutoff_extended_coordinates
+#print axioms IndexTheory.Index.Spin4.FirstJetImage4.positive_firstJet_extended_coordinates
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback.eq_1
+
+-- SpinorFourthWordBounds4.lean
+#print axioms IndexTheory.Index.Spin4.SpinorFourthWordBounds4.exists_arbitrary_cutoff_words_le_H4
+#print axioms IndexTheory.Index.Spin4.SpinorFourthWordBounds4.exists_negative_H4_cutoff_le_words
+#print axioms IndexTheory.Index.Spin4.SpinorFourthWordBounds4.exists_positive_H4_cutoff_le_words
+
+-- SpinorGeometricFredholm4.lean
+#print axioms IndexTheory.Index.Spin4.GeometricFredholm4.all_smooth_variations_fredholm_same_index
+#print axioms IndexTheory.Index.Spin4.GeometricFredholm4.annihilator_has_negativeH1_lift
+#print axioms IndexTheory.Index.Spin4.GeometricFredholm4.annihilator_mem_minusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.GeometricFredholm4.negativeH1_lower_bound
+#print axioms IndexTheory.Index.Spin4.GeometricFredholm4.perturbed_positive_index_eq_kernel_difference
+#print axioms IndexTheory.Index.Spin4.GeometricFredholm4.perturbed_positive_isFredholm
+#print axioms IndexTheory.Index.Spin4.GeometricFredholm4.positiveH1_lower_bound
+#print axioms IndexTheory.Index.Spin4.GeometricFredholm4.reference_fredholm_and_index_of_weak_kernel_approx
+#print axioms IndexTheory.Index.Spin4.GeometricFredholm4.reference_positive_index_eq_kernel_difference
+#print axioms IndexTheory.Index.Spin4.GeometricFredholm4.reference_positive_isFredholm
+
+-- SpinorGreen4.lean
+#print axioms IndexTheory.Index.Spin4.BundleDiracComposition4.geometricForms.congr_simp
+#print axioms IndexTheory.Index.Spin4.DiracGreen4.divergence_pairingCurrent
+#print axioms IndexTheory.Index.Spin4.DiracGreen4.integrable_diracPairings
+#print axioms IndexTheory.Index.Spin4.DiracGreen4.integral_bundleDiracPlus_pairing
+#print axioms IndexTheory.Index.Spin4.DiracGreen4.leviCivita_pairingCurrent_clifford
+#print axioms IndexTheory.Index.Spin4.DiracGreen4.leviCivita_pairingCurrent_inner
+#print axioms IndexTheory.Index.Spin4.DiracGreen4.mvfderiv_pairingCovector
+#print axioms IndexTheory.Index.Spin4.DiracGreen4.pairingCovector_metricClifford
+#print axioms IndexTheory.Index.Spin4.DiracGreen4.smoothL2_green
+#print axioms IndexTheory.Index.Spin4.DiracGreen4.smooth_mem_minusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.DiracGreen4.smooth_mem_plusTransposeGraph
+
+-- SpinorH1ChartDerivatives4.lean
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.exists_negative_arbitrary_cutoff_derivative_le_oldH1
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.exists_positive_arbitrary_cutoff_derivative_le_oldH1
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.exists_unique_negative_oldH1_cutoff_derivative
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.exists_unique_positive_oldH1_cutoff_derivative
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.negativeDerivative
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.negativeDerivative.congr_simp
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.negativeDerivative_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.negativeDerivative_smooth
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.negativeDerivative_unique
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.positiveDerivative
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.positiveDerivative.congr_simp
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.positiveDerivative_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.positiveDerivative_smooth
+#print axioms IndexTheory.Index.Spin4.H1ChartDerivatives4.positiveDerivative_unique
+
+-- SpinorH1ChartL4Four.lean
+#print axioms IndexTheory.Index.EuclideanSobolevFour.exists_uniform_L4_le_coordinate_L2
+#print axioms IndexTheory.Index.EuclideanSobolevFour.norm_le_sum_coordinate
+#print axioms IndexTheory.Index.HermitianSectionChartL4.chartCoordinates_memLp_four
+#print axioms IndexTheory.Index.HermitianSectionChartL4.exists_unique_completed_chartL4_of_bound
+#print axioms IndexTheory.Index.HermitianSectionChartL4.smoothChartL4
+#print axioms IndexTheory.Index.HermitianSectionChartL4.smoothChartL4_ae_smoothChartL2
+#print axioms IndexTheory.Index.Spin4.ChartL4Four.exists_negative_smooth_chartL4_bound
+#print axioms IndexTheory.Index.Spin4.ChartL4Four.exists_positive_smooth_chartL4_bound
+#print axioms IndexTheory.Index.Spin4.ChartL4Four.exists_unique_negative_chartL4
+#print axioms IndexTheory.Index.Spin4.ChartL4Four.exists_unique_positive_chartL4
+
+-- SpinorH1Dirac4.lean
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.exists_negativeH1Dirac
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.exists_positiveH1Dirac
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac_perturbed_mem_graph
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac_reference_mem_graph
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac_smooth
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac_unique
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.perturbed_h1_green
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac.congr_simp
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac_perturbed_mem_graph
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac_reference_mem_graph
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac_smooth
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac_unique
+#print axioms IndexTheory.Index.Spin4.H1Dirac4.reference_h1_green
+
+-- SpinorH1Extension4.lean
+#print axioms IndexTheory.Index.Spin4.H1Extension4.exists_unique_negativeH1Dirac
+#print axioms IndexTheory.Index.Spin4.H1Extension4.exists_unique_positiveH1Dirac
+#print axioms IndexTheory.Index.Spin4.H1Extension4.h1_green
+#print axioms IndexTheory.Index.Spin4.H1Extension4.negativeH1Dirac_mem_minusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.H1Extension4.positiveH1Dirac_mem_plusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.negativeSmoothEmbedding.eq_1
+
+-- SpinorH1LocalProducts4.lean
+#print axioms IndexTheory.Index.ChartCutoffPairing.coordinates_eq_cutoff_smul_uncut
+#print axioms IndexTheory.Index.ChartCutoffPairing.pairing_cutoff_coordinates
+#print axioms IndexTheory.Index.ChartCutoffPairing.pairing_same_cutoff_coordinates
+#print axioms IndexTheory.Index.LocalL4Products.norm_product_le
+#print axioms IndexTheory.Index.LocalL4Products.product
+#print axioms IndexTheory.Index.LocalL4Products.product_apply_ae
+#print axioms IndexTheory.Index.LocalL4Products.product_apply_ae_of_ae
+#print axioms IndexTheory.Index.LocalL4Products.product_apply_norm_le
+#print axioms IndexTheory.Index.Spin4.LocalH1Products4.exists_unique_negative_local_product
+#print axioms IndexTheory.Index.Spin4.LocalH1Products4.exists_unique_positive_local_product
+#print axioms IndexTheory.Index.Spin4.LocalSpinorPairing4.exists_negative_unit
+#print axioms IndexTheory.Index.Spin4.LocalSpinorPairing4.exists_positive_unit
+#print axioms IndexTheory.Index.Spin4.LocalSpinorPairing4.negativePairing
+#print axioms IndexTheory.Index.Spin4.LocalSpinorPairing4.negativePairing_apply
+#print axioms IndexTheory.Index.Spin4.LocalSpinorPairing4.negativePairing_ne_zero
+#print axioms IndexTheory.Index.Spin4.LocalSpinorPairing4.negativePairing_self
+#print axioms IndexTheory.Index.Spin4.LocalSpinorPairing4.positivePairing
+#print axioms IndexTheory.Index.Spin4.LocalSpinorPairing4.positivePairing_apply
+#print axioms IndexTheory.Index.Spin4.LocalSpinorPairing4.positivePairing_ne_zero
+#print axioms IndexTheory.Index.Spin4.LocalSpinorPairing4.positivePairing_self
+
+-- SpinorH2ChartDerivatives4.lean
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.exists_arbitrary_cutoff_secondDerivative_le_H2
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.exists_unique_negative_H2_cutoff_secondDerivative
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.exists_unique_positive_H2_cutoff_secondDerivative
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative.congr_simp
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative_defining_coordinate
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative_smooth
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative_unique
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative.congr_simp
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative_defining_coordinate
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative_smooth
+#print axioms IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative_unique
+
+-- SpinorH2ChartL8Four.lean
+#print axioms IndexTheory.Index.EuclideanSobolevEight.exists_uniform_L8_le_ordered_second_L2
+#print axioms IndexTheory.Index.HermitianSectionChartL8.chartCoordinates_memLp_eight
+#print axioms IndexTheory.Index.HermitianSectionChartL8.exists_unique_completed_chartL8_of_bound
+#print axioms IndexTheory.Index.HermitianSectionChartL8.smoothChartL8
+#print axioms IndexTheory.Index.HermitianSectionChartL8.smoothChartL8_ae_smoothChartL2
+#print axioms IndexTheory.Index.Spin4.ChartL8Four.exists_negative_smooth_chartL8_bound
+#print axioms IndexTheory.Index.Spin4.ChartL8Four.exists_positive_smooth_chartL8_bound
+#print axioms IndexTheory.Index.Spin4.ChartL8Four.exists_unique_negative_chartL8
+#print axioms IndexTheory.Index.Spin4.ChartL8Four.exists_unique_positive_chartL8
+
+-- SpinorH2Dirac4.lean
+#print axioms IndexTheory.Index.EuclideanH2Upper.exists_firstOrder_H2_bound
+#print axioms IndexTheory.Index.H2JetNorm.defining_jet_sum_le_H2
+#print axioms IndexTheory.Index.H2JetNorm.smooth_oldH1_le_H2
+#print axioms IndexTheory.Index.H2JetNorm.smooth_oldH1_le_value_add_coordinates
+#print axioms IndexTheory.Index.H2JetNorm.smooth_second_coordinate_le_H2
+#print axioms IndexTheory.Index.H2OperatorExtension.exists_unique_completed_map
+#print axioms IndexTheory.Index.LpDifferenceNorm.norm_toLp_le_of_eq_sub
+#print axioms IndexTheory.Index.Spin4.DiracCoordinateDifference4.negative_cutoff_output_coordinates
+#print axioms IndexTheory.Index.Spin4.DiracCoordinateDifference4.positive_cutoff_output_coordinates
+#print axioms IndexTheory.Index.Spin4.H2DiracExtension4.exists_unique_negative_H2Dirac
+#print axioms IndexTheory.Index.Spin4.H2DiracExtension4.exists_unique_negative_H2Dirac_of_bound
+#print axioms IndexTheory.Index.Spin4.H2DiracExtension4.exists_unique_positive_H2Dirac
+#print axioms IndexTheory.Index.Spin4.H2DiracExtension4.exists_unique_positive_H2Dirac_of_bound
+#print axioms IndexTheory.Index.Spin4.SmoothH2DiracUpper4.exists_negative_output_chart_H2_bound
+#print axioms IndexTheory.Index.Spin4.SmoothH2DiracUpper4.exists_negative_smooth_H2_H1_bound
+#print axioms IndexTheory.Index.Spin4.SmoothH2DiracUpper4.exists_positive_output_chart_H2_bound
+#print axioms IndexTheory.Index.Spin4.SmoothH2DiracUpper4.exists_positive_smooth_H2_H1_bound
+
+-- SpinorH2FirstJetL4Four.lean
+#print axioms IndexTheory.Index.HermitianSectionDerivativeL4.derivativeCoordinates_memLp_four
+#print axioms IndexTheory.Index.HermitianSectionDerivativeL4.exists_unique_completed_derivativeL4_of_bound
+#print axioms IndexTheory.Index.HermitianSectionDerivativeL4.smoothDerivativeL4
+#print axioms IndexTheory.Index.HermitianSectionDerivativeL4.smoothDerivativeL4_ae_derivativeL2
+#print axioms IndexTheory.Index.Spin4.FirstJetL4Four.exists_negative_smooth_derivativeL4_bound
+#print axioms IndexTheory.Index.Spin4.FirstJetL4Four.exists_positive_smooth_derivativeL4_bound
+#print axioms IndexTheory.Index.Spin4.FirstJetL4Four.exists_unique_negative_H2_derivativeL4
+#print axioms IndexTheory.Index.Spin4.FirstJetL4Four.exists_unique_positive_H2_derivativeL4
+
+-- SpinorH2GraphCompletion4.lean
+#print axioms IndexTheory.Index.SmoothGraphCompletionEstimate.exists_lift_tendsto_norm
+#print axioms IndexTheory.Index.Spin4.H2GraphCompletion4.exists_unique_negativeH2_lift_of_smooth_graph
+#print axioms IndexTheory.Index.Spin4.H2GraphCompletion4.exists_unique_positiveH2_lift_of_smooth_graph
+
+-- SpinorH2LocalWeakProducts4.lean
+#print axioms IndexTheory.Index.HermitianSectionH2WeakProduct.hasWeakPartialDeriv_product_of_smooth_values
+#print axioms IndexTheory.Index.LocalWeakProduct.bilinear_memLp_and_partial
+#print axioms IndexTheory.Index.LocalWeakProduct.fderiv_bilinear_apply
+#print axioms IndexTheory.Index.LocalWeakProduct.hasWeakPartialDeriv_holder_of_smooth_tendsto
+#print axioms IndexTheory.Index.LocalWeakProduct.holderL_toLp
+#print axioms IndexTheory.Index.LocalWeakProduct.tendsto_holderL
+#print axioms IndexTheory.Index.LocalWeakProductBounds.norm_product_and_derivative_le
+#print axioms IndexTheory.Index.Spin4.H2LocalWeakProducts4.exists_negative_local_weak_product
+#print axioms IndexTheory.Index.Spin4.H2LocalWeakProducts4.exists_positive_local_weak_product
+
+-- SpinorH2Realization4.lean
+#print axioms IndexTheory.Index.Spin4.H2Realization4.negativeH2Dirac
+#print axioms IndexTheory.Index.Spin4.H2Realization4.negativeH2Dirac_inclusion
+#print axioms IndexTheory.Index.Spin4.H2Realization4.negativeH2Dirac_smooth
+#print axioms IndexTheory.Index.Spin4.H2Realization4.negativeH2Dirac_unique
+#print axioms IndexTheory.Index.Spin4.H2Realization4.negative_reference_inhomogeneous_regularity
+#print axioms IndexTheory.Index.Spin4.H2Realization4.positiveH2Dirac
+#print axioms IndexTheory.Index.Spin4.H2Realization4.positiveH2Dirac_inclusion
+#print axioms IndexTheory.Index.Spin4.H2Realization4.positiveH2Dirac_smooth
+#print axioms IndexTheory.Index.Spin4.H2Realization4.positiveH2Dirac_unique
+#print axioms IndexTheory.Index.Spin4.H2Realization4.positive_reference_inhomogeneous_regularity
+#print axioms IndexTheory.Index.Spin4.H2Realization4.reference_H2_fredholm_and_index
+
+-- SpinorH3ChartDerivatives4.lean
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.exists_arbitrary_cutoff_thirdDerivative_le_H3
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.exists_unique_negative_H3_cutoff_thirdDerivative
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.exists_unique_positive_H3_cutoff_thirdDerivative
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative.congr_simp
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative_defining_coordinate
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative_smooth
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative_unique
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative.congr_simp
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative_defining_coordinate
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative_smooth
+#print axioms IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative_unique
+
+-- SpinorH3ContinuousChart4.lean
+#print axioms IndexTheory.Index.Spin4.H3ContinuousChart4.exists_actual_continuous_chiral_charts
+
+-- SpinorH3Dirac4.lean
+#print axioms IndexTheory.Index.EuclideanH3Upper.exists_firstOrder_second_output_bound
+#print axioms IndexTheory.Index.Spin4.H3Dirac4.exists_negative_output_secondJet_H3_bound
+#print axioms IndexTheory.Index.Spin4.H3Dirac4.exists_positive_output_secondJet_H3_bound
+
+-- SpinorH3FredholmRealization4.lean
+#print axioms IndexTheory.Index.Spin4.H3FredholmRealization4.perturbed_H3_fredholm_and_index
+#print axioms IndexTheory.Index.Spin4.H3FredholmRealization4.reference_H3_fredholm_and_index
+
+-- SpinorH3GraphCompletion4.lean
+#print axioms IndexTheory.Index.SmoothGraphCompletionEstimate.exists_unique_lift_norm_and_output
+#print axioms IndexTheory.Index.Spin4.H3GraphCompletion4.exists_unique_negativeH3_lift_of_smooth_graph
+#print axioms IndexTheory.Index.Spin4.H3GraphCompletion4.exists_unique_positiveH3_lift_of_smooth_graph
+
+-- SpinorH3InhomogeneousRegularity4.lean
+#print axioms IndexTheory.Index.Spin4.H3InhomogeneousRegularity4.negative_perturbed_inhomogeneous_regularity
+#print axioms IndexTheory.Index.Spin4.H3InhomogeneousRegularity4.negative_reference_inhomogeneous_regularity
+#print axioms IndexTheory.Index.Spin4.H3InhomogeneousRegularity4.positive_perturbed_inhomogeneous_regularity
+#print axioms IndexTheory.Index.Spin4.H3InhomogeneousRegularity4.positive_reference_inhomogeneous_regularity
+
+-- SpinorH3Realization4.lean
+#print axioms IndexTheory.Index.Spin4.H3Realization4.negativeH3Dirac
+#print axioms IndexTheory.Index.Spin4.H3Realization4.negativeH3Dirac_inclusion
+#print axioms IndexTheory.Index.Spin4.H3Realization4.negativeH3Dirac_smooth
+#print axioms IndexTheory.Index.Spin4.H3Realization4.negativeH3Dirac_unique
+#print axioms IndexTheory.Index.Spin4.H3Realization4.positiveH3Dirac
+#print axioms IndexTheory.Index.Spin4.H3Realization4.positiveH3Dirac_inclusion
+#print axioms IndexTheory.Index.Spin4.H3Realization4.positiveH3Dirac_smooth
+#print axioms IndexTheory.Index.Spin4.H3Realization4.positiveH3Dirac_unique
+
+-- SpinorH3SupBound4.lean
+#print axioms IndexTheory.Index.Spin4.H3SupBound4.exists_actual_cutoff_sup_le_H3
+#print axioms IndexTheory.Index.Spin4.H3SupBound4.negative_actual_ordered_third_sup_bound
+#print axioms IndexTheory.Index.Spin4.H3SupBound4.positive_actual_ordered_third_sup_bound
+
+-- SpinorH3UpperRealization4.lean
+#print axioms IndexTheory.Index.H3OperatorExtension.exists_unique_completed_map
+#print axioms IndexTheory.Index.Spin4.H3Dirac4.exists_negative_smooth_H3_H2_bound
+#print axioms IndexTheory.Index.Spin4.H3Dirac4.exists_positive_smooth_H3_H2_bound
+#print axioms IndexTheory.Index.Spin4.H3Dirac4.exists_unique_negative_H3Dirac
+#print axioms IndexTheory.Index.Spin4.H3Dirac4.exists_unique_positive_H3Dirac
+#print axioms IndexTheory.Index.Spin4.H3Dirac4.negative_H3_H2_realizations_commute
+#print axioms IndexTheory.Index.Spin4.H3Dirac4.positive_H3_H2_realizations_commute
+
+-- SpinorH4ChartDerivatives4.lean
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.exists_arbitrary_cutoff_fourthDerivative_le_H4
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.exists_unique_negative_H4_cutoff_fourthDerivative
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.exists_unique_positive_H4_cutoff_fourthDerivative
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative.congr_simp
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative_defining_coordinate
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative_smooth
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative_unique
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative.congr_simp
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative_defining_coordinate
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative_hasWeakPartialDeriv
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative_smooth
+#print axioms IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative_unique
+
+-- SpinorH4Dirac4.lean
+#print axioms IndexTheory.Index.Spin4.H4Dirac4.exists_negative_output_thirdJet_H4_bound
+#print axioms IndexTheory.Index.Spin4.H4Dirac4.exists_positive_output_thirdJet_H4_bound
+
+-- SpinorH4FredholmRealization4.lean
+#print axioms IndexTheory.Index.Spin4.H4FredholmRealization4.perturbed_H4_fredholm_and_index
+#print axioms IndexTheory.Index.Spin4.H4FredholmRealization4.reference_H4_fredholm_and_index
+
+-- SpinorH4GraphCompletion4.lean
+#print axioms IndexTheory.Index.Spin4.H4GraphCompletion4.exists_unique_negativeH4_lift_of_smooth_graph
+#print axioms IndexTheory.Index.Spin4.H4GraphCompletion4.exists_unique_positiveH4_lift_of_smooth_graph
+
+-- SpinorH4Realization4.lean
+#print axioms IndexTheory.Index.Spin4.H4Realization4.negativeH4Dirac
+#print axioms IndexTheory.Index.Spin4.H4Realization4.negativeH4Dirac_inclusion
+#print axioms IndexTheory.Index.Spin4.H4Realization4.negativeH4Dirac_smooth
+#print axioms IndexTheory.Index.Spin4.H4Realization4.negativeH4Dirac_unique
+#print axioms IndexTheory.Index.Spin4.H4Realization4.positiveH4Dirac
+#print axioms IndexTheory.Index.Spin4.H4Realization4.positiveH4Dirac_inclusion
+#print axioms IndexTheory.Index.Spin4.H4Realization4.positiveH4Dirac_smooth
+#print axioms IndexTheory.Index.Spin4.H4Realization4.positiveH4Dirac_unique
+
+-- SpinorH4UpperRealization4.lean
+#print axioms IndexTheory.Index.H4OperatorExtension.exists_unique_completed_map
+#print axioms IndexTheory.Index.Spin4.H4Dirac4.exists_negative_smooth_H4_H3_bound
+#print axioms IndexTheory.Index.Spin4.H4Dirac4.exists_positive_smooth_H4_H3_bound
+#print axioms IndexTheory.Index.Spin4.H4Dirac4.exists_unique_negative_H4Dirac
+#print axioms IndexTheory.Index.Spin4.H4Dirac4.exists_unique_positive_H4Dirac
+#print axioms IndexTheory.Index.Spin4.H4Dirac4.negative_H4_H3_realizations_commute
+#print axioms IndexTheory.Index.Spin4.H4Dirac4.positive_H4_H3_realizations_commute
+
+-- SpinorH5Dirac4.lean
+#print axioms IndexTheory.Index.Spin4.H5Dirac4.exists_negative_output_fourthJet_H5_bound
+
+-- SpinorH5GraphCompletion4.lean
+#print axioms IndexTheory.Index.Spin4.H5GraphCompletion4.exists_unique_negativeH5_lift_of_smooth_graph
+#print axioms IndexTheory.Index.Spin4.H5GraphCompletion4.exists_unique_positiveH5_lift_of_smooth_graph
+
+-- SpinorH5PositiveOutput4.lean
+#print axioms IndexTheory.Index.Spin4.H5Dirac4.exists_positive_output_fourthJet_H5_bound
+
+-- SpinorH5UpperBound4.lean
+#print axioms IndexTheory.Index.Spin4.H5Dirac4.exists_negative_smooth_H5_H4_bound
+#print axioms IndexTheory.Index.Spin4.H5Dirac4.exists_positive_smooth_H5_H4_bound
+
+-- SpinorL2Space4.lean
+#print axioms IndexTheory.Index.Spin4.NegativeL2Space
+#print axioms IndexTheory.Index.Spin4.NegativeSmoothL2
+#print axioms IndexTheory.Index.Spin4.PositiveL2Space
+#print axioms IndexTheory.Index.Spin4.PositiveSmoothL2
+#print axioms IndexTheory.Index.Spin4.denseRange_negativeSmoothEmbedding
+#print axioms IndexTheory.Index.Spin4.denseRange_positiveSmoothEmbedding
+#print axioms IndexTheory.Index.Spin4.negativeSmoothEmbedding
+#print axioms IndexTheory.Index.Spin4.negativeUnitaryAtlas
+#print axioms IndexTheory.Index.Spin4.positiveSmoothEmbedding
+#print axioms IndexTheory.Index.Spin4.positiveUnitaryAtlas
+#print axioms IndexTheory.Index.Spin4.volumeFinite
+#print axioms IndexTheory.Index.Spin4.volumeOpenPositive
+
+-- SpinorLocalReferenceGraphApproximation4.lean
+#print axioms IndexTheory.Index.Spin4.LocalReferenceAssembly4.negative_original_graph_approximation_of_chart_sequence
+#print axioms IndexTheory.Index.Spin4.LocalReferenceAssembly4.negative_reference_chart_preparation
+#print axioms IndexTheory.Index.Spin4.LocalReferenceAssembly4.negative_reference_graph_approximation_on_chart
+#print axioms IndexTheory.Index.Spin4.LocalReferenceAssembly4.negative_reference_localized_graph_approximation
+
+-- SpinorMixedFrameCommonCover4.lean
+#print axioms IndexTheory.Index.Spin4.MixedFrameCommonCover4.exists_common_chart_partition
+#print axioms IndexTheory.Index.Spin4.MixedFrameCommonCover4.exists_finite_common_cutoff_identities
+
+-- SpinorMixedFrameCutoffVariation4.lean
+#print axioms IndexTheory.Index.Spin4.MixedFrameCutoffVariation4.chartMixedCovector
+#print axioms IndexTheory.Index.Spin4.MixedFrameCutoffVariation4.chartMixedCovector_fromRealForm
+#print axioms IndexTheory.Index.Spin4.MixedFrameCutoffVariation4.exists_nested_cutoff_identities
+#print axioms IndexTheory.Index.Spin4.MixedFrameCutoffVariation4.negative_nested_cutoff_identity
+#print axioms IndexTheory.Index.Spin4.MixedFrameCutoffVariation4.positive_nested_cutoff_identity
+
+-- SpinorMixedFrameSmoothness4.lean
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.compact_cutoff_image
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.contDiffOn_chartMixedCovector
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.contDiffOn_negativeMixedField
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.contDiffOn_positiveMixedField
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.contMDiffOn_mixedCovectorMap
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.exists_compact_mixed_fields
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.exists_compact_nested_variation_fields
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.isOpen_mixedFrameDomain
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.mem_mixedFrameDomain
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.mixedFrameDomain
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.negativeMixedField
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.negativeMixedField_apply
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.positiveMixedField
+#print axioms IndexTheory.Index.Spin4.MixedFrameSmoothness4.positiveMixedField_apply
+
+-- SpinorNestedH5FirstJetAE4.lean
+#print axioms IndexTheory.Index.Spin4.NestedClassicalJets4.exists_negative_H5_nested_firstJet
+#print axioms IndexTheory.Index.Spin4.NestedClassicalJets4.exists_positive_H5_nested_firstJet
+
+-- SpinorOrderedCutoffH4Bounds4.lean
+#print axioms IndexTheory.Index.Spin4.FirstJetH3Image4.exists_negative_ordered_cutoff_jets_le_H4
+#print axioms IndexTheory.Index.Spin4.FirstJetH3Image4.exists_positive_ordered_cutoff_jets_le_H4
+
+-- SpinorPerturbedH1Domain4.lean
+#print axioms IndexTheory.Index.Spin4.PerturbedH1Domain4.mem_perturbed_minus_iff_reference
+#print axioms IndexTheory.Index.Spin4.PerturbedH1Domain4.mem_perturbed_negative_graph_iff_H1
+#print axioms IndexTheory.Index.Spin4.PerturbedH1Domain4.mem_perturbed_plus_iff_reference
+#print axioms IndexTheory.Index.Spin4.PerturbedH1Domain4.mem_perturbed_positive_graph_iff_H1
+#print axioms IndexTheory.Index.Spin4.PerturbedH1Domain4.variationL2_inner
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.negativeVariationSmooth.eq_1
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.positiveVariationSmooth.eq_1
+
+-- SpinorPerturbedH2Domain4.lean
+#print axioms IndexTheory.Index.Spin4.PerturbedH2Domain4.exists_unique_negative_perturbedH2_lift
+#print axioms IndexTheory.Index.Spin4.PerturbedH2Domain4.exists_unique_positive_perturbedH2_lift
+#print axioms IndexTheory.Index.Spin4.PerturbedH2Domain4.mem_negative_perturbed_graph_H1_rhs_iff_H2
+#print axioms IndexTheory.Index.Spin4.PerturbedH2Domain4.mem_positive_perturbed_graph_H1_rhs_iff_H2
+
+-- SpinorPerturbedH2Peetre4.lean
+#print axioms IndexTheory.Index.Spin4.PerturbedH2Peetre4.exists_perturbed_H2_Peetre_lifts
+
+-- SpinorPerturbedH2Realization4.lean
+#print axioms IndexTheory.Index.Spin4.PerturbedH2Realization4.negative_perturbed_inhomogeneous_regularity
+#print axioms IndexTheory.Index.Spin4.PerturbedH2Realization4.perturbed_H2_fredholm_and_index
+#print axioms IndexTheory.Index.Spin4.PerturbedH2Realization4.positive_perturbed_inhomogeneous_regularity
+
+-- SpinorPerturbedH3Domain4.lean
+#print axioms IndexTheory.Index.Spin4.PerturbedH3Domain4.exists_perturbed_H3_Peetre_lifts
+
+-- SpinorPerturbedH4Domain4.lean
+#print axioms IndexTheory.Index.Spin4.PerturbedH4Domain4.exists_perturbed_H4_Peetre_lifts
+
+-- SpinorPerturbedH5Domain4.lean
+#print axioms IndexTheory.Index.Spin4.PerturbedH5Domain4.exists_perturbed_H5_Peetre_lifts
+
+-- SpinorPerturbedPeetre4.lean
+#print axioms IndexTheory.Index.BoundedPerturbationPeetre.lower_bound
+#print axioms IndexTheory.Index.Spin4.PerturbedPeetre4.exists_perturbed_H1_Peetre
+
+-- SpinorPositiveLocalReferenceGraphApproximation4.lean
+#print axioms IndexTheory.Index.Spin4.PositiveReferenceAssembly4.positive_original_graph_approximation_of_chart_sequence
+#print axioms IndexTheory.Index.Spin4.PositiveReferenceAssembly4.positive_reference_chart_preparation
+#print axioms IndexTheory.Index.Spin4.PositiveReferenceAssembly4.positive_reference_graph_approximation_on_chart
+#print axioms IndexTheory.Index.Spin4.PositiveReferenceAssembly4.positive_reference_localized_graph_approximation
+#print axioms IndexTheory.Index.Spin4.positiveSmoothEmbedding.eq_1
+
+-- SpinorQuadratic4.lean
+#print axioms IndexTheory.Index.Spin4.positiveSpinor_norm_sq
+#print axioms IndexTheory.Index.Spin4.spinCFrameIsometry
+#print axioms IndexTheory.Index.Spin4.spinCFrameIsometry_frame
+#print axioms IndexTheory.Index.Spin4.spinCTangent_matrix_orthogonal
+#print axioms IndexTheory.Index.Spin4.swQuadratic
+#print axioms IndexTheory.Index.Spin4.swQuadratic.eq_1
+#print axioms IndexTheory.Index.Spin4.swQuadraticEndomorphism
+#print axioms IndexTheory.Index.Spin4.swQuadraticEndomorphism.eq_1
+#print axioms IndexTheory.Index.Spin4.swQuadraticEndomorphism_apply
+#print axioms IndexTheory.Index.Spin4.swQuadraticEndomorphism_isometry
+#print axioms IndexTheory.Index.Spin4.swQuadraticEndomorphism_self
+#print axioms IndexTheory.Index.Spin4.swQuadraticEndomorphism_trace
+#print axioms IndexTheory.Index.Spin4.swQuadraticForm
+#print axioms IndexTheory.Index.Spin4.swQuadraticForm.congr_simp
+#print axioms IndexTheory.Index.Spin4.swQuadraticForm_apply
+#print axioms IndexTheory.Index.Spin4.swQuadraticForm_contDiff
+#print axioms IndexTheory.Index.Spin4.swQuadraticForm_coordinates
+#print axioms IndexTheory.Index.Spin4.swQuadraticForm_imaginary
+#print axioms IndexTheory.Index.Spin4.swQuadraticForm_spinC
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal.eq_1
+#print axioms IndexTheory.Index.Spin4.swQuadraticRealDerivative
+#print axioms IndexTheory.Index.Spin4.swQuadraticRealForm
+#print axioms IndexTheory.Index.Spin4.swQuadraticRealForm.congr_simp
+#print axioms IndexTheory.Index.Spin4.swQuadraticRealForm_contDiff
+#print axioms IndexTheory.Index.Spin4.swQuadraticRealForm_coordinates
+#print axioms IndexTheory.Index.Spin4.swQuadraticRealForm_exterior_norm_sq
+#print axioms IndexTheory.Index.Spin4.swQuadraticRealForm_hasStrictFDerivAt_zero
+#print axioms IndexTheory.Index.Spin4.swQuadraticRealForm_hodge
+#print axioms IndexTheory.Index.Spin4.swQuadraticRealForm_spinC
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal_add
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal_circle
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal_contDiff
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal_hasStrictFDerivAt
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal_hasStrictFDerivAt_zero
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal_neg
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal_norm_sq
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal_selfDual
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal_smul
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal_spinC
+#print axioms IndexTheory.Index.Spin4.swQuadraticReal_zero
+#print axioms IndexTheory.Index.Spin4.swQuadratic_circle
+#print axioms IndexTheory.Index.Spin4.swQuadratic_clifford_apply
+#print axioms IndexTheory.Index.Spin4.swQuadratic_clifford_negative
+#print axioms IndexTheory.Index.Spin4.swQuadratic_clifford_spinC
+#print axioms IndexTheory.Index.Spin4.swQuadratic_clifford_spinC_full
+#print axioms IndexTheory.Index.Spin4.swQuadratic_clifford_spinC_matrix
+#print axioms IndexTheory.Index.Spin4.swQuadratic_imaginary
+#print axioms IndexTheory.Index.Spin4.swQuadratic_positive_curvature
+#print axioms IndexTheory.Index.Spin4.swQuadratic_spinC
+#print axioms IndexTheory.Index.Spin4.twoFormClifford_injective
+#print axioms IndexTheory.Index.Spin4.twoFormClifford_trace_extract
+
+-- SpinorQuadraticAmbientSelection4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticAmbientSelection4.polarizationH3
+#print axioms IndexTheory.Index.Spin4.QuadraticAmbientSelection4.polarizationH3_spec
+#print axioms IndexTheory.Index.Spin4.QuadraticAmbientSelection4.quadraticH3
+
+-- SpinorQuadraticAmbientStructure4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticAmbientStructure4.inputNormedAddCommGroup
+#print axioms IndexTheory.Index.Spin4.QuadraticAmbientStructure4.inputRealNormedSpace
+#print axioms IndexTheory.Index.Spin4.QuadraticAmbientStructure4.outputNormedAddCommGroup
+#print axioms IndexTheory.Index.Spin4.QuadraticAmbientStructure4.outputRealNormedSpace
+#print axioms IndexTheory.Index.Spin4.QuadraticAmbientStructure4.polarizationH3_continuous_right
+#print axioms «termQuadraticOriginalDict%_»
+
+-- SpinorQuadraticCompletedCalculus4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticCompletedCalculus4.quadratic_analysis
+
+-- SpinorQuadraticCompletedRange4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticCompletedRange4.exists_unique_closedPolarizationH3
+#print axioms IndexTheory.Index.Spin4.QuadraticCompletedRange4.polarizationH3Closed
+#print axioms IndexTheory.Index.Spin4.QuadraticCompletedRange4.polarizationH3Closed_spec
+#print axioms IndexTheory.Index.Spin4.QuadraticCompletedRange4.quadraticH3
+
+-- SpinorQuadraticDerivativeCompact4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticDerivativeCompact4.factorization_and_compactness
+
+-- SpinorQuadraticDescent4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_circle
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_coordinates
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_frame_norm_sq
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_frame_selfDual
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_imaginary
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_local
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_negative_action
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_positive_curvature
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_real_coefficients
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.contMDiff_bundleQuadratic
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.localQuadratic
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.localQuadratic_overlap
+#print axioms IndexTheory.Index.Spin4.QuadraticDescent4.quadraticSection
+
+-- SpinorQuadraticFixedH3Bound4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticFixedH3Bound4.exists_fixed_smooth_H3_bound
+
+-- SpinorQuadraticH3Bound4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticH3Bound4.exists_smooth_polarized_H3_bound
+
+-- SpinorQuadraticH3Completion4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticH3Completion4.exists_unique_polarizationH3
+#print axioms IndexTheory.Index.Spin4.QuadraticH3Completion4.smoothPolarizationH3
+
+-- SpinorQuadraticSmoothRange4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothRange4.polarized_mem_allChartRange
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothRange4.quadratic_mem_allChartRange
+
+-- SpinorQuadraticSmoothSection4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothSection4.exists_nested_chart_identity
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothSection4.nested_chart_identity
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarized
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarized.congr_simp
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarizedLinear
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarized_apply
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarized_coordinates
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarized_diagonal
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothSection4.quadratic
+#print axioms IndexTheory.Index.Spin4.QuadraticSmoothSection4.quadratic_coordinates
+
+-- SpinorQuadraticWordBounds4.lean
+#print axioms IndexTheory.Index.Spin4.QuadraticWordBounds4.exists_cutoff_words_le_H4_product
+
+-- SpinorReal4GlobalZero4.lean
+#print axioms IndexTheory.Index.Spin4.Real4ConditionalGlobalZero4.Real4ScalarPrincipalLocalUCP
+#print axioms IndexTheory.Index.Spin4.Real4ConditionalGlobalZero4.negative_kernel_eq_zero_of_real4_UCP
+#print axioms IndexTheory.Index.Spin4.Real4ConditionalGlobalZero4.positive_kernel_eq_zero_of_real4_UCP
+#print axioms IndexTheory.Index.Spin4.Real4ConditionalGlobalZero4.scalarPrincipalLocalUCP_iff_of_isometry
+#print axioms IndexTheory.Index.Spin4.Real4ConditionalGlobalZero4.scalarPrincipalLocalUCP_of_isometry
+
+-- SpinorReferenceFifthJetBound4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceFifthJetBound4.exists_reference_fifthJet_bound
+
+-- SpinorReferenceFirstJetH4LiftBound4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceFirstJetH4Bound4.exists_reference_firstJet_H4_bound
+
+-- SpinorReferenceGraphApproximation4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceGraphApproximation4.all_smooth_variations_fredholm_same_index
+#print axioms IndexTheory.Index.Spin4.ReferenceGraphApproximation4.negative_reference_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceGraphApproximation4.negative_reference_graph_approximation_of_partition
+#print axioms IndexTheory.Index.Spin4.ReferenceGraphApproximation4.positive_reference_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceGraphApproximation4.positive_reference_graph_approximation_of_partition
+#print axioms IndexTheory.Index.Spin4.ReferenceGraphApproximation4.reference_fredholm_and_index
+
+-- SpinorReferenceH1Domain4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH1Domain4.exists_unique_negative_referenceH1_lift
+#print axioms IndexTheory.Index.Spin4.ReferenceH1Domain4.exists_unique_positive_referenceH1_lift
+#print axioms IndexTheory.Index.Spin4.ReferenceH1Domain4.mem_negative_reference_graph_iff_H1
+#print axioms IndexTheory.Index.Spin4.ReferenceH1Domain4.mem_positive_reference_graph_iff_H1
+
+-- SpinorReferenceH1GraphApproximation4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.negative_reference_h1_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.negative_reference_h1_graph_approximation_on_chart
+#print axioms IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.negative_reference_localized_h1_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.positive_reference_h1_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.positive_reference_h1_graph_approximation_on_chart
+#print axioms IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.positive_reference_localized_h1_graph_approximation
+
+-- SpinorReferenceH2Domain4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH2Domain4.exists_reference_H2_Peetre_lifts
+#print axioms IndexTheory.Index.Spin4.ReferenceH2Domain4.exists_unique_negative_referenceH2_lift
+#print axioms IndexTheory.Index.Spin4.ReferenceH2Domain4.exists_unique_positive_referenceH2_lift
+#print axioms IndexTheory.Index.Spin4.ReferenceH2Domain4.mem_negative_reference_graph_H1_rhs_iff_H2
+#print axioms IndexTheory.Index.Spin4.ReferenceH2Domain4.mem_positive_reference_graph_H1_rhs_iff_H2
+
+-- SpinorReferenceH2GraphApproximation4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.negative_reference_h2_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.negative_reference_h2_graph_approximation_on_chart
+#print axioms IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.negative_reference_localized_h2_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.positive_reference_h2_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.positive_reference_h2_graph_approximation_on_chart
+#print axioms IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.positive_reference_localized_h2_graph_approximation
+
+-- SpinorReferenceH2Localization4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH2Localization4.exists_negative_localized_H2_pair
+#print axioms IndexTheory.Index.Spin4.ReferenceH2Localization4.exists_positive_localized_H2_pair
+#print axioms IndexTheory.Index.Spin4.ReferenceH2Localization4.negative_finite_H2_graph_assembly
+#print axioms IndexTheory.Index.Spin4.ReferenceH2Localization4.positive_finite_H2_graph_assembly
+
+-- SpinorReferenceH3ChartComposition4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH3ChartComposition4.negative_reference_h3_graph_approximation_on_chart
+#print axioms IndexTheory.Index.Spin4.ReferenceH3ChartComposition4.positive_reference_h3_graph_approximation_on_chart
+
+-- SpinorReferenceH3Domain4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH3Domain4.exists_reference_H3_Peetre_lifts
+
+-- SpinorReferenceH3GraphApproximation4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH3GraphApproximation4.negative_reference_h3_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH3GraphApproximation4.negative_reference_localized_h3_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH3GraphApproximation4.positive_reference_h3_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH3GraphApproximation4.positive_reference_localized_h3_graph_approximation
+
+-- SpinorReferenceH3Localization4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH3Localization4.exists_negative_localized_H3_pair
+#print axioms IndexTheory.Index.Spin4.ReferenceH3Localization4.exists_positive_localized_H3_pair
+
+-- SpinorReferenceH3SupportedLocalization4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH3SupportedLocalization4.exists_negative_supported_localized_H3_pair
+#print axioms IndexTheory.Index.Spin4.ReferenceH3SupportedLocalization4.exists_positive_supported_localized_H3_pair
+
+-- SpinorReferenceH4Domain4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH4Domain4.exists_reference_H4_Peetre_lifts
+
+-- SpinorReferenceH4GraphApproximation4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH4GraphApproximation4.negative_reference_h4_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH4GraphApproximation4.negative_reference_localized_h4_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH4GraphApproximation4.positive_reference_h4_graph_approximation
+#print axioms IndexTheory.Index.Spin4.ReferenceH4GraphApproximation4.positive_reference_localized_h4_graph_approximation
+
+-- SpinorReferenceH4Localization4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH4Localization4.exists_negative_localized_H4_pair
+#print axioms IndexTheory.Index.Spin4.ReferenceH4Localization4.exists_positive_localized_H4_pair
+
+-- SpinorReferenceH4NegativeChartComposition4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH4ChartComposition4.negative_reference_h4_graph_approximation_on_chart
+
+-- SpinorReferenceH4PositiveChartComposition4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH4ChartComposition4.positive_reference_h4_graph_approximation_on_chart
+
+-- SpinorReferenceH4SupportedLocalization4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH4SupportedLocalization4.exists_negative_supported_localized_H4_pair
+#print axioms IndexTheory.Index.Spin4.ReferenceH4SupportedLocalization4.exists_positive_supported_localized_H4_pair
+
+-- SpinorReferenceH5Domain4.lean
+#print axioms IndexTheory.Index.Spin4.ReferenceH5Domain4.exists_reference_H5_Peetre_lifts
+
+-- SpinorRoughH1Chart4.lean
+#print axioms IndexTheory.Index.Spin4.RoughH1Chart4.negative_cutoff_output_ae
+#print axioms IndexTheory.Index.Spin4.RoughH1Chart4.positive_cutoff_output_ae
+
+-- SpinorRoughH4Chart4.lean
+#print axioms IndexTheory.Index.Spin4.RoughH4Chart4.negative_cutoff_output_ae
+#print axioms IndexTheory.Index.Spin4.RoughH4Chart4.positive_cutoff_output_ae
+
+-- SpinorRoughPotentialC1_4.lean
+#print axioms IndexTheory.Index.Spin4.RoughPotentialC1_4.negative_potential_contDiffOn
+#print axioms IndexTheory.Index.Spin4.RoughPotentialC1_4.negative_zeroth_contDiffOn
+#print axioms IndexTheory.Index.Spin4.RoughPotentialC1_4.positive_potential_contDiffOn
+#print axioms IndexTheory.Index.Spin4.RoughPotentialC1_4.positive_zeroth_contDiffOn
+
+-- SpinorRoughVariationChartAE4.lean
+#print axioms IndexTheory.Index.Spin4.RoughVariationChartAE4.negativeVariationH3_chart_ae
+#print axioms IndexTheory.Index.Spin4.RoughVariationChartAE4.positiveVariationH3_chart_ae
+
+-- SpinorRoughVariationH4ChartAE4.lean
+#print axioms IndexTheory.Index.Spin4.RoughVariationH4ChartAE4.negativeVariationH4_chart_ae
+#print axioms IndexTheory.Index.Spin4.RoughVariationH4ChartAE4.positiveVariationH4_chart_ae
+
+-- SpinorSmoothH2Peetre4.lean
+#print axioms IndexTheory.Index.SmoothH2Assembly.smoothEmbeddingH2_norm_le_H1_add_secondJets
+#print axioms IndexTheory.Index.Spin4.SmoothH2Peetre4.exists_reference_secondJet_bound
+#print axioms IndexTheory.Index.Spin4.SmoothH2Peetre4.simultaneous_reference_smooth_H2_Peetre
+#print axioms IndexTheory.Index.Spin4.SmoothH2Peetre4.simultaneous_reference_smooth_H2_le_H1_graph
+
+-- SpinorSmoothH3Peetre4.lean
+#print axioms IndexTheory.Index.Spin4.SmoothH3Peetre4.exists_reference_thirdJet_bound
+#print axioms IndexTheory.Index.Spin4.SmoothH3Peetre4.simultaneous_reference_smooth_H3_Peetre
+#print axioms IndexTheory.Index.Spin4.SmoothH3Peetre4.simultaneous_reference_smooth_H3_le_H2_graph
+
+-- SpinorSmoothH4Peetre4.lean
+#print axioms IndexTheory.Index.HermitianSectionH4.fourthDerivativeL2Linear.eq_1
+#print axioms IndexTheory.Index.SmoothH4Assembly.firstJetLift_thirdDerivativeL2
+#print axioms IndexTheory.Index.SmoothH4Assembly.smoothEmbeddingH4_norm_le_H3_add_fourthJets
+#print axioms IndexTheory.Index.Spin4.SmoothH4Peetre4.exists_reference_fourthJet_bound
+#print axioms IndexTheory.Index.Spin4.SmoothH4Peetre4.simultaneous_reference_smooth_H4_Peetre
+#print axioms IndexTheory.Index.Spin4.SmoothH4Peetre4.simultaneous_reference_smooth_H4_le_H3_graph
+
+-- SpinorSmoothH5Peetre4.lean
+#print axioms IndexTheory.Index.SmoothH5Assembly.smoothEmbeddingH5_norm_le_H4_add_fifthJets
+#print axioms IndexTheory.Index.Spin4.SmoothH5Peetre4.simultaneous_reference_smooth_H5_Peetre
+#print axioms IndexTheory.Index.Spin4.SmoothH5Peetre4.simultaneous_reference_smooth_H5_le_H4_graph
+
+-- SpinorSmoothVariationChartAE4.lean
+#print axioms IndexTheory.Index.Spin4.SmoothVariationChartAE4.negativeVariationL2_chart_ae
+#print axioms IndexTheory.Index.Spin4.SmoothVariationChartAE4.positiveVariationL2_chart_ae
+
+-- SpinorSupportedH1Convergence4.lean
+#print axioms IndexTheory.Index.FiniteJetConvergence.cauchySeq_of_finite_jet_bound
+#print axioms IndexTheory.Index.FiniteJetConvergence.tendsto_of_finite_jet_bound
+#print axioms IndexTheory.Index.Spin4.SupportedH1Convergence4.negative_tendsto_chartTest_oldH1
+#print axioms IndexTheory.Index.Spin4.SupportedH1Convergence4.negative_tendsto_oldH1_of_chart_jets
+#print axioms IndexTheory.Index.Spin4.SupportedH1Convergence4.negative_tendsto_oldH1_of_raw_chart_jets
+#print axioms IndexTheory.Index.Spin4.SupportedH1Convergence4.negative_tendsto_oldH1_of_supported_chart
+#print axioms IndexTheory.Index.Spin4.SupportedH1Convergence4.positive_tendsto_chartTest_oldH1
+#print axioms IndexTheory.Index.Spin4.SupportedH1Convergence4.positive_tendsto_oldH1_of_chart_jets
+#print axioms IndexTheory.Index.Spin4.SupportedH1Convergence4.positive_tendsto_oldH1_of_raw_chart_jets
+#print axioms IndexTheory.Index.Spin4.SupportedH1Convergence4.positive_tendsto_oldH1_of_supported_chart
+
+-- SpinorSupportedH1Reconstruction4.lean
+#print axioms IndexTheory.Index.Spin4.SupportedH1Reconstruction4.exists_negative_oldH1_le_chart_of_fixed
+#print axioms IndexTheory.Index.Spin4.SupportedH1Reconstruction4.exists_negative_oldH1_le_chart_of_support
+#print axioms IndexTheory.Index.Spin4.SupportedH1Reconstruction4.exists_positive_oldH1_le_chart_of_fixed
+#print axioms IndexTheory.Index.Spin4.SupportedH1Reconstruction4.exists_positive_oldH1_le_chart_of_support
+
+-- SpinorSupportedH2Convergence4.lean
+#print axioms IndexTheory.Index.Spin4.SupportedH2Convergence4.exists_unique_negative_H2_limit_of_chart_twoJets
+#print axioms IndexTheory.Index.Spin4.SupportedH2Convergence4.exists_unique_positive_H2_limit_of_chart_twoJets
+#print axioms IndexTheory.Index.Spin4.SupportedH2Convergence4.negative_cauchySeq_H2_of_chart_twoJets
+#print axioms IndexTheory.Index.Spin4.SupportedH2Convergence4.negative_tendsto_H2_of_chart_twoJets
+#print axioms IndexTheory.Index.Spin4.SupportedH2Convergence4.negative_tendsto_H2_of_raw_chart_twoJets
+#print axioms IndexTheory.Index.Spin4.SupportedH2Convergence4.positive_cauchySeq_H2_of_chart_twoJets
+#print axioms IndexTheory.Index.Spin4.SupportedH2Convergence4.positive_tendsto_H2_of_chart_twoJets
+#print axioms IndexTheory.Index.Spin4.SupportedH2Convergence4.positive_tendsto_H2_of_raw_chart_twoJets
+
+-- SpinorSupportedH2Reconstruction4.lean
+#print axioms IndexTheory.Index.HermitianSectionH2.secondDerivativeL2Linear.congr_simp
+#print axioms IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_negative_H2_cutoff_le_twoJets
+#print axioms IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_negative_H2_le_twoJets_of_fixed
+#print axioms IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_negative_H2_le_twoJets_of_support
+#print axioms IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_negative_cutoff_Dirac_oldH1_le_twoJets
+#print axioms IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_positive_H2_cutoff_le_twoJets
+#print axioms IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_positive_H2_le_twoJets_of_fixed
+#print axioms IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_positive_H2_le_twoJets_of_support
+#print axioms IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_positive_cutoff_Dirac_oldH1_le_twoJets
+
+-- SpinorSupportedH3Convergence4.lean
+#print axioms IndexTheory.Index.HermitianSectionH3.thirdDerivativeL2Linear.congr_simp
+#print axioms IndexTheory.Index.Spin4.SupportedH3Convergence4.exists_unique_negative_H3_limit_of_chart_threeJets
+#print axioms IndexTheory.Index.Spin4.SupportedH3Convergence4.exists_unique_positive_H3_limit_of_chart_threeJets
+#print axioms IndexTheory.Index.Spin4.SupportedH3Convergence4.negative_cauchySeq_H3_of_chart_threeJets
+#print axioms IndexTheory.Index.Spin4.SupportedH3Convergence4.negative_cauchySeq_H3_of_chart_threeJets.match_1_1
+#print axioms IndexTheory.Index.Spin4.SupportedH3Convergence4.negative_tendsto_H3_of_chart_threeJets
+#print axioms IndexTheory.Index.Spin4.SupportedH3Convergence4.negative_tendsto_H3_of_raw_chart_threeJets
+#print axioms IndexTheory.Index.Spin4.SupportedH3Convergence4.positive_cauchySeq_H3_of_chart_threeJets
+#print axioms IndexTheory.Index.Spin4.SupportedH3Convergence4.positive_cauchySeq_H3_of_chart_threeJets.match_1_1
+#print axioms IndexTheory.Index.Spin4.SupportedH3Convergence4.positive_tendsto_H3_of_chart_threeJets
+#print axioms IndexTheory.Index.Spin4.SupportedH3Convergence4.positive_tendsto_H3_of_raw_chart_threeJets
+
+-- SpinorSupportedH3Reconstruction4.lean
+#print axioms IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_negative_H3_cutoff_le_threeJets
+#print axioms IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_negative_H3_le_threeJets_of_support
+#print axioms IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_negative_cutoff_Dirac_H2_le_threeJets
+#print axioms IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_positive_H3_cutoff_le_threeJets
+#print axioms IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_positive_H3_le_threeJets_of_support
+#print axioms IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_positive_cutoff_Dirac_H2_le_threeJets
+
+-- SpinorSupportedH4Convergence4.lean
+#print axioms IndexTheory.Index.HermitianSectionH4.fourthDerivativeL2Linear.congr_simp
+#print axioms IndexTheory.Index.Spin4.SupportedH4Convergence4.exists_unique_negative_H4_limit_of_chart_fourJets
+#print axioms IndexTheory.Index.Spin4.SupportedH4Convergence4.exists_unique_positive_H4_limit_of_chart_fourJets
+#print axioms IndexTheory.Index.Spin4.SupportedH4Convergence4.negative_cauchySeq_H4_of_chart_fourJets
+#print axioms IndexTheory.Index.Spin4.SupportedH4Convergence4.negative_cauchySeq_H4_of_chart_fourJets.match_1_1
+#print axioms IndexTheory.Index.Spin4.SupportedH4Convergence4.negative_tendsto_H4_of_chart_fourJets
+#print axioms IndexTheory.Index.Spin4.SupportedH4Convergence4.negative_tendsto_H4_of_raw_chart_fourJets
+#print axioms IndexTheory.Index.Spin4.SupportedH4Convergence4.positive_cauchySeq_H4_of_chart_fourJets
+#print axioms IndexTheory.Index.Spin4.SupportedH4Convergence4.positive_cauchySeq_H4_of_chart_fourJets.match_1_1
+#print axioms IndexTheory.Index.Spin4.SupportedH4Convergence4.positive_tendsto_H4_of_chart_fourJets
+#print axioms IndexTheory.Index.Spin4.SupportedH4Convergence4.positive_tendsto_H4_of_raw_chart_fourJets
+
+-- SpinorSupportedH4Reconstruction4.lean
+#print axioms IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_negative_H4_cutoff_le_fourJets
+#print axioms IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_negative_H4_le_fourJets_of_support
+#print axioms IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_negative_cutoff_Dirac_H3_le_fourJets
+#print axioms IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_positive_H4_cutoff_le_fourJets
+#print axioms IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_positive_H4_le_fourJets_of_support
+#print axioms IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_positive_cutoff_Dirac_H3_le_fourJets
+
+-- SpinorUnextendedKernelBuffer4.lean
+#print axioms IndexTheory.Index.Spin4.UnextendedKernelBuffer4.exists_negative_unextended_kernel_buffer
+#print axioms IndexTheory.Index.Spin4.UnextendedKernelBuffer4.exists_positive_unextended_kernel_buffer
+
+-- SpinorVariationFiniteProduct4.lean
+#print axioms IndexTheory.Index.Spin4.VariationFiniteProduct4.exists_uniform_variation_H1_joint_bound
+#print axioms IndexTheory.Index.Spin4.VariationFiniteProduct4.exists_uniform_variation_H2_joint_bound
+#print axioms IndexTheory.Index.Spin4.VariationFiniteProduct4.exists_uniform_variation_H3_joint_bound
+
+-- SpinorVariationFourthBilinear4.lean
+#print axioms IndexTheory.Index.Spin4.VariationFourthBilinear4.exists_uniform_H4_smoothProduct_bound
+#print axioms IndexTheory.Index.Spin4.VariationFourthBilinear4.negativeH4SmoothProduct
+#print axioms IndexTheory.Index.Spin4.VariationFourthBilinear4.negativeH4SmoothProduct_apply
+#print axioms IndexTheory.Index.Spin4.VariationFourthBilinear4.positiveH4SmoothProduct
+#print axioms IndexTheory.Index.Spin4.VariationFourthBilinear4.positiveH4SmoothProduct_apply
+
+-- SpinorVariationFourthProduct4.lean
+#print axioms IndexTheory.Index.Spin4.VariationFourthProduct4.exists_uniform_variation_H4_joint_bound
+
+-- SpinorVariationGreen4.lean
+#print axioms IndexTheory.Index.Spin4.VariationGreen4.diracPairingDifference_addImaginary
+#print axioms IndexTheory.Index.Spin4.VariationGreen4.divergence_pairingCurrent_perturbed
+#print axioms IndexTheory.Index.Spin4.VariationGreen4.integrable_perturbedDiracPairings
+#print axioms IndexTheory.Index.Spin4.VariationGreen4.integral_perturbedBundleDiracPlus_pairing
+#print axioms IndexTheory.Index.Spin4.VariationGreen4.smoothL2_perturbed_green
+#print axioms IndexTheory.Index.Spin4.VariationGreen4.smooth_mem_perturbedMinusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.VariationGreen4.smooth_mem_perturbedPlusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedGeometricForms.congr_simp
+#print axioms IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedGeometricForms.eq_1
+
+-- SpinorVariationH1JointRealization4.lean
+#print axioms IndexTheory.Index.Spin4.VariationJointCompletion4.exists_negativeH1_family
+#print axioms IndexTheory.Index.Spin4.VariationJointCompletion4.exists_positiveH1_family
+
+-- SpinorVariationH2JointRealization4.lean
+#print axioms IndexTheory.Index.Spin4.VariationJointCompletion4.exists_negativeH2_family
+#print axioms IndexTheory.Index.Spin4.VariationJointCompletion4.exists_positiveH2_family
+
+-- SpinorVariationH3Bound4.lean
+#print axioms IndexTheory.Index.SpinorVariationH3Bound4.exists_uniform_completed_variation_H3_bound
+#print axioms IndexTheory.Index.SpinorVariationH3Bound4.exists_uniform_smooth_variation_H3_bound
+#print axioms IndexTheory.Index.SpinorVariationH3Bound4.negativeVariationH3
+#print axioms IndexTheory.Index.SpinorVariationH3Bound4.negativeVariationH3_smooth
+#print axioms IndexTheory.Index.SpinorVariationH3Bound4.negativeVariationH3_unique
+#print axioms IndexTheory.Index.SpinorVariationH3Bound4.positiveVariationH3
+#print axioms IndexTheory.Index.SpinorVariationH3Bound4.positiveVariationH3_smooth
+#print axioms IndexTheory.Index.SpinorVariationH3Bound4.positiveVariationH3_unique
+
+-- SpinorVariationH3JointRealization4.lean
+#print axioms IndexTheory.Index.Spin4.VariationJointCompletion4.exists_negativeH3_family
+#print axioms IndexTheory.Index.Spin4.VariationJointCompletion4.exists_positiveH3_family
+
+-- SpinorVariationH4JointRealization4.lean
+#print axioms IndexTheory.Index.Spin4.VariationJointCompletion4.exists_negativeH4_family
+#print axioms IndexTheory.Index.Spin4.VariationJointCompletion4.exists_positiveH4_family
+
+-- SpinorVariationSmoothBilinear4.lean
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.exists_uniform_H1_smoothProduct_bound
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.exists_uniform_H2_smoothProduct_bound
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.exists_uniform_H3_smoothProduct_bound
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH1SmoothProduct
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH1SmoothProduct_apply
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH2SmoothProduct
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH2SmoothProduct_apply
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH3SmoothProduct
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH3SmoothProduct_apply
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH1SmoothProduct
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH1SmoothProduct_apply
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH2SmoothProduct
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH2SmoothProduct_apply
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH3SmoothProduct
+#print axioms IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH3SmoothProduct_apply
+
+-- SpinorVariationUniform4.lean
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.bundleSymbolMinus_covector_add
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.bundleSymbolMinus_covector_smul
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.bundleSymbolPlus_covector_add
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.bundleSymbolPlus_covector_smul
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.negativeVariationL2_add
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.negativeVariationL2_smul
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.negativeVariationRealLinear
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.negativeVariationSmooth_add
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.negativeVariationSmooth_smul
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.norm_negativeVariationL2_le
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.norm_negativeVariationL2_sub_le
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.norm_positiveVariationL2_le
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.norm_positiveVariationL2_sub_le
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.positiveVariationL2_add
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.positiveVariationL2_smul
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.positiveVariationRealLinear
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.positiveVariationSmooth_add
+#print axioms IndexTheory.Index.Spin4.VariationUniform4.positiveVariationSmooth_smul
+
+-- SpinorWeakChartIntegrability4.lean
+#print axioms IndexTheory.Index.Spin4.WeakChartIntegrability4.integrable_chartDensity_of_integrable_supported
+#print axioms IndexTheory.Index.Spin4.WeakChartIntegrability4.integrable_chartDensity_smooth_localL2_pairing
+#print axioms IndexTheory.Index.Spin4.WeakChartIntegrability4.integrable_minus_chart_pairings
+#print axioms IndexTheory.Index.Spin4.WeakChartIntegrability4.integrable_plus_chart_pairings
+
+-- SpinorWeakChartSummands4.lean
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.contMDiff_coefficient_test
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.contMDiff_derivative_test
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.integrable_chartDensity_coefficient_localL2
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.integrable_chartDensity_derivative_localL2
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.integrable_chartDensity_test_localL2
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.integrable_negative_chart_summands
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.integrable_positive_chart_summands
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.integral_negative_chartExpression_eq_sum
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.integral_positive_chartExpression_eq_sum
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.mvfderiv_eq_zero_of_notMem_tsupport
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.negativeChartExpression_eq_sum
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.negativeCoefficientSummand
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.negativeDerivativeSummand
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.positiveChartExpression_eq_sum
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.positiveCoefficientSummand
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.positiveDerivativeSummand
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.tsupport_coefficient_test_subset
+#print axioms IndexTheory.Index.Spin4.WeakChartSummands4.tsupport_derivative_test_subset
+
+-- SpinorWeakChartTranspose4.lean
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTest
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTestFunction
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTestFunction.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTestFunction.eq_1
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTestFunction_contMDiff
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTestFunction_tsupport
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTest_coordinates
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTest_tsupport
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.inner_smoothEmbedding_completed_eq_chartIntegral
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.isCompact_modelTest_supportImage
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.minusTransposeGraph_chartTest
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.minusTransposeGraph_weighted_chartEquation
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback_apply
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback_contMDiff
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback_inverseChart
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback_tsupport
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.mvfderiv_modelTestPullback
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartExpression
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartExpression_cutoff
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest_coordinates
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest_dirac_local
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest_dirac_on_target
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.plusTransposeGraph_chartTest
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.plusTransposeGraph_weighted_chartEquation
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartExpression
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartExpression_cutoff
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest_coordinates
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest_dirac_local
+#print axioms IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest_dirac_on_target
+
+-- SpinorWeakDirac4.lean
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.bundleDiracMinus_eq_zero_of_eventually_zero
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.bundleDiracMinus_eq_zero_of_notMem_tsupport
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.bundleDiracPlus_eq_zero_of_eventually_zero
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.bundleDiracPlus_eq_zero_of_notMem_tsupport
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.isClosed_minusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.isClosed_plusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.mem_minusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.mem_plusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.minusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.minusTransposeGraph.eq_1
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.minusTransposeGraph_output_unique
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.minusTransposeResidual
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.minusTransposeResidual.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.minusTransposeResidual_local
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.negativeTestOperator
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.negativeTestOperator.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.plusTransposeGraph
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.plusTransposeGraph.eq_1
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.plusTransposeGraph_output_unique
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.plusTransposeResidual
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.plusTransposeResidual.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.plusTransposeResidual_local
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.positiveTestOperator
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.positiveTestOperator.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.tsupport_bundleDiracMinus_subset
+#print axioms IndexTheory.Index.Spin4.WeakDirac4.tsupport_bundleDiracPlus_subset
+
+-- SpinorWeakGraphCompletion4.lean
+#print axioms IndexTheory.Index.Spin4.WeakGraphCompletion4.exists_lift_of_smooth_graph_approximation
+#print axioms IndexTheory.Index.Spin4.WeakGraphCompletion4.exists_unique_negativeH1_lift
+#print axioms IndexTheory.Index.Spin4.WeakGraphCompletion4.exists_unique_positiveH1_lift
+
+-- SpinorWeakKernelBuffer4.lean
+#print axioms IndexTheory.Index.Spin4.WeakKernelBuffer4.exists_negative_weak_kernel_buffer
+#print axioms IndexTheory.Index.Spin4.WeakKernelBuffer4.exists_positive_weak_kernel_buffer
+
+-- SpinorWeakKernelC1_4.lean
+#print axioms IndexTheory.Index.Spin4.WeakKernelC1_4.exists_negative_weak_kernel_uncut_C1
+#print axioms IndexTheory.Index.Spin4.WeakKernelC1_4.exists_positive_weak_kernel_uncut_C1
+
+-- SpinorWeakKernelClassicalLift4.lean
+#print axioms IndexTheory.Index.WeakKernelClassicalLift4.exists_negative_same_H5_kernel_lift
+#print axioms IndexTheory.Index.WeakKernelClassicalLift4.exists_positive_same_H5_kernel_lift
+
+-- SpinorWeakLocalization4.lean
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.negativeVariationL2.congr_simp
+#print axioms IndexTheory.Index.Spin4.VariationCompact4.positiveVariationL2.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.cutoffDifferential
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.cutoffDifferential.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.inner_negativeCutoffSymbolL2
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.inner_negativeCutoffSymbolSmooth
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.inner_positiveCutoffSymbolL2
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.inner_positiveCutoffSymbolSmooth
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.minusTransposeGraph_cutoff
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.minusTransposeGraph_partition_sum
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolL2
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolL2.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolL2.eq_1
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolL2_smooth
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolSmooth
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolSmooth.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolSmooth.eq_1
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolSmooth_apply
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.negativeTestOperator_cutoff
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.plusTransposeGraph_cutoff
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.plusTransposeGraph_partition_sum
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolL2
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolL2.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolL2.eq_1
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolL2_smooth
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolSmooth
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolSmooth.congr_simp
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolSmooth.eq_1
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolSmooth_apply
+#print axioms IndexTheory.Index.Spin4.WeakLocalization4.positiveTestOperator_cutoff
+
+-- SpinorWeightedH1Preparation4.lean
+#print axioms IndexTheory.Index.LocalWeightFirstJets.exists_weighted_first_jets
+#print axioms IndexTheory.Index.Spin4.WeightedH1Preparation4.negative_reference_weighted_h1_preparation
+#print axioms IndexTheory.Index.Spin4.WeightedH1Preparation4.positive_reference_weighted_h1_preparation
+
+-- SpinorWeightedH2Preparation4.lean
+#print axioms IndexTheory.Index.LocalWeightSecondJets.exists_weighted_second_jets
+#print axioms IndexTheory.Index.Spin4.WeightedH2Preparation4.negative_reference_weighted_h2_preparation
+#print axioms IndexTheory.Index.Spin4.WeightedH2Preparation4.positive_reference_weighted_h2_preparation
+
+-- SpinorWeightedH3Preparation4.lean
+#print axioms IndexTheory.Index.Spin4.WeightedH3Preparation4.negative_reference_weighted_h3_preparation
+#print axioms IndexTheory.Index.Spin4.WeightedH3Preparation4.positive_reference_weighted_h3_preparation
+#print axioms IndexTheory.Index.WeightedThirdJetAssembly.assemble
+
+-- SpinorWeightedH4Preparation4.lean
+#print axioms IndexTheory.Index.Spin4.WeightedH4Preparation4.negative_reference_weighted_h4_preparation
+#print axioms IndexTheory.Index.Spin4.WeightedH4Preparation4.positive_reference_weighted_h4_preparation
+#print axioms IndexTheory.Index.WeightedFourthJetAssembly.assemble
+
+-- SpinorWordReconstruction4.lean
+#print axioms IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_negative_H1_cutoff_le_words
+#print axioms IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_negative_H2_cutoff_le_words
+#print axioms IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_negative_H3_cutoff_le_words
+#print axioms IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_positive_H1_cutoff_le_words
+#print axioms IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_positive_H2_cutoff_le_words
+#print axioms IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_positive_H3_cutoff_le_words
+
+-- SpinorZeroOrderH1Bound4.lean
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.contDiffOn_negativeVariationMatrix
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.contDiffOn_positiveVariationMatrix
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_negativeVariation_compactMatrix
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_positiveVariation_compactMatrix
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_uniform_cutoffSymbolSmooth_oldH1_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_uniform_smoothMultiplier_oldH1_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_uniform_variationSmooth_oldH1_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_negativeCutoffSymbolH1
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_negativeScalarH1
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_negativeVariationH1
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_positiveCutoffSymbolH1
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_positiveScalarH1
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_positiveVariationH1
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.negativeVariationMatrix
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.negativeVariationMatrix.eq_1
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.negativeVariationMatrix_chartCoordinates
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.positiveVariationMatrix
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.positiveVariationMatrix.eq_1
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH1Four.positiveVariationMatrix_chartCoordinates
+#print axioms IndexTheory.Index.ZeroOrderH1.derivative_matrix_product_toLp_le
+#print axioms IndexTheory.Index.ZeroOrderH1.exists_matrix_firstJet_bound
+#print axioms IndexTheory.Index.ZeroOrderH1.exists_smooth_map_oldH1_bound
+#print axioms IndexTheory.Index.ZeroOrderH1.exists_unique_completed_map
+
+-- SpinorZeroOrderH2Bound4.lean
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_uniform_cutoffSymbolSmooth_H2_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_uniform_smoothMultiplier_H2_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_uniform_variationSmooth_H2_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_negativeCutoffSymbolH2
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_negativeScalarH2
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_negativeVariationH2
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_positiveCutoffSymbolH2
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_positiveScalarH2
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_positiveVariationH2
+#print axioms IndexTheory.Index.ZeroOrderH2.exists_smooth_map_H2_bound
+#print axioms IndexTheory.Index.ZeroOrderH2.exists_unique_completed_map
+
+-- SpinorZeroOrderH3Bound4.lean
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_uniform_cutoffSymbolSmooth_H3_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_uniform_smoothMultiplier_H3_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_uniform_variationSmooth_H3_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_negativeCutoffSymbolH3
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_negativeScalarH3
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_negativeVariationH3
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_positiveCutoffSymbolH3
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_positiveScalarH3
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_positiveVariationH3
+#print axioms IndexTheory.Index.ZeroOrderH3.exists_smooth_map_H3_bound
+#print axioms IndexTheory.Index.ZeroOrderH3.exists_unique_completed_map
+
+-- SpinorZeroOrderH4Bound4.lean
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_uniform_cutoffSymbolSmooth_H4_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_uniform_smoothMultiplier_H4_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_uniform_variationSmooth_H4_bound
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_negativeCutoffSymbolH4
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_negativeScalarH4
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_negativeVariationH4
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_positiveCutoffSymbolH4
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_positiveScalarH4
+#print axioms IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_positiveVariationH4
+#print axioms IndexTheory.Index.ZeroOrderH4.exists_smooth_map_H4_bound
+#print axioms IndexTheory.Index.ZeroOrderH4.exists_unique_completed_map
+
+-- SplitSubmersionLevelSet.lean
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.basePoint_mem_parameterDomain
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.contDiffOn_parametrization
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.coordinateMap
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.coordinateMap.eq_1
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.exists_smooth_coordinateChart
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.fderiv_parametrization
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.fderiv_parametrization_basePoint
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.fderiv_restrictedMap
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.isFredholm_fderiv_restrictedMap_iff
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.isOpen_levelNeighborhood
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.isOpen_parameterDomain
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.kernelProjection
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.kernelProjection.congr_simp
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.kernelProjection_apply_ker
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.kernelProjection_coe
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.kernelProjection_parametrization
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.levelSetHomeomorph
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.parameterDomain
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.parameterDomain.eq_1
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.parametrization
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.parametrization.eq_1
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.parametrization_equation
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.parametrization_kernelProjection
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.splitEquiv
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.splitEquiv_apply
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.splitEquiv_symm_apply
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.surjective_fderiv_restrictedMap_iff
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.tangentEquiv
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.tangentEquiv_coe
+#print axioms IndexTheory.Index.SplitSubmersionLevelSet.tangent_equations
+
+-- SupportedMollification.lean
+#print axioms IndexTheory.Index.CoefficientExtension.compactExtension.congr_simp
+#print axioms IndexTheory.Index.SupportedMollification.exists_supported_local_graph_mollification
+#print axioms IndexTheory.Index.SupportedMollification.exists_uniform_mollify_support_buffer
+#print axioms IndexTheory.Index.SupportedMollification.firstOrder_eq_of_coefficients_eq_on_tsupport
+#print axioms IndexTheory.Index.SupportedMollification.tsupport_firstOrder_subset
+
+-- SupportedTransition.lean
+#print axioms IndexTheory.Index.CoefficientRelocalization.buffered_transport_eq
+#print axioms IndexTheory.Index.CoefficientRelocalization.exists_buffered_transport_bound
+#print axioms IndexTheory.Index.CoefficientRelocalization.exists_supported_transport_bound
+#print axioms IndexTheory.Index.CoefficientRelocalization.exists_uniform_supported_transport_bound
+
+-- TensorPotential.lean
+#print axioms DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorCovDerivPointwiseInner.congr_simp
+#print axioms DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorH1Inner.congr_simp
+#print axioms DifferentialGeometry.Integral.L2.tensorL2Inner.congr_simp
+#print axioms IndexTheory.Index.shiftedPotential.eq_1
+#print axioms IndexTheory.Index.tensorEnergyInclusion_denseRange
+#print axioms IndexTheory.Index.tensorEnergyInclusion_norm_le
+#print axioms IndexTheory.Index.tensorPotentialEnergyForm
+#print axioms IndexTheory.Index.tensorPotentialEnergyForm.eq_1
+#print axioms IndexTheory.Index.tensorPotentialEnergyForm_smooth
+#print axioms IndexTheory.Index.tensorPotentialResolvent
+#print axioms IndexTheory.Index.tensorPotentialResolvent_injective
+#print axioms IndexTheory.Index.tensorPotentialResolvent_isCompactOperator
+#print axioms IndexTheory.Index.tensorPotentialResolvent_isSelfAdjoint
+#print axioms IndexTheory.Index.tensorPotentialResolvent_nonnegative
+#print axioms IndexTheory.Index.tensorPotentialResolvent_norm_le
+#print axioms IndexTheory.Index.tensorPotentialResolvent_zero
+#print axioms IndexTheory.Index.tensorPotentialWeakSolution
+#print axioms IndexTheory.Index.tensorPotentialWeakSolution_equation
+#print axioms IndexTheory.Index.tensorPotentialWeakSolution_norm_le
+#print axioms IndexTheory.Index.tensorPotentialWeakSolution_unique
+#print axioms IndexTheory.Index.tensorPotentialWeakSolution_zero
+
+-- TensorPotentialOperator.lean
+#print axioms IndexTheory.Index.tensorPotentialEnergyForm_eq_inner_smoothOperator
+#print axioms IndexTheory.Index.tensorPotentialEnergyForm_eq_inner_smoothOperator_smooth
+#print axioms IndexTheory.Index.tensorPotentialResolvent_smoothOperator
+#print axioms IndexTheory.Index.tensorPotentialSmoothOperator
+#print axioms IndexTheory.Index.tensorPotentialSmoothOperator.eq_1
+#print axioms IndexTheory.Index.tensorPotentialSmoothOperator_eq_of_resolvent_eq
+#print axioms IndexTheory.Index.tensorPotentialWeakSolution_smoothOperator
+
+-- ThirdJetScalarMultiplier.lean
+#print axioms IndexTheory.Index.ThirdJetScalarMultiplier.inverseExtension_thirdJet_ae
+#print axioms IndexTheory.Index.ThirdJetScalarMultiplier.memLp_top_third_multiplier
+#print axioms IndexTheory.Index.ThirdJetScalarMultiplier.tendsto_inverseExtension_thirdJet
+#print axioms IndexTheory.Index.ThirdJetScalarMultiplier.tendsto_thirdJet_smul_eLpNorm
+#print axioms IndexTheory.Index.ThirdJetScalarMultiplier.thirdProduct
+#print axioms IndexTheory.Index.ThirdJetScalarMultiplier.thirdProduct.eq_1
+#print axioms IndexTheory.Index.ThirdJetScalarMultiplier.third_smul_rule
+#print axioms IndexTheory.Index.ThirdMatrixProduct.directional.eq_1
+
+-- ThirdMatrixProduct.lean
+#print axioms IndexTheory.Index.ThirdMatrixProduct.directional
+#print axioms IndexTheory.Index.ThirdMatrixProduct.exists_thirdJet_bound
+#print axioms IndexTheory.Index.ThirdMatrixProduct.exists_uniform_finite_third_product_bound
+#print axioms IndexTheory.Index.ThirdMatrixProduct.exists_uniform_third_product_bound
+#print axioms IndexTheory.Index.ThirdMatrixProduct.norm_third_product_le
+#print axioms IndexTheory.Index.ThirdMatrixProduct.orderedJets
+#print axioms IndexTheory.Index.ThirdMatrixProduct.orderedJets_memLp
+#print axioms IndexTheory.Index.ThirdMatrixProduct.third_product_memLp
+#print axioms IndexTheory.Index.ThirdMatrixProduct.third_product_rule
+#print axioms IndexTheory.Index.ThirdMatrixProduct.third_product_toLp_le
+
+-- TopOrderMixedProducts.lean
+#print axioms IndexTheory.Index.TopOrderMixedProducts.apply_L2_sup_bound
+#print axioms IndexTheory.Index.TopOrderMixedProducts.exists_uniform_bilinear_fourth_product_bound
+#print axioms IndexTheory.Index.TopOrderMixedProducts.exists_uniform_fourth_product_bound
+#print axioms IndexTheory.Index.TopOrderMixedProducts.exists_uniform_geometric_fourth_product_bound
+#print axioms IndexTheory.Index.TopOrderMixedProducts.exists_uniform_mixed_fourth_bound
+
+-- TransportedH4Piece.lean
+#print axioms IndexTheory.Index.MetricCoefficientTransition.entry.eq_1
+#print axioms IndexTheory.Index.MetricCoefficientTransition.extendedEntry.congr_simp
+#print axioms IndexTheory.Index.TransportedH4Piece.chart_at_image
+#print axioms IndexTheory.Index.TransportedH4Piece.chart_product_transition_at
+#print axioms IndexTheory.Index.TransportedH4Piece.exists_actual_defining_piece_H4_bound
+#print axioms IndexTheory.Index.TransportedH4Piece.exists_actual_defining_piece_bound
+#print axioms IndexTheory.Index.TransportedH4Piece.frameValue
+#print axioms IndexTheory.Index.TransportedH4Piece.frameValue_transition
+#print axioms IndexTheory.Index.TransportedH4Piece.linearMapAt_eq_frameValue
+#print axioms IndexTheory.Index.TransportedH4Piece.targetEntry
+#print axioms IndexTheory.Index.TransportedH4Piece.targetEntry.eq_1
+#print axioms IndexTheory.Index.TransportedH4Piece.targetEntry_piece_eq
+
+-- TwistIndexCharacteristic.lean
+#print axioms IndexTheory.Index.TwistIndexCharacteristic.characteristic_iff_twist_of_index_identities
+#print axioms IndexTheory.Index.TwistIndexCharacteristic.isCharacteristic_of_common_real_twist_term
+#print axioms IndexTheory.Index.TwistIndexCharacteristic.isCharacteristic_of_relative_twist_indices
+#print axioms IndexTheory.Index.TwistIndexCharacteristic.isCharacteristic_of_twist_index_identities
+
+-- TwoFormCoordinates4.lean
+#print axioms IndexTheory.Index.TwoFormCoordinates4.changeFrame
+#print axioms IndexTheory.Index.TwoFormCoordinates4.coordinatesEquiv
+#print axioms IndexTheory.Index.TwoFormCoordinates4.coordinatesEquiv_apply
+#print axioms IndexTheory.Index.TwoFormCoordinates4.coordinatesLinearMap
+#print axioms IndexTheory.Index.TwoFormCoordinates4.coordinatesLinearMap_injective
+#print axioms IndexTheory.Index.TwoFormCoordinates4.coordinates_changeFrame
+#print axioms IndexTheory.Index.TwoFormCoordinates4.coordinates_infinitesimalAction
+#print axioms IndexTheory.Index.TwoFormCoordinates4.coordinates_infinitesimalAction_skew
+#print axioms IndexTheory.Index.TwoFormCoordinates4.exterior_inner_eq_dotProduct
+#print axioms IndexTheory.Index.TwoFormCoordinates4.exterior_norm_sq
+#print axioms IndexTheory.Index.TwoFormCoordinates4.infinitesimalAction
+#print axioms IndexTheory.Index.TwoFormCoordinates4.infinitesimalAction_apply
+#print axioms IndexTheory.Index.TwoFormCoordinates4.infinitesimalAction_lie
+#print axioms IndexTheory.Index.TwoFormCoordinates4.ordered_pairing_eq_two_dotProduct
+#print axioms IndexTheory.Index.TwoFormCoordinates4.skewMatrix_coordinates
+
+-- TwoFormRepresentation4.lean
+#print axioms IndexTheory.Index.TwoFormRepresentation4.action
+#print axioms IndexTheory.Index.TwoFormRepresentation4.action.eq_1
+#print axioms IndexTheory.Index.TwoFormRepresentation4.action_intertwines
+#print axioms IndexTheory.Index.TwoFormRepresentation4.action_skew_commutes_star
+#print axioms IndexTheory.Index.TwoFormRepresentation4.action_wedgeCoordinates
+#print axioms IndexTheory.Index.TwoFormRepresentation4.covectorAction
+#print axioms IndexTheory.Index.TwoFormRepresentation4.covectorAction.eq_1
+#print axioms IndexTheory.Index.TwoFormRepresentation4.covectorAction_skewMatrix
+#print axioms IndexTheory.Index.TwoFormRepresentation4.dotProduct_star
+#print axioms IndexTheory.Index.TwoFormRepresentation4.ext_on_wedgeCoordinates
+#print axioms IndexTheory.Index.TwoFormRepresentation4.exteriorSquare
+#print axioms IndexTheory.Index.TwoFormRepresentation4.exteriorSquare.eq_1
+#print axioms IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_commutes_star
+#print axioms IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_mul
+#print axioms IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_one
+#print axioms IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_orthogonal
+#print axioms IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_star_pairing
+#print axioms IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_transpose
+#print axioms IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_wedgeCoordinates
+#print axioms IndexTheory.Index.TwoFormRepresentation4.pairFirst
+#print axioms IndexTheory.Index.TwoFormRepresentation4.pairFirst.eq_1
+#print axioms IndexTheory.Index.TwoFormRepresentation4.pairSecond
+#print axioms IndexTheory.Index.TwoFormRepresentation4.pairSecond.eq_1
+#print axioms IndexTheory.Index.TwoFormRepresentation4.skewMatrix
+#print axioms IndexTheory.Index.TwoFormRepresentation4.skewMatrix.eq_1
+#print axioms IndexTheory.Index.TwoFormRepresentation4.skewMatrix_entries
+#print axioms IndexTheory.Index.TwoFormRepresentation4.skewMatrix_transpose
+#print axioms IndexTheory.Index.TwoFormRepresentation4.star
+#print axioms IndexTheory.Index.TwoFormRepresentation4.star.eq_1
+#print axioms IndexTheory.Index.TwoFormRepresentation4.star_squared
+#print axioms IndexTheory.Index.TwoFormRepresentation4.trace_star
+#print axioms IndexTheory.Index.TwoFormRepresentation4.trace_star_action_mul
+#print axioms IndexTheory.Index.TwoFormRepresentation4.trace_star_conjugate
+#print axioms IndexTheory.Index.TwoFormRepresentation4.trace_star_conjugate_squared
+#print axioms IndexTheory.Index.TwoFormRepresentation4.wedgeCoordinates
+#print axioms IndexTheory.Index.TwoFormRepresentation4.wedgeCoordinates.eq_1
+#print axioms IndexTheory.Index.TwoFormRepresentation4.wedgeCoordinates_basis
+#print axioms IndexTheory.Index.TwoFormRepresentation4.wedgeTop
+#print axioms IndexTheory.Index.TwoFormRepresentation4.wedgeTop.eq_1
+
+-- TwoFormWedge4.lean
+#print axioms IndexTheory.Index.TwoFormWedge4.coordinates
+#print axioms IndexTheory.Index.TwoFormWedge4.trace_wedge_eq_neg_two
+#print axioms IndexTheory.Index.TwoFormWedge4.wedge_apply
+#print axioms IndexTheory.Index.TwoFormWedge4.wedge_apply_eq_wedgeTop
+
+-- TwoParameterFredholm.lean
+#print axioms IndexTheory.Index.TwoParameterFredholm.complex_surjective_of_regular_realParameterDerivative
+#print axioms IndexTheory.Index.TwoParameterFredholm.isFredholm_parameterDerivative
+#print axioms IndexTheory.Index.TwoParameterFredholm.isFredholm_parameterDerivative_add_compact
+#print axioms IndexTheory.Index.TwoParameterFredholm.parameterDerivative
+#print axioms IndexTheory.Index.TwoParameterFredholm.parameterDerivative_add_compact_index
+#print axioms IndexTheory.Index.TwoParameterFredholm.parameterDerivative_apply
+#print axioms IndexTheory.Index.TwoParameterFredholm.parameterDerivative_index
+#print axioms IndexTheory.Index.TwoParameterFredholm.realParameterDerivative
+#print axioms IndexTheory.Index.TwoParameterFredholm.surjective_of_regular_parameterDerivative
+#print axioms IndexTheory.Index.TwoParameterFredholm.two_real_derivatives_fredholm_and_index
+
+-- UniformSupportedMorrey.lean
+#print axioms IndexTheory.Index.UniformSupportedMorrey.exists_uniform_sup_le_gradient_Lp
+#print axioms IndexTheory.Index.UniformSupportedMorrey.exists_uniform_sup_le_third_operator_L2
+#print axioms IndexTheory.Index.UniformSupportedMorrey.exists_uniform_vector_sup_le_gradient_Lp
+
+-- UnweightedGraphAdapter.lean
+#print axioms IndexTheory.Index.UnweightedGraphAdapter.exists_unweighted_local_graph_mollification
+#print axioms IndexTheory.Index.UnweightedGraphAdapter.smooth_unweight_of_test_conjugation
+#print axioms IndexTheory.Index.UnweightedGraphAdapter.tendsto_inverseExtension_eLpNorm
+#print axioms IndexTheory.Index.UnweightedGraphAdapter.unweight_supported_graph_approximation
+
+-- UnweightedH1GraphAdapter.lean
+#print axioms IndexTheory.Index.UnweightedH1GraphAdapter.exists_unweighted_local_h1_graph_mollification
+#print axioms IndexTheory.Index.UnweightedH1GraphAdapter.exists_unweighted_local_h1_graph_sequence
+
+-- UnweightedH2GraphAdapter.lean
+#print axioms IndexTheory.Index.UnweightedH2GraphAdapter.exists_unweighted_local_h2_graph_mollification
+#print axioms IndexTheory.Index.UnweightedH2GraphAdapter.exists_unweighted_local_h2_graph_sequence
+
+-- UnweightedH3GraphAdapter.lean
+#print axioms IndexTheory.Index.UnweightedH3GraphAdapter.exists_unweighted_local_h3_graph_mollification
+
+-- UnweightedH4GraphAdapter.lean
+#print axioms IndexTheory.Index.UnweightedH4GraphAdapter.exists_unweighted_local_h4_graph_mollification
+
+-- VariablePrincipalIntegration.lean
+#print axioms IndexTheory.Index.VariablePrincipalIntegration.entry_integration_by_parts
+#print axioms IndexTheory.Index.VariablePrincipalIntegration.principal_integration_by_parts
+
+-- VariableRellichIdentity.lean
+#print axioms IndexTheory.Index.VariableRellichIdentity.derivative_transport
+#print axioms IndexTheory.Index.VariableRellichIdentity.principal_transport_cross
+#print axioms IndexTheory.Index.VariableRellichIdentity.symmetric_flux
+
+-- VectorWeakDerivative.lean
+#print axioms IndexTheory.Index.VectorWeakDerivative.hasWeakPartialDeriv_of_smooth_tendsto_eLpNorm
+#print axioms IndexTheory.Index.VectorWeakDerivative.hasWeakPartialDeriv_of_smooth_tendsto_toLp
+#print axioms IndexTheory.Index.VectorWeakDerivative.hasWeakPartialDeriv_of_smooth_tendsto_toLp_volume
+
+-- WeakCoefficientProduct.lean
+#print axioms IndexTheory.Index.WeakCoefficientProduct.exists_coefficient_product_Lp
+#print axioms IndexTheory.Index.WeakCoefficientProduct.hasWeakPartialDeriv_coefficient_product
+#print axioms IndexTheory.Index.WeakCoefficientProduct.memLp_coefficient_product_and_partial
+
+-- WeakMollifier.lean
+#print axioms IndexTheory.Index.WeakMollifier.fderiv_mollify_eq_mollify_weak_partial
+#print axioms IndexTheory.Index.WeakMollifier.integrable_weak_mollify_rows
+#print axioms IndexTheory.Index.WeakMollifier.memLp_fderiv_mollify_and_sq_bound
+#print axioms IndexTheory.Index.WeakMollifier.tendsto_mollify_and_partial_sub_eLpNorm
+#print axioms IndexTheory.Index.WeakMollifier.tsupport_mollify_weak_partial_subset
+
+-- WeakPartialSupport.lean
+#print axioms IndexTheory.Index.WeakPartialSupport.ae_zero_off_closed_of_weak_partial
+
+-- WeightedDivergence.lean
+#print axioms IndexTheory.Index.WeightedDivergence.decomposition
+#print axioms IndexTheory.Index.WeightedDivergence.norm_sq_decomposition
+#print axioms IndexTheory.Index.WeightedDivergence.symmetricPart
+#print axioms IndexTheory.Index.WeightedDivergence.symmetricPart.eq_1
+#print axioms IndexTheory.Index.WeightedDivergence.weightField
+#print axioms IndexTheory.Index.WeightedDivergence.weightField.eq_1
+#print axioms IndexTheory.Index.WeightedDivergence.weightField_divergence
+#print axioms IndexTheory.Index.WeightedDivergence.weightField_drift
+#print axioms IndexTheory.Index.WeightedDivergence.weightField_transport
+#print axioms IndexTheory.Index.WeightedDivergence.weighted
+
+-- WeightedDivergenceEnergy.lean
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.cross_term_commutator
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.divergence_smooth
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.divergence_support
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.integrated_commutator
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.supported_decomposition
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.symmetricPart_self_adjoint
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.symmetricPart_smooth
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.symmetricPart_support
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.transport_smooth
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.transport_support
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.weightField_smooth
+#print axioms IndexTheory.Index.WeightedDivergenceEnergy.weighted_support
+
+-- WeightedFirstOrderDistribution.lean
+#print axioms IndexTheory.Index.Spin4.WeightedChartTranspose4.transpose_negativePrincipalCoefficient
+#print axioms IndexTheory.Index.Spin4.WeightedChartTranspose4.transpose_positivePrincipalCoefficient
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.WeakEquationOn
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.contDiff_transposePrincipal
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.contDiff_transposeZero
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.continuous_firstOrder_scalar_test
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.continuous_transposeZero
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.firstOrder_scalar_test
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.hasCompactSupport_firstOrder_scalar_test
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.hasCompactSupport_transposePrincipal
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.hasCompactSupport_transposeZero
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.integrable_inner_compact_test
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.real_test_of_complex_weighted_test
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.transposePrincipal
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.transposePrincipal.congr_simp
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.transposePrincipal.eq_1
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.transposeZero
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.transposeZero.eq_1
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.vector_equation_of_weighted_tests
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.weakEquationOn_of_complex_weighted_tests
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.weakEquation_of_complex_weighted_tests
+#print axioms IndexTheory.Index.WeightedFirstOrderDistribution.weak_equation_of_weighted_tests
+
+-- Full elaborated public signatures are saved with the axiom evidence.
+#check @IndexTheory.Index.MetricCoefficientTransition.exists_actual_chart_matrix_transport
+#check @IndexTheory.Index.isClosed_range_of_banach_compact_error
+#check @IndexTheory.Index.isFredholm_of_banach_compact_error_of_finite_coker
+#check @IndexTheory.Index.range_domRestrict_ker_complement
+#check @IndexTheory.Index.aHatPolynomialThroughFour
+#check @IndexTheory.Index.aHatPolynomialThroughFour.eq_1
+#check @IndexTheory.Index.aHatPolynomialThroughFour_coeff_two
+#check @IndexTheory.Index.evaluate_aHatPolynomialThroughFour
+#check @IndexTheory.Index.evaluate_lPolynomialThroughFour
+#check @IndexTheory.Index.evaluate_real_aHatPolynomialThroughFour
+#check @IndexTheory.Index.evaluate_real_lPolynomialThroughFour
+#check @IndexTheory.Index.evaluate_real_spinCPolynomialThroughFour
+#check @IndexTheory.Index.evaluate_spinCPolynomialThroughFour
+#check @IndexTheory.Index.expHalfChernPolynomialThroughFour
+#check @IndexTheory.Index.expHalfChernPolynomialThroughFour.eq_1
+#check @IndexTheory.Index.lPolynomialThroughFour
+#check @IndexTheory.Index.lPolynomialThroughFour.eq_1
+#check @IndexTheory.Index.lPolynomialThroughFour_coeff_two
+#check @IndexTheory.Index.map_spinCPolynomialThroughFour_coeff_two
+#check @IndexTheory.Index.real_index_eq_twice_complex_index
+#check @IndexTheory.Index.spinCPolynomialThroughFour
+#check @IndexTheory.Index.spinCPolynomialThroughFour.eq_1
+#check @IndexTheory.Index.spinCPolynomialThroughFour_coeff_one
+#check @IndexTheory.Index.spinCPolynomialThroughFour_coeff_two
+#check @IndexTheory.Index.spinCPolynomialThroughFour_coeff_zero
+#check @IndexTheory.Index.spinC_index_identity_implies_divisibility
+#check @IndexTheory.Index.spinC_index_identity_negative_definite
+#check @IndexTheory.Index.spinC_index_identity_of_characteristic_numbers
+#check @IndexTheory.Index.spinC_index_identity_of_evaluated_polynomials
+#check @IndexTheory.Index.spinC_index_identity_of_real_characteristic_numbers
+#check @IndexTheory.Index.spinC_index_identity_of_real_evaluated_polynomials
+#check @IndexTheory.Index.sw_expected_dimension_negative_definite
+#check @IndexTheory.Index.sw_expected_dimension_of_index_and_betti_numbers
+#check @IndexTheory.Index.CirclePhaseSlice.Chart
+#check @IndexTheory.Index.CirclePhaseSlice.Slice
+#check @IndexTheory.Index.CirclePhaseSlice.chartAction
+#check @IndexTheory.Index.CirclePhaseSlice.chartPhase
+#check @IndexTheory.Index.CirclePhaseSlice.chartPhaseScalar_contDiffAt
+#check @IndexTheory.Index.CirclePhaseSlice.chartPhase_action
+#check @IndexTheory.Index.CirclePhaseSlice.chartPhase_restore
+#check @IndexTheory.Index.CirclePhaseSlice.chartSet
+#check @IndexTheory.Index.CirclePhaseSlice.chartSet_circle
+#check @IndexTheory.Index.CirclePhaseSlice.connectionPhaseHomeomorph
+#check @IndexTheory.Index.CirclePhaseSlice.continuous_chartPhase
+#check @IndexTheory.Index.CirclePhaseSlice.continuous_normalize
+#check @IndexTheory.Index.CirclePhaseSlice.continuous_phase
+#check @IndexTheory.Index.CirclePhaseSlice.continuous_restore
+#check @IndexTheory.Index.CirclePhaseSlice.functional_normalizeScalar
+#check @IndexTheory.Index.CirclePhaseSlice.imaginaryFunctional
+#check @IndexTheory.Index.CirclePhaseSlice.imaginaryFunctional_apply
+#check @IndexTheory.Index.CirclePhaseSlice.imaginaryFunctional_normalVector
+#check @IndexTheory.Index.CirclePhaseSlice.imaginaryFunctional_orbit_direction
+#check @IndexTheory.Index.CirclePhaseSlice.invariantConnectionPhaseHomeomorph
+#check @IndexTheory.Index.CirclePhaseSlice.invariantPhaseHomeomorph
+#check @IndexTheory.Index.CirclePhaseSlice.invariant_mem_iff_slice
+#check @IndexTheory.Index.CirclePhaseSlice.isClosed_phaseHyperplane
+#check @IndexTheory.Index.CirclePhaseSlice.isOpen_chartSet
+#check @IndexTheory.Index.CirclePhaseSlice.isOpen_positiveSlice_in_hyperplane
+#check @IndexTheory.Index.CirclePhaseSlice.mem_chartSet_pairingFunctional
+#check @IndexTheory.Index.CirclePhaseSlice.mem_sliceSet_pairingFunctional
+#check @IndexTheory.Index.CirclePhaseSlice.norm_phaseScalar
+#check @IndexTheory.Index.CirclePhaseSlice.normalRightInverse
+#check @IndexTheory.Index.CirclePhaseSlice.normalRightInverse_rightInverse
+#check @IndexTheory.Index.CirclePhaseSlice.normalVector
+#check @IndexTheory.Index.CirclePhaseSlice.normalVector.eq_1
+#check @IndexTheory.Index.CirclePhaseSlice.normalize
+#check @IndexTheory.Index.CirclePhaseSlice.normalizeScalar
+#check @IndexTheory.Index.CirclePhaseSlice.normalizeScalar.eq_1
+#check @IndexTheory.Index.CirclePhaseSlice.normalizeScalar_circle
+#check @IndexTheory.Index.CirclePhaseSlice.normalizeScalar_contDiffAt
+#check @IndexTheory.Index.CirclePhaseSlice.normalizeScalar_contDiffOn
+#check @IndexTheory.Index.CirclePhaseSlice.normalizeScalar_eq_self
+#check @IndexTheory.Index.CirclePhaseSlice.normalizeScalar_mem_sliceSet
+#check @IndexTheory.Index.CirclePhaseSlice.normalize_action
+#check @IndexTheory.Index.CirclePhaseSlice.normalize_restore
+#check @IndexTheory.Index.CirclePhaseSlice.orbit_direction_transverse
+#check @IndexTheory.Index.CirclePhaseSlice.pairingFunctional
+#check @IndexTheory.Index.CirclePhaseSlice.phase
+#check @IndexTheory.Index.CirclePhaseSlice.phaseHomeomorph
+#check @IndexTheory.Index.CirclePhaseSlice.phaseHomeomorph_action
+#check @IndexTheory.Index.CirclePhaseSlice.phaseHyperplaneSplit
+#check @IndexTheory.Index.CirclePhaseSlice.phaseHyperplaneSplit_fst
+#check @IndexTheory.Index.CirclePhaseSlice.phaseScalar
+#check @IndexTheory.Index.CirclePhaseSlice.phaseScalar.eq_1
+#check @IndexTheory.Index.CirclePhaseSlice.phaseScalar_contDiffAt
+#check @IndexTheory.Index.CirclePhaseSlice.phaseScalar_eq_one_of_positive
+#check @IndexTheory.Index.CirclePhaseSlice.phaseScalar_mul_circle
+#check @IndexTheory.Index.CirclePhaseSlice.phase_coe
+#check @IndexTheory.Index.CirclePhaseSlice.phase_smul_normalizeScalar
+#check @IndexTheory.Index.CirclePhaseSlice.restore
+#check @IndexTheory.Index.CirclePhaseSlice.restore_phase_normalize
+#check @IndexTheory.Index.CirclePhaseSlice.sliceHyperplaneHomeomorph
+#check @IndexTheory.Index.CirclePhaseSlice.sliceSet
+#check @IndexTheory.Index.CirclePhaseSlice.sliceSet.eq_1
+#check @IndexTheory.Index.CirclePhaseSlice.sliceSet_subset_chartSet
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_negative_contraction
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_negative_norm_square
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_negative_positive_square
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_positive_contraction
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_positive_negative_square
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.actual_positive_norm_square
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.coordinateCovector
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.dualFrame
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.dualFrame.eq_1
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.dualFrame_apply
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.negative_contraction
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.negative_positive_square
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.norm_negative_square
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.norm_positive_square
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.positive_contraction
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.positive_negative_square
+#check @IndexTheory.Index.Spin4.CliffordKernelSecondOrderBound4.negative_kernel_bound
+#check @IndexTheory.Index.Spin4.CliffordKernelSecondOrderBound4.positive_kernel_bound
+#check @IndexTheory.Index.Spin4.CliffordSecondOrder4.negative_positive_anticomm
+#check @IndexTheory.Index.Spin4.CliffordSecondOrder4.negative_principal_hessian
+#check @IndexTheory.Index.Spin4.CliffordSecondOrder4.positive_negative_anticomm
+#check @IndexTheory.Index.Spin4.CliffordSecondOrder4.positive_principal_hessian
+#check @IndexTheory.Index.FirstOrderGraphMollification.firstOrder.eq_1
+#check @IndexTheory.Index.Spin4.CliffordSecondOrderReduction4.lowerRemainder
+#check @IndexTheory.Index.Spin4.CliffordSecondOrderReduction4.negative_composition
+#check @IndexTheory.Index.Spin4.CliffordSecondOrderReduction4.negative_kernel_reduction
+#check @IndexTheory.Index.Spin4.CliffordSecondOrderReduction4.positive_composition
+#check @IndexTheory.Index.Spin4.CliffordSecondOrderReduction4.positive_kernel_reduction
+#check @IndexTheory.Index.cliffordSymbol
+#check @IndexTheory.Index.cliffordSymbol.eq_1
+#check @IndexTheory.Index.cliffordSymbolInverse
+#check @IndexTheory.Index.cliffordSymbolInverse.eq_1
+#check @IndexTheory.Index.cliffordSymbol_anticomm
+#check @IndexTheory.Index.cliffordSymbol_bivector_commutator
+#check @IndexTheory.Index.cliffordSymbol_image_isUnit
+#check @IndexTheory.Index.cliffordSymbol_inverse_mul
+#check @IndexTheory.Index.cliffordSymbol_isUnit
+#check @IndexTheory.Index.cliffordSymbol_mul_injective
+#check @IndexTheory.Index.cliffordSymbol_mul_inverse
+#check @IndexTheory.Index.cliffordSymbol_spinPlane_sign
+#check @IndexTheory.Index.cliffordSymbol_sq
+#check @IndexTheory.Index.negativeMetricQuadraticForm
+#check @IndexTheory.Index.negativeMetricQuadraticForm.eq_1
+#check @IndexTheory.Index.negativeMetricQuadraticForm_apply
+#check @IndexTheory.Index.representedCliffordSymbol
+#check @IndexTheory.Index.representedCliffordSymbol.eq_1
+#check @IndexTheory.Index.representedCliffordSymbolEquiv
+#check @IndexTheory.Index.representedCliffordSymbol_injective
+#check @IndexTheory.Index.representedCliffordSymbol_sq
+#check @IndexTheory.Index.ClosedBilinearRange.mem_of_dense
+#check @IndexTheory.Index.ClosedBilinearRange.norm_restrict_le
+#check @IndexTheory.Index.ClosedBilinearRange.restrict
+#check @IndexTheory.Index.ClosedBilinearRange.restrict_apply
+#check @IndexTheory.Index.ClosedBilinearRange.restrict_unique
+#check @IndexTheory.Index.ClosedLpRange.aeRangeSubmodule
+#check @IndexTheory.Index.ClosedLpRange.ae_mem_of_tendsto_L2
+#check @IndexTheory.Index.ClosedLpRange.isClosed_aeRangeSubmodule
+#check @IndexTheory.Index.ClosedLpRange.isClosed_pullbackRange
+#check @IndexTheory.Index.ClosedLpRange.mem_aeRangeSubmodule
+#check @IndexTheory.Index.ClosedLpRange.mem_pullbackRange
+#check @IndexTheory.Index.ClosedLpRange.pullbackRange
+#check @IndexTheory.Index.ClosedLpRange.pullbackRange.eq_1
+#check @IndexTheory.Index.CodifferentialLocalH1.exists_cutoff_L2_bound
+#check @IndexTheory.Index.CodifferentialLocalH1.exists_cutoff_divergence_formula
+#check @IndexTheory.Index.CodifferentialLocalH1.exists_original_H1_bound
+#check @IndexTheory.Index.HermitianSectionL2.toSection.eq_1
+#check @IndexTheory.Index.SmoothRealCodifferential4.smoothDeltaL2.eq_1
+#check @IndexTheory.Index.CodifferentialPairing.real_L2_pairing
+#check @IndexTheory.Index.CodifferentialPairing.real_fiber_pairing
+#check @IndexTheory.Index.CodifferentialPairing.scalarTestL2
+#check @IndexTheory.Index.CodifferentialPairing.scalarTestL2_ae
+#check @IndexTheory.Index.CodifferentialPairing.smooth_weak_adjoint
+#check @IndexTheory.Index.Spin4.CommonDiracChartCutoffs4.exists_common_cutoffs
+#check @IndexTheory.Index.antilipschitz_ker_orthogonal_of_compact_error
+#check @IndexTheory.Index.antilipschitz_of_injective_compact_error
+#check @IndexTheory.Index.compactError_graph_antilipschitz
+#check @IndexTheory.Index.finiteDimensional_ker_of_compact_error
+#check @IndexTheory.Index.finiteDimensional_of_compact_norm_bound
+#check @IndexTheory.Index.isClosed_range_of_compact_error
+#check @IndexTheory.Index.isFredholm_of_compact_error_of_finite_coker
+#check @IndexTheory.Index.range_domRestrict_ker_orthogonal
+#check @IndexTheory.Index.CompactFiberCriticalValues.criticalValueSlab
+#check @IndexTheory.Index.CompactFiberCriticalValues.criticalValueSlab.eq_1
+#check @IndexTheory.Index.CompactFiberCriticalValues.criticalValueSlab_closed_nowhereDense
+#check @IndexTheory.Index.CompactFiberCriticalValues.criticalValueSlab_closed_nowhereDense_of_contDiffOn
+#check @IndexTheory.Index.CompactFiberCriticalValues.fiberDerivative
+#check @IndexTheory.Index.CompactFiberCriticalValues.fiberDerivative_parameterRestriction
+#check @IndexTheory.Index.CompactFiberCriticalValues.fiberImage
+#check @IndexTheory.Index.CompactFiberCriticalValues.interior_criticalValueSlab_eq_empty
+#check @IndexTheory.Index.CompactFiberCriticalValues.interior_fiberImage_eq_empty
+#check @IndexTheory.Index.CompactFiberCriticalValues.isClosed_criticalValueSlab
+#check @IndexTheory.Index.CompactFiberCriticalValues.isClosed_fiberImage
+#check @IndexTheory.Index.CompactFiberCriticalValues.isNowhereDense_fiberImage
+#check @IndexTheory.Index.CompactFiberCriticalValues.isOpen_surjective_finiteTarget
+#check @IndexTheory.Index.CompactFiberCriticalValues.mem_criticalValueSlab
+#check @IndexTheory.Index.CompactFiberCriticalValues.mem_fiberImage
+#check @IndexTheory.Index.CompactFiberCriticalValues.parameterRestriction
+#check @IndexTheory.Index.CompactFiberCriticalValues.surjective_normalDerivative_iff
+#check @IndexTheory.Index.finiteDimensional_of_compact_open_map
+#check @IndexTheory.Index.index_add_compact
+#check @IndexTheory.Index.isCompactOperator_of_hasFiniteRange
+#check @IndexTheory.Index.isFredholm_add_compact
+#check @IndexTheory.Index.isFredholm_of_compact_parametrix
+#check @IndexTheory.Index.norm_le_compact_parametrix_error
+#check @ContinuousLinearEquiv.restrictScalars.congr_simp
+#check @IndexTheory.Index.ComplexLocalThomClass.augmentation_cap_normalizedClass
+#check @IndexTheory.Index.ComplexLocalThomClass.cap_normalizedClass
+#check @IndexTheory.Index.ComplexLocalThomClass.cap_normalizedClass_eq_vertex
+#check @IndexTheory.Index.ComplexLocalThomClass.eq_normalizedClass_iff
+#check @IndexTheory.Index.ComplexLocalThomClass.linearEquiv_mapsTo_punctured
+#check @IndexTheory.Index.ComplexLocalThomClass.localCapEquiv
+#check @IndexTheory.Index.ComplexLocalThomClass.localCapEquiv_apply
+#check @IndexTheory.Index.ComplexLocalThomClass.localClassEquiv
+#check @IndexTheory.Index.ComplexLocalThomClass.localClassEquiv_apply
+#check @IndexTheory.Index.ComplexLocalThomClass.localClassEquiv_invariant_of_det_pos
+#check @IndexTheory.Index.ComplexLocalThomClass.localClassEquiv_normalizedClass
+#check @IndexTheory.Index.ComplexLocalThomClass.localClassEquiv_smul_normalizedClass
+#check @IndexTheory.Index.ComplexLocalThomClass.localGenerator
+#check @IndexTheory.Index.ComplexLocalThomClass.localGenerator_invariant_of_det_pos
+#check @IndexTheory.Index.ComplexLocalThomClass.normalizedClass
+#check @IndexTheory.Index.ComplexLocalThomClass.normalizedClass_invariant_complex_scalar
+#check @IndexTheory.Index.ComplexLocalThomClass.normalizedClass_invariant_of_det_pos
+#check @IndexTheory.Index.ComplexLocalThomClass.normalizedClass_ne_zero
+#check @IndexTheory.Index.ComplexLocalThomClass.puncturedPlane
+#check @IndexTheory.Index.ComplexLocalThomClass.relativeCohomologyMap_eq_id_of_det_pos
+#check @IndexTheory.Index.ComplexLocalThomClass.relativeHomologyMap_eq_id_of_det_pos
+#check @IndexTheory.Index.ComplexLocalThomClass.scalarEquiv
+#check @IndexTheory.Index.ComplexLocalThomClass.scalarEquiv.congr_simp
+#check @IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_apply
+#check @IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_integralRelativeCohomologyMap
+#check @IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_integralRelativeHomologyMap
+#check @IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_mapsTo_punctured
+#check @IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_real_det
+#check @IndexTheory.Index.ComplexLocalThomClass.scalarEquiv_real_det_pos
+#check @IndexTheory.Index.ComplexSmoothSections.complexModule
+#check @IndexTheory.Index.ComplexSmoothSections.complexSMul
+#check @IndexTheory.Index.ComplexSmoothSections.complex_smul_apply
+#check @IndexTheory.Index.ComplexSmoothSections.contMDiffWithinAt_complex_smul
+#check @IndexTheory.Index.ComplexSmoothSections.contMDiff_complex_smul
+#check @IndexTheory.Index.ComplexSmoothSections.evaluation
+#check @IndexTheory.Index.ComplexSmoothSections.realComplexScalarTower
+#check @IndexTheory.Index.connectionFormCurvatureEnd
+#check @IndexTheory.Index.connectionFormCurvatureEnd.eq_1
+#check @IndexTheory.Index.connectionFormCurvatureEnd_apply
+#check @IndexTheory.Index.connectionFormCurvatureTwoForm
+#check @IndexTheory.Index.connectionFormCurvatureTwoForm_apply
+#check @IndexTheory.Index.connectionFormCurvature_gauge
+#check @IndexTheory.Index.connectionFormCurvature_naturality
+#check @IndexTheory.Index.contDiffAt_modelConnectionForm
+#check @IndexTheory.Index.modelConnectionCurvature
+#check @IndexTheory.Index.modelConnectionCurvature_coordChange
+#check @IndexTheory.Index.modelConnectionForm
+#check @IndexTheory.Index.modelConnectionForm.congr_simp
+#check @IndexTheory.Index.modelConnectionForm.eq_1
+#check @IndexTheory.Index.modelConnectionForm_coordChange
+#check @IndexTheory.Index.modelCurvatureMatrix
+#check @IndexTheory.Index.modelCurvatureMatrix.congr_simp
+#check @IndexTheory.Index.modelCurvatureMatrix.eq_1
+#check @IndexTheory.Index.modelCurvatureMatrix_coordChange
+#check @IndexTheory.Index.modelCurvatureMatrix_trace_pair_coordChange
+#check @IndexTheory.Index.modelCurvatureTwoFormMatrix
+#check @IndexTheory.Index.modelCurvatureTwoFormMatrix.congr_simp
+#check @IndexTheory.Index.modelCurvatureTwoFormMatrix_apply
+#check @IndexTheory.Index.modelCurvatureTwoFormMatrix_coordChange
+#check @IndexTheory.Index.modelPontryaginFourFormAt
+#check @IndexTheory.Index.modelPontryaginFourFormAt.congr_simp
+#check @IndexTheory.Index.modelPontryaginFourFormAt_coordChange
+#check @IndexTheory.Index.pontryaginForm4_apply_eq_modelPontryaginFourFormAt
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.derivative_energy_negativeExponential
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.derivative_negativeExponential
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.directional_energy_negativeExponential
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.energy_differentiableAt
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.energy_negativeExponential
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.energy_smoothAt
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.exists_leading_threshold
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.exists_uniform_leading_threshold
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.field_negativeExponential
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.field_pairing_self
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.leading_coefficient_lower_bound
+#check @IndexTheory.Index.ConvexifiedWeightEnergy.negativeExponential
+#check @IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.contDiffAt_coordinateCovector
+#check @IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.coordinateCovector_eq_adjoint
+#check @IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.coordinateCovector_isInvertible
+#check @IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.dualFrame_apply_coord
+#check @IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.dualFrame_eq_adjoint
+#check @IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.exists_actual_chiral_lower_bounds
+#check @IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.exists_coordinateCovector_lower_bound
+#check @IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.exists_local_uniform_lower_bound
+#check @IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.frameTransport
+#check @IndexTheory.Index.Spin4.CoordinateCliffordEllipticity4.frameTransport_isInvertible
+#check @IndexTheory.Index.Spin4.CliffordCoordinateAlgebra4.coordinateCovector.eq_1
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.contDiffAt_coordinateGram
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.coordinateGram
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.coordinateGram_norm_square
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.coordinateGram_symmetric
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.exists_closedBall_bounds
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.exists_closedBall_chiral_bounds
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.exists_closedBall_gram_bounds
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.gram_norm_square
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.negativePrincipal_eq_coordinate
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.positivePrincipal_eq_coordinate
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.sum_coordinates
+#check @IndexTheory.Index.CorrectedTransport.fieldDivergence
+#check @IndexTheory.Index.CorrectedTransport.fieldDivergence.eq_1
+#check @IndexTheory.Index.CorrectedTransport.first_integration_by_parts
+#check @IndexTheory.Index.CorrectedTransport.formal_skew_adjoint
+#check @IndexTheory.Index.CorrectedTransport.transport
+#check @IndexTheory.Index.CorrectedTransport.transport.eq_1
+#check @IndexTheory.Index.CotangentH3SupBound.exists_covectorSizeSq_le_realH3
+#check @IndexTheory.Index.CotangentH3SupBound.exists_realH3_pointwise_bound
+#check @IndexTheory.Index.Spin4.CoulombH4SameSubsequence4.positive_Coulomb_same_given_subsequence
+#check @IndexTheory.Index.Spin4.CoulombH4SameSubsequence4.positive_Coulomb_same_given_subsequence_project
+#check @IndexTheory.Index.CountableCriticalValues.common_regularValuesWithin_residual
+#check @IndexTheory.Index.CountableCriticalValues.criticalValuesWithin
+#check @IndexTheory.Index.CountableCriticalValues.criticalValuesWithin_normalMap_eq
+#check @IndexTheory.Index.CountableCriticalValues.dense_common_regularValuesWithin
+#check @IndexTheory.Index.CountableCriticalValues.exists_common_regularValueWithin_open
+#check @IndexTheory.Index.CountableCriticalValues.exists_compact_kernel_cover
+#check @IndexTheory.Index.CountableCriticalValues.fderiv_normalMap
+#check @IndexTheory.Index.CountableCriticalValues.isMeagre_criticalValueSlab_of_contDiffOn
+#check @IndexTheory.Index.CountableCriticalValues.isMeagre_criticalValuesWithin_normalMap
+#check @IndexTheory.Index.CountableCriticalValues.isMeagre_of_countable_chart_cover
+#check @IndexTheory.Index.CountableCriticalValues.isMeagre_of_countable_nowhereDense_chart_cover
+#check @IndexTheory.Index.CountableCriticalValues.normalMap
+#check @IndexTheory.Index.CountableCriticalValues.regularValuesWithin
+#check @IndexTheory.Index.CountableCriticalValues.regularValuesWithin_eq_compl
+#check @IndexTheory.Index.CountableCriticalValues.regularValuesWithin_mem_residual
+#check @IndexTheory.Index.CovectorH4ChartReality4.chosen_chart_real
+#check @IndexTheory.Index.CovectorH4ChartReality4.continuous_representative_real
+#check @IndexTheory.Index.CovectorH4LocalC1.chosen_chart_contDiffAt
+#check @IndexTheory.Index.CovectorH4LocalC1.continuous_representative_contDiffAt
+#check @IndexTheory.Index.CovectorH4Transition4.completed_transition
+#check @IndexTheory.Index.CovectorSmoothTransition4.chart_transition_at
+#check @IndexTheory.Index.CovectorSmoothTransition4.chart_transition_at_image
+#check @IndexTheory.Index.CovectorSmoothTransition4.frameValue_transition
+#check @IndexTheory.Index.bilinearMatrixTrace
+#check @IndexTheory.Index.bilinearMatrixTrace.eq_1
+#check @IndexTheory.Index.bilinearMatrixTrace_conjugate
+#check @IndexTheory.Index.bilinearMatrixTrace_left
+#check @IndexTheory.Index.bilinearMatrixTrace_right
+#check @IndexTheory.Index.scalarMatrixLeft
+#check @IndexTheory.Index.scalarMatrixLeft.eq_1
+#check @IndexTheory.Index.scalarMatrixLeft_assoc
+#check @IndexTheory.Index.scalarMatrixLeft_one
+#check @IndexTheory.Index.scalarMatrixLeft_right
+#check @IndexTheory.Index.scalarMatrixRight
+#check @IndexTheory.Index.scalarMatrixRight.eq_1
+#check @IndexTheory.Index.scalarMatrixRight_assoc
+#check @IndexTheory.Index.scalarMatrixRight_one
+#check @IndexTheory.Index.CutoffCaccioppoli.correction_norm_le
+#check @IndexTheory.Index.CutoffCaccioppoli.cutoff_contDiff
+#check @IndexTheory.Index.CutoffCaccioppoli.derivativeEnvelope
+#check @IndexTheory.Index.CutoffCaccioppoli.energyEnvelope
+#check @IndexTheory.Index.CutoffCaccioppoli.energyEnvelope_nonneg
+#check @IndexTheory.Index.CutoffCaccioppoli.exists_cutoff_caccioppoli
+#check @IndexTheory.Index.CutoffCaccioppoli.pointwise_cutoff_energy
+#check @IndexTheory.Index.CutoffCaccioppoli.weighted_derivative_bound
+#check @IndexTheory.Index.Spin4.CutoffPrincipal4.cutoff_derivative_frame
+#check @IndexTheory.Index.Spin4.CutoffPrincipal4.negativeCutoffMatrix_eq_principal
+#check @IndexTheory.Index.Spin4.CutoffPrincipal4.positiveCutoffMatrix_eq_principal
+#check @IndexTheory.Index.Spin4.CutoffReciprocal4.exists_negative_weak_kernel_uncut
+#check @IndexTheory.Index.Spin4.CutoffReciprocal4.exists_positive_weak_kernel_uncut
+#check @IndexTheory.Index.Spin4.CutoffReciprocal4.negative_uncut_equation
+#check @IndexTheory.Index.Spin4.CutoffReciprocal4.nonzeroCutoffDomain_subset_buffer
+#check @IndexTheory.Index.Spin4.CutoffReciprocal4.positive_uncut_equation
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.contDiffOn_negativeCutoffMatrix
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.contDiffOn_positiveCutoffMatrix
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.isOpen_nonzeroCutoffDomain
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.negativeCutoffMatrix
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.negativeCutoffMatrix_chartCoordinates
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.negativeCutoffMatrix_eq
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.negativeCutoffSymbolL2_chart_ae
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.negative_same_witness_correction
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.nonzeroCutoffDomain
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.positiveCutoffMatrix
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.positiveCutoffMatrix_chartCoordinates
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.positiveCutoffMatrix_eq
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.positiveCutoffSymbolL2_chart_ae
+#check @IndexTheory.Index.Spin4.CutoffSymbolChart4.positive_same_witness_correction
+#check @IndexTheory.Index.DenseBCFLpAgreement.ae_eq_of_dense
+#check @IndexTheory.Index.DenseClassicalChart.contDiff_one_of_dense_charts
+#check @IndexTheory.Index.DenseClassicalChart.contDiff_two_of_dense_charts
+#check @IndexTheory.Index.DenseClassicalChart.hasFDerivAt_of_dense_charts
+#check @IndexTheory.Index.DenseComplexClassicalExtension.derivativeFamily
+#check @IndexTheory.Index.DenseComplexClassicalExtension.exists_C1_derivative_extension
+#check @IndexTheory.Index.DenseComplexClassicalExtension.exists_C2_derivative_extensions
+#check @IndexTheory.Index.DenseContinuousChart.exists_unique_continuous_ae_extension
+#check @IndexTheory.Index.DifferentiatedWeakEquation.exists_Lp_differentiated_rhs
+#check @IndexTheory.Index.DifferentiatedWeakEquation.memLp_differentiated_rhs
+#check @IndexTheory.Index.DifferentiatedWeakEquation.weakEquation_differentiated
+#check @IndexTheory.Index.MatrixPartialSwap.integral_partial_matrix_weak_swap
+#check @IndexTheory.Index.DivergencePrincipal.correction
+#check @IndexTheory.Index.DivergencePrincipal.correction.eq_1
+#check @IndexTheory.Index.DivergencePrincipal.divergence
+#check @IndexTheory.Index.DivergencePrincipal.divergence.eq_1
+#check @IndexTheory.Index.DivergencePrincipal.divergence_eq
+#check @IndexTheory.Index.DivergencePrincipal.formal_self_adjoint
+#check @IndexTheory.Index.DivergencePrincipal.integration_energy
+#check @IndexTheory.Index.negative_index_identity_for_intersectionForm
+#check @IndexTheory.Index.swIndexBound_of_closed_index_inputs
+#check @IndexTheory.Index.characteristic_twist_difference_for_intersectionForm
+#check @IndexTheory.Index.donaldsonGoal_of_calibrated_SW_input
+#check @IndexTheory.Index.capThreeOneLinearEquiv
+#check @IndexTheory.Index.capThreeOneLinearEquiv_apply
+#check @IndexTheory.Index.capThreeOneLinearMap
+#check @IndexTheory.Index.cap_three_one_bijective
+#check @IndexTheory.Index.integralH3_eq_zero
+#check @IndexTheory.Index.integralH3_eq_zero_of_fundamentalClass4
+#check @IndexTheory.Index.integralH3_subsingleton
+#check @IndexTheory.Index.integralH3_subsingleton_of_fundamentalClass4
+#check @IndexTheory.Index.euclideanModelOrientation4
+#check @IndexTheory.Index.exists_calibratedGeometricChoices_for_fundamentalClass4
+#check @IndexTheory.Index.exists_geometricChoices_for_fundamentalClass4
+#check @IndexTheory.Index.swBoundGoal_of_calibratedGeometricChoices
+#check @IndexTheory.Index.exists_integralTwoCocycle_lift_of_fundamentalClass4
+#check @IndexTheory.Index.exists_integralTwoCocycle_lift_on_donaldsonManifold
+#check @IndexTheory.Index.EquivariantImplicitGraph.exists_equivariant_graph
+#check @IndexTheory.Index.EquivariantImplicitGraph.exists_equivariant_parametrization
+#check @IndexTheory.Index.EquivariantImplicitGraph.fderiv_equivariant_at_zero
+#check @IndexTheory.Index.EquivariantImplicitGraph.kernelAction
+#check @IndexTheory.Index.EquivariantImplicitGraph.kernelAction_coe
+#check @IndexTheory.Index.EquivariantImplicitGraph.kernelProjection_action_norm
+#check @IndexTheory.Index.EquivariantImplicitGraph.kernelProjection_equivariant
+#check @IndexTheory.Index.EquivariantOrthogonalRightInverse.action_mem_orthogonal
+#check @IndexTheory.Index.EquivariantOrthogonalRightInverse.apply_rightInverse
+#check @IndexTheory.Index.EquivariantOrthogonalRightInverse.comp_rightInverse
+#check @IndexTheory.Index.EquivariantOrthogonalRightInverse.eq_of_orthogonal_of_map_eq
+#check @IndexTheory.Index.EquivariantOrthogonalRightInverse.exists_equivariant_parametrization_of_surjective
+#check @IndexTheory.Index.EquivariantOrthogonalRightInverse.orthogonalEquiv
+#check @IndexTheory.Index.EquivariantOrthogonalRightInverse.orthogonalRestriction_bijective
+#check @IndexTheory.Index.EquivariantOrthogonalRightInverse.rightInverse
+#check @IndexTheory.Index.EquivariantOrthogonalRightInverse.rightInverse_equivariant
+#check @IndexTheory.Index.EquivariantOrthogonalRightInverse.rightInverse_mem_orthogonal
+#check @IndexTheory.Index.EquivariantOrthogonalRightInverse.rightInverse_unique
+#check @IndexTheory.Index.EquivariantRadialLink.ambientCircleAction
+#check @IndexTheory.Index.EquivariantRadialLink.ambientOrbitSetoid
+#check @IndexTheory.Index.EquivariantRadialLink.ambientOrbitSetoid_eq_orbitRel
+#check @IndexTheory.Index.EquivariantRadialLink.compactSpace_of_kernelSphere
+#check @IndexTheory.Index.EquivariantRadialLink.continuous_action_of_weightOne_homeomorph
+#check @IndexTheory.Index.EquivariantRadialLink.exists_projective_radialLink
+#check @IndexTheory.Index.EquivariantRadialLink.exists_radialLink_homeomorph
+#check @IndexTheory.Index.EquivariantRadialLink.exists_weightOne_radialLink
+#check @IndexTheory.Index.EquivariantRadialLink.free_of_weightOne_homeomorph
+#check @IndexTheory.Index.EquivariantRadialLink.invariant_of_weightOne_homeomorph
+#check @IndexTheory.Index.EquivariantRadialLink.kernelSphereCoordinates
+#check @IndexTheory.Index.EquivariantRadialLink.parametrizedLinkHomeomorph
+#check @IndexTheory.Index.EquivariantRadialLink.radialLink
+#check @IndexTheory.Index.EquivariantRadialLink.weightOneQuotientHomeomorph
+#check @IndexTheory.Index.EquivariantRadialRegularity.contDiff_radiusSq
+#check @IndexTheory.Index.EquivariantRadialRegularity.exists_radius_rightInverse
+#check @IndexTheory.Index.EquivariantRadialRegularity.exists_regular_equivariant_parametrization
+#check @IndexTheory.Index.EquivariantRadialRegularity.parametrization_tangent_identities
+#check @IndexTheory.Index.EquivariantRadialRegularity.radiusSq
+#check @IndexTheory.Index.EquivariantRadialRegularity.radiusSq_derivative_on_radial_tangent
+#check @IndexTheory.Index.EquivariantRadialRegularity.tangentMap
+#check @IndexTheory.Index.EquivariantRadialRegularity.tangentMap_coe
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.chartEquationRightInverse
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.chartEquationRightInverse_spec
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.contDiffOn_radiusParametrization
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.exists_IFT_radius_phase_charts
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.exists_IFT_radius_phase_charts_of_initial_split
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.exists_radius_phase_chart
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.invariant_derivative_orbit_zero
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.isOpen_radiusHalfspaceDomain
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.phaseCorrected
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.phaseCorrected.eq_1
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.phaseCorrected_identities
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.radiusHalfspaceHomeomorph
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.radiusParametrization
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.radiusParametrization.eq_1
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.radiusParametrization_coordinates
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.radiusPhaseEquation
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.radiusPhaseEquation.eq_1
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.radiusPhaseEquation_fderiv
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.radiusPhaseEquation_split
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.tripleRightInverse
+#check @IndexTheory.Index.EquivariantRadiusPhaseChart.triple_comp_rightInverse
+#check @IndexTheory.Index.EuclideanH4Upper.exists_firstOrder_third_output_bound
+#check @IndexTheory.Index.EuclideanH5Upper.exists_firstOrder_fourth_output_bound
+#check @IndexTheory.Index.EuclideanH5Upper.inputFamily
+#check @IndexTheory.Index.EuclideanH5Upper.inputFamily.eq_1
+#check @IndexTheory.Index.ExpandedWeightedEnergy.integrated_expansion
+#check @IndexTheory.Index.ExpandedWeightedEnergy.multiplier_cross
+#check @IndexTheory.Index.ExponentialPrincipal.conjugation
+#check @IndexTheory.Index.ExponentialPrincipal.drift
+#check @IndexTheory.Index.ExponentialPrincipal.drift.eq_1
+#check @IndexTheory.Index.ExponentialPrincipal.energy
+#check @IndexTheory.Index.ExponentialPrincipal.energy.eq_1
+#check @IndexTheory.Index.ExponentialPrincipal.first_exp
+#check @IndexTheory.Index.ExponentialPrincipal.principal_exp
+#check @IndexTheory.Index.ExponentialPrincipal.second_exp
+#check @IndexTheory.Index.HermitianSectionH4.fourthDerivativeCoordinatesLinear.congr_simp
+#check @IndexTheory.Index.HermitianSectionH5.fifthDerivativeCoordinatesLinear
+#check @IndexTheory.Index.HermitianSectionH5.fifthDerivativeCoordinates_memLp
+#check @IndexTheory.Index.HermitianSectionH5.fifthDerivativeL2Linear
+#check @IndexTheory.Index.HermitianSectionH5.fourthDerivativeCoordinates_contDiff
+#check @ContinuousLinearMap.FredholmPackage.quasiInverse.eq_1
+#check @IndexTheory.Index.exists_rightInverse_coprod_of_fredholm_annihilator
+#check @IndexTheory.Index.exists_rightInverse_coprod_of_fredholm_surjective
+#check @IndexTheory.Index.fredholmPackage_quasiInverse_on_range
+#check @IndexTheory.Index.isClosed_range_coprod_of_fredholm
+#check @IndexTheory.Index.surjective_coprod_of_fredholm_annihilator
+#check @IndexTheory.Index.FiniteFirstOrderComposition.directional_second
+#check @IndexTheory.Index.FiniteFirstOrderComposition.directional_second_comm
+#check @IndexTheory.Index.FiniteFirstOrderComposition.fderiv_firstOrder
+#check @IndexTheory.Index.FiniteFirstOrderComposition.firstOrder_comp
+#check @IndexTheory.Index.FiniteFunctionAssembly.exists_graph_sequence
+#check @IndexTheory.Index.FiniteFunctionAssembly.sum_eq_of_injective
+#check @IndexTheory.Index.FiniteFunctionAssembly.tendsto_of_map_sum
+#check @IndexTheory.Index.FiniteGradientConvexification.abs_inner_le_gradientEnergy
+#check @IndexTheory.Index.FiniteGradientConvexification.cubic_bound
+#check @IndexTheory.Index.FiniteGradientConvexification.errorEnvelope
+#check @IndexTheory.Index.FiniteGradientConvexification.field
+#check @IndexTheory.Index.FiniteGradientConvexification.field.eq_1
+#check @IndexTheory.Index.FiniteGradientConvexification.gradientEnergy
+#check @IndexTheory.Index.FiniteGradientConvexification.gradientEnergy.eq_1
+#check @IndexTheory.Index.FiniteGradientConvexification.gradientError
+#check @IndexTheory.Index.FiniteGradientConvexification.gradientError_bound
+#check @IndexTheory.Index.FiniteGradientConvexification.mixed_cubic_bound
+#check @IndexTheory.Index.FiniteGradientConvexification.principal_identity
+#check @IndexTheory.Index.FiniteGradientConvexification.principal_lower
+#check @IndexTheory.Index.FiniteGradientConvexification.rank_one
+#check @IndexTheory.Index.FiniteGradientConvexification.scaled_young
+#check @IndexTheory.Index.Spin4.FiniteH3GraphAssembly4.negative_finite_H3_graph_assembly
+#check @IndexTheory.Index.Spin4.FiniteH3GraphAssembly4.positive_finite_H3_graph_assembly
+#check @IndexTheory.Index.Spin4.FiniteH4GraphAssembly4.negative_finite_H4_graph_assembly
+#check @IndexTheory.Index.Spin4.FiniteH4GraphAssembly4.positive_finite_H4_graph_assembly
+#check @IndexTheory.Index.FiniteLpPointwiseClosure.ae_eq_of_dense
+#check @IndexTheory.Index.FiniteLpPointwiseClosure.ae_eq_of_tendsto_L2
+#check @IndexTheory.Index.FiniteLpPointwiseClosure.exists_common_subsequence
+#check @IndexTheory.Index.FiniteMixedProducts.apply_L4_bound
+#check @IndexTheory.Index.FiniteMixedProducts.apply_sup_L2_bound
+#check @IndexTheory.Index.FiniteMixedProducts.exists_uniform_bilinear_ordered_product_bound
+#check @IndexTheory.Index.FiniteMixedProducts.exists_uniform_mixed_word_bound
+#check @IndexTheory.Index.FiniteMixedProducts.exists_uniform_ordered_product_bound
+#check @IndexTheory.Index.FiniteMixedProducts.l2Size
+#check @IndexTheory.Index.FiniteMixedProducts.orderedPartial_clm
+#check @IndexTheory.Index.FiniteMixedProducts.wordL2Bound_clm
+#check @IndexTheory.Index.FiniteWordEmbeddings.WordL2Bound
+#check @IndexTheory.Index.FiniteWordEmbeddings.exists_uniform_word_L4
+#check @IndexTheory.Index.FiniteWordEmbeddings.exists_uniform_word_sup
+#check @IndexTheory.Index.FiniteWordEmbeddings.orderedPartial_snoc
+#check @IndexTheory.Index.FiniteWordEmbeddings.tsupport_orderedPartial_subset
+#check @IndexTheory.Index.FirstDifferentiatedRhsSecondJets.exists_firstRhs_second_weak_jets
+#check @IndexTheory.Index.FirstDifferentiatedRhsSecondJets.firstRhsSecondPartial
+#check @IndexTheory.Index.FirstDifferentiatedRhsSecondJets.hasWeakPartialDeriv_firstRhsPartial
+#check @IndexTheory.Index.FirstDifferentiatedRhsSecondJets.hasWeakPartialDeriv_productPartial
+#check @IndexTheory.Index.FirstDifferentiatedRhsSecondJets.memLp_firstRhsPartial_and_secondPartial
+#check @IndexTheory.Index.FirstDifferentiatedRhsSecondJets.memLp_productPartial_and_secondProduct
+#check @IndexTheory.Index.FirstDifferentiatedRhsSecondJets.secondProduct
+#check @IndexTheory.Index.FirstDifferentiatedRhsSecondJets.secondProduct.eq_1
+#check @IndexTheory.Index.FirstDifferentiatedRhsThirdJets.exists_firstRhs_third_weak_jets
+#check @IndexTheory.Index.FirstDifferentiatedRhsThirdJets.firstRhsThirdPartial
+#check @IndexTheory.Index.FirstDifferentiatedRhsThirdJets.hasWeakPartialDeriv_firstRhsSecondPartial
+#check @IndexTheory.Index.FirstDifferentiatedRhsThirdJets.hasWeakPartialDeriv_secondProduct
+#check @IndexTheory.Index.FirstDifferentiatedRhsThirdJets.memLp_firstRhsSecondPartial_and_thirdPartial
+#check @IndexTheory.Index.FirstDifferentiatedRhsThirdJets.memLp_secondProduct_and_thirdProduct
+#check @IndexTheory.Index.FirstDifferentiatedRhsThirdJets.thirdProduct
+#check @IndexTheory.Index.FirstDifferentiatedRhsThirdJets.thirdProduct.eq_1
+#check @IndexTheory.Index.FirstDifferentiatedRhsThirdJets.thirdProduct_apply
+#check @IndexTheory.Index.FifthJetLiftIdentity.firstJetLift_fourthDerivativeL2
+#check @IndexTheory.Index.HermitianSectionH5.fifthDerivativeL2Linear.eq_1
+#check @IndexTheory.Index.FirstJetH1Estimate.derivative_firstJet_expression
+#check @IndexTheory.Index.FirstJetH1Estimate.exists_firstJet_image_derivative_bound
+#check @IndexTheory.Index.FirstJetH1Estimate.exists_firstJet_image_derivative_bound.match_1_1
+#check @IndexTheory.Index.FirstJetH3Estimate.exists_firstJet_image_thirdDerivative_bound
+#check @IndexTheory.Index.FirstJetH3Estimate.exists_firstJet_image_thirdDerivative_bound.match_1_1
+#check @IndexTheory.Index.FirstJetLift.exists_firstJetLift_norm_le_derivative
+#check @IndexTheory.Index.FirstJetLift.firstJetLift
+#check @IndexTheory.Index.FirstJetLift.firstJetLift.congr_simp
+#check @IndexTheory.Index.FirstJetLift.firstJetLift.eq_1
+#check @IndexTheory.Index.FirstJetLift.firstJetLift_chartL2
+#check @IndexTheory.Index.FirstJetLift.firstJetLift_coordinates
+#check @IndexTheory.Index.FirstJetLift.firstJetLift_derivativeL2
+#check @IndexTheory.Index.FirstJetLift.firstJetLift_fixed
+#check @IndexTheory.Index.FirstJetLift.firstJetModel
+#check @IndexTheory.Index.FirstJetLift.firstJetModel.congr_simp
+#check @IndexTheory.Index.FirstJetLift.firstJetModel.eq_1
+#check @IndexTheory.Index.FirstJetLift.firstJetModel_contDiff
+#check @IndexTheory.Index.FirstJetLift.firstJetModel_hasCompactSupport
+#check @IndexTheory.Index.FirstJetLift.firstJetModel_inverse_support
+#check @IndexTheory.Index.FirstJetLift.firstJetModel_target
+#check @IndexTheory.Index.FirstJetLift.firstJetModel_tsupport
+#check @IndexTheory.Index.HermitianSectionH1.derivativeL2Linear.congr_simp
+#check @IndexTheory.Index.HermitianSectionH2.secondDerivativeL2Linear.eq_1
+#check @IndexTheory.Index.Spin4.FirstJetBounds4.exists_negative_firstJetLift_L2_le_oldH1
+#check @IndexTheory.Index.Spin4.FirstJetBounds4.exists_negative_secondJet_le_firstJet_H1
+#check @IndexTheory.Index.Spin4.FirstJetBounds4.exists_positive_firstJetLift_L2_le_oldH1
+#check @IndexTheory.Index.Spin4.FirstJetBounds4.exists_positive_secondJet_le_firstJet_H1
+#check @IndexTheory.Index.FirstJetScalarMultiplier.inverseExtension_firstJet_identity
+#check @IndexTheory.Index.FirstJetScalarMultiplier.memLp_top_directional_multiplier
+#check @IndexTheory.Index.FirstJetScalarMultiplier.tendsto_add_eLpNorm
+#check @IndexTheory.Index.FirstJetScalarMultiplier.tendsto_firstJet_smul_eLpNorm
+#check @IndexTheory.Index.FirstJetScalarMultiplier.tendsto_inverseExtension_firstJet
+#check @IndexTheory.Index.FirstJetScalarMultiplier.tendsto_smul_eLpNorm
+#check @IndexTheory.Index.FirstOrderCancellation.fderiv_weighted_coefficient_difference
+#check @IndexTheory.Index.FirstOrderCancellation.tendsto_zero_of_uniform_bound_of_smooth
+#check @IndexTheory.Index.FirstOrderCancellation.two_term_cancellation
+#check @IndexTheory.Index.FirstOrderCancellationL2.absolute_mass_dilate
+#check @IndexTheory.Index.FirstOrderCancellationL2.coefficientKernel
+#check @IndexTheory.Index.FirstOrderCancellationL2.coefficientKernel.eq_1
+#check @IndexTheory.Index.FirstOrderCancellationL2.derivativeCoefficientKernel
+#check @IndexTheory.Index.FirstOrderCancellationL2.derivativeCoefficientKernel.eq_1
+#check @IndexTheory.Index.FirstOrderCancellationL2.exists_coefficient_kernel_linear_radius_bound
+#check @IndexTheory.Index.FirstOrderCancellationL2.exists_derivative_coefficient_kernel_uniform_bound
+#check @IndexTheory.Index.FirstOrderCancellationL2.first_moment_dilate
+#check @IndexTheory.Index.FirstOrderCancellationL2.lintegral_dilate_moments
+#check @IndexTheory.Index.FirstOrderCancellationL2.tendsto_coefficient_kernel_eLpNorm_zero
+#check @IndexTheory.Index.FirstOrderClassicalDistribution.ae_eq_firstOrder_of_weakEquation
+#check @IndexTheory.Index.FirstOrderClassicalDistribution.ae_eq_firstOrder_of_weakEquationOn
+#check @IndexTheory.Index.FirstOrderClassicalDistribution.continuousOn_firstOrder
+#check @IndexTheory.Index.FirstOrderClassicalDistribution.continuous_firstOrder
+#check @IndexTheory.Index.FirstOrderClassicalDistribution.eqOn_firstOrder_of_weakEquationOn
+#check @IndexTheory.Index.FirstOrderClassicalDistribution.integrable_test_smul_on
+#check @IndexTheory.Index.FirstOrderClassicalDistribution.integral_coefficient_derivative
+#check @IndexTheory.Index.FirstOrderClassicalDistribution.integral_coefficient_derivative_on
+#check @IndexTheory.Index.FirstOrderClassicalDistribution.integral_firstOrder_test_on
+#check @IndexTheory.Index.FirstOrderClassicalDistribution.weakEquation_firstOrder
+#check @IndexTheory.Index.FirstOrderGraphMollification.WeakEquation
+#check @IndexTheory.Index.FirstOrderGraphMollification.fderiv_mollify
+#check @IndexTheory.Index.FirstOrderGraphMollification.fderiv_translated_kernel
+#check @IndexTheory.Index.FirstOrderGraphMollification.firstOrder
+#check @IndexTheory.Index.FirstOrderGraphMollification.firstOrder_mollify_sub_mollify
+#check @IndexTheory.Index.FirstOrderGraphMollification.integrable_compact_clm_apply
+#check @IndexTheory.Index.FirstOrderGraphMollification.integrable_scalar_coefficient
+#check @IndexTheory.Index.FirstOrderGraphMollification.memLp_firstOrder_mollify
+#check @IndexTheory.Index.FirstOrderGraphMollification.tendsto_firstOrder_mollify_sub
+#check @IndexTheory.Index.FirstOrderGraphMollification.tendsto_graph_mollify_of_compact_coefficients
+#check @IndexTheory.Index.FirstOrderGraphMollification.weak_test_integrable
+#check @IndexTheory.Index.FirstOrderKernelMoment.coefficientDerivativeKernel
+#check @IndexTheory.Index.FirstOrderKernelMoment.coefficientDerivativeKernel.eq_1
+#check @IndexTheory.Index.FirstOrderKernelMoment.coefficientDerivativeKernel_enorm_le
+#check @IndexTheory.Index.FirstOrderKernelMoment.dilateKernel
+#check @IndexTheory.Index.FirstOrderKernelMoment.dilateKernel.eq_1
+#check @IndexTheory.Index.FirstOrderKernelMoment.exists_uniform_coefficient_derivative_kernel_bound
+#check @IndexTheory.Index.FirstOrderKernelMoment.exists_uniform_first_derivative_moment
+#check @IndexTheory.Index.FirstOrderKernelMoment.fderiv_dilateKernel
+#check @IndexTheory.Index.FirstOrderKernelMoment.first_derivative_moment_dilate
+#check @IndexTheory.Index.FirstOrderKernelMoment.integrable_first_derivative_moment
+#check @IndexTheory.Index.FirstOrderKernelMoment.integral_dilateKernel
+#check @IndexTheory.Index.FirstOrderKernelMoment.lintegral_first_derivative_moment_dilate
+#check @IndexTheory.Index.FirstOrderKernelMoment.norm_mul_norm_fderiv_dilateKernel
+#check @IndexTheory.Index.FirstOrderRemainderBound.coefficientWeight
+#check @IndexTheory.Index.FirstOrderRemainderBound.coefficientWeight.eq_1
+#check @IndexTheory.Index.FirstOrderRemainderBound.coefficientWeight_nonneg
+#check @IndexTheory.Index.FirstOrderRemainderBound.exists_closedBall_bound
+#check @IndexTheory.Index.FirstOrderRemainderBound.norm_lowerRemainder_le
+#check @IndexTheory.Index.FirstOrderSmoothCommutator.derivative_firstOrder
+#check @IndexTheory.Index.FirstOrderSmoothCommutator.firstOrder_derivative
+#check @IndexTheory.Index.FirstOrderSmoothCommutator.mixed_partial_commute
+#check @IndexTheory.Index.Spin4.ChartFirstJetCommutator4.negativeChartExpression_firstJet
+#check @IndexTheory.Index.Spin4.ChartFirstJetCommutator4.positiveChartExpression_firstJet
+#check @IndexTheory.Index.FirstOrderWeakPartials.ae_eq_first_partials_of_weakEquation
+#check @IndexTheory.Index.FirstOrderWeakPartials.integral_coefficient_weak_partial
+#check @IndexTheory.Index.FirstOrderWeakPartials.memLp_compact_coefficient_apply
+#check @IndexTheory.Index.FirstOrderWeakPartials.weakEquation_first_partials
+#check @IndexTheory.Index.FixedAntiFixed.antiFixedSubspace
+#check @IndexTheory.Index.FixedAntiFixed.antiFixedSubspace_complete
+#check @IndexTheory.Index.FixedAntiFixed.fixedSubspace
+#check @IndexTheory.Index.FixedAntiFixed.fixedSubspace_complete
+#check @IndexTheory.Index.FixedAntiFixed.isClosed_antiFixedSubspace
+#check @IndexTheory.Index.FixedAntiFixed.isClosed_fixedSubspace
+#check @IndexTheory.Index.FixedAntiFixed.mapAntiFixed
+#check @IndexTheory.Index.FixedAntiFixed.mapAntiFixed_apply_coe
+#check @IndexTheory.Index.FixedAntiFixed.mapFixed
+#check @IndexTheory.Index.FixedAntiFixed.mapFixed_apply_coe
+#check @IndexTheory.Index.FixedAntiFixed.map_mulIEquiv
+#check @IndexTheory.Index.FixedAntiFixed.mem_antiFixedSubspace
+#check @IndexTheory.Index.FixedAntiFixed.mem_fixedSubspace
+#check @IndexTheory.Index.FixedAntiFixed.mulIEquiv
+#check @IndexTheory.Index.FixedAntiFixed.mulIEquiv_apply_coe
+#check @IndexTheory.Index.FixedAntiFixed.mulIEquiv_symm_apply_coe
+#check @IndexTheory.Index.FixedGeometryWordProducts.exists_fixed_word_bound
+#check @IndexTheory.Index.FixedGeometryWordProducts.exists_uniform_fixed_word_bound
+#check @IndexTheory.Index.FixedGeometryWordProducts.exists_uniform_geometric_joint_bound
+#check @IndexTheory.Index.FourthJetReciprocal.inverseExtension_fourthJet_ae
+#check @IndexTheory.Index.FourthJetReciprocal.tendsto_inverseExtension_fourthJet
+#check @IndexTheory.Index.FourthJetScalarMultiplier.fourthProduct.eq_1
+#check @IndexTheory.Index.FourthJetScalarMultiplier.fourthProduct
+#check @IndexTheory.Index.FourthJetScalarMultiplier.fourthProduct_apply
+#check @IndexTheory.Index.FourthJetScalarMultiplier.fourth_smul_rule
+#check @IndexTheory.Index.FourthJetScalarMultiplier.memLp_fourthProduct
+#check @IndexTheory.Index.FourthJetScalarMultiplier.memLp_top_fourth_multiplier
+#check @IndexTheory.Index.FourthJetScalarMultiplier.memLp_top_ordered_scalar_jets
+#check @IndexTheory.Index.FourthJetScalarMultiplier.tendsto_fourthJet_smul_eLpNorm
+#check @IndexTheory.Index.FourthJetScalarMultiplier.withFirst
+#check @IndexTheory.Index.FourthJetScalarMultiplier.withoutFirst
+#check @IndexTheory.Index.FourthMatrixProduct.directional.eq_1
+#check @IndexTheory.Index.FourthMatrixProduct.directional
+#check @IndexTheory.Index.FourthMatrixProduct.exists_fourthJet_bound
+#check @IndexTheory.Index.FourthMatrixProduct.exists_uniform_finite_fourth_product_bound
+#check @IndexTheory.Index.FourthMatrixProduct.exists_uniform_fourth_product_bound
+#check @IndexTheory.Index.FourthMatrixProduct.fourth_product_memLp
+#check @IndexTheory.Index.FourthMatrixProduct.fourth_product_rule
+#check @IndexTheory.Index.FourthMatrixProduct.fourth_product_toLp_le
+#check @IndexTheory.Index.FourthMatrixProduct.norm_fourth_product_le
+#check @IndexTheory.Index.FourthMatrixProduct.orderedJets
+#check @IndexTheory.Index.FourthMatrixProduct.orderedJets_memLp
+#check @IndexTheory.Index.RealizationComparison.exists_weak_annihilator_extension
+#check @IndexTheory.Index.CountableCriticalValues.normalMap.eq_1
+#check @IndexTheory.Index.FredholmCriticalValues.exists_common_regularValueWithin_open_of_fredholm
+#check @IndexTheory.Index.FredholmCriticalValues.exists_open_isMeagre_criticalValuesWithin
+#check @IndexTheory.Index.FredholmCriticalValues.isMeagre_criticalValuesWithin
+#check @IndexTheory.Index.FredholmCriticalValues.isMeagre_criticalValuesWithin_of_isLindelof
+#check @IndexTheory.Index.FredholmCriticalValues.isMeagre_criticalValuesWithin_of_separable
+#check @IndexTheory.Index.FredholmCriticalValues.regularValuesWithin_mem_residual_of_fredholm
+#check @IndexTheory.Index.FredholmCriticalValues.surjective_fderiv_comp_symm_iff
+#check @IndexTheory.Index.FredholmCriticalValues.surjective_fderiv_normalForm_iff
+#check @IndexTheory.Index.FredholmCriticalValues.surjective_fderiv_targetEquiv_iff
+#check @IndexTheory.Index.continuous_index_of_fredholm_family
+#check @IndexTheory.Index.index_eq_of_preconnected_fredholm_family
+#check @IndexTheory.Index.FredholmNormalForm.contDiffOn_coordinateMap
+#check @IndexTheory.Index.FredholmNormalForm.contDiffOn_remainder
+#check @IndexTheory.Index.FredholmNormalForm.coordinateMap
+#check @IndexTheory.Index.FredholmNormalForm.derivativeCoordinates
+#check @IndexTheory.Index.FredholmNormalForm.derivativeCoordinates.eq_1
+#check @IndexTheory.Index.FredholmNormalForm.derivativeCoordinates_apply
+#check @IndexTheory.Index.FredholmNormalForm.exists_coordinateChart
+#check @IndexTheory.Index.FredholmNormalForm.exists_open_product_in_target
+#check @IndexTheory.Index.FredholmNormalForm.exists_smooth_inverse_chart
+#check @IndexTheory.Index.FredholmNormalForm.exists_smooth_normalForm
+#check @IndexTheory.Index.FredholmNormalForm.hasFDerivAt_coordinateMap
+#check @IndexTheory.Index.FredholmNormalForm.kernelProjection
+#check @IndexTheory.Index.FredholmNormalForm.normalForm_eq
+#check @IndexTheory.Index.FredholmNormalForm.remainder
+#check @IndexTheory.Index.FredholmNormalForm.targetCoordinates
+#check @IndexTheory.Index.index_realification
+#check @IndexTheory.Index.isFredholm_realification
+#check @IndexTheory.Index.realificationCokerEquiv
+#check @IndexTheory.Index.realificationKernelEquiv
+#check @IndexTheory.Index.RealizationComparison.cokerEquiv
+#check @IndexTheory.Index.RealizationComparison.cokerEquiv_apply_mk
+#check @IndexTheory.Index.RealizationComparison.index_eq
+#check @IndexTheory.Index.RealizationComparison.isFredholm
+#check @IndexTheory.Index.RealizationComparison.ker_targetToCoker
+#check @IndexTheory.Index.RealizationComparison.kernelEquiv
+#check @IndexTheory.Index.RealizationComparison.kernelMap
+#check @IndexTheory.Index.RealizationComparison.kernelMap_apply
+#check @IndexTheory.Index.RealizationComparison.kernelMap_bijective
+#check @IndexTheory.Index.RealizationComparison.range_eq_comap
+#check @IndexTheory.Index.RealizationComparison.targetToCoker
+#check @IndexTheory.Index.RealizationComparison.targetToCoker_surjective
+#check @IndexTheory.Index.RestrictedParameter.augmentedMap
+#check @IndexTheory.Index.RestrictedParameter.augmentedMap_apply
+#check @IndexTheory.Index.RestrictedParameter.isClosed_range_parameterProjection
+#check @IndexTheory.Index.RestrictedParameter.isFredholm_parameterProjection
+#check @IndexTheory.Index.RestrictedParameter.ker_parameterToCoker
+#check @IndexTheory.Index.RestrictedParameter.mem_range_parameterProjection
+#check @IndexTheory.Index.RestrictedParameter.parameterCokerEquiv
+#check @IndexTheory.Index.RestrictedParameter.parameterCokerEquiv_apply_mk
+#check @IndexTheory.Index.RestrictedParameter.parameterKernelEquiv
+#check @IndexTheory.Index.RestrictedParameter.parameterKernelIsometry
+#check @IndexTheory.Index.RestrictedParameter.parameterProjection
+#check @IndexTheory.Index.RestrictedParameter.parameterProjection_apply
+#check @IndexTheory.Index.RestrictedParameter.parameterProjection_closedComplemented_ker
+#check @IndexTheory.Index.RestrictedParameter.parameterProjection_index
+#check @IndexTheory.Index.RestrictedParameter.parameterToCoker
+#check @IndexTheory.Index.RestrictedParameter.parameterToCoker_surjective
+#check @IndexTheory.Index.RestrictedParameter.range_parameterProjection
+#check @IndexTheory.Index.RestrictedParameter.surjective_of_parameterProjection_surjective
+#check @IndexTheory.Index.IsCalibratedFundamentalClass
+#check @IndexTheory.Index.eq_or_eq_neg_of_bijective_zsmul
+#check @IndexTheory.Index.exists_smoothMetric_calibratedFundamentalClass
+#check @IndexTheory.Index.exists_smoothMetric_of_compact
+#check @IndexTheory.Index.exists_smoothMetric_smoothOrientation
+#check @IndexTheory.Index.exists_smoothOrientation_calibratedFundamentalClass
+#check @IndexTheory.Index.exists_smoothOrientation_calibratedFundamentalClass_of_finrank_eq
+#check @IndexTheory.Index.exists_smoothOrientation_of_simplyConnected
+#check @IndexTheory.Index.normalizedChartLocalHomologyEquiv
+#check @IndexTheory.Index.GeometricGradientConvexification.derivative_weightField
+#check @IndexTheory.Index.GeometricGradientConvexification.exists_uniform_principal_lower
+#check @IndexTheory.Index.GeometricGradientConvexification.principalForm
+#check @IndexTheory.Index.Spin4.GeometricKernelBound4.negative_system_bound
+#check @IndexTheory.Index.Spin4.GeometricKernelBound4.positive_system_bound
+#check @IndexTheory.Index.Spin4.KernelGeometricBound4.exists_negative_weak_kernel_system_neighborhood
+#check @IndexTheory.Index.Spin4.KernelGeometricBound4.exists_positive_weak_kernel_system_neighborhood
+#check @IndexTheory.Index.Spin4.CoordinateCometricBounds4.coordinateGram.eq_1
+#check @IndexTheory.Index.Spin4.GeometricKernelSquare4.negativeZeroth
+#check @IndexTheory.Index.Spin4.GeometricKernelSquare4.negativeZeroth.eq_1
+#check @IndexTheory.Index.Spin4.GeometricKernelSquare4.negative_kernel_square
+#check @IndexTheory.Index.Spin4.GeometricKernelSquare4.positiveZeroth
+#check @IndexTheory.Index.Spin4.GeometricKernelSquare4.positiveZeroth.eq_1
+#check @IndexTheory.Index.Spin4.GeometricKernelSquare4.positive_kernel_square
+#check @IndexTheory.Index.Spin4.KernelGeometricSquare4.exists_negative_weak_kernel_square_neighborhood
+#check @IndexTheory.Index.Spin4.KernelGeometricSquare4.exists_positive_weak_kernel_square_neighborhood
+#check @IndexTheory.Index.sub_sq_eq_one_of_complementary_projections
+#check @IndexTheory.Index.trace_eq_zero_of_anticommuting_involution
+#check @IndexTheory.Index.trace_eq_zero_of_anticommuting_square
+#check @IndexTheory.Index.trace_eq_zero_of_exchanged_projections
+#check @IndexTheory.Index.GraphAmbientRealConjugation.ambient
+#check @IndexTheory.Index.GraphAmbientRealConjugation.ambient_fst
+#check @IndexTheory.Index.GraphAmbientRealConjugation.ambient_involutive
+#check @IndexTheory.Index.GraphAmbientRealConjugation.ambient_snd
+#check @IndexTheory.Index.GraphAmbientRealConjugation.involutiveEquiv
+#check @IndexTheory.Index.GraphAmbientRealConjugation.lpIsometry
+#check @IndexTheory.Index.GraphAmbientRealConjugation.lpIsometry_apply_ae
+#check @IndexTheory.Index.GraphAmbientRealConjugation.lpIsometry_involutive
+#check @IndexTheory.Index.GraphAmbientRealConjugation.mapsTo_closure_range
+#check @IndexTheory.Index.GraphAmbientRealConjugation.restrictInvariant
+#check @IndexTheory.Index.GraphAmbientRealConjugation.restrictInvariant_coe
+#check @IndexTheory.Index.GraphAmbientRealConjugation.restrictInvariant_involutive
+#check @IndexTheory.Index.CompactCoefficientLpLimit.tendsto_eLpNorm_compact_coefficient_apply
+#check @IndexTheory.Index.CompactCoefficientLpLimit.tendsto_eLpNorm_compact_coefficient_apply_Lp
+#check @IndexTheory.Index.H1GraphMollifier.exists_supported_local_h1_graph_mollification
+#check @IndexTheory.Index.H1GraphMollifier.tendsto_h1_graph_mollify
+#check @IndexTheory.Index.H1GraphMollifier.tendsto_partial_firstOrder_mollify_sub
+#check @IndexTheory.Index.H1GraphSupport.exists_mollified_graph_first_jet_support_buffer
+#check @IndexTheory.Index.H1GraphSupport.exists_supported_differentiated_rhs_family
+#check @IndexTheory.Index.H2GraphMollifier.exists_mollified_graph_second_jet_support_buffer
+#check @IndexTheory.Index.H2GraphMollifier.exists_supported_local_h2_graph_mollification
+#check @IndexTheory.Index.H2GraphMollifier.second_partial_mollify_eq
+#check @IndexTheory.Index.H2GraphMollifier.tendsto_h2_graph_mollify
+#check @IndexTheory.Index.H2GraphMollifier.tendsto_partial_coefficient_mollify_sub
+#check @IndexTheory.Index.H2GraphMollifier.tendsto_second_partial_firstOrder_mollify_sub
+#check @IndexTheory.Index.SecondDifferentiatedWeakEquation.firstRhsPartial.eq_1
+#check @IndexTheory.Index.H3ContinuousChart.exists_unique_continuous_chart_of_sup_bound
+#check @IndexTheory.Index.FirstDifferentiatedRhsSecondJets.firstRhsSecondPartial.eq_1
+#check @IndexTheory.Index.H3GraphMollifier.tendsto_h3_graph_mollify
+#check @IndexTheory.Index.H3GraphMollifier.tendsto_second_partial_coefficient_mollify_sub
+#check @IndexTheory.Index.H3GraphMollifier.tendsto_third_partial_firstOrder_mollify_sub
+#check @IndexTheory.Index.H3GraphMollifier.third_partial_mollify_eq
+#check @IndexTheory.Index.H3GraphSupport.exists_mollified_graph_third_jet_support_buffer
+#check @IndexTheory.Index.H3GraphSupport.exists_supported_local_h3_graph_mollification
+#check @IndexTheory.Index.FirstDifferentiatedRhsThirdJets.firstRhsThirdPartial.eq_1
+#check @IndexTheory.Index.H4GraphMollifier.fourth_partial_mollify_eq
+#check @IndexTheory.Index.H4GraphMollifier.tendsto_fourth_partial_firstOrder_mollify_sub
+#check @IndexTheory.Index.H4GraphMollifier.tendsto_h4_graph_mollify
+#check @IndexTheory.Index.H4GraphMollifier.tendsto_third_partial_coefficient_mollify_sub
+#check @IndexTheory.Index.H4GraphSupport.exists_mollified_graph_fourth_jet_support_buffer
+#check @IndexTheory.Index.H4GraphSupport.exists_supported_local_h4_graph_mollification
+#check @IndexTheory.Index.HermitianChartZeroConverse.ae_inverseChartImage_of_ae_chart
+#check @IndexTheory.Index.HermitianChartZeroConverse.inverseChartImage
+#check @IndexTheory.Index.HermitianChartZeroConverse.inverseChartImage_eq
+#check @IndexTheory.Index.HermitianChartZeroConverse.inverseChartImage_isOpen
+#check @IndexTheory.Index.HermitianChartZeroConverse.inverseChartImage_subset_source
+#check @IndexTheory.Index.HermitianChartZeroConverse.localL2_ae_zero_of_chart_zero
+#check @IndexTheory.Index.HermitianConditionalZeroPropagation.eq_univ_of_local_continuation
+#check @IndexTheory.Index.HermitianConditionalZeroPropagation.eq_zero_of_chart_continuation
+#check @IndexTheory.Index.HermitianDefiningClassicalJets.exists_original_H4_value_firstJet
+#check @IndexTheory.Index.HermitianDefiningClassicalJets.exists_original_H5_value_firstJet
+#check @IndexTheory.Index.HermitianFiniteClassicalChart.exists_actual_defining_H4_C1_chart
+#check @IndexTheory.Index.HermitianFiniteClassicalChart.exists_actual_defining_H5_C2_chart
+#check @IndexTheory.Index.HermitianFiniteDerivativeSup.exists_defining_firstDerivative_sup_le_H4
+#check @IndexTheory.Index.HermitianFiniteDerivativeSup.exists_defining_firstOperator_sup_le_H4
+#check @IndexTheory.Index.HermitianFiniteDerivativeSup.exists_defining_secondDerivative_sup_le_H5
+#check @IndexTheory.Index.HermitianFiniteDerivativeSup.exists_defining_secondOperator_sup_le_H5
+#check @IndexTheory.Index.HermitianFiniteZeroCover.eq_zero_of_finite_subdomain_cover
+#check @IndexTheory.Index.HermitianFiniteZeroCover.eq_zero_of_local_zero_neighborhoods
+#check @IndexTheory.Index.HermitianH3ActualContinuousChart.exists_actual_continuous_chart
+#check @IndexTheory.Index.HermitianH3ActualContinuousChart.exists_actual_cutoff_sup_bound
+#check @IndexTheory.Index.HermitianH3DefiningSup.exists_cutoff_sup_le_third_jets
+#check @IndexTheory.Index.HermitianH3DefiningSup.exists_defining_chart_sup_le_H3
+#check @IndexTheory.Index.HermitianH3DefiningSup.exists_global_sup_le_H3
+#check @IndexTheory.Index.HermitianH3DefiningSup.pointwise_norm_le_sum_chart_bounds
+#check @IndexTheory.Index.HermitianH3DefiningSup.thirdJetCoordinate_norm_le
+#check @IndexTheory.Index.HermitianLocalZeroTransport.continuous_chart_eq_zero_of_local_zero
+#check @IndexTheory.Index.HermitianLocalZeroTransport.eq_zero_of_finite_local_ae_zero
+#check @IndexTheory.Index.HermitianLocalZeroTransport.localL2_ae_zero_off_baseSet
+#check @IndexTheory.Index.HermitianLocalZeroTransport.localL2_ae_zero_on_overlap
+#check @IndexTheory.Index.ChartModelMeasureTransport.ae_eq_comp_toEuclidean
+#check @IndexTheory.Index.ChartModelMeasureTransport.ae_eq_comp_toEuclidean_restrict
+#check @IndexTheory.Index.HermitianSectionChartAE.chartL2_ae
+#check @IndexTheory.Index.HermitianSectionChartAE.chartL2_ae_zero_off_cutoff_image
+#check @IndexTheory.Index.HermitianSectionChartAE.chartL2_eq_cutoffPullback_comp
+#check @IndexTheory.Index.HermitianSectionChartAE.chartL2_eq_cutoffPullback_localL2
+#check @IndexTheory.Index.HermitianSectionChartAE.chartL2_model_ae
+#check @IndexTheory.Index.HermitianSectionChartAE.cutoffPullback
+#check @IndexTheory.Index.HermitianSectionChartAE.cutoffPullback.congr_simp
+#check @IndexTheory.Index.HermitianSectionChartAE.cutoffPullbackLinear
+#check @IndexTheory.Index.HermitianSectionChartAE.cutoffPullbackLinear_ae
+#check @IndexTheory.Index.HermitianSectionChartAE.cutoffPullback_ae
+#check @IndexTheory.Index.HermitianSectionChartAE.cutoffPushed_congr_ae
+#check @IndexTheory.Index.HermitianSectionChartAE.cutoffPushed_memLp
+#check @IndexTheory.Index.HermitianSectionChartAE.exists_cutoffPullbackLinear_norm_le
+#check @IndexTheory.Index.HermitianSectionChartAE.exists_cutoffPushed_eLpNorm_le
+#check @IndexTheory.Index.HermitianSectionChartAE.exists_cutoff_eLpNorm_le
+#check @IndexTheory.Index.HermitianSectionChartAE.exists_pushed_eLpNorm_le_of_measurable
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_add
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_measurable
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_smul
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_zero
+#check @IndexTheory.Index.HermitianSectionChartCover.exists_finite_chart_partition
+#check @IndexTheory.Index.HermitianSectionChartCover.exists_finite_chart_partition_of_nhds
+#check @DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw.eq_1
+#check @IndexTheory.Index.HermitianSectionChartL2.chartCoordinatesLinear
+#check @IndexTheory.Index.HermitianSectionChartL2.chartCoordinatesLinear.congr_simp
+#check @IndexTheory.Index.HermitianSectionChartL2.chartCoordinatesLinear.eq_1
+#check @IndexTheory.Index.HermitianSectionChartL2.chartCoordinates_contDiff
+#check @IndexTheory.Index.HermitianSectionChartL2.chartCoordinates_fderiv_memLp
+#check @IndexTheory.Index.HermitianSectionChartL2.chartCoordinates_hasCompactSupport
+#check @IndexTheory.Index.HermitianSectionChartL2.chartCoordinates_memLp
+#check @IndexTheory.Index.HermitianSectionChartL2.chartL2
+#check @IndexTheory.Index.HermitianSectionChartL2.chartL2_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionChartL2.contDiff_pushed
+#check @IndexTheory.Index.HermitianSectionChartL2.contMDiff_cutoffCoordinates
+#check @IndexTheory.Index.HermitianSectionChartL2.cutoffCoordinates
+#check @IndexTheory.Index.HermitianSectionChartL2.cutoffCoordinates.congr_simp
+#check @IndexTheory.Index.HermitianSectionChartL2.cutoffCoordinates.eq_1
+#check @IndexTheory.Index.HermitianSectionChartL2.cutoffCoordinatesLinear
+#check @IndexTheory.Index.HermitianSectionChartL2.cutoffCoordinates_tsupport
+#check @IndexTheory.Index.HermitianSectionChartL2.exists_chartCoordinates_norm_le
+#check @IndexTheory.Index.HermitianSectionChartL2.exists_pushed_eLpNorm_le
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed.congr_simp
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed.eq_1
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_apply_of_mem
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_apply_of_notMem
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_fderiv_apply_memLp
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_hasCompactSupport
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_memLp
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_norm
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_support_subset
+#check @IndexTheory.Index.HermitianSectionChartL2.pushed_tsupport_subset
+#check @IndexTheory.Index.HermitianSectionChartL2.smoothChartL2
+#check @IndexTheory.Index.HermitianSectionChartL2.smoothChartL2CLM
+#check @IndexTheory.Index.HermitianSectionChartL2.smoothL2_norm_eq_eLpNorm_norm
+#check @IndexTheory.Index.HermitianSectionChartL2.smoothChartL2.eq_1
+#check @IndexTheory.Index.HermitianSectionChartReconstruction.exists_eLpNorm_le_pushed
+#check @IndexTheory.Index.HermitianSectionChartReconstruction.exists_norm_le_sum_chart
+#check @IndexTheory.Index.HermitianSectionChartReconstruction.exists_smooth_norm_le_sum_chart
+#check @IndexTheory.Index.HermitianSectionChartReconstruction.norm_cutoffCoordinates
+#check @IndexTheory.Index.HermitianSectionChartReconstruction.norm_eq_sum_cutoffCoordinates
+#check @IndexTheory.Index.ChartTestReconstruction.chartCoordinates_liftTest
+#check @IndexTheory.Index.ChartTestReconstruction.chartL2_liftTest
+#check @IndexTheory.Index.ChartTestReconstruction.chartL2_liftTest_ae
+#check @IndexTheory.Index.ChartTestReconstruction.liftTest
+#check @IndexTheory.Index.ChartTestReconstruction.liftTest_coordinates
+#check @IndexTheory.Index.ChartTestReconstruction.multiplierL2_liftTest
+#check @IndexTheory.Index.ChartTestReconstruction.smoothMultiplier_liftTest
+#check @IndexTheory.Index.ChartTestReconstruction.tendsto_liftTest
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTest.congr_simp
+#check @IndexTheory.Index.HermitianSectionDefiningH3Norm.smoothEmbeddingH3_norm_le_L2_add_definingJets
+#check @IndexTheory.Index.HermitianSectionChartL2.chartL2.congr_simp
+#check @IndexTheory.Index.HermitianSectionChartL2.smoothChartL2.congr_simp
+#check @IndexTheory.Index.HermitianSectionH1.ChartAmbient
+#check @IndexTheory.Index.HermitianSectionH1.GraphAmbient
+#check @IndexTheory.Index.HermitianSectionH1.H1
+#check @IndexTheory.Index.HermitianSectionH1.clm_eLpNorm_tendsto_zero
+#check @IndexTheory.Index.HermitianSectionH1.clm_memLp
+#check @IndexTheory.Index.HermitianSectionH1.denseRange_inclusion
+#check @IndexTheory.Index.HermitianSectionH1.denseRange_smoothEmbeddingH1
+#check @IndexTheory.Index.HermitianSectionH1.derivativeCoordinatesLinear
+#check @IndexTheory.Index.HermitianSectionH1.derivativeL2Linear
+#check @IndexTheory.Index.HermitianSectionH1.exists_smooth_sequence
+#check @IndexTheory.Index.HermitianSectionH1.graphMap
+#check @IndexTheory.Index.HermitianSectionH1.graphMap.match_1
+#check @IndexTheory.Index.HermitianSectionH1.h1Complete
+#check @IndexTheory.Index.HermitianSectionH1.h1Submodule
+#check @IndexTheory.Index.HermitianSectionH1.inclusion
+#check @IndexTheory.Index.HermitianSectionH1.inclusion_eq_zero
+#check @IndexTheory.Index.HermitianSectionH1.inclusion_injective
+#check @IndexTheory.Index.HermitianSectionH1.inclusion_norm_le
+#check @IndexTheory.Index.HermitianSectionH1.inclusion_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH1.partial_derivative_closable_l2
+#check @IndexTheory.Index.HermitianSectionH1.partial_derivative_closable_toLp
+#check @IndexTheory.Index.HermitianSectionH1.partial_derivative_closable_toLp_volume
+#check @IndexTheory.Index.HermitianSectionH1.smoothEmbeddingH1
+#check @IndexTheory.Index.HermitianSectionH1.smoothEmbeddingH1_injective
+#check @IndexTheory.Index.HermitianSectionH1.smoothEmbeddingH1_norm_sq
+#check @IndexTheory.Index.HermitianSectionH2.GraphAmbient
+#check @IndexTheory.Index.HermitianSectionH2.H2
+#check @IndexTheory.Index.HermitianSectionH2.SecondJetAmbient
+#check @IndexTheory.Index.HermitianSectionH2.denseRange_inclusion
+#check @IndexTheory.Index.HermitianSectionH2.denseRange_smoothEmbeddingH2
+#check @IndexTheory.Index.HermitianSectionH2.denseRange_toH1
+#check @IndexTheory.Index.HermitianSectionH2.derivativeCoordinates_contDiff
+#check @IndexTheory.Index.HermitianSectionH2.exists_smooth_sequence
+#check @IndexTheory.Index.HermitianSectionH2.graphMap
+#check @IndexTheory.Index.HermitianSectionH2.h2Complete
+#check @IndexTheory.Index.HermitianSectionH2.h2InnerProductSpace
+#check @IndexTheory.Index.HermitianSectionH2.h2Submodule
+#check @IndexTheory.Index.HermitianSectionH2.inclusion
+#check @IndexTheory.Index.HermitianSectionH2.inclusion_injective
+#check @IndexTheory.Index.HermitianSectionH2.inclusion_norm_le
+#check @IndexTheory.Index.HermitianSectionH2.inclusion_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH2.secondDerivativeCoordinatesLinear
+#check @IndexTheory.Index.HermitianSectionH2.secondDerivativeCoordinates_memLp
+#check @IndexTheory.Index.HermitianSectionH2.secondDerivativeL2Linear
+#check @IndexTheory.Index.HermitianSectionH2.secondJetCoordinate
+#check @IndexTheory.Index.HermitianSectionH2.secondJetCoordinate_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH2.smoothEmbeddingH2
+#check @IndexTheory.Index.HermitianSectionH2.smoothEmbeddingH2_injective
+#check @IndexTheory.Index.HermitianSectionH2.smoothEmbeddingH2_norm_sq
+#check @IndexTheory.Index.HermitianSectionH2.toH1
+#check @IndexTheory.Index.HermitianSectionH2.toH1_eq_zero
+#check @IndexTheory.Index.HermitianSectionH2.toH1_injective
+#check @IndexTheory.Index.HermitianSectionH2.toH1_norm_le
+#check @IndexTheory.Index.HermitianSectionH2.toH1_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH1.graphMap.congr_simp
+#check @IndexTheory.Index.HermitianSectionH2Rellich.bounded_h2_subsequence
+#check @IndexTheory.Index.HermitianSectionH2Rellich.bounded_smooth_chartJets_subsequence
+#check @IndexTheory.Index.HermitianSectionH2Rellich.bounded_smooth_chartJets_subsequence.match_1_1
+#check @IndexTheory.Index.HermitianSectionH2Rellich.bounded_smooth_h1_subsequence
+#check @IndexTheory.Index.HermitianSectionH2Rellich.firstJet_coordinate_norm_le_H2
+#check @IndexTheory.Index.HermitianSectionH2Rellich.isCompactOperator_toH1
+#check @IndexTheory.Index.HermitianSectionH2Rellich.secondJet_coordinate_norm_le_H2
+#check @IndexTheory.Index.HermitianSectionH2Rellich.smoothEmbeddingH1_norm_le_L2_add_chartJets
+#check @IndexTheory.Index.HermitianSectionH3.GraphAmbient
+#check @IndexTheory.Index.HermitianSectionH3.H3
+#check @IndexTheory.Index.HermitianSectionH3.ThirdJetAmbient
+#check @IndexTheory.Index.HermitianSectionH3.denseRange_inclusion
+#check @IndexTheory.Index.HermitianSectionH3.denseRange_smoothEmbeddingH3
+#check @IndexTheory.Index.HermitianSectionH3.denseRange_toH2
+#check @IndexTheory.Index.HermitianSectionH3.exists_smooth_sequence
+#check @IndexTheory.Index.HermitianSectionH3.graphMap
+#check @IndexTheory.Index.HermitianSectionH3.h3Complete
+#check @IndexTheory.Index.HermitianSectionH3.h3InnerProductSpace
+#check @IndexTheory.Index.HermitianSectionH3.h3Submodule
+#check @IndexTheory.Index.HermitianSectionH3.inclusion
+#check @IndexTheory.Index.HermitianSectionH3.inclusion_injective
+#check @IndexTheory.Index.HermitianSectionH3.inclusion_norm_le
+#check @IndexTheory.Index.HermitianSectionH3.inclusion_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH3.secondDerivativeCoordinates_contDiff
+#check @IndexTheory.Index.HermitianSectionH3.smoothEmbeddingH3
+#check @IndexTheory.Index.HermitianSectionH3.smoothEmbeddingH3_injective
+#check @IndexTheory.Index.HermitianSectionH3.smoothEmbeddingH3_norm_sq
+#check @IndexTheory.Index.HermitianSectionH3.thirdDerivativeCoordinatesLinear
+#check @IndexTheory.Index.HermitianSectionH3.thirdDerivativeCoordinates_memLp
+#check @IndexTheory.Index.HermitianSectionH3.thirdDerivativeL2Linear
+#check @IndexTheory.Index.HermitianSectionH3.thirdJetCoordinate
+#check @IndexTheory.Index.HermitianSectionH3.thirdJetCoordinate_hasWeakPartialDeriv
+#check @IndexTheory.Index.HermitianSectionH3.thirdJetCoordinate_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH3.toH1
+#check @IndexTheory.Index.HermitianSectionH3.toH1_injective
+#check @IndexTheory.Index.HermitianSectionH3.toH1_norm_le
+#check @IndexTheory.Index.HermitianSectionH3.toH1_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH3.toH2
+#check @IndexTheory.Index.HermitianSectionH3.toH2_eq_zero
+#check @IndexTheory.Index.HermitianSectionH3.toH2_injective
+#check @IndexTheory.Index.HermitianSectionH3.toH2_norm_le
+#check @IndexTheory.Index.HermitianSectionH3.toH2_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH3ClosedRange.allChartRange
+#check @IndexTheory.Index.HermitianSectionH3ClosedRange.allChartRange.eq_1
+#check @IndexTheory.Index.HermitianSectionH3ClosedRange.defining_chart_mem_of_mem
+#check @IndexTheory.Index.HermitianSectionH3ClosedRange.isClosed_allChartRange
+#check @IndexTheory.Index.HermitianSectionH3ClosedRange.mem_allChartRange
+#check @IndexTheory.Index.DenseCompactness.bounded_subsequence_of_dense_map
+#check @IndexTheory.Index.HermitianSectionH3Rellich.bounded_h3_subsequence
+#check @IndexTheory.Index.HermitianSectionH3Rellich.bounded_smooth_h2_subsequence
+#check @IndexTheory.Index.HermitianSectionH3Rellich.bounded_smooth_secondJets_subsequence
+#check @IndexTheory.Index.HermitianSectionH3Rellich.isCompactOperator_toH2
+#check @IndexTheory.Index.HermitianSectionH3Rellich.secondJet_coordinate_norm_le_H3
+#check @IndexTheory.Index.HermitianSectionH3Rellich.thirdJet_coordinate_norm_le_H3
+#check @IndexTheory.Index.HermitianSectionH3.thirdDerivativeCoordinatesLinear.congr_simp
+#check @IndexTheory.Index.HermitianSectionH4.FourthJetAmbient
+#check @IndexTheory.Index.HermitianSectionH4.GraphAmbient
+#check @IndexTheory.Index.HermitianSectionH4.H4
+#check @IndexTheory.Index.HermitianSectionH4.denseRange_inclusion
+#check @IndexTheory.Index.HermitianSectionH4.denseRange_smoothEmbeddingH4
+#check @IndexTheory.Index.HermitianSectionH4.denseRange_toH3
+#check @IndexTheory.Index.HermitianSectionH4.exists_smooth_sequence
+#check @IndexTheory.Index.HermitianSectionH4.fourthDerivativeCoordinatesLinear
+#check @IndexTheory.Index.HermitianSectionH4.fourthDerivativeCoordinates_memLp
+#check @IndexTheory.Index.HermitianSectionH4.fourthDerivativeL2Linear
+#check @IndexTheory.Index.HermitianSectionH4.fourthJetCoordinate
+#check @IndexTheory.Index.HermitianSectionH4.fourthJetCoordinate_hasWeakPartialDeriv
+#check @IndexTheory.Index.HermitianSectionH4.fourthJetCoordinate_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH4.graphMap
+#check @IndexTheory.Index.HermitianSectionH4.h4Complete
+#check @IndexTheory.Index.HermitianSectionH4.h4InnerProductSpace
+#check @IndexTheory.Index.HermitianSectionH4.h4Submodule
+#check @IndexTheory.Index.HermitianSectionH4.inclusion
+#check @IndexTheory.Index.HermitianSectionH4.inclusion_injective
+#check @IndexTheory.Index.HermitianSectionH4.inclusion_norm_le
+#check @IndexTheory.Index.HermitianSectionH4.inclusion_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH4.smoothEmbeddingH4
+#check @IndexTheory.Index.HermitianSectionH4.smoothEmbeddingH4_injective
+#check @IndexTheory.Index.HermitianSectionH4.smoothEmbeddingH4_norm_sq
+#check @IndexTheory.Index.HermitianSectionH4.thirdDerivativeCoordinates_contDiff
+#check @IndexTheory.Index.HermitianSectionH4.toH1
+#check @IndexTheory.Index.HermitianSectionH4.toH1_injective
+#check @IndexTheory.Index.HermitianSectionH4.toH1_norm_le
+#check @IndexTheory.Index.HermitianSectionH4.toH1_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH4.toH3
+#check @IndexTheory.Index.HermitianSectionH4.toH3_eq_zero
+#check @IndexTheory.Index.HermitianSectionH4.toH3_injective
+#check @IndexTheory.Index.HermitianSectionH4.toH3_norm_le
+#check @IndexTheory.Index.HermitianSectionH4.toH3_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH4Rellich.bounded_h4_subsequence
+#check @IndexTheory.Index.HermitianSectionH4Rellich.bounded_smooth_h3_subsequence
+#check @IndexTheory.Index.HermitianSectionH4Rellich.bounded_smooth_thirdJets_subsequence
+#check @IndexTheory.Index.HermitianSectionH4Rellich.fourthJet_coordinate_norm_le_H4
+#check @IndexTheory.Index.HermitianSectionH4Rellich.isCompactOperator_toH3
+#check @IndexTheory.Index.HermitianSectionH4Rellich.thirdJet_coordinate_norm_le_H4
+#check @IndexTheory.Index.HermitianSectionH5.FifthJetAmbient
+#check @IndexTheory.Index.HermitianSectionH5.GraphAmbient
+#check @IndexTheory.Index.HermitianSectionH5.H5
+#check @IndexTheory.Index.HermitianSectionH5.denseRange_inclusion
+#check @IndexTheory.Index.HermitianSectionH5.denseRange_smoothEmbeddingH5
+#check @IndexTheory.Index.HermitianSectionH5.denseRange_toH4
+#check @IndexTheory.Index.HermitianSectionH5.exists_smooth_sequence
+#check @IndexTheory.Index.HermitianSectionH5.fifthJetCoordinate
+#check @IndexTheory.Index.HermitianSectionH5.fifthJetCoordinate_hasWeakPartialDeriv
+#check @IndexTheory.Index.HermitianSectionH5.fifthJetCoordinate_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH5.graphMap
+#check @IndexTheory.Index.HermitianSectionH5.h5Complete
+#check @IndexTheory.Index.HermitianSectionH5.h5InnerProductSpace
+#check @IndexTheory.Index.HermitianSectionH5.h5NormedAddCommGroup
+#check @IndexTheory.Index.HermitianSectionH5.h5NormedSpace
+#check @IndexTheory.Index.HermitianSectionH5.h5Submodule
+#check @IndexTheory.Index.HermitianSectionH5.inclusion
+#check @IndexTheory.Index.HermitianSectionH5.inclusion_injective
+#check @IndexTheory.Index.HermitianSectionH5.inclusion_norm_le
+#check @IndexTheory.Index.HermitianSectionH5.inclusion_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH5.smoothEmbeddingH5
+#check @IndexTheory.Index.HermitianSectionH5.smoothEmbeddingH5_injective
+#check @IndexTheory.Index.HermitianSectionH5.smoothEmbeddingH5_norm_sq
+#check @IndexTheory.Index.HermitianSectionH5.toH1
+#check @IndexTheory.Index.HermitianSectionH5.toH1_injective
+#check @IndexTheory.Index.HermitianSectionH5.toH1_norm_le
+#check @IndexTheory.Index.HermitianSectionH5.toH1_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH5.toH4
+#check @IndexTheory.Index.HermitianSectionH5.toH4_eq_zero
+#check @IndexTheory.Index.HermitianSectionH5.toH4_injective
+#check @IndexTheory.Index.HermitianSectionH5.toH4_norm_le
+#check @IndexTheory.Index.HermitianSectionH5.toH4_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionH5Rellich.bounded_h5_subsequence
+#check @IndexTheory.Index.HermitianSectionH5Rellich.bounded_smooth_fourthJets_subsequence
+#check @IndexTheory.Index.HermitianSectionH5Rellich.bounded_smooth_h4_subsequence
+#check @IndexTheory.Index.HermitianSectionH5Rellich.fifthJet_coordinate_norm_le_H5
+#check @IndexTheory.Index.HermitianSectionH5Rellich.fourthJet_coordinate_norm_le_H5
+#check @IndexTheory.Index.HermitianSectionH5Rellich.isCompactOperator_toH4
+#check @IndexTheory.Index.HermitianSectionL2.L2Space
+#check @IndexTheory.Index.HermitianSectionL2.SmoothL2
+#check @IndexTheory.Index.HermitianSectionL2.UnitaryAtlas
+#check @IndexTheory.Index.HermitianSectionL2.UnitaryAtlas.casesOn
+#check @IndexTheory.Index.HermitianSectionL2.UnitaryAtlas.inner_trivializationAt
+#check @IndexTheory.Index.HermitianSectionL2.UnitaryAtlas.mk
+#check @IndexTheory.Index.HermitianSectionL2.UnitaryAtlas.rec
+#check @IndexTheory.Index.HermitianSectionL2.UnitaryAtlas.recOn
+#check @IndexTheory.Index.HermitianSectionL2.continuous_inner_sections
+#check @IndexTheory.Index.HermitianSectionL2.denseRange_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionL2.innerCore
+#check @IndexTheory.Index.HermitianSectionL2.innerIntegral
+#check @IndexTheory.Index.HermitianSectionL2.innerIntegral.eq_1
+#check @IndexTheory.Index.HermitianSectionL2.innerIntegral_self_eq_zero
+#check @IndexTheory.Index.HermitianSectionL2.integrable_inner
+#check @IndexTheory.Index.HermitianSectionL2.l2CompleteSpace
+#check @IndexTheory.Index.HermitianSectionL2.l2InnerProductSpace
+#check @IndexTheory.Index.HermitianSectionL2.l2NormedAddCommGroup
+#check @IndexTheory.Index.HermitianSectionL2.norm_smoothEmbedding_sq
+#check @IndexTheory.Index.HermitianSectionL2.smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionL2.smoothEmbedding_injective
+#check @IndexTheory.Index.HermitianSectionL2.smoothL2AddCommGroup
+#check @IndexTheory.Index.HermitianSectionL2.smoothL2ComplexModule
+#check @IndexTheory.Index.HermitianSectionL2.smoothL2InnerProductSpace
+#check @IndexTheory.Index.HermitianSectionL2.smoothL2NormedAddCommGroup
+#check @IndexTheory.Index.HermitianSectionL2.toSection
+#check @Bundle.Trivialization.coordChangeL.eq_1
+#check @IndexTheory.Index.HermitianSectionL2Overlap.chartOverlap
+#check @IndexTheory.Index.HermitianSectionL2Overlap.chartOverlap.eq_1
+#check @IndexTheory.Index.HermitianSectionL2Overlap.chartTransition
+#check @IndexTheory.Index.HermitianSectionL2Overlap.chartTransition.congr_simp
+#check @IndexTheory.Index.HermitianSectionL2Overlap.chartTransition_aestronglyMeasurable
+#check @IndexTheory.Index.HermitianSectionL2Overlap.chartTransition_eq_id_of_notMem
+#check @IndexTheory.Index.HermitianSectionL2Overlap.chartTransition_linearMapAt
+#check @IndexTheory.Index.HermitianSectionL2Overlap.chartTransition_measurable
+#check @IndexTheory.Index.HermitianSectionL2Overlap.localL2_overlap
+#check @IndexTheory.Index.HermitianSectionL2Overlap.localL2_overlap_ae
+#check @IndexTheory.Index.HermitianSectionL2Overlap.multiplier
+#check @IndexTheory.Index.HermitianSectionL2Overlap.multiplier.congr_simp
+#check @IndexTheory.Index.HermitianSectionL2Overlap.multiplierCLM
+#check @IndexTheory.Index.HermitianSectionL2Overlap.multiplierCLM.eq_1
+#check @IndexTheory.Index.HermitianSectionL2Overlap.multiplierCLM_ae
+#check @IndexTheory.Index.HermitianSectionL2Overlap.multiplier_memLp
+#check @IndexTheory.Index.HermitianSectionL2Overlap.multiplier_norm_le
+#check @IndexTheory.Index.HermitianSectionL2Overlap.norm_chartTransition_apply
+#check @IndexTheory.Index.HermitianSectionL2Overlap.norm_chartTransition_le
+#check @IndexTheory.Index.HermitianSectionL2Overlap.overlapMultiplier
+#check @IndexTheory.Index.HermitianSectionL2Overlap.overlapMultiplier.congr_simp
+#check @IndexTheory.Index.HermitianSectionL2Overlap.overlapMultiplier.eq_1
+#check @IndexTheory.Index.HermitianSectionL2Overlap.overlapMultiplier_ae
+#check @IndexTheory.Index.HermitianSectionL2Overlap.overlapMultiplier_norm_le
+#check @IndexTheory.Index.HermitianSectionL2Overlap.smoothCoordinates_overlap
+#check @IndexTheory.Index.HermitianSectionLocalL2.continuous_norm_section
+#check @IndexTheory.Index.HermitianSectionLocalL2.coordinates
+#check @IndexTheory.Index.HermitianSectionLocalL2.coordinates.congr_simp
+#check @IndexTheory.Index.HermitianSectionLocalL2.coordinates.eq_1
+#check @IndexTheory.Index.HermitianSectionLocalL2.coordinates_measurable
+#check @IndexTheory.Index.HermitianSectionLocalL2.coordinates_memLp
+#check @IndexTheory.Index.HermitianSectionLocalL2.coordinates_norm_le
+#check @IndexTheory.Index.HermitianSectionLocalL2.eq_zero_of_localL2_eq_zero
+#check @IndexTheory.Index.HermitianSectionLocalL2.inner_localL2_of_supported
+#check @IndexTheory.Index.HermitianSectionLocalL2.inner_smoothCoordinates_of_supported
+#check @IndexTheory.Index.HermitianSectionLocalL2.localL2
+#check @IndexTheory.Index.HermitianSectionLocalL2.localL2.congr_simp
+#check @IndexTheory.Index.HermitianSectionLocalL2.localL2_joint_injective
+#check @IndexTheory.Index.HermitianSectionLocalL2.localL2_norm_le
+#check @IndexTheory.Index.HermitianSectionLocalL2.localL2_smoothEmbedding
+#check @IndexTheory.Index.HermitianSectionLocalL2.norm_le_localL2_sum
+#check @IndexTheory.Index.HermitianSectionLocalL2.norm_trivializationAt
+#check @IndexTheory.Index.HermitianSectionLocalL2.smoothCoordinates
+#check @IndexTheory.Index.HermitianSectionLocalL2.smoothCoordinates.congr_simp
+#check @IndexTheory.Index.HermitianSectionLocalL2.smoothCoordinatesCLM
+#check @IndexTheory.Index.HermitianSectionLocalL2.smoothCoordinates_norm_le
+#check @IndexTheory.Index.HermitianSectionLocalL2.smoothCoordinates_norm_sq
+#check @IndexTheory.Index.HermitianSectionLocalL2.smooth_norm_le_chart_sum
+#check @IndexTheory.Index.LocalizedReconstruction.exists_multiplierL2_norm_le_chart
+#check @IndexTheory.Index.LocalizedReconstruction.exists_smoothMultiplier_norm_le_chart
+#check @IndexTheory.Index.LocalizedReconstruction.tendsto_of_chart_tendsto
+#check @IndexTheory.Index.LocalizedReconstruction.tendsto_zero_of_chart_tendsto_zero
+#check @IndexTheory.Index.NestedChartCutoff.exists_finite_nested_chart_partition
+#check @IndexTheory.Index.NestedChartCutoff.exists_nested_chart_cutoff
+#check @IndexTheory.Index.NestedChartCutoff.exists_smooth_cutoff_of_compact_subset
+#check @IndexTheory.Index.HermitianSectionRellich.bounded_h1_subsequence
+#check @IndexTheory.Index.HermitianSectionRellich.bounded_smooth_chart_subsequence
+#check @IndexTheory.Index.HermitianSectionRellich.bounded_smooth_global_subsequence
+#check @IndexTheory.Index.HermitianSectionRellich.graph_coordinate_norm_le
+#check @IndexTheory.Index.HermitianSectionRellich.isCompactOperator_inclusion
+#check @IndexTheory.Index.HermitianScalarMultiplier.exists_uniform_smoothMultiplier_bound
+#check @IndexTheory.Index.HermitianScalarMultiplier.inner_multiplierL2
+#check @IndexTheory.Index.HermitianScalarMultiplier.inner_smoothMultiplier
+#check @IndexTheory.Index.HermitianScalarMultiplier.localL2_multiplierL2_ae
+#check @IndexTheory.Index.HermitianScalarMultiplier.multiplierL2
+#check @IndexTheory.Index.HermitianScalarMultiplier.multiplierL2.congr_simp
+#check @IndexTheory.Index.HermitianScalarMultiplier.multiplierL2_smooth
+#check @IndexTheory.Index.HermitianScalarMultiplier.norm_multiplierL2_le
+#check @IndexTheory.Index.HermitianScalarMultiplier.norm_smoothMultiplier_le
+#check @IndexTheory.Index.HermitianScalarMultiplier.smoothMultiplier
+#check @IndexTheory.Index.HermitianScalarMultiplier.smoothMultiplier.congr_simp
+#check @IndexTheory.Index.HermitianScalarMultiplier.smoothMultiplier_apply
+#check @IndexTheory.Index.HermitianScalarMultiplier.sum_multiplierL2
+#check @IndexTheory.Index.HermitianSectionWordNorm.defining_orderedJetNorm_le_H4
+#check @IndexTheory.Index.HermitianSectionWordNorm.defining_scalar_weakSobolev_le_H4
+#check @IndexTheory.Index.HermitianSectionWordNorm.defining_word_eLpNorm_le_H4
+#check @IndexTheory.Index.HodgeStar4.bivectorBasis
+#check @IndexTheory.Index.HodgeStar4.bivectorBasis.eq_1
+#check @IndexTheory.Index.HodgeStar4.bivectorBasis_apply
+#check @IndexTheory.Index.HodgeStar4.bivectorBasis_inner
+#check @IndexTheory.Index.HodgeStar4.chiralEquiv
+#check @IndexTheory.Index.HodgeStar4.coordinates_musical
+#check @IndexTheory.Index.HodgeStar4.coordinates_musical_hodge
+#check @IndexTheory.Index.HodgeStar4.degree_eq
+#check @IndexTheory.Index.HodgeStar4.exterior_inner
+#check @IndexTheory.Index.HodgeStar4.finrank_antiSelfDual
+#check @IndexTheory.Index.HodgeStar4.finrank_selfDual
+#check @IndexTheory.Index.HodgeStar4.hodge
+#check @IndexTheory.Index.HodgeStar4.hodge.congr_simp
+#check @IndexTheory.Index.HodgeStar4.hodgeIsometry
+#check @IndexTheory.Index.HodgeStar4.hodge_isSymmetric
+#check @IndexTheory.Index.HodgeStar4.hodge_norm
+#check @IndexTheory.Index.HodgeStar4.hodge_sq
+#check @IndexTheory.Index.HodgeStar4.inner_bijective
+#check @IndexTheory.Index.HodgeStar4.inner_eq_dotProduct
+#check @IndexTheory.Index.HodgeStar4.inner_hodge
+#check @IndexTheory.Index.HodgeStar4.inner_hodge_basis
+#check @IndexTheory.Index.HodgeStar4.inner_hodge_hodge
+#check @IndexTheory.Index.HodgeStar4.inner_selfDual_antiSelfDual
+#check @IndexTheory.Index.HodgeStar4.matrix_hodge
+#check @IndexTheory.Index.HodgeStar4.pairIndex
+#check @IndexTheory.Index.HodgeStar4.pairIndex.eq_1
+#check @IndexTheory.Index.HodgeStar4.repr_eq_inner
+#check @IndexTheory.Index.HodgeStar4.repr_hodge
+#check @IndexTheory.Index.HodgeStar4.topIndex
+#check @IndexTheory.Index.HodgeStar4.volume
+#check @IndexTheory.Index.HodgeStar4.volume_topVector
+#check @LinearMap.BilinForm.exteriorPower.eq_1
+#check @IndexTheory.Index.HopfHyperplane.affineChartPoint
+#check @IndexTheory.Index.HopfHyperplane.affineChartPoint_affineCoordinate
+#check @IndexTheory.Index.HopfHyperplane.affineComplementHomeomorph
+#check @IndexTheory.Index.HopfHyperplane.affineComplementHomeomorph_apply_mk
+#check @IndexTheory.Index.HopfHyperplane.affineCoordinate
+#check @IndexTheory.Index.HopfHyperplane.affineCoordinate_affineChartPoint
+#check @IndexTheory.Index.HopfHyperplane.affineRepresentative
+#check @IndexTheory.Index.HopfHyperplane.affineRepresentative.eq_1
+#check @IndexTheory.Index.HopfHyperplane.affineRepresentative_affineChartPoint
+#check @IndexTheory.Index.HopfHyperplane.affineRepresentative_coordinate
+#check @IndexTheory.Index.HopfHyperplane.affineRepresentative_eq_of_mk_eq
+#check @IndexTheory.Index.HopfHyperplane.affineRepresentative_mk
+#check @IndexTheory.Index.HopfHyperplane.affineRepresentative_ne_zero
+#check @IndexTheory.Index.HopfHyperplane.continuous_affineChartPoint
+#check @IndexTheory.Index.HopfHyperplane.continuous_affineCoordinate
+#check @IndexTheory.Index.HopfHyperplane.continuous_affineRepresentative
+#check @IndexTheory.Index.HopfHyperplane.continuous_dualHopfSection
+#check @IndexTheory.Index.HopfHyperplane.continuous_hyperplaneInclusion
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection_affineChartPoint_eq_zero_iff
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection_apply
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection_complex_id_ne_zero
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection_complex_id_zeroLocus
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection_coordinate
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection_eq_zero_iff
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection_eq_zero_iff_at
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection_eq_zero_iff_mem_range
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection_ne_zero_iff
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection_ne_zero_of_injective
+#check @IndexTheory.Index.HopfHyperplane.dualHopfSection_zeroLocus
+#check @IndexTheory.Index.HopfHyperplane.exists_coordinate_one
+#check @IndexTheory.Index.HopfHyperplane.hyperplaneInclusion
+#check @IndexTheory.Index.HopfHyperplane.hyperplaneInclusion_injective
+#check @IndexTheory.Index.HopfHyperplane.hyperplaneInclusion_isClosedEmbedding
+#check @IndexTheory.Index.HopfHyperplane.hyperplaneInclusion_isEmbedding
+#check @IndexTheory.Index.HopfHyperplane.hyperplaneRangeHomeomorph
+#check @IndexTheory.Index.HopfHyperplane.hyperplaneSphereInclusion
+#check @IndexTheory.Index.HopfHyperplane.hyperplaneSphereInclusion_isInducing
+#check @IndexTheory.Index.HopfHyperplane.hyperplaneSphereInclusion_saturated
+#check @IndexTheory.Index.HopfHyperplane.hyperplaneZeroLocusHomeomorph
+#check @IndexTheory.Index.HopfHyperplane.hyperplaneZeroLocusHomeomorph_apply_coe
+#check @IndexTheory.Index.HopfHyperplane.isClosed_dualHopfSection_zeroLocus
+#check @IndexTheory.Index.HopfHyperplane.isClosed_range_hyperplaneInclusion
+#check @IndexTheory.Index.HopfHyperplane.mem_range_hyperplaneInclusion
+#check @IndexTheory.Index.HopfHyperplane.mk_affineRepresentative
+#check @IndexTheory.Index.HopfHyperplane.mk_mem_chartDomain
+#check @IndexTheory.Index.HopfHyperplane.nonvanishingComplementHomeomorph
+#check @IndexTheory.Index.HopfHyperplane.projection_hyperplaneSphereInclusion
+#check @IndexTheory.Index.HopfHyperplane.range_hyperplaneInclusion
+#check @IndexTheory.Index.HopfProjectiveLineClass.ProjectiveLine
+#check @IndexTheory.Index.HopfProjectiveLineClass.chart_cover
+#check @IndexTheory.Index.HopfProjectiveLineClass.complementContractible
+#check @IndexTheory.Index.HopfProjectiveLineClass.complementHomeomorph
+#check @IndexTheory.Index.HopfProjectiveLineClass.complementHomeomorph_symm_coe
+#check @IndexTheory.Index.HopfProjectiveLineClass.continuous_localInclusion
+#check @IndexTheory.Index.HopfProjectiveLineClass.firstChartHomeomorph
+#check @IndexTheory.Index.HopfProjectiveLineClass.firstChartHomeomorph_symm_coe
+#check @IndexTheory.Index.HopfProjectiveLineClass.firstCoordinate
+#check @IndexTheory.Index.HopfProjectiveLineClass.firstCoordinate.eq_1
+#check @IndexTheory.Index.HopfProjectiveLineClass.firstKernelHomeomorph
+#check @IndexTheory.Index.HopfProjectiveLineClass.hyperplaneClass
+#check @IndexTheory.Index.HopfProjectiveLineClass.hyperplaneClass_cap
+#check @IndexTheory.Index.HopfProjectiveLineClass.hyperplaneClass_cap_augmentation
+#check @IndexTheory.Index.HopfProjectiveLineClass.hyperplaneClass_ne_zero
+#check @IndexTheory.Index.HopfProjectiveLineClass.hyperplaneComplement
+#check @IndexTheory.Index.HopfProjectiveLineClass.infinity
+#check @IndexTheory.Index.HopfProjectiveLineClass.infinity.eq_1
+#check @IndexTheory.Index.HopfProjectiveLineClass.infinity_mem_firstChart
+#check @IndexTheory.Index.HopfProjectiveLineClass.infinity_not_mem_secondChart
+#check @IndexTheory.Index.HopfProjectiveLineClass.isClosed_infinity
+#check @IndexTheory.Index.HopfProjectiveLineClass.isOpenEmbedding_localInclusion
+#check @IndexTheory.Index.HopfProjectiveLineClass.localChart
+#check @IndexTheory.Index.HopfProjectiveLineClass.localChart_mapsTo_punctured
+#check @IndexTheory.Index.HopfProjectiveLineClass.localExcisionEquiv
+#check @IndexTheory.Index.HopfProjectiveLineClass.localExcisionEquiv_apply
+#check @IndexTheory.Index.HopfProjectiveLineClass.localInclusion
+#check @IndexTheory.Index.HopfProjectiveLineClass.localInclusion.eq_1
+#check @IndexTheory.Index.HopfProjectiveLineClass.localInclusion_image_zero
+#check @IndexTheory.Index.HopfProjectiveLineClass.localInclusion_mapsTo_punctured
+#check @IndexTheory.Index.HopfProjectiveLineClass.localInclusion_preimage_infinity
+#check @IndexTheory.Index.HopfProjectiveLineClass.localInclusion_preimage_secondChart
+#check @IndexTheory.Index.HopfProjectiveLineClass.localInclusion_range
+#check @IndexTheory.Index.HopfProjectiveLineClass.localInclusion_zero
+#check @IndexTheory.Index.HopfProjectiveLineClass.not_mem_secondChart_iff
+#check @IndexTheory.Index.HopfProjectiveLineClass.projectiveLineClassEquiv
+#check @IndexTheory.Index.HopfProjectiveLineClass.projectiveLineClassEquiv_hyperplaneClass
+#check @IndexTheory.Index.HopfProjectiveLineClass.projectiveLineClassEquiv_smul_hyperplaneClass
+#check @IndexTheory.Index.HopfProjectiveLineClass.projectiveLineHomologyClass
+#check @IndexTheory.Index.HopfProjectiveLineClass.projectiveLineHomologyClass_restriction
+#check @IndexTheory.Index.HopfProjectiveLineClass.relativeHyperplaneClass
+#check @IndexTheory.Index.HopfProjectiveLineClass.relativeHyperplaneClass_cap
+#check @IndexTheory.Index.HopfProjectiveLineClass.relativeHyperplaneClass_pullback
+#check @IndexTheory.Index.HopfProjectiveLineClass.relativeHyperplaneGenerator
+#check @IndexTheory.Index.HopfProjectiveLineClass.relativeToAbsoluteEquiv
+#check @IndexTheory.Index.HopfProjectiveLineClass.secondChartHomeomorph
+#check @IndexTheory.Index.HopfProjectiveLineClass.secondChartHomeomorph_symm_coe
+#check @IndexTheory.Index.HopfProjectiveLineClass.secondChart_eq_compl_infinity
+#check @IndexTheory.Index.HopfProjectiveLineClass.secondCoordinate
+#check @IndexTheory.Index.HopfProjectiveLineClass.secondCoordinate.eq_1
+#check @IndexTheory.Index.HopfProjectiveLineClass.secondKernelHomeomorph
+#check @IndexTheory.Index.HopfProjectiveLineClass.secondSection_zeroLocus
+#check @IndexTheory.Index.HopfProjectiveLineClass.secondSection_zero_iff
+#check @IndexTheory.Index.JointDenseExtension.eq_of_dense
+#check @IndexTheory.Index.JointDenseExtension.exists_unique_extension
+#check @IndexTheory.Index.JointDenseExtension.lower_map_eq_of_dense
+#check @IndexTheory.Index.Spin4.KernelCaccioppoli4.negative_actual_kernel_caccioppoli
+#check @IndexTheory.Index.Spin4.KernelCaccioppoli4.positive_actual_kernel_caccioppoli
+#check @IndexTheory.Index.KernelL2Operator.exists_integralKernelCLM
+#check @IndexTheory.Index.KernelL2Operator.exists_twoTerm_family_tendsto_zero
+#check @IndexTheory.Index.KernelL2Operator.tendsto_twoTerm_eLpNorm_zero
+#check @IndexTheory.Index.KernelL2Operator.twoTerm
+#check @IndexTheory.Index.KernelL2Operator.twoTerm.eq_1
+#check @IndexTheory.Index.Spin4.KernelRealScalarSystem4.exists_negative_weak_kernel_real_system_neighborhood
+#check @IndexTheory.Index.Spin4.KernelRealScalarSystem4.exists_positive_weak_kernel_real_system_neighborhood
+#check @IndexTheory.Index.Spin4.KernelUncutC1Neighborhood4.coefficient_uncut_chart_ae
+#check @IndexTheory.Index.Spin4.KernelUncutC1Neighborhood4.exists_negative_weak_kernel_uncut_C1_neighborhood
+#check @IndexTheory.Index.Spin4.KernelUncutC1Neighborhood4.exists_positive_weak_kernel_uncut_C1_neighborhood
+#check @IndexTheory.Index.Spin4.KernelUncutNeighborhood4.chart_point_mem_nonzeroCutoffDomain
+#check @IndexTheory.Index.Spin4.KernelUncutNeighborhood4.exists_negative_weak_kernel_uncut_neighborhood
+#check @IndexTheory.Index.Spin4.KernelUncutNeighborhood4.exists_positive_weak_kernel_uncut_neighborhood
+#check @IndexTheory.Index.L2ApproximateIdentity.contDiff_dilateKernel
+#check @IndexTheory.Index.L2ApproximateIdentity.contDiff_mollify
+#check @IndexTheory.Index.L2ApproximateIdentity.continuous_dilateKernel
+#check @IndexTheory.Index.L2ApproximateIdentity.dilateKernel_nonneg
+#check @IndexTheory.Index.L2ApproximateIdentity.exists_mollifierCLM
+#check @IndexTheory.Index.L2ApproximateIdentity.exists_mollifier_family_tendsto
+#check @IndexTheory.Index.L2ApproximateIdentity.hasCompactSupport_dilateKernel
+#check @IndexTheory.Index.L2ApproximateIdentity.hasCompactSupport_mollify
+#check @IndexTheory.Index.L2ApproximateIdentity.integrable_mollify_row
+#check @IndexTheory.Index.L2ApproximateIdentity.mollify
+#check @IndexTheory.Index.L2ApproximateIdentity.mollify_congr_ae
+#check @IndexTheory.Index.L2ApproximateIdentity.mollify_eq_convolution
+#check @IndexTheory.Index.L2ApproximateIdentity.norm_mollify_sub_le
+#check @IndexTheory.Index.L2ApproximateIdentity.scalar_kernel_bound
+#check @IndexTheory.Index.L2ApproximateIdentity.support_dilateKernel_subset_ball
+#check @IndexTheory.Index.L2ApproximateIdentity.support_mollify_subset_ball
+#check @IndexTheory.Index.L2ApproximateIdentity.tendsto_mollify_sub_eLpNorm
+#check @IndexTheory.Index.L2ApproximateIdentity.tendsto_mollify_sub_eLpNorm_of_smooth
+#check @IndexTheory.Index.L2ApproximateIdentity.tsupport_mollify_subset_of_ae_support
+#check @IndexTheory.Index.L2ScalarWeight.inverseMultiplier_weighted
+#check @IndexTheory.Index.L2ScalarWeight.memLp_top_compactExtension
+#check @IndexTheory.Index.L2ScalarWeight.memLp_top_inverseExtension
+#check @IndexTheory.Index.L2ScalarWeight.memLp_weighted_of_ae_support
+#check @IndexTheory.Index.L2ScalarWeight.multiplier
+#check @IndexTheory.Index.L2ScalarWeight.multiplier_ae
+#check @IndexTheory.Index.L2ScalarWeight.multiplier_toLp
+#check @IndexTheory.Index.L2ScalarWeight.tendsto_inverseMultiplier
+#check @IndexTheory.Index.L2ScalarWeight.tendsto_multiplier
+#check @IndexTheory.Index.LevelSetFredholmCriticalValues.common_regularValuesWithin_mem_residual
+#check @IndexTheory.Index.LevelSetFredholmCriticalValues.criticalValuesWithin
+#check @IndexTheory.Index.LevelSetFredholmCriticalValues.exists_common_regularValue_open
+#check @IndexTheory.Index.LevelSetFredholmCriticalValues.exists_open_isMeagre_criticalValuesWithin
+#check @IndexTheory.Index.LevelSetFredholmCriticalValues.isMeagre_criticalValuesWithin
+#check @IndexTheory.Index.LevelSetFredholmCriticalValues.isMeagre_criticalValuesWithin_of_isLindelof
+#check @IndexTheory.Index.LevelSetFredholmCriticalValues.regularValuesWithin
+#check @IndexTheory.Index.LevelSetFredholmCriticalValues.regularValuesWithin_eq_compl
+#check @IndexTheory.Index.LevelSetFredholmCriticalValues.regularValuesWithin_mem_residual
+#check @IndexTheory.Index.LevelSetFredholmCriticalValues.restrictedDerivative
+#check @IndexTheory.Index.aHatDensityForm4
+#check @IndexTheory.Index.aHatDensityForm4.eq_1
+#check @IndexTheory.Index.eight_spinCDensityForm4
+#check @IndexTheory.Index.signatureDensityForm4
+#check @IndexTheory.Index.signatureDensityForm4.eq_1
+#check @IndexTheory.Index.signatureDensityForm4_eq_of_pointwise_conjugate
+#check @IndexTheory.Index.spinCDensityForm4
+#check @IndexTheory.Index.spinCDensityForm4.eq_1
+#check @IndexTheory.Index.spinCDensityForm4_eq_of_pointwise_conjugate
+#check @IndexTheory.Index.LocalGlobalWeakEquation.compactExtension_weak_test_integrable
+#check @IndexTheory.Index.LocalGlobalWeakEquation.weakEquation_compactExtension_of_local_tests
+#check @IndexTheory.Index.LocalGlobalWeakEquation.weakEquation_of_local_tests
+#check @IndexTheory.Index.LocalGlobalWeakEquation.weakEquation_of_local_tests_cutoff
+#check @IndexTheory.Index.WeakEquationCoefficientCongruence.weakEquation_of_agree_on_support
+#check @DifferentialGeometry.Geometry.Connection.chartESectionRepr.eq_1
+#check @DifferentialGeometry.Geometry.Curvature.riemannSec.eq_1
+#check @IndexTheory.Index.MetricTangentCoframe
+#check @IndexTheory.Index.MetricTangentCoframe.inner_symm
+#check @IndexTheory.Index.MetricTangentCoframe.inner_symm_continuousLinearEquiv
+#check @IndexTheory.Index.MetricTangentCoframe.inner_symm_left
+#check @IndexTheory.Index.MetricTangentCoframe.toContinuousLinearEquiv
+#check @IndexTheory.Index.MetricTangentCoframe.transition
+#check @IndexTheory.Index.MetricTangentCoframe.transition_apply
+#check @IndexTheory.Index.MetricTangentCoframe.transition_det_eq_one_of_orientation_eq
+#check @IndexTheory.Index.center_mem_metricChartFrameDomain
+#check @IndexTheory.Index.chartConnectionCurvature_comp
+#check @IndexTheory.Index.chartConnectionCurvature_congr_of_eventuallyEq
+#check @IndexTheory.Index.chartConnectionCurvature_eq_riemannOp
+#check @IndexTheory.Index.chartConnectionCurvature_inverseChart_eq_riemannOp
+#check @IndexTheory.Index.chartConnectionForm_comp
+#check @IndexTheory.Index.chartConnectionForm_congr_of_eventuallyEq
+#check @IndexTheory.Index.chartConnectionForm_covariantDerivative
+#check @IndexTheory.Index.chartCurvatureTwoFormMatrix.eq_1
+#check @IndexTheory.Index.contDiffAt_alternating_of_pointwise
+#check @IndexTheory.Index.contDiffAt_connectionFormCurvatureEnd
+#check @IndexTheory.Index.contDiffAt_connectionFormCurvatureTwoForm
+#check @IndexTheory.Index.contDiffAt_connectionFormCurvature_apply
+#check @IndexTheory.Index.contDiffAt_frameChartDirection
+#check @IndexTheory.Index.contDiffAt_metricChartFrame_apply
+#check @IndexTheory.Index.contDiffAt_metricModelFrame_apply
+#check @IndexTheory.Index.contDiffAt_metricParametrizedCartanFrameConnection
+#check @IndexTheory.Index.contDiffAt_metricParametrizedFrameCurvatureTwoFormMatrix
+#check @IndexTheory.Index.contDiffAt_metricParametrizedFramePontryaginFourFormAt
+#check @IndexTheory.Index.contDiffAt_modelCartanFrameConnection
+#check @IndexTheory.Index.contDiffAt_parametrizedCartanFrameConnection
+#check @IndexTheory.Index.contDiffAt_parametrizedCoframeCoordinates
+#check @IndexTheory.Index.contDiffAt_parametrizedCoframeTransition
+#check @IndexTheory.Index.contDiffAt_parametrizedFrameCurvatureTwoFormMatrix
+#check @IndexTheory.Index.contDiffAt_parametrizedFramePontryaginFourFormAt
+#check @IndexTheory.Index.contDiffOn_metricPontryaginFourForm_pullback
+#check @IndexTheory.Index.contMDiffOn_metricChartCoframe
+#check @IndexTheory.Index.defaultMetricTangentCoframe
+#check @IndexTheory.Index.exists_local_metricCoframe
+#check @IndexTheory.Index.exists_local_metricParametrizedCartanFrame
+#check @IndexTheory.Index.exists_local_parametrizedCartanFrame
+#check @IndexTheory.Index.exists_open_parametrizedCoframeTransition_det_eq_one
+#check @IndexTheory.Index.frameChartDirection
+#check @IndexTheory.Index.frameChartDirection.congr_simp
+#check @IndexTheory.Index.frameChartDirection.eq_1
+#check @IndexTheory.Index.frameChartDirection_center
+#check @IndexTheory.Index.isOpen_metricChartFrameDomain
+#check @IndexTheory.Index.linearIsometryEquiv_det_eq_one_or_neg_one
+#check @IndexTheory.Index.linearIsometryEquiv_transition_det_eq_one_of_orientation_eq
+#check @IndexTheory.Index.metricChartFrame
+#check @IndexTheory.Index.metricChartFrame.eq_1
+#check @IndexTheory.Index.metricChartFrameDomain
+#check @IndexTheory.Index.metricChartFrameEquiv
+#check @IndexTheory.Index.metricChartFrameEquiv.eq_1
+#check @IndexTheory.Index.metricChartFrameEquiv_apply
+#check @IndexTheory.Index.metricChartFrame_center
+#check @IndexTheory.Index.metricChartFrame_connection_apply
+#check @IndexTheory.Index.metricChartFrame_torsionFree
+#check @IndexTheory.Index.metricChartFrame_torsionFree_center
+#check @IndexTheory.Index.metricChartFrame_torsionFree_matrix
+#check @IndexTheory.Index.metricCoframeBasis
+#check @IndexTheory.Index.metricCoframeBasis_inner
+#check @IndexTheory.Index.metricCurvatureTwoFormMatrixAt.congr_simp
+#check @IndexTheory.Index.metricModelCartanFrameConnection_apply
+#check @IndexTheory.Index.metricModelCartanFrameCurvature_eq_riemannOp
+#check @IndexTheory.Index.metricModelFrame
+#check @IndexTheory.Index.metricModelFrame.eq_1
+#check @IndexTheory.Index.metricModelFrameCurvatureTwoFormMatrix_eq_metricCurvature
+#check @IndexTheory.Index.metricModelFramePontryaginFourFormAt_eq_metricPontryaginFourForm
+#check @IndexTheory.Index.metricModelFrame_torsionFree
+#check @IndexTheory.Index.metricModelFrame_torsionFree_matrix
+#check @IndexTheory.Index.metricParametrizedCartanFrameConnection
+#check @IndexTheory.Index.metricParametrizedCartanFrameConnection.congr_simp
+#check @IndexTheory.Index.metricParametrizedCartanFrameConnection_mem_skewAdjoint
+#check @IndexTheory.Index.metricParametrizedCartanFrameConnection_of_baseFrame
+#check @IndexTheory.Index.metricParametrizedCartanFrameCurvature_comp
+#check @IndexTheory.Index.metricParametrizedCartanFrameCurvature_coordChange
+#check @IndexTheory.Index.metricParametrizedCartanFrameCurvature_eq_riemannOp
+#check @IndexTheory.Index.metricParametrizedCartanFrameCurvature_eq_riemannOp_model
+#check @IndexTheory.Index.metricParametrizedFrameCurvatureTwoFormMatrix
+#check @IndexTheory.Index.metricParametrizedFrameCurvatureTwoFormMatrix.congr_simp
+#check @IndexTheory.Index.metricParametrizedFrameCurvatureTwoFormMatrix_eq_metricCurvature
+#check @IndexTheory.Index.metricParametrizedFrameCurvatureTwoFormMatrix_eq_metricCurvature_model
+#check @IndexTheory.Index.metricParametrizedFramePontryaginFourFormAt
+#check @IndexTheory.Index.metricParametrizedFramePontryaginFourFormAt_eq_metricPontryaginFourForm
+#check @IndexTheory.Index.metricParametrizedFramePontryaginFourFormAt_eq_metricPontryaginFourForm_model
+#check @IndexTheory.Index.metricTangentInnerProductSpace
+#check @IndexTheory.Index.metricTangentIsContMDiffRiemannianBundle
+#check @IndexTheory.Index.metricTangentNormedAddCommGroup
+#check @IndexTheory.Index.metricTangent_LeviCivita_isMetricCompatible
+#check @IndexTheory.Index.mfderiv_inverseChart_frameChartDirection
+#check @IndexTheory.Index.mfderiv_inverseChart_metricChartFrame
+#check @IndexTheory.Index.modelCartanFrameCurvature_eq_riemannOp
+#check @IndexTheory.Index.modelCartanFrame_covariantDerivative
+#check @IndexTheory.Index.parametrizedCartanFrameConnection
+#check @IndexTheory.Index.parametrizedCartanFrameConnection.congr_simp
+#check @IndexTheory.Index.parametrizedCartanFrameConnection.eq_1
+#check @IndexTheory.Index.parametrizedCartanFrameConnection_apply
+#check @IndexTheory.Index.parametrizedCartanFrameConnection_chartTransition
+#check @IndexTheory.Index.parametrizedCartanFrameConnection_comp
+#check @IndexTheory.Index.parametrizedCartanFrameConnection_frameTransition
+#check @IndexTheory.Index.parametrizedCartanFrameConnection_gauge
+#check @IndexTheory.Index.parametrizedCartanFrameConnection_mem_skewAdjoint
+#check @IndexTheory.Index.parametrizedCartanFrameConnection_of_baseFrame
+#check @IndexTheory.Index.parametrizedCartanFrameCurvature_chartTransition
+#check @IndexTheory.Index.parametrizedCartanFrameCurvature_comp
+#check @IndexTheory.Index.parametrizedCartanFrameCurvature_coordChange
+#check @IndexTheory.Index.parametrizedCartanFrameCurvature_eq_chartCurvature
+#check @IndexTheory.Index.parametrizedCartanFrameCurvature_eq_riemannOp
+#check @IndexTheory.Index.parametrizedCartanFrameCurvature_gauge
+#check @IndexTheory.Index.parametrizedCartanFrameCurvature_mem_skewAdjoint
+#check @IndexTheory.Index.parametrizedCoframeCoordinates
+#check @IndexTheory.Index.parametrizedCoframeCoordinates.congr_simp
+#check @IndexTheory.Index.parametrizedCoframeCoordinates.eq_1
+#check @IndexTheory.Index.parametrizedCoframeTransition
+#check @IndexTheory.Index.parametrizedCoframeTransition.eq_1
+#check @IndexTheory.Index.parametrizedCoframeTransition_det_eventually_eq
+#check @IndexTheory.Index.parametrizedCoframeTransition_orientation_eventually_eq
+#check @IndexTheory.Index.parametrizedCoframeTransition_self
+#check @IndexTheory.Index.parametrizedCoframeTransition_symm
+#check @IndexTheory.Index.parametrizedCoframeTransition_trans
+#check @IndexTheory.Index.parametrizedFrameCurvatureTwoFormMatrix
+#check @IndexTheory.Index.parametrizedFrameCurvatureTwoFormMatrix.congr_simp
+#check @IndexTheory.Index.parametrizedFrameCurvatureTwoFormMatrix.eq_1
+#check @IndexTheory.Index.parametrizedFrameCurvatureTwoFormMatrix_comp
+#check @IndexTheory.Index.parametrizedFrameCurvatureTwoFormMatrix_eq_chart
+#check @IndexTheory.Index.parametrizedFramePontryaginFourFormAt
+#check @IndexTheory.Index.parametrizedFramePontryaginFourFormAt_comp
+#check @IndexTheory.Index.parametrizedFramePontryaginFourFormAt_eq_chart
+#check @IndexTheory.Index.parametrizedFramePontryaginFourFormAt_frameIndependent
+#check @IndexTheory.Index.positiveMetricTangentCoframe
+#check @IndexTheory.Index.positiveMetricTangentCoframe_orientation
+#check @IndexTheory.Index.LocalWeightFourthJets.exists_weighted_fourth_jets
+#check @IndexTheory.Index.LocalWeightFourthJets.fourthProduct
+#check @IndexTheory.Index.LocalWeightFourthJets.fourthProduct.eq_1
+#check @IndexTheory.Index.LocalWeightThirdJets.exists_weighted_third_jets
+#check @IndexTheory.Index.LpPointwiseClosure.ae_eq_of_dense
+#check @IndexTheory.Index.LpPointwiseClosure.ae_eq_of_tendsto_L2
+#check @IndexTheory.Index.LpPointwiseClosure.ae_eq_of_two_dense
+#check @IndexTheory.Index.LpPointwiseClosure.memLp_of_ae_L2
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.common_regularValues_mem_residual
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.criticalValues
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.dense_common_regularValues
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.exists_common_regularValue_open
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.isFredholm_fderiv_in_chart
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.isLindelof_chart_target
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.isMeagre_criticalValues
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.regularValues
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.regularValues_eq_compl
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.regularValues_mem_residual
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.surjective_fderiv_chart_iff
+#check @IndexTheory.Index.ManifoldFredholmCriticalValues.surjective_mfderiv_of_surjective_fderiv_chart
+#check @IndexTheory.Index.chartConnectionCurvature_coordChange
+#check @IndexTheory.Index.chartConnectionForm
+#check @IndexTheory.Index.chartConnectionForm.congr_simp
+#check @IndexTheory.Index.chartConnectionForm.eq_1
+#check @IndexTheory.Index.chartConnectionForm_coordChange
+#check @IndexTheory.Index.chartCurvatureMatrix
+#check @IndexTheory.Index.chartCurvatureMatrix.congr_simp
+#check @IndexTheory.Index.chartCurvatureMatrix.eq_1
+#check @IndexTheory.Index.chartCurvatureMatrix_coordChange
+#check @IndexTheory.Index.chartCurvatureMatrix_trace_pair_coordChange
+#check @IndexTheory.Index.chartCurvatureTwoFormMatrix
+#check @IndexTheory.Index.chartCurvatureTwoFormMatrix.congr_simp
+#check @IndexTheory.Index.chartCurvatureTwoFormMatrix_apply
+#check @IndexTheory.Index.chartCurvatureTwoFormMatrix_coordChange
+#check @IndexTheory.Index.chartPontryaginFourFormAt
+#check @IndexTheory.Index.chartPontryaginFourFormAt_coordChange
+#check @IndexTheory.Index.contDiffAt_chartConnectionForm
+#check @IndexTheory.Index.contDiffAt_inverseChartConnectionForm
+#check @IndexTheory.Index.inverseChartPontryaginFourFormAt_coordChange
+#check @IndexTheory.Index.MatrixWeakDerivative.integrable_matrix_weak_terms
+#check @IndexTheory.Index.MatrixWeakDerivative.integral_matrix_weak_partial
+#check @IndexTheory.Index.MetricComplexCotangent.C4
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.L2Space
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.SmoothComplexOneForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.baseSet
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.casesOn
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.coframe
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.complexCore
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.complexCore_coordChange_inner
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection_apply
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection_eq_self_iff
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection_involutive
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection_localTriv
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.conjugateSection_norm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.contMDiffAt_coordinates
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.contMDiffOn_inverse
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.contMDiffOn_realTransition
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.contMDiffVectorBundle
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.coordinates_transition
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.ctorIdx
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fiberEquiv
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fiberEquiv_norm_sq
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fiberInnerProductSpace
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fiberNormedAddCommGroup
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fiber_finrank
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromComplexForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromComplexForm_toComplexForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromRealForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromRealForm_add
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromRealForm_norm_sq
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromRealForm_norm_sq_coframe
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.fromRealForm_real_smul
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.imagPartForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.imagPartForm_fromRealForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.imaginarySection_norm_sq
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.imaginarySection_original
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.indexAt
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.isOpen_baseSet
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.localTriv_fiberEquiv
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.localTriv_fromRealForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mapForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mem_baseSet_at
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mk
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mk.inj
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mk.injEq
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mk.noConfusion
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.mk.sizeOf_spec
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.noConfusion
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.noConfusionType
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realCore
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realCoreIsContMDiff
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realCore_sameFiberBundleCore
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realL2
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realL2_injective
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realL2_norm_sq
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realPartForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realPartForm_fromRealForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realSmoothEquiv
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realSmoothLinear
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realSmoothLinear.eq_1
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realSmoothLinear_injective
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realTransition
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realTransition.eq_1
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realTransition_comp
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realTransition_self
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.realVectorBundle
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.rec
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.recOn
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.smoothFormEquiv
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.toComplexForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.toComplexForm_fromComplexForm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.transitionIsometry
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.transitionIsometry_clm
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.trivializationAt_baseSet
+#check @IndexTheory.Index.MetricComplexCotangent.MetricCoframeCover.unitaryAtlas
+#check @IndexTheory.Index.MetricComplexCotangent.R4
+#check @IndexTheory.Index.MetricComplexCotangent.combine
+#check @IndexTheory.Index.MetricComplexCotangent.combine.eq_1
+#check @IndexTheory.Index.MetricComplexCotangent.combine_parts
+#check @IndexTheory.Index.MetricComplexCotangent.complexify
+#check @IndexTheory.Index.MetricComplexCotangent.complexifyL
+#check @IndexTheory.Index.MetricComplexCotangent.complexifyL_apply
+#check @IndexTheory.Index.MetricComplexCotangent.complexify_apply
+#check @IndexTheory.Index.MetricComplexCotangent.complexify_comp
+#check @IndexTheory.Index.MetricComplexCotangent.complexify_id
+#check @IndexTheory.Index.MetricComplexCotangent.complexify_inner
+#check @IndexTheory.Index.MetricComplexCotangent.complexify_norm
+#check @IndexTheory.Index.MetricComplexCotangent.coordinates
+#check @IndexTheory.Index.MetricComplexCotangent.coordinates.eq_1
+#check @IndexTheory.Index.MetricComplexCotangent.coordinatesEquiv
+#check @IndexTheory.Index.MetricComplexCotangent.coordinates_eq_combine_sharp
+#check @IndexTheory.Index.MetricComplexCotangent.coordinates_evaluation
+#check @IndexTheory.Index.MetricComplexCotangent.evaluation
+#check @IndexTheory.Index.MetricComplexCotangent.evaluation_coordinates
+#check @IndexTheory.Index.MetricComplexCotangent.imagPart
+#check @IndexTheory.Index.MetricComplexCotangent.imagPart.eq_1
+#check @IndexTheory.Index.MetricComplexCotangent.imagPart_combine
+#check @IndexTheory.Index.MetricComplexCotangent.modelEvaluation
+#check @IndexTheory.Index.MetricComplexCotangent.modelEvaluation.eq_1
+#check @IndexTheory.Index.MetricComplexCotangent.modelEvaluation_apply
+#check @IndexTheory.Index.MetricComplexCotangent.modelEvaluation_single
+#check @IndexTheory.Index.MetricComplexCotangent.norm_combine_sq
+#check @IndexTheory.Index.MetricComplexCotangent.realPart
+#check @IndexTheory.Index.MetricComplexCotangent.realPart.eq_1
+#check @IndexTheory.Index.MetricComplexCotangent.realPart_combine
+#check @IndexTheory.Index.MetricComplexTwoForm4.SmoothComplexTwoForm
+#check @IndexTheory.Index.MetricComplexTwoForm4.action
+#check @IndexTheory.Index.MetricComplexTwoForm4.action.eq_1
+#check @IndexTheory.Index.MetricComplexTwoForm4.action_apply
+#check @IndexTheory.Index.MetricComplexTwoForm4.action_inner
+#check @IndexTheory.Index.MetricComplexTwoForm4.action_mul
+#check @IndexTheory.Index.MetricComplexTwoForm4.action_norm
+#check @IndexTheory.Index.MetricComplexTwoForm4.action_one
+#check @IndexTheory.Index.MetricComplexTwoForm4.complexCore
+#check @IndexTheory.Index.MetricComplexTwoForm4.contMDiffOn_action
+#check @IndexTheory.Index.MetricComplexTwoForm4.contMDiffVectorBundle
+#check @IndexTheory.Index.MetricComplexTwoForm4.coordinates.eq_1
+#check @IndexTheory.Index.MetricComplexTwoForm4.coordinatesEquiv.congr_simp
+#check @IndexTheory.Index.MetricComplexTwoForm4.coordinates_action
+#check @IndexTheory.Index.MetricComplexTwoForm4.fiberEquiv
+#check @IndexTheory.Index.MetricComplexTwoForm4.fiberEquiv_norm_sq
+#check @IndexTheory.Index.MetricComplexTwoForm4.fiberInnerProductSpace
+#check @IndexTheory.Index.MetricComplexTwoForm4.fiberNormedAddCommGroup
+#check @IndexTheory.Index.MetricComplexTwoForm4.fromComplexForm
+#check @IndexTheory.Index.MetricComplexTwoForm4.from_toComplexForm
+#check @IndexTheory.Index.MetricComplexTwoForm4.localTriv_fiberEquiv
+#check @IndexTheory.Index.MetricComplexTwoForm4.realCore
+#check @IndexTheory.Index.MetricComplexTwoForm4.realCoreIsContMDiff
+#check @IndexTheory.Index.MetricComplexTwoForm4.realCore_sameFiberBundleCore
+#check @IndexTheory.Index.MetricComplexTwoForm4.realVectorBundle
+#check @IndexTheory.Index.MetricComplexTwoForm4.tangentCoordinatesEquiv
+#check @IndexTheory.Index.MetricComplexTwoForm4.tangentCoordinatesEquiv_apply
+#check @IndexTheory.Index.MetricComplexTwoForm4.toComplexForm
+#check @IndexTheory.Index.MetricComplexTwoForm4.to_fromComplexForm
+#check @IndexTheory.Index.MetricComplexTwoForm4.unitaryAtlas
+#check @IndexTheory.Index.MetricComplexTwoForm4.C6
+#check @IndexTheory.Index.MetricComplexTwoForm4.coordinates
+#check @IndexTheory.Index.MetricComplexTwoForm4.coordinatesEquiv
+#check @IndexTheory.Index.MetricComplexTwoForm4.coordinatesEquiv_apply
+#check @IndexTheory.Index.MetricComplexTwoForm4.coordinatesEquiv_symm_apply
+#check @IndexTheory.Index.MetricComplexTwoForm4.coordinates_evaluation
+#check @IndexTheory.Index.MetricComplexTwoForm4.coordinates_norm_eq
+#check @IndexTheory.Index.MetricComplexTwoForm4.coordinates_norm_sq
+#check @IndexTheory.Index.MetricComplexTwoForm4.coordinates_norm_sq_exterior
+#check @IndexTheory.Index.MetricComplexTwoForm4.evaluation
+#check @IndexTheory.Index.MetricComplexTwoForm4.evaluation_coordinates
+#check @IndexTheory.Index.MetricComplexTwoForm4.quadratic_norm_sq
+#check @IndexTheory.Index.MetricCotangentCodifferentialH1.delta1
+#check @IndexTheory.Index.MetricCotangentCodifferentialH1.delta1_smooth
+#check @IndexTheory.Index.MetricCotangentCodifferentialH1.delta1_smooth_ae
+#check @IndexTheory.Index.MetricCotangentCodifferentialH1.delta1_unique
+#check @IndexTheory.Index.MetricCotangentCodifferentialH1.delta1_weak_adjoint
+#check @IndexTheory.Index.MetricCotangentCodifferentialH1.exists_delta1_bound
+#check @IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord
+#check @IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord_hasWeakPartialDeriv
+#check @IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord_smooth
+#check @IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord_unique
+#check @IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord_zero_ae_chartL2
+#check @IndexTheory.Index.MetricCotangentCompletedWords.cutoffWord_zero_chartL2
+#check @IndexTheory.Index.MetricCotangentCompletedWords.exists_original_smooth_word_approximation
+#check @IndexTheory.Index.MetricCotangentCompletedWords.exists_uniform_cutoffWord_norm
+#check @IndexTheory.Index.MetricCotangentCompletedWords.exists_uniform_cutoff_word_extensions
+#check @IndexTheory.Index.MetricCotangentCompletedWords.smoothWordL2
+#check @IndexTheory.Index.SmoothOrderedWordLinear.orderedPartial_add
+#check @IndexTheory.Index.SmoothOrderedWordLinear.orderedPartial_smul
+#check @IndexTheory.Index.SmoothOrderedWordLinear.orderedPartial_snoc
+#check @IndexTheory.Index.MetricCotangentConjugationScalar.conjugationH1_complex_smul
+#check @IndexTheory.Index.MetricCotangentConjugationScalar.conjugationH2_complex_smul
+#check @IndexTheory.Index.MetricCotangentConjugationScalar.conjugationH3_complex_smul
+#check @IndexTheory.Index.MetricCotangentConjugationScalar.conjugationH4_complex_smul
+#check @IndexTheory.Index.MetricCotangentFiniteRelocalization.chart_partition_sum
+#check @IndexTheory.Index.MetricCotangentFiniteRelocalization.exists_actual_cutoff_H4_bound
+#check @IndexTheory.Index.MetricCotangentFiniteWordBounds.exists_actual_word_bound
+#check @IndexTheory.Index.MetricCotangentFiniteWordBounds.originalSmoothH4Size
+#check @IndexTheory.Index.MetricCotangentFiniteWordBounds.originalSmoothH4Size_real
+#check @IndexTheory.Index.MetricCotangentH1Real.ComplexH1
+#check @IndexTheory.Index.MetricCotangentH1Real.chartCoordinates_conjugate
+#check @IndexTheory.Index.MetricCotangentH1Real.chartDerivative_conjugate
+#check @IndexTheory.Index.MetricCotangentH1Real.conjugationH1
+#check @IndexTheory.Index.MetricCotangentH1Real.conjugationH1_involutive
+#check @IndexTheory.Index.MetricCotangentH1Real.conjugationH1_smooth
+#check @IndexTheory.Index.MetricCotangentH1Real.cutoffCoordinates_conjugate
+#check @IndexTheory.Index.MetricCotangentH1Real.denseRange_realSmoothH1
+#check @IndexTheory.Index.MetricCotangentH1Real.derivativeL2_conjugate_norm
+#check @IndexTheory.Index.MetricCotangentH1Real.exists_original_projected_H1_sequence
+#check @IndexTheory.Index.MetricCotangentH1Real.inclusion_conjugationH1
+#check @IndexTheory.Index.MetricCotangentH1Real.isClosed_realH1Subspace
+#check @IndexTheory.Index.MetricCotangentH1Real.mem_realH1Subspace
+#check @IndexTheory.Index.MetricCotangentH1Real.modelConjugation
+#check @IndexTheory.Index.MetricCotangentH1Real.modelConjugation_apply
+#check @IndexTheory.Index.MetricCotangentH1Real.realH1CompleteSpace
+#check @IndexTheory.Index.MetricCotangentH1Real.realH1InnerProductSpace
+#check @IndexTheory.Index.MetricCotangentH1Real.realH1Subspace
+#check @IndexTheory.Index.MetricCotangentH1Real.realH1_inner
+#check @IndexTheory.Index.MetricCotangentH1Real.realInclusion
+#check @IndexTheory.Index.MetricCotangentH1Real.realInclusion_injective
+#check @IndexTheory.Index.MetricCotangentH1Real.realInclusion_norm_le
+#check @IndexTheory.Index.MetricCotangentH1Real.realInclusion_original
+#check @IndexTheory.Index.MetricCotangentH1Real.realInclusion_smooth
+#check @IndexTheory.Index.MetricCotangentH1Real.realProjectionH1
+#check @IndexTheory.Index.MetricCotangentH1Real.realProjectionH1_eq_self
+#check @IndexTheory.Index.MetricCotangentH1Real.realProjectionH1_smooth
+#check @IndexTheory.Index.MetricCotangentH1Real.realSmoothH1
+#check @IndexTheory.Index.MetricCotangentH1Real.realSmoothH1_injective
+#check @IndexTheory.Index.MetricCotangentH1Real.smoothChartL2_conjugate_norm
+#check @IndexTheory.Index.MetricCotangentH1Real.smoothH1_conjugate_norm
+#check @IndexTheory.Index.MetricCotangentH1Real.trivialization_conjugate
+#check @IndexTheory.Index.MetricCotangentH2Real.ComplexH2
+#check @IndexTheory.Index.MetricCotangentH2Real.chartSecondDerivative_conjugate
+#check @IndexTheory.Index.MetricCotangentH2Real.conjugationH2
+#check @IndexTheory.Index.MetricCotangentH2Real.conjugationH2_involutive
+#check @IndexTheory.Index.MetricCotangentH2Real.conjugationH2_smooth
+#check @IndexTheory.Index.MetricCotangentH2Real.denseRange_realSmoothH2
+#check @IndexTheory.Index.MetricCotangentH2Real.exists_original_projected_H2_sequence
+#check @IndexTheory.Index.MetricCotangentH2Real.inclusion_conjugationH2
+#check @IndexTheory.Index.MetricCotangentH2Real.isClosed_realH2Subspace
+#check @IndexTheory.Index.MetricCotangentH2Real.mem_realH2Subspace
+#check @IndexTheory.Index.MetricCotangentH2Real.realH2CompleteSpace
+#check @IndexTheory.Index.MetricCotangentH2Real.realH2InnerProductSpace
+#check @IndexTheory.Index.MetricCotangentH2Real.realH2Subspace
+#check @IndexTheory.Index.MetricCotangentH2Real.realH2_inner
+#check @IndexTheory.Index.MetricCotangentH2Real.realInclusion
+#check @IndexTheory.Index.MetricCotangentH2Real.realInclusion_eq_realH1
+#check @IndexTheory.Index.MetricCotangentH2Real.realInclusion_injective
+#check @IndexTheory.Index.MetricCotangentH2Real.realInclusion_norm_le
+#check @IndexTheory.Index.MetricCotangentH2Real.realInclusion_original
+#check @IndexTheory.Index.MetricCotangentH2Real.realInclusion_smooth
+#check @IndexTheory.Index.MetricCotangentH2Real.realProjectionH2
+#check @IndexTheory.Index.MetricCotangentH2Real.realProjectionH2_eq_self
+#check @IndexTheory.Index.MetricCotangentH2Real.realProjectionH2_smooth
+#check @IndexTheory.Index.MetricCotangentH2Real.realSmoothH2
+#check @IndexTheory.Index.MetricCotangentH2Real.realSmoothH2_injective
+#check @IndexTheory.Index.MetricCotangentH2Real.realToH1
+#check @IndexTheory.Index.MetricCotangentH2Real.realToH1_injective
+#check @IndexTheory.Index.MetricCotangentH2Real.realToH1_norm_le
+#check @IndexTheory.Index.MetricCotangentH2Real.realToH1_original
+#check @IndexTheory.Index.MetricCotangentH2Real.realToH1_smooth
+#check @IndexTheory.Index.MetricCotangentH2Real.secondDerivativeL2_conjugate_norm
+#check @IndexTheory.Index.MetricCotangentH2Real.secondJetCoordinate_conjugationH2
+#check @IndexTheory.Index.MetricCotangentH2Real.secondJetCoordinate_real
+#check @IndexTheory.Index.MetricCotangentH2Real.smoothH2_conjugate_norm
+#check @IndexTheory.Index.MetricCotangentH2Real.toH1_conjugationH2
+#check @IndexTheory.Index.MetricCotangentH3Real.ComplexH3
+#check @IndexTheory.Index.MetricCotangentH3Real.chartThirdDerivative_conjugate
+#check @IndexTheory.Index.MetricCotangentH3Real.conjugationH3
+#check @IndexTheory.Index.MetricCotangentH3Real.conjugationH3_involutive
+#check @IndexTheory.Index.MetricCotangentH3Real.conjugationH3_smooth
+#check @IndexTheory.Index.MetricCotangentH3Real.denseRange_realSmoothH3
+#check @IndexTheory.Index.MetricCotangentH3Real.exists_original_projected_H3_sequence
+#check @IndexTheory.Index.MetricCotangentH3Real.inclusion_conjugationH3
+#check @IndexTheory.Index.MetricCotangentH3Real.isClosed_realH3Subspace
+#check @IndexTheory.Index.MetricCotangentH3Real.mem_realH3Subspace
+#check @IndexTheory.Index.MetricCotangentH3Real.realH3CompleteSpace
+#check @IndexTheory.Index.MetricCotangentH3Real.realH3InnerProductSpace
+#check @IndexTheory.Index.MetricCotangentH3Real.realH3Subspace
+#check @IndexTheory.Index.MetricCotangentH3Real.realH3_inner
+#check @IndexTheory.Index.MetricCotangentH3Real.realInclusion
+#check @IndexTheory.Index.MetricCotangentH3Real.realInclusion_eq_realH2
+#check @IndexTheory.Index.MetricCotangentH3Real.realInclusion_injective
+#check @IndexTheory.Index.MetricCotangentH3Real.realInclusion_norm_le
+#check @IndexTheory.Index.MetricCotangentH3Real.realInclusion_original
+#check @IndexTheory.Index.MetricCotangentH3Real.realInclusion_smooth
+#check @IndexTheory.Index.MetricCotangentH3Real.realProjectionH3
+#check @IndexTheory.Index.MetricCotangentH3Real.realProjectionH3_eq_self
+#check @IndexTheory.Index.MetricCotangentH3Real.realProjectionH3_smooth
+#check @IndexTheory.Index.MetricCotangentH3Real.realSmoothH3
+#check @IndexTheory.Index.MetricCotangentH3Real.realSmoothH3_injective
+#check @IndexTheory.Index.MetricCotangentH3Real.realToH2
+#check @IndexTheory.Index.MetricCotangentH3Real.realToH2_injective
+#check @IndexTheory.Index.MetricCotangentH3Real.realToH2_norm_le
+#check @IndexTheory.Index.MetricCotangentH3Real.realToH2_original
+#check @IndexTheory.Index.MetricCotangentH3Real.realToH2_smooth
+#check @IndexTheory.Index.MetricCotangentH3Real.smoothH3_conjugate_norm
+#check @IndexTheory.Index.MetricCotangentH3Real.thirdDerivativeL2_conjugate_norm
+#check @IndexTheory.Index.MetricCotangentH3Real.thirdJetCoordinate_conjugationH3
+#check @IndexTheory.Index.MetricCotangentH3Real.thirdJetCoordinate_real
+#check @IndexTheory.Index.MetricCotangentH3Real.toH2_conjugationH3
+#check @IndexTheory.Index.HermitianSectionH1.derivativeCoordinatesLinear.eq_1
+#check @IndexTheory.Index.HermitianSectionH2.secondDerivativeCoordinatesLinear.eq_1
+#check @IndexTheory.Index.HermitianSectionH3.thirdDerivativeCoordinatesLinear.eq_1
+#check @IndexTheory.Index.MetricCotangentH4Real.ComplexH4
+#check @IndexTheory.Index.MetricCotangentH4Real.chartFourthDerivative_conjugate
+#check @IndexTheory.Index.MetricCotangentH4Real.conjugationH4
+#check @IndexTheory.Index.MetricCotangentH4Real.conjugationH4_involutive
+#check @IndexTheory.Index.MetricCotangentH4Real.conjugationH4_smooth
+#check @IndexTheory.Index.MetricCotangentH4Real.denseRange_realSmoothH4
+#check @IndexTheory.Index.MetricCotangentH4Real.exists_original_projected_H4_sequence
+#check @IndexTheory.Index.MetricCotangentH4Real.fourthDerivativeL2_conjugate_norm
+#check @IndexTheory.Index.MetricCotangentH4Real.fourthJetCoordinate_conjugationH4
+#check @IndexTheory.Index.MetricCotangentH4Real.fourthJetCoordinate_real
+#check @IndexTheory.Index.MetricCotangentH4Real.inclusion_conjugationH4
+#check @IndexTheory.Index.MetricCotangentH4Real.isClosed_realH4Subspace
+#check @IndexTheory.Index.MetricCotangentH4Real.mem_realH4Subspace
+#check @IndexTheory.Index.MetricCotangentH4Real.realH4CompleteSpace
+#check @IndexTheory.Index.MetricCotangentH4Real.realH4InnerProductSpace
+#check @IndexTheory.Index.MetricCotangentH4Real.realH4Subspace
+#check @IndexTheory.Index.MetricCotangentH4Real.realH4_inner
+#check @IndexTheory.Index.MetricCotangentH4Real.realInclusion
+#check @IndexTheory.Index.MetricCotangentH4Real.realInclusion_eq_realH1
+#check @IndexTheory.Index.MetricCotangentH4Real.realInclusion_eq_realH3
+#check @IndexTheory.Index.MetricCotangentH4Real.realInclusion_injective
+#check @IndexTheory.Index.MetricCotangentH4Real.realInclusion_norm_le
+#check @IndexTheory.Index.MetricCotangentH4Real.realInclusion_original
+#check @IndexTheory.Index.MetricCotangentH4Real.realInclusion_smooth
+#check @IndexTheory.Index.MetricCotangentH4Real.realProjectionH4
+#check @IndexTheory.Index.MetricCotangentH4Real.realProjectionH4_eq_self
+#check @IndexTheory.Index.MetricCotangentH4Real.realProjectionH4_smooth
+#check @IndexTheory.Index.MetricCotangentH4Real.realSmoothH4
+#check @IndexTheory.Index.MetricCotangentH4Real.realSmoothH4_injective
+#check @IndexTheory.Index.MetricCotangentH4Real.realToH1
+#check @IndexTheory.Index.MetricCotangentH4Real.realToH1_injective
+#check @IndexTheory.Index.MetricCotangentH4Real.realToH1_norm_le
+#check @IndexTheory.Index.MetricCotangentH4Real.realToH1_original
+#check @IndexTheory.Index.MetricCotangentH4Real.realToH1_smooth
+#check @IndexTheory.Index.MetricCotangentH4Real.realToH3
+#check @IndexTheory.Index.MetricCotangentH4Real.realToH3_injective
+#check @IndexTheory.Index.MetricCotangentH4Real.realToH3_norm_le
+#check @IndexTheory.Index.MetricCotangentH4Real.realToH3_original
+#check @IndexTheory.Index.MetricCotangentH4Real.realToH3_smooth
+#check @IndexTheory.Index.MetricCotangentH4Real.smoothH4_conjugate_norm
+#check @IndexTheory.Index.MetricCotangentH4Real.toH3_conjugationH4
+#check @IndexTheory.Index.MetricCotangentH4RealRellich.bounded_realH4_subsequence
+#check @IndexTheory.Index.MetricCotangentH4RealRellich.isCompactOperator_realToH3
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.denseRange_imaginarySmoothH2
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryH2CompleteSpace
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryH2InnerProductSpace
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryH2Subspace
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryH2_inner
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_eq_lower
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_mulI
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_norm_le
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_original
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryInclusion_smooth
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginarySmoothH2
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginarySmoothH2_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginarySmoothH2_norm
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginarySmoothH2_original
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1_mulI
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1_norm_le
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1_original
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.imaginaryToH1_smooth
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.mem_imaginaryH2Subspace
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.realToImaginaryH2
+#check @IndexTheory.Index.MetricCotangentImaginaryH2.realToImaginaryH2_original
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.denseRange_imaginarySmoothH3
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryH3CompleteSpace
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryH3InnerProductSpace
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryH3Subspace
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryH3_inner
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_eq_lower
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_mulI
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_norm_le
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_original
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryInclusion_smooth
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginarySmoothH3
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginarySmoothH3_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginarySmoothH3_norm
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginarySmoothH3_original
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2_mulI
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2_norm_le
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2_original
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.imaginaryToH2_smooth
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.mem_imaginaryH3Subspace
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.realToImaginaryH3
+#check @IndexTheory.Index.MetricCotangentImaginaryH3.realToImaginaryH3_original
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.denseRange_imaginarySmoothH4
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryH4CompleteSpace
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryH4InnerProductSpace
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryH4Subspace
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryH4_inner
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_eq_lower
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_mulI
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_norm_le
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_original
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryInclusion_smooth
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginarySmoothH4
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginarySmoothH4_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginarySmoothH4_norm
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginarySmoothH4_original
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3_mulI
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3_norm_le
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3_original
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.imaginaryToH3_smooth
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.isCompactOperator_imaginaryToH3
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.mem_imaginaryH4Subspace
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.realToImaginaryH4
+#check @IndexTheory.Index.MetricCotangentImaginaryH4.realToImaginaryH4_original
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.denseRange_imaginarySmoothH1
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.denseRange_imaginarySmoothL2
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryH1CompleteSpace
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryH1InnerProductSpace
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryH1Subspace
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryH1_inner
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion_mulI
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion_norm_le
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion_original
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryInclusion_smooth
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryL2CompleteSpace
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryL2InnerProductSpace
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryL2Subspace
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginaryL2_inner
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothH1
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothH1_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothH1_norm
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothH1_original
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothL2
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothL2_injective
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothL2_norm_sq
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.imaginarySmoothL2_original
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.mem_imaginaryH1Subspace
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.mem_imaginaryL2Subspace
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.realToImaginaryH1
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.realToImaginaryH1_original
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.realToImaginaryL2
+#check @IndexTheory.Index.MetricCotangentImaginaryLow.realToImaginaryL2_original
+#check @IndexTheory.Index.MetricCotangentL2Real.conjugateSection_add
+#check @IndexTheory.Index.MetricCotangentL2Real.conjugateSection_complex_smul
+#check @IndexTheory.Index.MetricCotangentL2Real.conjugateSection_l2_norm
+#check @IndexTheory.Index.MetricCotangentL2Real.conjugateSection_real_smul
+#check @IndexTheory.Index.MetricCotangentL2Real.conjugation
+#check @IndexTheory.Index.MetricCotangentL2Real.conjugation_complex_smul
+#check @IndexTheory.Index.MetricCotangentL2Real.conjugation_involutive
+#check @IndexTheory.Index.MetricCotangentL2Real.conjugation_realProjection
+#check @IndexTheory.Index.MetricCotangentL2Real.conjugation_smooth
+#check @IndexTheory.Index.MetricCotangentL2Real.denseRange_realSmoothEmbedding
+#check @IndexTheory.Index.MetricCotangentL2Real.exists_original_projected_sequence
+#check @IndexTheory.Index.MetricCotangentL2Real.fromReal_realPart_apply
+#check @IndexTheory.Index.MetricCotangentL2Real.fromReal_realPart_eq_average
+#check @IndexTheory.Index.MetricCotangentL2Real.isClosed_realSubspace
+#check @IndexTheory.Index.MetricCotangentL2Real.mem_realSubspace
+#check @IndexTheory.Index.MetricCotangentL2Real.realL2_mem
+#check @IndexTheory.Index.MetricCotangentL2Real.realProjection
+#check @IndexTheory.Index.MetricCotangentL2Real.realProjectionToSubspace
+#check @IndexTheory.Index.MetricCotangentL2Real.realProjection_apply
+#check @IndexTheory.Index.MetricCotangentL2Real.realProjection_eq_self
+#check @IndexTheory.Index.MetricCotangentL2Real.realProjection_idempotent
+#check @IndexTheory.Index.MetricCotangentL2Real.realProjection_norm_le
+#check @IndexTheory.Index.MetricCotangentL2Real.realProjection_smooth
+#check @IndexTheory.Index.MetricCotangentL2Real.realSmoothEmbedding
+#check @IndexTheory.Index.MetricCotangentL2Real.realSmoothEmbedding_injective
+#check @IndexTheory.Index.MetricCotangentL2Real.realSmoothEmbedding_norm_sq
+#check @IndexTheory.Index.MetricCotangentL2Real.realSubspace
+#check @IndexTheory.Index.MetricCotangentL2Real.realSubspaceCompleteSpace
+#check @IndexTheory.Index.MetricCotangentL2Real.realSubspaceInnerProductSpace
+#check @IndexTheory.Index.MetricCotangentL2Real.realSubspace_inner
+#check @IndexTheory.Index.MetricCotangentL2Real.smoothConjugate
+#check @IndexTheory.Index.MetricCotangentL2Real.smoothConjugation
+#check @IndexTheory.Index.MetricCotangentOrderedRelocalization.chart_imag_eq_shifted_real
+#check @IndexTheory.Index.MetricCotangentOrderedRelocalization.exists_actual_cutoff_components_H4_bound
+#check @IndexTheory.Index.MetricCotangentOrderedRelocalization.exists_actual_cutoff_ordered_H4_bound
+#check @IndexTheory.Index.cartanFrameConnection
+#check @IndexTheory.Index.cartanFrameConnection.eq_1
+#check @IndexTheory.Index.cartanFrameConnection_apply
+#check @IndexTheory.Index.cartanFrameConnection_inner_skew
+#check @IndexTheory.Index.cartanFrameConnection_mem_skewAdjoint
+#check @IndexTheory.Index.cartanFrame_covariantDerivative
+#check @IndexTheory.Index.connectionFormCurvatureEnd_mem_skewAdjoint
+#check @IndexTheory.Index.contDiff_modelCartanFrameConnection
+#check @IndexTheory.Index.modelCartanFrameConnection
+#check @IndexTheory.Index.modelCartanFrameCurvature_mem_skewAdjoint
+#check @IndexTheory.Index.metricCurvatureTraceWedge_apply
+#check @IndexTheory.Index.metricCurvatureTwoFormMatrixAt_coordinates
+#check @IndexTheory.Index.metricCurvatureTwoFormMatrixAt_skew
+#check @IndexTheory.Index.metricPontryaginFourForm_apply
+#check @IndexTheory.Index.metricSignatureDensityForm4
+#check @IndexTheory.Index.metricSignatureDensityForm4_apply
+#check @IndexTheory.Index.curvatureTracePermutation
+#check @IndexTheory.Index.curvatureTracePermutation.eq_1
+#check @IndexTheory.Index.curvatureTraceTensor
+#check @IndexTheory.Index.curvatureTraceTensor.eq_1
+#check @IndexTheory.Index.curvatureTraceTensor_apply
+#check @IndexTheory.Index.curvatureTraceWedge_eq_six_alternatization
+#check @IndexTheory.Index.differentialFiveForm_eq_zero_of_finrank_four
+#check @IndexTheory.Index.metricCurvatureTraceTensor
+#check @IndexTheory.Index.metricCurvatureTraceTensor_apply_inBasis
+#check @IndexTheory.Index.metricCurvatureTraceTensor_eq_traceTensor
+#check @IndexTheory.Index.metricCurvatureTwoFormAt
+#check @IndexTheory.Index.metricCurvatureTwoFormAt.congr_simp
+#check @IndexTheory.Index.metricCurvatureTwoFormAt_apply
+#check @IndexTheory.Index.metricCurvatureTwoFormMatrixAt
+#check @IndexTheory.Index.metricCurvatureTwoFormMatrixAt.eq_1
+#check @IndexTheory.Index.metricPontryaginFourForm
+#check @IndexTheory.Index.metricPontryaginFourForm_closed
+#check @IndexTheory.Index.metricPontryaginFourForm_eq_curvaturePolynomial
+#check @IndexTheory.Index.pontryaginPolynomial_eq_alternatization
+#check @IndexTheory.Index.twoForm_wedge_eq_six_alternatization
+#check @IndexTheory.CurvatureCoordinates4.fullTensorNormSq.eq_1
+#check @IndexTheory.CurvatureCoordinates4.ricciNormSq.eq_1
+#check @IndexTheory.Index.MetricSignatureCurvature4.algebraicCoefficients
+#check @IndexTheory.Index.MetricSignatureCurvature4.basis_repr_eq_inner
+#check @IndexTheory.Index.MetricSignatureCurvature4.coefficients
+#check @IndexTheory.Index.MetricSignatureCurvature4.coefficients.congr_simp
+#check @IndexTheory.Index.MetricSignatureCurvature4.curvatureTensor_algebraicCoefficients
+#check @IndexTheory.Index.MetricSignatureCurvature4.curvatureTensor_algebraicCoefficients_slots
+#check @IndexTheory.Index.MetricSignatureCurvature4.curvatureTensor_coefficients
+#check @IndexTheory.Index.MetricSignatureCurvature4.curvatureTensor_coefficients_eq_inner_riemannOp
+#check @IndexTheory.Index.MetricSignatureCurvature4.curvatureTensor_coefficients_slots
+#check @IndexTheory.Index.MetricSignatureCurvature4.fullTensorNormSq_coefficients
+#check @IndexTheory.Index.MetricSignatureCurvature4.fullTensorNormSq_eq_four_matrix_sum
+#check @IndexTheory.Index.MetricSignatureCurvature4.fullTensorNormSq_eq_tensor_sum
+#check @IndexTheory.Index.MetricSignatureCurvature4.matrix_algebraicCoefficients
+#check @IndexTheory.Index.MetricSignatureCurvature4.matrix_coefficients
+#check @IndexTheory.Index.MetricSignatureCurvature4.metricRm_isAlgCurvForm
+#check @IndexTheory.Index.MetricSignatureCurvature4.ricciNormSq_coefficients
+#check @IndexTheory.Index.MetricSignatureCurvature4.ricciNormSq_eq_sum
+#check @IndexTheory.Index.MetricSignatureCurvature4.ricci_coefficients
+#check @IndexTheory.Index.MetricSignatureCurvature4.ricci_coefficients_eq_metricRicciAt
+#check @IndexTheory.Index.MetricSignatureCurvature4.scalar_coefficients
+#check @IndexTheory.Index.MetricSignatureCurvature4.tangentCurvature_coefficients_eq_toMatrix
+#check @IndexTheory.Index.MetricCoefficientTransition.contDiffOn_entry
+#check @IndexTheory.Index.MetricCoefficientTransition.entry
+#check @IndexTheory.Index.MetricCoefficientTransition.exists_actual_entry_transport_bound
+#check @IndexTheory.Index.MetricCoefficientTransition.exists_actual_matrix_transport_bound
+#check @IndexTheory.Index.MetricCoefficientTransition.extendedEntry
+#check @IndexTheory.Index.MetricCoefficientTransition.extendedEntry_action_on
+#check @IndexTheory.Index.MetricCoefficientTransition.extendedEntry_eventuallyEq
+#check @IndexTheory.Index.MetricCoefficientTransition.frameDomain
+#check @IndexTheory.Index.MetricCoefficientTransition.isOpen_frameDomain
+#check @IndexTheory.Index.MetricCoefficientTransition.mem_frameDomain
+#check @IndexTheory.Index.MetricCoefficientTransition.realTransition_apply_row
+#check @IndexTheory.Index.MetricTwoFormH3WordReconstruction4.exists_H3_norm_le_defining_words
+#check @IndexTheory.Index.MetricTwoFormRange4.action_mem
+#check @IndexTheory.Index.MetricTwoFormRange4.conjugation
+#check @IndexTheory.Index.MetricTwoFormRange4.conjugation_action
+#check @IndexTheory.Index.MetricTwoFormRange4.conjugation_apply
+#check @IndexTheory.Index.MetricTwoFormRange4.imaginarySelfDual
+#check @IndexTheory.Index.MetricTwoFormRange4.imaginarySelfDualComplete
+#check @IndexTheory.Index.MetricTwoFormRange4.isClosed_imaginarySelfDual
+#check @IndexTheory.Index.MetricTwoFormRange4.mem_imaginarySelfDual
+#check @IndexTheory.Index.MetricTwoFormRange4.polarization_mem
+#check @IndexTheory.Index.MetricTwoFormRange4.quadratic_mem
+#check @IndexTheory.Index.MetricTwoFormRange4.starOperator
+#check @IndexTheory.Index.MetricTwoFormRange4.starOperator_action
+#check @IndexTheory.Index.MetricTwoFormRange4.starOperator_apply
+#check @IndexTheory.Index.MetricTwoFormRange4.starOperator_matrix
+#check @IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap
+#check @IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_apply
+#check @IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_apply_coordinate
+#check @IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_apply_sum
+#check @IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_coordinates
+#check @IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_localTriv_fromRealForm
+#check @IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_localTriv_fromRealForm_eq
+#check @IndexTheory.Index.MixedFrameCotangent.mixedCovectorMap_real_covector
+#check @IndexTheory.Index.exists_integralTwoCocycle_lift
+#check @IndexTheory.Index.integralCocycleThree_exact_of_subsingleton
+#check @IndexTheory.Index.integralSingularCoboundary_comp_eq_zero
+#check @IndexTheory.Index.modTwoCoefficientReduction
+#check @IndexTheory.Index.modTwoCoefficientReduction_apply
+#check @IndexTheory.Index.modTwoCoefficientReduction_eq_zero_iff
+#check @IndexTheory.Index.modTwoCoefficientReduction_surjective
+#check @IndexTheory.Index.modTwoSingularCoboundary
+#check @IndexTheory.Index.modTwoSingularCoboundary_comp_eq_zero
+#check @IndexTheory.Index.modTwoSingularCochain
+#check @IndexTheory.Index.modTwoSingularCoefficients
+#check @IndexTheory.Index.reduceModTwoCochain
+#check @IndexTheory.Index.reduceModTwoCochain_apply
+#check @IndexTheory.Index.reduceModTwoCochain_coboundary
+#check @IndexTheory.Index.reduceModTwoCochain_eq_zero_iff
+#check @IndexTheory.Index.reduceModTwoCochain_surjective
+#check @IndexTheory.Index.two_zsmul_integralCochain_injective
+#check @IndexTheory.Index.two_zsmul_integralCoefficient_injective
+#check @DifferentialGeometry.DifferentialForm.exteriorDerivative.congr_simp
+#check @IndexTheory.Index.cartanCurvature4
+#check @IndexTheory.Index.cartanCurvature4.eq_1
+#check @IndexTheory.Index.cartanCurvature4_skew
+#check @IndexTheory.Index.pontryaginForm4
+#check @IndexTheory.Index.pontryaginForm4.eq_1
+#check @IndexTheory.Index.pontryaginForm4_cartan_of_skew
+#check @IndexTheory.Index.pontryaginForm4_conjugate
+#check @IndexTheory.Index.pontryaginForm4_eq_of_pointwise_conjugate
+#check @IndexTheory.Index.pontryaginForm4_of_skew
+#check @IndexTheory.Index.traceWedgeSquare4
+#check @IndexTheory.Index.traceWedgeSquare4.eq_1
+#check @IndexTheory.Index.traceWedgeSquare4_conjugate
+#check @IndexTheory.Index.traceWedgeSquare4_of_skew
+#check @IndexTheory.Index.twoFormWedgeBilinear
+#check @IndexTheory.Index.upperWedgeSquares4
+#check @IndexTheory.Index.upperWedgeSquares4.eq_1
+#check @IndexTheory.Index.MultiplicationTransport.directional
+#check @IndexTheory.Index.MultiplicationTransport.directional.eq_1
+#check @IndexTheory.Index.MultiplicationTransport.multiplication_commutator
+#check @IndexTheory.Index.MultiplicationTransport.transport_product
+#check @IndexTheory.Index.MultiplicationTransport.weighted_commutator
+#check @IndexTheory.Index.MultiplicationTransport.weighted_commutator_inner
+#check @IndexTheory.Index.exists_local_normal_coframe
+#check @IndexTheory.Index.exists_local_normal_metricCoframe
+#check @IndexTheory.Index.exists_local_normal_metricParametrizedCartanFrame
+#check @IndexTheory.Index.exists_local_normal_parametrizedCartanFrame
+#check @IndexTheory.Index.parametrizedCartanFrame_firstJet_eq_riemannOp_of_zero
+#check @IndexTheory.Index.OrderedThirdMorrey.exists_uniform_sup_le_ordered_third_L2
+#check @IndexTheory.Index.OrderedThirdMorrey.operator_L2_norm_le_sum
+#check @IndexTheory.Index.OrderedThirdMorrey.third_operator_apply
+#check @DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm.eq_1
+#check @IndexTheory.Index.OrderedWordNorm.classicalPartial_comp
+#check @IndexTheory.Index.OrderedWordNorm.complex_norm_le_sum_real_imag
+#check @IndexTheory.Index.OrderedWordNorm.contDiff_orderedPartial
+#check @IndexTheory.Index.OrderedWordNorm.eLpNorm_complex_le_sum_real_imag
+#check @IndexTheory.Index.OrderedWordNorm.hasCompactSupport_orderedPartial
+#check @IndexTheory.Index.OrderedWordNorm.memLp_orderedPartial
+#check @IndexTheory.Index.OrderedWordNorm.orderedJetNorm
+#check @IndexTheory.Index.OrderedWordNorm.orderedJetNorm.eq_1
+#check @IndexTheory.Index.OrderedWordNorm.orderedJetNorm_le_weakSobolev_components
+#check @IndexTheory.Index.OrderedWordNorm.orderedPartial
+#check @IndexTheory.Index.OrderedWordNorm.orderedPartial.match_1
+#check @IndexTheory.Index.OrderedWordNorm.orderedPartial_eLpNorm_le_weak_components
+#check @IndexTheory.Index.OrderedWordNorm.orderedPartial_four
+#check @IndexTheory.Index.OrderedWordNorm.weakPartial_comp_ae
+#check @IndexTheory.Index.OrderedWordNorm.weakPartial_comp_eLpNorm_le
+#check @IndexTheory.Index.OrderedWordNorm.weakSobolev_comp_le
+#check @IndexTheory.Index.formalPairingCokerEquivKernel
+#check @IndexTheory.Index.formalPairingKernelEquivRangeOrthogonal
+#check @IndexTheory.Index.formalPairingKernelToRangeOrthogonal
+#check @IndexTheory.Index.index_eq_kernel_difference_of_formal_pairing
+#check @IndexTheory.Index.isFredholm_of_formal_pairing_compact_error
+#check @IndexTheory.Index.mem_ker_of_formal_pairing_annihilator
+#check @DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv.congr_simp
+#check @IndexTheory.Index.exists_local_positive_metricCoframe
+#check @IndexTheory.Index.exists_local_positive_metricCoframe_prescribed
+#check @IndexTheory.Index.exists_open_metricCoframe_orientation_eq
+#check @IndexTheory.Index.exists_local_positive_normal_metricCoframe
+#check @IndexTheory.Index.exists_local_positive_normal_metricCoframe_prescribed
+#check @IndexTheory.Index.potentialResolvent.congr_simp
+#check @IndexTheory.Index.potentialResolvent_range
+#check @IndexTheory.Index.potentialResolvent_sub
+#check @IndexTheory.Index.potentialWeakSolution_comparison
+#check @IndexTheory.Index.QuadraticBilinearCalculus.contDiff_diagonal
+#check @IndexTheory.Index.QuadraticBilinearCalculus.hasFDerivAt_diagonal
+#check @IndexTheory.Index.QuadraticBilinearCalculus.norm_bilinear_le
+#check @IndexTheory.Index.QuadraticBilinearCalculus.norm_difference_le
+#check @IndexTheory.Index.QuadraticBilinearCalculus.norm_remainder_le
+#check @IndexTheory.Index.QuadraticBilinearCalculus.remainder
+#check @IndexTheory.Index.Spin4.QuadraticPolarization4.polarization
+#check @IndexTheory.Index.Spin4.QuadraticPolarization4.polarization_apply
+#check @IndexTheory.Index.Spin4.QuadraticPolarization4.polarization_diagonal
+#check @IndexTheory.Index.Spin4.QuadraticPolarization4.polarization_norm_le
+#check @IndexTheory.Index.Spin4.QuadraticPolarization4.polarization_symmetric
+#check @IndexTheory.Index.RealJointDenseExtension.eq_of_dense
+#check @IndexTheory.Index.RealJointDenseExtension.exists_unique_extension
+#check @IndexTheory.Index.RealJointDenseExtension.lower_map_eq_of_dense
+#check @IndexTheory.Index.Spin4.RealScalarSystem4.actual_gram_control
+#check @IndexTheory.Index.Spin4.RealScalarSystem4.coordinateDomain_finrank
+#check @IndexTheory.Index.Spin4.RealScalarSystem4.finite_smooth_closedBall_control
+#check @IndexTheory.Index.Spin4.RealScalarSystem4.first_derivative_transport
+#check @IndexTheory.Index.Spin4.RealScalarSystem4.negativeRealCoordinates
+#check @IndexTheory.Index.Spin4.RealScalarSystem4.norm_first_derivative_transport
+#check @IndexTheory.Index.Spin4.RealScalarSystem4.norm_scalar_hessian_transport
+#check @IndexTheory.Index.Spin4.RealScalarSystem4.positiveRealCoordinates
+#check @IndexTheory.Index.Spin4.RealScalarSystem4.second_derivative_transport
+#check @IndexTheory.Index.Spin4.RealScalarSystem4.transport_system_bound
+#check @IndexTheory.Index.ReciprocalFirstOrder.fderiv_reciprocal_apply
+#check @IndexTheory.Index.ReciprocalFirstOrder.firstOrder_smul
+#check @IndexTheory.Index.ReciprocalFirstOrder.reciprocal_cancellation
+#check @IndexTheory.Index.RegularPhaseSlice.exists_regular_phase_chart
+#check @IndexTheory.Index.RegularPhaseSlice.exists_restricted_rightInverse
+#check @IndexTheory.Index.RegularPhaseSlice.hasDerivAt_orbit
+#check @IndexTheory.Index.RegularPhaseSlice.jointRightInverse
+#check @IndexTheory.Index.RegularPhaseSlice.jointRightInverse_apply
+#check @IndexTheory.Index.RegularPhaseSlice.joint_comp_rightInverse
+#check @IndexTheory.Index.RegularPhaseSlice.orbitVector
+#check @IndexTheory.Index.RegularPhaseSlice.orbitVector_mem_derivative_kernel
+#check @IndexTheory.Index.RegularPhaseSlice.phaseEquation
+#check @IndexTheory.Index.RegularPhaseSlice.phaseEquation.congr_simp
+#check @IndexTheory.Index.RegularPhaseSlice.phaseEquation_fderiv
+#check @IndexTheory.Index.RegularPhaseSlice.phaseEquation_split
+#check @IndexTheory.Index.RegularPhaseSlice.phaseFunctional
+#check @IndexTheory.Index.RegularPhaseSlice.phaseFunctional.congr_simp
+#check @IndexTheory.Index.RegularPhaseSlice.phaseFunctional_apply
+#check @IndexTheory.Index.RegularPhaseSlice.phaseFunctional_orbitVector
+#check @IndexTheory.Index.RegularPhaseSlice.phase_restricted_split
+#check @IndexTheory.Index.RoughH1DiracFamily4.isCompactOperator_negative_variation
+#check @IndexTheory.Index.RoughH1DiracFamily4.isCompactOperator_positive_variation
+#check @IndexTheory.Index.RoughH1DiracFamily4.negativeH1Dirac
+#check @IndexTheory.Index.RoughH1DiracFamily4.negativeH1Dirac_smooth_coefficient
+#check @IndexTheory.Index.RoughH1DiracFamily4.positiveH1Dirac
+#check @IndexTheory.Index.RoughH1DiracFamily4.positiveH1Dirac_isFredholm
+#check @IndexTheory.Index.RoughH1DiracFamily4.positiveH1Dirac_same_index
+#check @IndexTheory.Index.RoughH1DiracFamily4.positiveH1Dirac_smooth_coefficient
+#check @IndexTheory.Index.RoughH1Linearization4.exists_uniform_increment_remainder_bound
+#check @IndexTheory.Index.RoughH1Linearization4.negative_increment_identity
+#check @IndexTheory.Index.RoughH1Linearization4.positive_increment_identity
+#check @IndexTheory.Index.RoughH1Peetre4.exists_uniform_H1_Peetre_on_coefficient_ball
+#check @IndexTheory.Index.RoughH1SmoothFamily4.negative_joint_contDiff
+#check @IndexTheory.Index.RoughH1SmoothFamily4.negative_joint_derivative
+#check @IndexTheory.Index.RoughH1SmoothFamily4.positive_joint_contDiff
+#check @IndexTheory.Index.RoughH1SmoothFamily4.positive_joint_derivative
+#check @IndexTheory.Index.RoughH1TransposeGraph4.isClosed_negativeTransposeGraph
+#check @IndexTheory.Index.RoughH1TransposeGraph4.isClosed_positiveTransposeGraph
+#check @IndexTheory.Index.RoughH1TransposeGraph4.mem_negativeTransposeGraph_iff_H1
+#check @IndexTheory.Index.RoughH1TransposeGraph4.mem_negativeTransposeGraph_reference
+#check @IndexTheory.Index.RoughH1TransposeGraph4.mem_negativeTransposeGraph_tests
+#check @IndexTheory.Index.RoughH1TransposeGraph4.mem_positiveTransposeGraph_iff_H1
+#check @IndexTheory.Index.RoughH1TransposeGraph4.mem_positiveTransposeGraph_reference
+#check @IndexTheory.Index.RoughH1TransposeGraph4.mem_positiveTransposeGraph_tests
+#check @IndexTheory.Index.RoughH1TransposeGraph4.negativeGraphShift
+#check @IndexTheory.Index.RoughH1TransposeGraph4.negativeTransposeGraph
+#check @IndexTheory.Index.RoughH1TransposeGraph4.negativeTransposeGraph_smooth_coefficient
+#check @IndexTheory.Index.RoughH1TransposeGraph4.positiveGraphShift
+#check @IndexTheory.Index.RoughH1TransposeGraph4.positiveTransposeGraph
+#check @IndexTheory.Index.RoughH1TransposeGraph4.positiveTransposeGraph_smooth_coefficient
+#check @IndexTheory.Index.RoughH4Assembly4.exists_negative_H4_lifts_of_products
+#check @IndexTheory.Index.RoughH4Assembly4.exists_positive_H4_lifts_of_products
+#check @IndexTheory.Index.RoughH4CoefficientL2Family4.bounded_H4_coefficient_subsequence
+#check @IndexTheory.Index.RoughH4CoefficientL2Family4.exists_uniform_completed_variation_H4_bound
+#check @IndexTheory.Index.RoughH4CoefficientL2Family4.isCompactOperator_negativeVariationH4
+#check @IndexTheory.Index.RoughH4CoefficientL2Family4.isCompactOperator_positiveVariationH4
+#check @IndexTheory.Index.RoughH4CoefficientL2Family4.negativeVariationH4
+#check @IndexTheory.Index.RoughH4CoefficientL2Family4.negativeVariationH4_smooth
+#check @IndexTheory.Index.RoughH4CoefficientL2Family4.positiveVariationH4
+#check @IndexTheory.Index.RoughH4CoefficientL2Family4.positiveVariationH4_smooth
+#check @IndexTheory.Index.RoughH4CoefficientL2Family4.variationH4_inner
+#check @IndexTheory.Index.RoughH4CompletedGain4.exists_uniform_negative_H4_lifts
+#check @IndexTheory.Index.RoughH4CompletedGain4.exists_uniform_positive_H4_lifts
+#check @IndexTheory.Index.RoughH4CompletedIndex4.positiveH4Dirac_fredholm_and_index
+#check @IndexTheory.Index.RoughH4ConditionalComparison4.FredholmIndexAgreement
+#check @IndexTheory.Index.RoughH4ConditionalComparison4.positiveH4Dirac_fredholm_and_index
+#check @IndexTheory.Index.RoughH4Inhomogeneous4.negative_inhomogeneous_regularity
+#check @IndexTheory.Index.RoughH4Inhomogeneous4.positive_inhomogeneous_regularity
+#check @IndexTheory.Index.RoughH4NamedIndex4.positiveH4Dirac_fredholm_and_index
+#check @IndexTheory.Index.RoughH4CompletedOperator4.negativeH4Dirac
+#check @IndexTheory.Index.RoughH4CompletedOperator4.negativeH4Dirac_eq_chosen_core
+#check @IndexTheory.Index.RoughH4CompletedOperator4.negativeH4Dirac_inclusion
+#check @IndexTheory.Index.RoughH4CompletedOperator4.positiveH4Dirac
+#check @IndexTheory.Index.RoughH4CompletedOperator4.positiveH4Dirac_eq_chosen_core
+#check @IndexTheory.Index.RoughH4CompletedOperator4.positiveH4Dirac_inclusion
+#check @IndexTheory.Index.RoughH4ProductRealization4.negativeH4Dirac
+#check @IndexTheory.Index.RoughH4ProductRealization4.negativeH4Dirac_inclusion
+#check @IndexTheory.Index.RoughH4ProductRealization4.positiveH4Dirac
+#check @IndexTheory.Index.RoughH4ProductRealization4.positiveH4Dirac_inclusion
+#check @IndexTheory.Index.RoughH4UniformAssembly4.exists_uniform_negative_H4_lifts_of_products
+#check @IndexTheory.Index.RoughH4UniformAssembly4.exists_uniform_positive_H4_lifts_of_products
+#check @IndexTheory.Index.RoughH5OneStepGain4.exists_uniform_negative_H5_lifts
+#check @IndexTheory.Index.RoughH5OneStepGain4.exists_uniform_positive_H5_lifts
+#check @IndexTheory.Index.RoughVariationL2Adjoint4.negativeVariationH3_inner
+#check @IndexTheory.Index.RoughVariationL2Adjoint4.variationH3_inner
+#check @IndexTheory.Index.SpinorVariationH3Bound4.negativeVariationH3.congr_simp
+#check @IndexTheory.Index.SpinorVariationH3Bound4.positiveVariationH3.congr_simp
+#check @IndexTheory.Index.ScalarPrincipalCutoff.cutoff_system_bound
+#check @IndexTheory.Index.ScalarPrincipalCutoff.envelope
+#check @IndexTheory.Index.ScalarPrincipalCutoff.error
+#check @IndexTheory.Index.ScalarPrincipalCutoff.error.eq_1
+#check @IndexTheory.Index.ScalarPrincipalCutoff.error_eqOn_zero_of_const
+#check @IndexTheory.Index.ScalarPrincipalCutoff.error_zero_of_eventually_const
+#check @IndexTheory.Index.ScalarPrincipalCutoff.error_zero_of_notMem_tsupport
+#check @IndexTheory.Index.ScalarPrincipalCutoff.exists_closedBall_error_bound
+#check @IndexTheory.Index.ScalarPrincipalCutoff.norm_error_le_envelope
+#check @IndexTheory.Index.ScalarPrincipalCutoff.principal
+#check @IndexTheory.Index.ScalarPrincipalCutoff.principal.eq_1
+#check @IndexTheory.Index.ScalarPrincipalCutoff.principal_cutoff
+#check @IndexTheory.Index.ScalarPrincipalCutoff.second_smul
+#check @IndexTheory.Index.ScalarPrincipalCutoff.support_error_subset
+#check @IndexTheory.Index.ScalarPrincipalCutoff.support_error_subset_transition
+#check @IndexTheory.Index.ScalarSystemEnergy.compact_support_energy
+#check @IndexTheory.Index.ScalarSystemEnergy.integral_gram_coercivity
+#check @IndexTheory.Index.ScalarSystemEnergy.vector_gram_lower_bound
+#check @IndexTheory.Index.ScalarSystemEnergy.vector_gram_lower_bound_inner
+#check @IndexTheory.Index.ScalarSystemEnergy.vector_gram_lower_bound_of_isometry
+#check @IndexTheory.Index.SecondDifferentiatedWeakEquation.exists_Lp_firstRhs_and_partial
+#check @IndexTheory.Index.SecondDifferentiatedWeakEquation.exists_Lp_twice_differentiated_rhs
+#check @IndexTheory.Index.SecondDifferentiatedWeakEquation.firstRhs
+#check @IndexTheory.Index.SecondDifferentiatedWeakEquation.firstRhsPartial
+#check @IndexTheory.Index.SecondDifferentiatedWeakEquation.hasWeakPartialDeriv_firstRhs
+#check @IndexTheory.Index.SecondDifferentiatedWeakEquation.memLp_firstRhs_and_partial
+#check @IndexTheory.Index.SecondDifferentiatedWeakEquation.secondRhs
+#check @IndexTheory.Index.WeakJetLinear.sub
+#check @IndexTheory.Index.WeakJetLinear.sum
+#check @IndexTheory.Index.SecondJetScalarMultiplier.inverseExtension_secondJet_identity
+#check @IndexTheory.Index.SecondJetScalarMultiplier.memLp_top_second_multiplier
+#check @IndexTheory.Index.SecondJetScalarMultiplier.second_smul_rule
+#check @IndexTheory.Index.SecondJetScalarMultiplier.tendsto_inverseExtension_secondJet
+#check @IndexTheory.Index.SecondJetScalarMultiplier.tendsto_secondJet_smul_eLpNorm
+#check @IndexTheory.Index.SecondMatrixProduct.exists_secondJet_bound
+#check @IndexTheory.Index.SecondMatrixProduct.second_product_rule
+#check @IndexTheory.Index.SecondMatrixProduct.second_product_toLp_le
+#check @IndexTheory.Index.completedPotential_isSelfAdjoint
+#check @IndexTheory.Index.completedPotential_norm_le
+#check @IndexTheory.Index.potentialEnergyEquiv
+#check @IndexTheory.Index.potentialEnergyEquiv.congr_simp
+#check @IndexTheory.Index.potentialEnergyEquiv_inner
+#check @IndexTheory.Index.potentialEnergyForm
+#check @IndexTheory.Index.potentialEnergyForm.congr_simp
+#check @IndexTheory.Index.potentialEnergyForm.eq_1
+#check @IndexTheory.Index.potentialEnergyForm_apply
+#check @IndexTheory.Index.potentialEnergyForm_isCoercive
+#check @IndexTheory.Index.potentialEnergyForm_lower_bound
+#check @IndexTheory.Index.potentialEnergyForm_symmetric
+#check @IndexTheory.Index.potentialResolvent
+#check @IndexTheory.Index.potentialResolvent_apply
+#check @IndexTheory.Index.potentialResolvent_injective
+#check @IndexTheory.Index.potentialResolvent_inner_self
+#check @IndexTheory.Index.potentialResolvent_isCompactOperator
+#check @IndexTheory.Index.potentialResolvent_isSelfAdjoint
+#check @IndexTheory.Index.potentialResolvent_nonnegative
+#check @IndexTheory.Index.potentialResolvent_norm_le
+#check @IndexTheory.Index.potentialWeakSolution
+#check @IndexTheory.Index.potentialWeakSolution.congr_simp
+#check @IndexTheory.Index.potentialWeakSolution.eq_1
+#check @IndexTheory.Index.potentialWeakSolution_equation
+#check @IndexTheory.Index.potentialWeakSolution_norm_le
+#check @IndexTheory.Index.potentialWeakSolution_unique
+#check @IndexTheory.Index.shiftedPotential
+#check @IndexTheory.Index.shiftedPotential_apply
+#check @IndexTheory.Index.shiftedPotential_nonnegative
+#check @IndexTheory.CurvatureCoordinates4.scalar.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.chiralBasis
+#check @IndexTheory.Index.SignatureCurvature4.chiralBasis.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.chiralBasis_transpose_mul
+#check @IndexTheory.Index.SignatureCurvature4.chiralStar
+#check @IndexTheory.Index.SignatureCurvature4.chiralStar.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.coordinatesOf
+#check @IndexTheory.Index.SignatureCurvature4.coordinatesOf.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.curvatureAction
+#check @IndexTheory.Index.SignatureCurvature4.curvatureAction.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.curvatureTensor
+#check @IndexTheory.Index.SignatureCurvature4.curvatureTensor.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.curvatureTensor_tensorCoordinates
+#check @IndexTheory.Index.SignatureCurvature4.deltaW
+#check @IndexTheory.Index.SignatureCurvature4.deltaW.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.deltaW_eq_wedge_sum
+#check @IndexTheory.Index.SignatureCurvature4.matrixOfTensor
+#check @IndexTheory.Index.SignatureCurvature4.matrix_coordinatesOf
+#check @IndexTheory.Index.SignatureCurvature4.normSq
+#check @IndexTheory.Index.SignatureCurvature4.normSq.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.orderedCurvatureTrace
+#check @IndexTheory.Index.SignatureCurvature4.orderedCurvatureTrace.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.orderedCurvatureTrace_eq
+#check @IndexTheory.Index.SignatureCurvature4.orderedCurvatureTrace_eq_full_sum
+#check @IndexTheory.Index.SignatureCurvature4.ricci
+#check @IndexTheory.Index.SignatureCurvature4.ricci.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.ricci_eq_contraction
+#check @IndexTheory.Index.SignatureCurvature4.scalar_eq_trace_ricci
+#check @IndexTheory.Index.SignatureCurvature4.star_chiralBasis
+#check @IndexTheory.Index.SignatureCurvature4.surviving_coefficient
+#check @IndexTheory.Index.SignatureCurvature4.tangentCurvature
+#check @IndexTheory.Index.SignatureCurvature4.tensorCoordinates
+#check @IndexTheory.Index.SignatureCurvature4.toChiral
+#check @IndexTheory.Index.SignatureCurvature4.toChiral.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.toChiral_weitzenbockE_minus
+#check @IndexTheory.Index.SignatureCurvature4.toChiral_weitzenbockE_plus
+#check @IndexTheory.Index.SignatureCurvature4.trace_star_curvature_squared
+#check @IndexTheory.Index.SignatureCurvature4.trace_star_weitzenbockE
+#check @IndexTheory.Index.SignatureCurvature4.trace_star_weitzenbockE_squared
+#check @IndexTheory.Index.SignatureCurvature4.trace_weylMinus
+#check @IndexTheory.Index.SignatureCurvature4.trace_weylPlus
+#check @IndexTheory.Index.SignatureCurvature4.weitzenbockE
+#check @IndexTheory.Index.SignatureCurvature4.weitzenbockE.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.weitzenbockE_commutes_star
+#check @IndexTheory.Index.SignatureCurvature4.weylMinus
+#check @IndexTheory.Index.SignatureCurvature4.weylMinus.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.weylPlus
+#check @IndexTheory.Index.SignatureCurvature4.weylPlus.eq_1
+#check @IndexTheory.Index.SignedKernelL2.lintegral_weighted_sq_le
+#check @IndexTheory.Index.SignedKernelL2.schur_ae_integrable
+#check @IndexTheory.Index.SignedKernelL2.schur_integral_sq_le
+#check @IndexTheory.Index.SignedKernelL2.schur_memLp_and_sq_bound
+#check @IndexTheory.Index.SignedKernelL2.weighted_lintegral_sq_le
+#check @IndexTheory.Index.SmoothFiberRellich.chosen_weakGrad_ae_actual
+#check @IndexTheory.Index.SmoothFiberRellich.smooth_rellich_Lp
+#check @IndexTheory.Index.SmoothFiberRellich.smooth_rellich_Lp_finite
+#check @IndexTheory.Index.SmoothFiberRellich.smooth_rellich_coordinates
+#check @IndexTheory.Index.SmoothFiberRellich.smooth_rellich_euclidean
+#check @IndexTheory.Index.SmoothFiberRellich.smooth_rellich_fiber
+#check @IndexTheory.Index.SmoothFiberRellich.smooth_rellich_norm
+#check @IndexTheory.Index.HermitianSectionH3.thirdDerivativeL2Linear.eq_1
+#check @IndexTheory.Index.SmoothH3Assembly.firstJetLift_secondDerivativeL2
+#check @IndexTheory.Index.SmoothH3Assembly.smoothEmbeddingH3_norm_le_H2_add_thirdJets
+#check @DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction.eq_1
+#check @IndexTheory.Index.SmoothRealCodifferential4.delta0
+#check @IndexTheory.Index.SmoothRealCodifferential4.delta0_add
+#check @IndexTheory.Index.SmoothRealCodifferential4.delta0_contMDiff
+#check @IndexTheory.Index.SmoothRealCodifferential4.delta0_differential
+#check @IndexTheory.Index.SmoothRealCodifferential4.delta0_eq_neg_divergence
+#check @IndexTheory.Index.SmoothRealCodifferential4.delta0_memLp
+#check @IndexTheory.Index.SmoothRealCodifferential4.delta0_smul
+#check @IndexTheory.Index.SmoothRealCodifferential4.integral_delta0_mul
+#check @IndexTheory.Index.SmoothRealCodifferential4.smoothDeltaL2
+#check @IndexTheory.Index.SmoothRealCodifferential4.smoothDeltaL2_ae
+#check @IndexTheory.Index.SmoothRealCovectorPoisson4.exists_smooth_divergence_decomposition
+#check @IndexTheory.Index.SmoothRealCovectorPoisson4.exists_unique_meanZero_divergence_correction
+#check @IndexTheory.Index.SmoothRealCovectorSharp4.contMDiff_metricCovectorSharp
+#check @IndexTheory.Index.SmoothRealCovectorSharp4.divergence_sharp_cutoffDifferential
+#check @IndexTheory.Index.SmoothRealCovectorSharp4.divergence_sharp_sub_cutoffDifferential
+#check @IndexTheory.Index.SmoothRealCovectorSharp4.integral_divergence_sharp_eq_zero
+#check @IndexTheory.Index.SmoothRealCovectorSharp4.metricCovectorSharp_cutoffDifferential_eq_gradFun
+#check @IndexTheory.Index.SmoothRealCovectorSharp4.metricCovectorSharp_eq_metricSharp
+#check @IndexTheory.Index.SmoothRealCovectorSharp4.metricCovectorSharp_eq_sum
+#check @IndexTheory.Index.SmoothRealCovectorSharp4.sharpSection
+#check @IndexTheory.Index.SmoothRealCovectorSharp4.sharpSection_apply
+#check @IndexTheory.Index.SmoothRealCovectorSharp4.sharpSection_cutoffDifferential_eq_gradG
+#check @IndexTheory.Index.SmoothRealCovectorSharp4.sharpSection_sub
+#check @DifferentialGeometry.Analysis.Spectral.ccOperatorFieldComp.congr_simp
+#check @IndexTheory.Index.tensorFieldCoreAction
+#check @IndexTheory.Index.tensorFieldCoreAction_exists_bound
+#check @IndexTheory.Index.tensorFieldCoreContinuous
+#check @IndexTheory.Index.tensorFieldCoreContinuous_symmetric
+#check @IndexTheory.Index.tensorFieldPotential
+#check @IndexTheory.Index.tensorFieldPotential.congr_simp
+#check @IndexTheory.Index.tensorFieldPotentialEnergyForm_smooth
+#check @IndexTheory.Index.tensorFieldPotential_apply_coe
+#check @IndexTheory.Index.tensorFieldPotential_isSelfAdjoint
+#check @IndexTheory.Index.tensorFieldResolvent
+#check @IndexTheory.Index.tensorFieldResolvent_injective
+#check @IndexTheory.Index.tensorFieldResolvent_isCompactOperator
+#check @IndexTheory.Index.tensorFieldResolvent_isSelfAdjoint
+#check @IndexTheory.Index.tensorFieldResolvent_nonnegative
+#check @IndexTheory.Index.tensorFieldSymmetric
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.contMDiffAt_metricCliffordMinus
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.contMDiffAt_metricCliffordPlus
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.contMDiffAt_metricCoframe_section
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.contMDiff_metricCliffordMinus
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.contMDiff_metricCliffordPlus
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.geometricCovariantDerivative_cliffordMinus
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.geometricCovariantDerivative_cliffordMinus_at
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.geometricCovariantDerivative_cliffordPlus
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.geometricCovariantDerivative_cliffordPlus_at
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.local_negative_connection_clifford
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.local_positive_connection_clifford
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.manifold_spinConnection_clifford_compatible
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.mdifferentiableAt_chiralProductMinus
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.mdifferentiableAt_chiralProductPlus
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.metricCliffordMinus
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.metricCliffordMinus_localTriv
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.metricCliffordPlus
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.metricCliffordPlus_localTriv
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.mvfderiv_cliffordProduct
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.negativeCliffordAction
+#check @IndexTheory.Index.Spin4.BundleCliffordCompatibility4.positiveCliffordAction
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.contMDiffOn_tangentAction
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.casesOn
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.ctorIdx
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.determinantCovariantDerivative
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.determinantCovariantDerivative_localFormula
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.determinantForm
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.determinantOperatorForm
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.determinantOperatorForm_overlap
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.determinant_imaginary
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.determinant_overlap
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.matrixForm
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.matrixForm_overlap
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.mk
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.mk.inj
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.mk.injEq
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.mk.noConfusion
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.mk.sizeOf_spec
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeCovariantDerivative
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeCovariantDerivative_complex_leibniz
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeCovariantDerivative_localFormula
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeCovariantDerivative_metric
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeForm
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeForm.eq_1
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeForm_inner
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.negativeForm_overlap
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.noConfusion
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.noConfusionType
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveCovariantDerivative
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveCovariantDerivative_complex_leibniz
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveCovariantDerivative_localFormula
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveCovariantDerivative_metric
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveForm
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveForm.eq_1
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveForm_inner
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.positiveForm_overlap
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.rec
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.recOn
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.tangentForm
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.tangent_overlap
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.tangent_skew
+#check @IndexTheory.Index.Spin4.coreChartCoordinates
+#check @IndexTheory.Index.Spin4.coreChartCoordinates_overlap
+#check @IndexTheory.Index.Spin4.coreChartCoordinates_selected
+#check @IndexTheory.Index.Spin4.coreChartCovariantDerivative
+#check @IndexTheory.Index.Spin4.coreChartCovariantDerivative_apply
+#check @IndexTheory.Index.Spin4.coreChartCovariantDerivative_localFormula
+#check @IndexTheory.Index.Spin4.mdifferentiableAt_coreChartCoordinates
+#check @IndexTheory.Index.Spin4.spinCMatrix_connection_transition_mvfderiv
+#check @IndexTheory.Index.Spin4.spinCTangentLogDerivative.eq_1
+#check @CovariantDerivative.hessian.congr_simp
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTrace
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTrace.congr_simp
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTraceInCoframe
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTraceInCoframe.eq_1
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTraceInCoframe_eq
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.Helpers.negativeMetricTrace_eq
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.coreChartCovariantDerivative_hessian_localFormula
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.geometricNegativeConnectionLaplacian_localFormula
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.geometricPositiveConnectionLaplacian_localFormula
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.leviCivita_frame_correction
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localConnectionLaplacian
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localConnectionLaplacian_eq_cartan
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localCovariantDerivative
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localCovariantDerivative.eq_1
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localCovariantDerivative_congr
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.negativeConnectionLaplacian
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.negativeConnectionLaplacian.eq_1
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.negativeConnectionLaplacian_eq
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.negativeConnectionLaplacian_localFormula
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.positiveConnectionLaplacian
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.positiveConnectionLaplacian.eq_1
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.positiveConnectionLaplacian_eq
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.positiveConnectionLaplacian_localFormula
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.Helpers.contMDiffAt_cotangent_of_metricFrame
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.Helpers.contMDiffAt_hom_of_orthonormalFrame
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.contMDiffAt_mvfderiv_hom
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.contMDiff_coreChartCovariantDerivative
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.contMDiff_negativeCovariantDerivative
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.contMDiff_positiveCovariantDerivative
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.geometricNegativeConnection_contMDiff
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.geometricPositiveConnection_contMDiff
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.negativeCovariantDerivative_contMDiff
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.negativeCovariantDerivative_hessian_apply
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.positiveCovariantDerivative_contMDiff
+#check @IndexTheory.Index.Spin4.BundleConnectionSmooth4.positiveCovariantDerivative_hessian_apply
+#check @IndexTheory.Index.Spin4.coreChartCovariantDerivative.congr_simp
+#check @IndexTheory.Index.Spin4.SpinCCocycle4
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.MatchesCoframes
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.baseSet
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordMinus
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordMinus_localTriv
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordPlus
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordPlus_localTriv
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.casesOn
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.chiralSymbolMinus_overlap
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.chiralSymbolPlus_overlap
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.contMDiffOn_determinant
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.contMDiffOn_matrix
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.contMDiffOn_negativeAction
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.contMDiffOn_positiveAction
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.ctorIdx
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.determinantContMDiffVectorBundle
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.determinantCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.determinantCore_coordChange_eq_positiveDet
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.determinantFiber_finrank
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.determinantRealCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.determinantRealCoreIsContMDiff
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.determinantRealCore_sameFiberBundleCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.determinantRealVectorBundle
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.indexAt
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.isOpen_baseSet
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.mem_baseSet_at
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.mk
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.mk.inj
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.mk.injEq
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.mk.noConfusion
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.mk.sizeOf_spec
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeContMDiffVectorBundle
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeCore_coordChange_det
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeCore_coordChange_inner
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeFiberInnerProductSpace
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeFiberNormedAddCommGroup
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeFiber_finrank
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeLocalTriv_inner
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeRealCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeRealCoreIsContMDiff
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeRealCore_sameFiberBundleCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.negativeRealVectorBundle
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.noConfusion
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.noConfusionType
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveContMDiffVectorBundle
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveCore_coordChange_det
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveCore_coordChange_inner
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveFiberInnerProductSpace
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveFiberNormedAddCommGroup
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveFiber_finrank
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveLocalTriv_inner
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveRealCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveRealCoreIsContMDiff
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveRealCore_sameFiberBundleCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.positiveRealVectorBundle
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.rec
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.recOn
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.transition
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.transition_comp
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.transition_self
+#check @IndexTheory.Index.Spin4.negativeActionMatrixCLM
+#check @IndexTheory.Index.Spin4.negativeActionMatrixCLM_spinC
+#check @IndexTheory.Index.Spin4.positiveActionMatrixCLM
+#check @IndexTheory.Index.Spin4.positiveActionMatrixCLM_spinC
+#check @IndexTheory.Index.Spin4.MatchesMetricCoframes
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordMinus.eq_1
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.bundleCliffordPlus.eq_1
+#check @IndexTheory.Index.Spin4.bundleDiracMinus
+#check @IndexTheory.Index.Spin4.bundleDiracMinus.eq_1
+#check @IndexTheory.Index.Spin4.bundleDiracMinusLinear
+#check @IndexTheory.Index.Spin4.bundleDiracMinusLinear_apply
+#check @IndexTheory.Index.Spin4.bundleDiracMinus_add
+#check @IndexTheory.Index.Spin4.bundleDiracMinus_coframe
+#check @IndexTheory.Index.Spin4.bundleDiracMinus_complex_leibniz
+#check @IndexTheory.Index.Spin4.bundleDiracMinus_localFormula
+#check @IndexTheory.Index.Spin4.bundleDiracMinus_selectedFormula
+#check @IndexTheory.Index.Spin4.bundleDiracPlus
+#check @IndexTheory.Index.Spin4.bundleDiracPlus.eq_1
+#check @IndexTheory.Index.Spin4.bundleDiracPlusLinear
+#check @IndexTheory.Index.Spin4.bundleDiracPlusLinear_apply
+#check @IndexTheory.Index.Spin4.bundleDiracPlus_add
+#check @IndexTheory.Index.Spin4.bundleDiracPlus_coframe
+#check @IndexTheory.Index.Spin4.bundleDiracPlus_complex_leibniz
+#check @IndexTheory.Index.Spin4.bundleDiracPlus_localFormula
+#check @IndexTheory.Index.Spin4.bundleDiracPlus_selectedFormula
+#check @IndexTheory.Index.Spin4.chiralContractionMinus_coframe
+#check @IndexTheory.Index.Spin4.chiralContractionMinus_orthonormal
+#check @IndexTheory.Index.Spin4.chiralContractionPlus_coframe
+#check @IndexTheory.Index.Spin4.chiralContractionPlus_orthonormal
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.bundleDiracMinusPlus_local
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.bundleDiracMinus_eventually_local
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.bundleDiracPlusMinus_local
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.bundleDiracPlus_eventually_local
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.geometricDiracMinusPlus_local
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.geometricDiracPlusMinus_local
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.geometricForms
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.geometricForms_determinantConnection_eq
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.geometricForms_regularity
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracMinus
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracMinus.eq_1
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracMinus_congr
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracPlus
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracPlus.eq_1
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.localDiracPlus_congr
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.smoothBundleDiracMinusPlus_local
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.smoothBundleDiracPlusMinus_local
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4.casesOn
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4.determinant_smooth
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4.frame_smooth
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4.matrixForm_smooth
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4.mk
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4.negativeForm_smooth
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4.positiveForm_smooth
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4.rec
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4.recOn
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4.tangent_smooth
+#check @IndexTheory.Index.Spin4.contMDiffAt_mvfderiv_vector_apply
+#check @IndexTheory.Index.Spin4.contMDiff_bundleDiracMinus
+#check @IndexTheory.Index.Spin4.contMDiff_bundleDiracPlus
+#check @IndexTheory.Index.Spin4.smoothBundleDiracMinus
+#check @IndexTheory.Index.Spin4.smoothBundleDiracMinus_apply
+#check @IndexTheory.Index.Spin4.smoothBundleDiracPlus
+#check @IndexTheory.Index.Spin4.smoothBundleDiracPlus_apply
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.localConnectionLaplacian.eq_1
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.GermHelpers.frameConnectionLaplacian_coefficient_germ_congr
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.GermHelpers.frameDerivative_germ_congr
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.GermHelpers.frameHessian_coefficient_germ_congr
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.GermHelpers.localFrameDirac_germ_congr
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.GermHelpers.localFrameDirac_sq_germ_congr
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.chiralSymbolMinus_coe
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.chiralSymbolPlus_coe
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.fiberSymbol_axis
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localConnectionLaplacian_map
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localConnectionLaplacian_negative_coe
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localConnectionLaplacian_positive_coe
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localCovariantDerivative_map
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localDiracMinus_coe
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.localDiracPlus_coe
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.mvfderiv_negative_coe
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.mvfderiv_positive_coe
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.negativeForm_coe
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.Helpers.positiveForm_coe
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracMinusPlus_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracMinus_eventually_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracMinus_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracPlusMinus_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracPlus_eventually_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.bundleDiracPlus_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.connectionFormCovDeriv_inverseChart_metricFrame
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.fderiv_inverseChart_apply
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.fderiv_inverseChart_metricFrame
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.geometricDiracMinusPlus_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.geometricDiracPlusMinus_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.geometricNegativeLaplacian_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.geometricPositiveLaplacian_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.inverseChartPullback
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.inverseChartPullback.eq_1
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.inverseChartPullback_leviCivitaCartanForm
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.inverseChartPullback_metricFrame
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.localConnectionLaplacian_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.localDiracMinus_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.localDiracPlus_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.matrixConnectionPullback
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.matrixConnectionPullback.eq_1
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.matrixConnectionPullback_eq
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.matrixConnectionPullback_geometric_eq
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.mfderiv_inverseChart_frameTangentDerivative
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.negativeConnectionLaplacian_inverseChart
+#check @IndexTheory.Index.Spin4.BundleSquareTransport4.positiveConnectionLaplacian_inverseChart
+#check @IndexTheory.Index.Spin4.bundleDiracMinus_real_commutator
+#check @IndexTheory.Index.Spin4.bundleDiracPlus_real_commutator
+#check @IndexTheory.Index.Spin4.bundleFourierSymbolMinus
+#check @IndexTheory.Index.Spin4.bundleFourierSymbolMinus.eq_1
+#check @IndexTheory.Index.Spin4.bundleFourierSymbolMinus_apply_plus
+#check @IndexTheory.Index.Spin4.bundleFourierSymbolPlus
+#check @IndexTheory.Index.Spin4.bundleFourierSymbolPlus.eq_1
+#check @IndexTheory.Index.Spin4.bundleFourierSymbolPlus_apply_minus
+#check @IndexTheory.Index.Spin4.bundleSymbolMinus
+#check @IndexTheory.Index.Spin4.bundleSymbolMinusEquiv
+#check @IndexTheory.Index.Spin4.bundleSymbolMinusEquiv_apply
+#check @IndexTheory.Index.Spin4.bundleSymbolMinus_apply_plus
+#check @IndexTheory.Index.Spin4.bundleSymbolMinus_eq_clifford
+#check @IndexTheory.Index.Spin4.bundleSymbolMinus_localTriv
+#check @IndexTheory.Index.Spin4.bundleSymbolPlus
+#check @IndexTheory.Index.Spin4.bundleSymbolPlusEquiv
+#check @IndexTheory.Index.Spin4.bundleSymbolPlusEquiv_apply
+#check @IndexTheory.Index.Spin4.bundleSymbolPlusEquiv_symm_apply
+#check @IndexTheory.Index.Spin4.bundleSymbolPlus_apply_minus
+#check @IndexTheory.Index.Spin4.bundleSymbolPlus_eq_clifford
+#check @IndexTheory.Index.Spin4.bundleSymbolPlus_localTriv
+#check @IndexTheory.Index.Spin4.metricCovectorSharp_ne_zero
+#check @IndexTheory.Index.Spin4.metricCovectorSharp_norm_sq
+#check @IndexTheory.Index.Spin4.norm_bundleSymbolMinus_sq
+#check @IndexTheory.Index.Spin4.norm_bundleSymbolPlus_sq
+#check @IndexTheory.Index.Spin4.smoothBundleDiracMinus_real_commutator
+#check @IndexTheory.Index.Spin4.smoothBundleDiracPlus_real_commutator
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant.congr_simp
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_determinantCovariantDerivative
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_determinantForm
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_matrixForm
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_negativeCovariantDerivative
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_negativeForm
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_positiveCovariantDerivative
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_positiveForm
+#check @IndexTheory.Index.Spin4.SpinCConnectionForms4.addDeterminant_tangentForm
+#check @IndexTheory.Index.Spin4.SpinCFrameRegularity4.addDeterminant
+#check @IndexTheory.Index.Spin4.bundleDiracMinus_addDeterminant
+#check @IndexTheory.Index.Spin4.bundleDiracMinus_addDeterminant_sum
+#check @IndexTheory.Index.Spin4.bundleDiracMinus_addImaginary
+#check @IndexTheory.Index.Spin4.bundleDiracMinus_addImaginary_localFormula
+#check @IndexTheory.Index.Spin4.bundleDiracPlus_addDeterminant
+#check @IndexTheory.Index.Spin4.bundleDiracPlus_addDeterminant_sum
+#check @IndexTheory.Index.Spin4.bundleDiracPlus_addImaginary
+#check @IndexTheory.Index.Spin4.bundleDiracPlus_addImaginary_localFormula
+#check @IndexTheory.Index.Spin4.chiralSymbolMinus.eq_1
+#check @IndexTheory.Index.Spin4.chiralSymbolPlus.eq_1
+#check @IndexTheory.Index.Spin4.imaginaryOneForm
+#check @IndexTheory.Index.Spin4.imaginaryOneForm_apply
+#check @IndexTheory.Index.Spin4.imaginaryOneForm_imaginary
+#check @IndexTheory.Index.Spin4.imaginaryOneForm_imaginaryPart
+#check @IndexTheory.Index.Spin4.metricCovectorSharp
+#check @IndexTheory.Index.Spin4.metricCovectorSharp.congr_simp
+#check @IndexTheory.Index.Spin4.metricCovectorSharp_coframe
+#check @IndexTheory.Index.Spin4.metricCovectorSharp_inner
+#check @IndexTheory.Index.Spin4.negativeSpinorEvaluation.eq_1
+#check @IndexTheory.Index.Spin4.positiveSpinorEvaluation.eq_1
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.SmoothRealOneForm
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.contDiffAt_inverseChartPullback_realOneForm
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.contDiffAt_perturbedDeterminantChartForm
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.contMDiffAt_imaginaryOneForm_apply
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.contMDiffAt_realOneForm_apply
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.determinantCovariantDerivative_chartConnectionForm
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.determinantCovariantDerivative_connectionForm
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.determinantCurvatureCoordinates_perturbed
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.exteriorDerivative_add_imaginary
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.imaginaryInclusion
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.imaginaryInclusion_apply
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.inverseChartPullback_addImaginary
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.inverseChartPullback_perturbedGeometricForms
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.matrixConnectionPullback_perturbed_eq
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbationExteriorDerivativeInFrame
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDeterminantChartForm
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDeterminantConnection_curvature
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDiracMinusPlus_weitzenbock
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDiracMinusPlus_weitzenbock_chart
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDiracPlusMinus_weitzenbock
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedDiracPlusMinus_weitzenbock_chart
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedGeometricForms
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedGeometricForms_regularity
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.realExteriorDerivative
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.realExteriorDerivative.eq_1
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.Helpers.contDiffAt_inverseChartPullback_determinantForm
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.Helpers.determinantChartForm_inverseChart_eq
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.Helpers.determinantCurvatureCoordinates_inverseChartPullback
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.Helpers.inverseChartPullback_determinantForm_eventuallyEq
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.contDiffAt_negativeChartCoordinates
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.contDiffAt_positiveChartCoordinates
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureCoordinates_eq_actual
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureInFrame
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureInFrame_eq
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureInFrame_imaginary
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureInFrame_overlap
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.geometricDiracMinusPlus_weitzenbock
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.geometricDiracMinusPlus_weitzenbock_chart
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.geometricDiracPlusMinus_weitzenbock
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.geometricDiracPlusMinus_weitzenbock_chart
+#check @IndexTheory.Index.Spin4.realClifford4_finiteDimensional
+#check @IndexTheory.Index.Spin4.realClifford4_finrank
+#check @IndexTheory.Index.Spin4.representation_injective
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.baseSet
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.casesOn
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.circleCocycle
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.cocycle
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.cocycle_baseSet
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.cocycle_indexAt
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.cocycle_transition
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.ctorIdx
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.indexAt
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.isOpen_baseSet
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.matchesCoframes
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.matchesMetricCoframes
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mem_baseSet_at
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mk
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mk.inj
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mk.injEq
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mk.noConfusion
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.mk.sizeOf_spec
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.noConfusion
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.noConfusionType
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.positive_metricCoframes
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.rec
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.recOn
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.smooth_metricCoframes
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.subset_baseSet
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.CoverRefinement.toIndex
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.baseSet
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.casesOn
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.commonRefinement
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.commonRefinement_baseSet
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.contMDiffOn_scalar
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.ctorIdx
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.indexAt
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.isOpen_baseSet
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mem_baseSet_at
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mk
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mk.inj
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mk.injEq
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mk.noConfusion
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.mk.sizeOf_spec
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.noConfusion
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.noConfusionType
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.onCommonRefinement
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.onCommonRefinement_transition
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.rec
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.recOn
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.transition
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.transition_comp
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.transition_self
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.twistedCocycle
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.twistedCocycle_determinant
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.twistedCocycle_matchesMetricCoframes
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.twistedCocycle_positive_metricCoframes
+#check @IndexTheory.Index.Spin4.CocycleRefinement4.SmoothCircleCocycle.twistedCocycle_smooth_metricCoframes
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.casesOn
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.contMDiffOn_scalar
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.ctorIdx
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineContMDiffVectorBundle
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineFiber_finrank
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineRealCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineRealCoreIsContMDiff
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineRealCore_sameFiberBundleCore
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.lineRealVectorBundle
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.mk
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.mk.inj
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.mk.injEq
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.mk.noConfusion
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.mk.sizeOf_spec
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.noConfusion
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.noConfusionType
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.rec
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.recOn
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.transition
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.transition_comp
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.CircleCocycleOn.transition_self
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.MatchesCoframes.eq_1
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.twist
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.twist_baseSet
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.twist_determinant
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.twist_determinantCore_coordChange
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.twist_indexAt
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.twist_matchesCoframes_iff
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.twist_matrix
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.twist_negativeCore_coordChange
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.twist_positiveCore_coordChange
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.twist_tangent
+#check @IndexTheory.Index.Spin4.SpinCCocycle4.twist_transition
+#check @IndexTheory.Index.Spin4.spinCCentralCircle_mul_comm
+#check @IndexTheory.Index.Spin4.spinCCentralCircle_mul_fiber
+#check @IndexTheory.Index.Spin4.spinCCentralCircle_mul_matrix
+#check @IndexTheory.Index.Spin4.spinCTangentIsometry_linearDet
+#check @IndexTheory.Index.Spin4.spinCTangentIsometry_range
+#check @IndexTheory.Index.Spin4.spinCTangentIsometry_surjective_positive
+#check @IndexTheory.Index.Spin4.spinReflectionPair
+#check @IndexTheory.Index.Spin4.spinReflectionPair_tangent
+#check @IndexTheory.Index.Spin4.spinTangentIsometry_linearDet
+#check @IndexTheory.Index.Spin4.spinTangentIsometry_range
+#check @IndexTheory.Index.Spin4.spinTangentIsometry_surjective_positive
+#check @IndexTheory.Index.Spin4.unitClifford
+#check @IndexTheory.Index.Spin4.unitClifford_conjugate
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.cancels
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.casesOn
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.contMDiffOn_scalar
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.ctorIdx
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.mk
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.mk.inj
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.mk.injEq
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.mk.noConfusion
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.mk.sizeOf_spec
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.noConfusion
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.noConfusionType
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.rec
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.recOn
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.Correction.scalar
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.baseSet
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.casesOn
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.circleDefect
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.circleDefect_matrix_entry
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.circleDefect_quadruple
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.circleDefect_spec
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.circleDefect_unique
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.contMDiffOn_circleDefect
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.contMDiffOn_matrix
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.corrected
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.corrected_determinant
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.corrected_spinor
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.corrected_tangent
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.corrected_transition
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.ctorIdx
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.indexAt
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.isOpen_baseSet
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mem_baseSet_at
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk.congr_simp
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk.inj
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk.injEq
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk.noConfusion
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.mk.sizeOf_spec
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.noConfusion
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.noConfusionType
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.rec
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.recOn
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.tangent_comp
+#check @IndexTheory.Index.Spin4.SpinCDefect4.OverlapLifts.transition
+#check @IndexTheory.Index.Spin4.SpinCDefect4.cochainLifts
+#check @IndexTheory.Index.Spin4.SpinCDefect4.cochainLifts.eq_1
+#check @IndexTheory.Index.Spin4.SpinCDefect4.cochainLifts_defect
+#check @IndexTheory.Index.Spin4.SpinCDefect4.corrected_triple
+#check @IndexTheory.Index.Spin4.SpinCDefect4.defect
+#check @IndexTheory.Index.Spin4.SpinCDefect4.defect.eq_1
+#check @IndexTheory.Index.Spin4.SpinCDefect4.defectScalar
+#check @IndexTheory.Index.Spin4.SpinCDefect4.defectScalar_central_cochain
+#check @IndexTheory.Index.Spin4.SpinCDefect4.defectScalar_factor
+#check @IndexTheory.Index.Spin4.SpinCDefect4.defectScalar_quadruple
+#check @IndexTheory.Index.Spin4.SpinCDefect4.defectScalar_spec
+#check @IndexTheory.Index.Spin4.SpinCDefect4.defect_tangent
+#check @IndexTheory.Index.Spin4.SpinCDefect4.inverseCochainCorrection
+#check @IndexTheory.Index.Spin4.SpinCDefect4.inverseCochainCorrection_recovers
+#check @IndexTheory.Index.Spin4.SpinCDefect4.kernelScalar
+#check @IndexTheory.Index.Spin4.SpinCDefect4.kernelScalar.eq_1
+#check @IndexTheory.Index.Spin4.SpinCDefect4.kernelScalar_spec
+#check @IndexTheory.Index.Spin4.SpinCDefect4.kernelScalar_unique
+#check @IndexTheory.Index.Spin4.SpinCDefectGeometry4.RawMatchesMetricCoframes
+#check @IndexTheory.Index.Spin4.SpinCDefectGeometry4.corrected_bundleSymbolMinus_localTriv
+#check @IndexTheory.Index.Spin4.SpinCDefectGeometry4.corrected_bundleSymbolPlus_localTriv
+#check @IndexTheory.Index.Spin4.SpinCDefectGeometry4.corrected_matchesMetricCoframes_iff
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.circleLogDerivative
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.circleLogDerivative_imaginary
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.circleLogDerivative_mul
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.circle_star_eq_inv
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.contMDiffAt_complex_smul_cotangent
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.contMDiffAt_mvfderiv_apply
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.contMDiffAt_mvfderiv_hom
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.mvfderiv_clm_comp_apply
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.Helpers.mvfderiv_complex_mul_apply
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.chosenPartition
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.chosenPartition_subordinate
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffAt_determinantForm
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffAt_logForm
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffAt_logForm_apply
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffAt_partitionForm
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffAt_partitionForm_apply
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffOn_determinantForm_apply
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.contMDiffOn_partitionForm_apply
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.contMDiff_partitionConnection
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection_complex_leibniz
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection_contMDiff
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection_localFormula
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection_metric
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantCore_coordChange_inner
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantFiberInnerProductSpace
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantFiberNormedAddCommGroup
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantForm
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantForm_imaginary
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantForm_overlap
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantLocalTriv_inner
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantTransition
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.exists_subordinate_partition
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.logForm
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.logForm.eq_1
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.logForm_apply
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.logForm_comp
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.logForm_imaginary
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.mem_baseSet_of_mem_finsupport
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionConnection
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionConnection_complex_leibniz
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionConnection_contMDiff
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionConnection_localFormula
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionConnection_metric
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm.eq_1
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm_apply_finsum
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm_eq_finsum
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm_imaginary
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionForm_overlap
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionOperatorForm
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.partitionOperatorForm_overlap
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantConnection.congr_simp
+#check @IndexTheory.Index.Spin4.DeterminantConnection4.determinantForm.congr_simp
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.connectionFormCurvature_scalar
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.contDiffAt_determinantChartForm
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.coreChartCovariantDerivative_connectionForm
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvature
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvature.congr_simp
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvature.eq_1
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvatureTwoForm
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvatureTwoForm_apply
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvatureTwoForm_overlap
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvature_imaginary
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvature_overlap
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartForm
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartForm.congr_simp
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartForm_apply
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartForm_curvature
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartForm_operator
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantConnection_connectionForm
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.fderiv_imaginary_oneForm
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.scalarOperatorForm
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.scalarOperatorForm.eq_1
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.scalarOperatorForm_fderiv
+#check @IndexTheory.Index.Spin4.DeterminantCurvature4.determinantChartCurvatureTwoForm.congr_simp
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.contDiffAt_determinantChartCurvatureTwoForm
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.contMDiff_determinantCurvatureTwoForm
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantChartCurvatureTwoForm_comp
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantChartCurvatureTwoForm_eq_intrinsic
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantChartCurvatureTwoForm_eq_riemannOp
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantChartCurvatureTwoForm_inverseChart
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureInFrame_eq_intrinsic
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureSection
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureTwoForm
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureTwoForm.congr_simp
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureTwoForm_inCoordinates
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureValue
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureValue.eq_1
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureValue_imaginary
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinantCurvatureValue_self
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinant_riemannOp_scalar
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinant_selected_triv_apply
+#check @IndexTheory.Index.Spin4.DeterminantCurvatureDescent4.determinant_selected_triv_symm
+#check @IndexTheory.Index.Spin4.CliffordSpin4
+#check @IndexTheory.Index.Spin4.CliffordSpinC4
+#check @IndexTheory.Index.Spin4.RealClifford4
+#check @IndexTheory.Index.Spin4.cliffordVector_injective
+#check @IndexTheory.Index.Spin4.negativeMatrix
+#check @IndexTheory.Index.Spin4.negativeMatrix.eq_1
+#check @IndexTheory.Index.Spin4.negativeMatrix_apply
+#check @IndexTheory.Index.Spin4.negativeSpinorEquiv.eq_1
+#check @IndexTheory.Index.Spin4.positiveMatrix
+#check @IndexTheory.Index.Spin4.positiveMatrix.eq_1
+#check @IndexTheory.Index.Spin4.positiveMatrix_apply
+#check @IndexTheory.Index.Spin4.positiveSpinorEquiv.eq_1
+#check @IndexTheory.Index.Spin4.representation_even_chirality
+#check @IndexTheory.Index.Spin4.representation_star
+#check @IndexTheory.Index.Spin4.spinCCentralCircle
+#check @IndexTheory.Index.Spin4.spinCCentralCircle_determinant
+#check @IndexTheory.Index.Spin4.spinCCentralCircle_fiber
+#check @IndexTheory.Index.Spin4.spinCCentralCircle_matrix
+#check @IndexTheory.Index.Spin4.spinCCentralCircle_tangent
+#check @IndexTheory.Index.Spin4.spinCDeterminant
+#check @IndexTheory.Index.Spin4.spinCDeterminantCover
+#check @IndexTheory.Index.Spin4.spinCDeterminant_mk
+#check @IndexTheory.Index.Spin4.spinCDiagonal
+#check @IndexTheory.Index.Spin4.spinCDiagonalSign
+#check @IndexTheory.Index.Spin4.spinCDiagonalSign_sq
+#check @IndexTheory.Index.Spin4.spinCDiagonal_normal
+#check @IndexTheory.Index.Spin4.spinCFiberLinearEquiv
+#check @IndexTheory.Index.Spin4.spinCFiberLinearEquiv_inner
+#check @IndexTheory.Index.Spin4.spinCFiberRepresentation
+#check @IndexTheory.Index.Spin4.spinCFiberRepresentation_apply
+#check @IndexTheory.Index.Spin4.spinCFiberRepresentation_chirality
+#check @IndexTheory.Index.Spin4.spinCFiberRepresentation_covariance
+#check @IndexTheory.Index.Spin4.spinCFiberRepresentation_mem_negative
+#check @IndexTheory.Index.Spin4.spinCFiberRepresentation_mem_positive
+#check @IndexTheory.Index.Spin4.spinCMatrixCover
+#check @IndexTheory.Index.Spin4.spinCMatrixRepresentation
+#check @IndexTheory.Index.Spin4.spinCMatrixRepresentation_chiral_det
+#check @IndexTheory.Index.Spin4.spinCMatrixRepresentation_chirality
+#check @IndexTheory.Index.Spin4.spinCMatrixRepresentation_covariance
+#check @IndexTheory.Index.Spin4.spinCMatrixRepresentation_mk
+#check @IndexTheory.Index.Spin4.spinCMatrixRepresentation_supertrace
+#check @IndexTheory.Index.Spin4.spinCNegativeEquiv
+#check @IndexTheory.Index.Spin4.spinCNegativeEquiv.eq_1
+#check @IndexTheory.Index.Spin4.spinCNegativeEquiv_det
+#check @IndexTheory.Index.Spin4.spinCPositiveEquiv
+#check @IndexTheory.Index.Spin4.spinCPositiveEquiv.eq_1
+#check @IndexTheory.Index.Spin4.spinCPositiveEquiv_det
+#check @IndexTheory.Index.Spin4.spinCTangentIsometry
+#check @IndexTheory.Index.Spin4.spinCTangentIsometry_det
+#check @IndexTheory.Index.Spin4.spinCTangentIsometry_mk
+#check @IndexTheory.Index.Spin4.spinMatrixRepresentation
+#check @IndexTheory.Index.Spin4.spinMatrixRepresentation_chiral_det
+#check @IndexTheory.Index.Spin4.spinMatrixRepresentation_chirality
+#check @IndexTheory.Index.Spin4.spinMatrixRepresentation_covariance
+#check @IndexTheory.Index.Spin4.spinMatrixRepresentation_negOne
+#check @IndexTheory.Index.Spin4.spinNegOne
+#check @IndexTheory.Index.Spin4.spinNegOne_coe
+#check @IndexTheory.Index.Spin4.spinNegOne_commute
+#check @IndexTheory.Index.Spin4.spinNegOne_sq
+#check @IndexTheory.Index.Spin4.spinTangentAction
+#check @IndexTheory.Index.Spin4.spinTangentAction_clifford
+#check @IndexTheory.Index.Spin4.spinTangentAction_mul
+#check @IndexTheory.Index.Spin4.spinTangentAction_norm
+#check @IndexTheory.Index.Spin4.spinTangentAction_one
+#check @IndexTheory.Index.Spin4.spinTangentAction_symbol
+#check @IndexTheory.Index.Spin4.spinTangentIsometry
+#check @IndexTheory.Index.Spin4.spinTangentIsometry_negOne
+#check @IndexTheory.Index.Spin4.spinTangentLinearEquiv
+#check @IndexTheory.Index.Spin4.supertrace_four_symbols
+#check @IndexTheory.Index.Spin4.symbol_injective
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.negativeConnectionLaplacian.congr_simp
+#check @IndexTheory.Index.Spin4.BundleConnectionLaplacian4.positiveConnectionLaplacian.congr_simp
+#check @IndexTheory.Index.Spin4.BundleWeitzenbock4.determinantCurvatureInFrame.congr_simp
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.bundleTwoFormMinus
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.bundleTwoFormMinus_localTriv
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.bundleTwoFormPlus
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.bundleTwoFormPlus_localTriv
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.coframe_inverse_changeFrame
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.complexFormCoordinates
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.complexFormCoordinates.eq_1
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.complexFormCoordinates_changeFrame
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.complexFormCoordinates_coframe
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.contMDiffAt_metricTwoFormCoordinates
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.contMDiffAt_metricTwoFormMinus
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.contMDiffAt_metricTwoFormPlus
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.contMDiffAt_tangentTwoForm_apply
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.contMDiffAt_twoForm_apply
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.determinantCurvatureCoordinates_center
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.fiberTwoForm_chirality
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.fiberTwoForm_covariance
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.geometricDiracMinusPlus_intrinsic
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.geometricDiracPlusMinus_intrinsic
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.metricTwoFormMinus
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.metricTwoFormMinus_localTriv
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.metricTwoFormPlus
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.metricTwoFormPlus_localTriv
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.negativeTwoFormAction
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.negativeTwoFormActionCLM
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.negativeTwoFormAction_covariance
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.negativeTwoFormAction_overlap
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.positiveTwoFormAction
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.positiveTwoFormActionCLM
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.positiveTwoFormAction_covariance
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.positiveTwoFormAction_overlap
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.smoothTwoFormMinus
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.smoothTwoFormPlus
+#check @IndexTheory.Index.Spin4.IntrinsicCurvatureAction4.tangentMatrix_inverse
+#check @IndexTheory.Index.TwoFormCoordinates4.changeFrame.eq_1
+#check @IndexTheory.Index.TwoFormWedge4.coordinates.eq_1
+#check @IndexTheory.Index.Spin4.spinCCentralCircle_injective
+#check @IndexTheory.Index.Spin4.spinCDiagonalSign.eq_1
+#check @IndexTheory.Index.Spin4.spinCMatrixRepresentation_injective
+#check @IndexTheory.Index.Spin4.spinCTangentIsometry_eq_iff
+#check @IndexTheory.Index.Spin4.spinCTangentIsometry_eq_one_iff
+#check @IndexTheory.Index.Spin4.spinCTangentIsometry_ker
+#check @IndexTheory.Index.Spin4.spinMatrixRepresentation_injective
+#check @IndexTheory.Index.Spin4.spinNegOne_ne_one
+#check @IndexTheory.Index.Spin4.spinTangentIsometry_eq_iff
+#check @IndexTheory.Index.Spin4.spinTangentIsometry_eq_one_iff
+#check @IndexTheory.Index.Spin4.contMDiffAt_cartanFrameConnection_vector
+#check @IndexTheory.Index.Spin4.contMDiffAt_leviCivitaCartanForm_vector
+#check @IndexTheory.Index.Spin4.leviCivitaCartanForm
+#check @IndexTheory.Index.Spin4.leviCivitaCartanForm_apply
+#check @IndexTheory.Index.Spin4.leviCivitaCartanForm_covariantDerivative
+#check @IndexTheory.Index.Spin4.leviCivitaCartanForm_overlap
+#check @IndexTheory.Index.Spin4.leviCivitaCartanForm_skew
+#check @IndexTheory.Index.Spin4.leviCivitaSpinCConnectionForms
+#check @IndexTheory.Index.Spin4.leviCivitaSpinCConnectionForms_regularity
+#check @IndexTheory.Index.Spin4.contDiffAt_spinFrameRemainder
+#check @IndexTheory.Index.Spin4.contDiffAt_spinFrameRotor_matrix
+#check @IndexTheory.Index.Spin4.contDiffAt_spinLocalLift_matrix
+#check @IndexTheory.Index.Spin4.eventually_spinLocalLiftDomain
+#check @IndexTheory.Index.Spin4.exists_local_spinC_lift
+#check @IndexTheory.Index.Spin4.exists_local_spin_lift
+#check @IndexTheory.Index.Spin4.exists_local_spin_lift_with_value
+#check @IndexTheory.Index.Spin4.isOpen_spinLocalLiftDomain
+#check @IndexTheory.Index.Spin4.orthogonalCLM
+#check @IndexTheory.Index.Spin4.positive_orthogonal_fix_first_three
+#check @IndexTheory.Index.Spin4.spinFrameRemainder
+#check @IndexTheory.Index.Spin4.spinFrameRemainder.eq_1
+#check @IndexTheory.Index.Spin4.spinFrameRemainder_det
+#check @IndexTheory.Index.Spin4.spinFrameRemainder_fixes
+#check @IndexTheory.Index.Spin4.spinFrameRemainder_one
+#check @IndexTheory.Index.Spin4.spinFrameRotor
+#check @IndexTheory.Index.Spin4.spinFrameRotor.eq_1
+#check @IndexTheory.Index.Spin4.spinFrameRotor_one
+#check @IndexTheory.Index.Spin4.spinLocalLift
+#check @IndexTheory.Index.Spin4.spinLocalLift.eq_1
+#check @IndexTheory.Index.Spin4.spinLocalLiftDomain
+#check @IndexTheory.Index.Spin4.spinLocalLiftDomain.eq_1
+#check @IndexTheory.Index.Spin4.spinLocalLiftDomain_one
+#check @IndexTheory.Index.Spin4.spinLocalLift_near_one
+#check @IndexTheory.Index.Spin4.spinLocalLift_one
+#check @IndexTheory.Index.Spin4.spinLocalLift_tangent
+#check @IndexTheory.Index.Spin4.contDiffAt_spinCTangentCLM_of_matrix
+#check @IndexTheory.Index.Spin4.contDiffAt_spinRotorMatrix
+#check @IndexTheory.Index.Spin4.contDiffAt_spinRotorOrOne_matrix
+#check @IndexTheory.Index.Spin4.contDiffAt_spinTangentCLM_of_matrix
+#check @IndexTheory.Index.Spin4.reflection_normalize
+#check @IndexTheory.Index.Spin4.spinAdjointCLM
+#check @IndexTheory.Index.Spin4.spinCTangentCLM_from_matrix
+#check @IndexTheory.Index.Spin4.spinRotor
+#check @IndexTheory.Index.Spin4.spinRotor.eq_1
+#check @IndexTheory.Index.Spin4.spinRotorMatrix
+#check @IndexTheory.Index.Spin4.spinRotorOrOne
+#check @IndexTheory.Index.Spin4.spinRotorOrOne_eq
+#check @IndexTheory.Index.Spin4.spinRotorOrOne_matrix
+#check @IndexTheory.Index.Spin4.spinRotorOrOne_self
+#check @IndexTheory.Index.Spin4.spinRotor_fixes_orthogonal
+#check @IndexTheory.Index.Spin4.spinRotor_maps_unit
+#check @IndexTheory.Index.Spin4.spinRotor_matrix
+#check @IndexTheory.Index.Spin4.spinRotor_tangent
+#check @IndexTheory.Index.Spin4.spinSymbolLeftInverse
+#check @IndexTheory.Index.Spin4.spinSymbolLeftInverse_symbol
+#check @IndexTheory.Index.Spin4.spinTangentCLM
+#check @Complex.ofRealHom.eq_1
+#check @IndexTheory.Index.Spin4.clifford_commutant_scalar
+#check @IndexTheory.Index.Spin4.clifford_contraction_orthonormal
+#check @IndexTheory.Index.Spin4.complexMatrixMulCLM
+#check @IndexTheory.Index.Spin4.fderiv_complexMatrix_det_two
+#check @IndexTheory.Index.Spin4.fderiv_complexMatrix_mul
+#check @IndexTheory.Index.Spin4.positiveMatrixCLM
+#check @IndexTheory.Index.Spin4.positiveMatrix_mul_right
+#check @IndexTheory.Index.Spin4.positiveTrace
+#check @IndexTheory.Index.Spin4.positiveTrace.eq_1
+#check @IndexTheory.Index.Spin4.positiveTrace_eq
+#check @IndexTheory.Index.Spin4.positiveTrace_spinCLogDerivative
+#check @IndexTheory.Index.Spin4.positiveTrace_spinCMatrix
+#check @IndexTheory.Index.Spin4.positiveTrace_spinC_conjugate
+#check @IndexTheory.Index.Spin4.spinCDeterminantLogDerivative
+#check @IndexTheory.Index.Spin4.spinCDeterminantLogDerivative.eq_1
+#check @IndexTheory.Index.Spin4.spinCLogDerivative
+#check @IndexTheory.Index.Spin4.spinCLogDerivative_clifford
+#check @IndexTheory.Index.Spin4.spinCLogDerivative_determinant
+#check @IndexTheory.Index.Spin4.spinCLogDerivative_eq_spinCMatrix
+#check @IndexTheory.Index.Spin4.spinCMatrix_conjugate
+#check @IndexTheory.Index.Spin4.spinCMatrix_connection_transition
+#check @IndexTheory.Index.Spin4.spinCMatrix_unique
+#check @IndexTheory.Index.Spin4.spinCTangentCLM
+#check @IndexTheory.Index.Spin4.spinCTangentCLM.eq_1
+#check @IndexTheory.Index.Spin4.spinCTangentConjugate
+#check @IndexTheory.Index.Spin4.spinCTangentConjugate_skew
+#check @IndexTheory.Index.Spin4.spinCTangentLogDerivative
+#check @IndexTheory.Index.Spin4.spinCTangentLogDerivative_skew
+#check @IndexTheory.Index.Spin4.spinCTransformDeterminantConnection
+#check @IndexTheory.Index.Spin4.spinCTransformDeterminantConnection_apply
+#check @IndexTheory.Index.Spin4.spinCTransformTangentConnection
+#check @IndexTheory.Index.Spin4.spinCTransformTangentConnection_apply
+#check @IndexTheory.Index.Spin4.spinCTwoFormAction
+#check @IndexTheory.Index.Spin4.spinCTwoFormAction.eq_1
+#check @IndexTheory.Index.Spin4.spinC_connection_covariantDerivative
+#check @IndexTheory.Index.Spin4.spinC_differentiated_covariance
+#check @IndexTheory.Index.Spin4.spinC_localFrameDirac_covariance
+#check @IndexTheory.Index.Spin4.spinC_twoFormClifford_conjugate
+#check @IndexTheory.Index.Spin4.spinC_twoFormClifford_covariance
+#check @IndexTheory.Index.Spin4.symbol_mul_exterior
+#check @IndexTheory.Index.Spin4.CartanTorsionFreeAt
+#check @IndexTheory.Index.Spin4.cliffordAction_coordinates
+#check @IndexTheory.Index.Spin4.cliffordAction_single
+#check @IndexTheory.Index.Spin4.covDeriv_frameTangentDerivative
+#check @IndexTheory.Index.Spin4.differentiableAt_tangentSpinConnection
+#check @IndexTheory.Index.Spin4.fderiv_localFrameDirac
+#check @IndexTheory.Index.Spin4.frameConnectionLaplacian
+#check @IndexTheory.Index.Spin4.frameConnectionLaplacian.eq_1
+#check @IndexTheory.Index.Spin4.frameDerivative
+#check @IndexTheory.Index.Spin4.frameDerivative.eq_1
+#check @IndexTheory.Index.Spin4.frameHessian
+#check @IndexTheory.Index.Spin4.frameHessian.eq_1
+#check @IndexTheory.Index.Spin4.frameHessian_antisymm
+#check @IndexTheory.Index.Spin4.frameTangentDerivative
+#check @IndexTheory.Index.Spin4.localFrameDirac_sq_cartan
+#check @IndexTheory.Index.Spin4.localFrameDirac_sq_hessian
+#check @IndexTheory.Index.Spin4.spinCAction_frameContraction
+#check @IndexTheory.Index.Spin4.tangentSpinConnection_curvature_contraction
+#check @IndexTheory.Index.Spin4.tangentSpinConnection_diracSquare_cartan
+#check @IndexTheory.Index.connectionFormCovDerivLinear
+#check @IndexTheory.Index.connectionFormCovDerivLinear_apply
+#check @IndexTheory.Index.connectionFormCovDeriv_variable_commutator
+#check @IndexTheory.Index.fderiv_connectionFormCovDeriv_variable
+#check @IndexTheory.Index.Spin4.cliffordAction
+#check @IndexTheory.Index.Spin4.cliffordAction_apply
+#check @IndexTheory.Index.Spin4.connectionFormCovDeriv_add_determinant
+#check @IndexTheory.Index.Spin4.fderiv_cliffordProduct
+#check @IndexTheory.Index.Spin4.localFrameDirac
+#check @IndexTheory.Index.Spin4.localFrameDirac.eq_1
+#check @IndexTheory.Index.Spin4.localFrameDirac_add_determinant
+#check @IndexTheory.Index.Spin4.matrixAction_complex_smul
+#check @IndexTheory.Index.Spin4.matrixAction_one
+#check @IndexTheory.Index.Spin4.matrixAction_smul_spinor
+#check @IndexTheory.Index.Spin4.matrixAction_symbolComplex
+#check @IndexTheory.Index.Spin4.spinCAction_cliffordAction
+#check @IndexTheory.Index.Spin4.spinCMatrix_symbol_commutator
+#check @IndexTheory.Index.Spin4.spinConnection_add_determinant
+#check @IndexTheory.Index.Spin4.tangentSpinConnection_clifford_compatible
+#check @IndexTheory.Index.Spin4.SpinCCoefficients
+#check @IndexTheory.Index.Spin4.differentiableAt_spinCoefficientForm
+#check @IndexTheory.Index.Spin4.fderiv_rotationConnection
+#check @IndexTheory.Index.Spin4.fderiv_spinCoefficientForm
+#check @IndexTheory.Index.Spin4.fderiv_spinConnection
+#check @IndexTheory.Index.Spin4.matrixAction
+#check @IndexTheory.Index.Spin4.matrixAction.eq_1
+#check @IndexTheory.Index.Spin4.matrixActionCLM
+#check @IndexTheory.Index.Spin4.matrixAction_add
+#check @IndexTheory.Index.Spin4.matrixAction_apply
+#check @IndexTheory.Index.Spin4.matrixAction_mul
+#check @IndexTheory.Index.Spin4.matrixAction_smul
+#check @IndexTheory.Index.Spin4.modelSpinConnection
+#check @IndexTheory.Index.Spin4.modelSpinConnection_curvature
+#check @IndexTheory.Index.Spin4.realEndMatrix
+#check @IndexTheory.Index.Spin4.realEndMatrix.eq_1
+#check @IndexTheory.Index.Spin4.realEndMatrixCLM
+#check @IndexTheory.Index.Spin4.realEndMatrix_comp
+#check @IndexTheory.Index.Spin4.realEndMatrix_skew
+#check @IndexTheory.Index.Spin4.realEndMatrix_toEuclideanLin
+#check @IndexTheory.Index.Spin4.rotationCoefficients
+#check @IndexTheory.Index.Spin4.rotationCoefficients_commutator
+#check @IndexTheory.Index.Spin4.rotationConnection
+#check @IndexTheory.Index.Spin4.rotationConnection_curvature
+#check @IndexTheory.Index.Spin4.skewMatrix_rotationCoefficients
+#check @IndexTheory.Index.Spin4.spinCAction
+#check @IndexTheory.Index.Spin4.spinCAction_eq
+#check @IndexTheory.Index.Spin4.spinCAction_inner
+#check @IndexTheory.Index.Spin4.spinCAction_lie
+#check @IndexTheory.Index.Spin4.spinCBracket
+#check @IndexTheory.Index.Spin4.spinCBracket.eq_1
+#check @IndexTheory.Index.Spin4.spinCMatrix
+#check @IndexTheory.Index.Spin4.spinCMatrix.eq_1
+#check @IndexTheory.Index.Spin4.spinCMatrixCLM
+#check @IndexTheory.Index.Spin4.spinCMatrix_conjTranspose
+#check @IndexTheory.Index.Spin4.spinCMatrix_lie
+#check @IndexTheory.Index.Spin4.spinCoefficientCurvature
+#check @IndexTheory.Index.Spin4.spinCoefficientCurvature.eq_1
+#check @IndexTheory.Index.Spin4.spinCoefficientForm
+#check @IndexTheory.Index.Spin4.spinConnection
+#check @IndexTheory.Index.Spin4.spinConnection.eq_1
+#check @IndexTheory.Index.Spin4.spinConnection_curvature
+#check @IndexTheory.Index.Spin4.spinConnection_curvature_explicit
+#check @IndexTheory.Index.Spin4.spinCovariantDerivative
+#check @IndexTheory.Index.Spin4.spinCovariantDerivative.eq_1
+#check @IndexTheory.Index.Spin4.spinCovariantDerivative_commutator
+#check @IndexTheory.Index.Spin4.spinCovariantDerivative_metric
+#check @IndexTheory.Index.Spin4.spinLiftCLM
+#check @IndexTheory.Index.Spin4.tangentSpinConnection
+#check @IndexTheory.Index.Spin4.tangentSpinConnection.eq_1
+#check @IndexTheory.Index.Spin4.tangentSpinConnection_curvature
+#check @IndexTheory.Index.Spin4.bivector
+#check @IndexTheory.Index.Spin4.bivector.eq_1
+#check @IndexTheory.Index.Spin4.chirality_commutes_diracPotential
+#check @IndexTheory.Index.Spin4.chirality_commutes_twoFormClifford
+#check @IndexTheory.Index.Spin4.complexWedgeTop
+#check @IndexTheory.Index.Spin4.complexWedgeTop.eq_1
+#check @IndexTheory.Index.Spin4.complexWedgeTop_coordinates
+#check @IndexTheory.Index.Spin4.complexWedgeTop_real
+#check @IndexTheory.Index.Spin4.curvatureCoordinates
+#check @IndexTheory.Index.Spin4.curvatureCoordinates.eq_1
+#check @IndexTheory.Index.Spin4.diracPotential
+#check @IndexTheory.Index.Spin4.diracPotential.eq_1
+#check @IndexTheory.Index.Spin4.ordered_supertrace_spinCurvature
+#check @IndexTheory.Index.Spin4.skewBracket
+#check @IndexTheory.Index.Spin4.skewBracket.eq_1
+#check @IndexTheory.Index.Spin4.spinCurvature
+#check @IndexTheory.Index.Spin4.spinCurvature.eq_1
+#check @IndexTheory.Index.Spin4.spinCurvatureOrdered
+#check @IndexTheory.Index.Spin4.spinCurvatureOrdered.eq_1
+#check @IndexTheory.Index.Spin4.spinLift
+#check @IndexTheory.Index.Spin4.spinLift.eq_1
+#check @IndexTheory.Index.Spin4.spinLift_commutator
+#check @IndexTheory.Index.Spin4.spinLift_lie
+#check @IndexTheory.Index.Spin4.sum_supertrace_spinCurvatureOrdered
+#check @IndexTheory.Index.Spin4.sum_supertrace_spinCurvatureOrdered_eq
+#check @IndexTheory.Index.Spin4.sum_supertrace_spinCurvatureOrdered_form
+#check @IndexTheory.Index.Spin4.supertrace_diracPotential
+#check @IndexTheory.Index.Spin4.supertrace_diracPotential_sq
+#check @IndexTheory.Index.Spin4.supertrace_diracPotential_sq_form
+#check @IndexTheory.Index.Spin4.supertrace_scalar_add_twoForm_sq
+#check @IndexTheory.Index.Spin4.supertrace_spinCurvatureOrdered_sq
+#check @IndexTheory.Index.Spin4.supertrace_spinCurvature_sq
+#check @IndexTheory.Index.Spin4.supertrace_twoFormClifford
+#check @IndexTheory.Index.Spin4.supertrace_twoFormClifford_mul
+#check @IndexTheory.Index.Spin4.twoFormClifford
+#check @IndexTheory.Index.Spin4.twoFormClifford.eq_1
+#check @IndexTheory.Index.Spin4.twoFormClifford_eq
+#check @IndexTheory.Index.Spin4.connectionFormCovDeriv_chirality
+#check @IndexTheory.Index.Spin4.connectionFormCovDeriv_smul
+#check @IndexTheory.Index.Spin4.determinantCurvatureCoordinates_imaginary
+#check @IndexTheory.Index.Spin4.diracPotential_determinantCurvature_hermitian
+#check @IndexTheory.Index.Spin4.fderiv_determinant_imaginary
+#check @IndexTheory.Index.Spin4.fderiv_fiberChirality
+#check @IndexTheory.Index.Spin4.frameChiralSymbolEquiv
+#check @IndexTheory.Index.Spin4.frameCliffordSymbol
+#check @IndexTheory.Index.Spin4.frameCliffordSymbol.eq_1
+#check @IndexTheory.Index.Spin4.frameCliffordSymbol_isUnit
+#check @IndexTheory.Index.Spin4.frameCovector
+#check @IndexTheory.Index.Spin4.frameCovector.eq_1
+#check @IndexTheory.Index.Spin4.frameCovector_ne_zero
+#check @IndexTheory.Index.Spin4.localFrameDirac_chirality
+#check @IndexTheory.Index.Spin4.localFrameDirac_congr_of_eventuallyEq
+#check @IndexTheory.Index.Spin4.localFrameDirac_leibniz
+#check @IndexTheory.Index.Spin4.localFrameDirac_leibniz_real
+#check @IndexTheory.Index.Spin4.localFrameDirac_mem_negative
+#check @IndexTheory.Index.Spin4.localFrameDirac_mem_positive
+#check @IndexTheory.Index.Spin4.matrixAction_clifford_chirality
+#check @IndexTheory.Index.Spin4.spinCMatrix_chirality
+#check @IndexTheory.Index.Spin4.spinConnection_chirality
+#check @IndexTheory.Index.Spin4.chartMetricBasis4
+#check @IndexTheory.Index.Spin4.chartMetricBasis4.eq_1
+#check @IndexTheory.Index.Spin4.chartMetricBasis4_apply
+#check @IndexTheory.Index.Spin4.chartMetricChiralSymbolEquiv4
+#check @IndexTheory.Index.Spin4.chartMetricDirac4
+#check @IndexTheory.Index.Spin4.chartMetricDirac4_leibniz_real
+#check @IndexTheory.Index.Spin4.chartMetricDirac4_sq
+#check @IndexTheory.Index.Spin4.chartMetricDirac4_sq_expanded
+#check @IndexTheory.Index.Spin4.chartMetricDirections4
+#check @IndexTheory.Index.Spin4.chartMetricDirections4.eq_1
+#check @IndexTheory.Index.Spin4.chartMetricSpinConnection4
+#check @IndexTheory.Index.Spin4.chartMetricSpinLaplacian4
+#check @IndexTheory.Index.Spin4.chartMetricTangentConnection4
+#check @IndexTheory.Index.Spin4.chartMetricTangentConnection4.eq_1
+#check @IndexTheory.Index.Spin4.chartMetric_CartanTorsionFreeAt
+#check @IndexTheory.Index.Spin4.chartMetric_rotationCurvature
+#check @IndexTheory.Index.Spin4.exists_local_chartMetricDirac4_sq
+#check @IndexTheory.Index.Spin4.metricCoframeBasis_apply4
+#check @IndexTheory.Index.Spin4.metricCoframeBasis_repr4
+#check @IndexTheory.Index.metricChartFrameEquiv.congr_simp
+#check @IndexTheory.Index.metricCoframeBasis.eq_1
+#check @IndexTheory.Index.SignatureCurvature4.tangentCurvature.eq_1
+#check @IndexTheory.Index.Spin4.contDiffAt_metricFrameDirections4
+#check @IndexTheory.Index.Spin4.exists_local_metricFrameDirac4_sq
+#check @IndexTheory.Index.Spin4.frameTangentDerivative.eq_1
+#check @IndexTheory.Index.Spin4.matrixAction_neg_diracPotential
+#check @IndexTheory.Index.Spin4.metricCoframeBasis4
+#check @IndexTheory.Index.Spin4.metricCoframeBasis4.eq_1
+#check @IndexTheory.Index.Spin4.metricCoframeBasis4_apply
+#check @IndexTheory.Index.Spin4.metricCoframeBasis4_orthonormal
+#check @IndexTheory.Index.Spin4.metricCoframeBasis4_repr
+#check @IndexTheory.Index.Spin4.metricFrameDirac4
+#check @IndexTheory.Index.Spin4.metricFrameDirac4_sq
+#check @IndexTheory.Index.Spin4.metricFrameDirac4_sq_expanded
+#check @IndexTheory.Index.Spin4.metricFrameDirections4
+#check @IndexTheory.Index.Spin4.metricFrameDirections4.eq_1
+#check @IndexTheory.Index.Spin4.metricFrameDirections4_tangent
+#check @IndexTheory.Index.Spin4.metricFrame_CartanTorsionFreeAt
+#check @IndexTheory.Index.Spin4.metricFrame_rotationCurvature
+#check @IndexTheory.Index.Spin4.metricSpinConnection4
+#check @IndexTheory.Index.Spin4.metricSpinConnectionLaplacian4
+#check @IndexTheory.Index.Spin4.rotationCoefficients.eq_1
+#check @IndexTheory.Index.Spin4.SpinMatrix
+#check @IndexTheory.Index.Spin4.chirality
+#check @IndexTheory.Index.Spin4.chirality.eq_1
+#check @IndexTheory.Index.Spin4.chirality_anticomm
+#check @IndexTheory.Index.Spin4.chirality_commutes_pair
+#check @IndexTheory.Index.Spin4.chirality_conjTranspose
+#check @IndexTheory.Index.Spin4.chirality_eq
+#check @IndexTheory.Index.Spin4.chirality_sq
+#check @IndexTheory.Index.Spin4.clifford
+#check @IndexTheory.Index.Spin4.clifford.eq_1
+#check @IndexTheory.Index.Spin4.clifford_anticomm
+#check @IndexTheory.Index.Spin4.clifford_conjTranspose
+#check @IndexTheory.Index.Spin4.clifford_sq
+#check @IndexTheory.Index.Spin4.representation
+#check @IndexTheory.Index.Spin4.representation_basis
+#check @IndexTheory.Index.Spin4.representation_symbol
+#check @IndexTheory.Index.Spin4.supertrace
+#check @IndexTheory.Index.Spin4.supertrace.eq_1
+#check @IndexTheory.Index.Spin4.supertrace_add
+#check @IndexTheory.Index.Spin4.supertrace_clifford_pair
+#check @IndexTheory.Index.Spin4.supertrace_eq
+#check @IndexTheory.Index.Spin4.supertrace_one
+#check @IndexTheory.Index.Spin4.supertrace_smul
+#check @IndexTheory.Index.Spin4.supertrace_volume
+#check @IndexTheory.Index.Spin4.symbol
+#check @IndexTheory.Index.Spin4.symbol.eq_1
+#check @IndexTheory.Index.Spin4.symbolComplex
+#check @IndexTheory.Index.Spin4.symbolComplex.eq_1
+#check @IndexTheory.Index.Spin4.symbolComplex_sq
+#check @IndexTheory.Index.Spin4.symbol_sq
+#check @IndexTheory.Index.Spin4.clifford_double_sum
+#check @IndexTheory.Index.Spin4.determinantCurvatureCoordinates
+#check @IndexTheory.Index.Spin4.determinantCurvatureCoordinates.eq_1
+#check @IndexTheory.Index.Spin4.differentiableAt_frameCovDeriv
+#check @IndexTheory.Index.Spin4.diracCurvatureTerm
+#check @IndexTheory.Index.Spin4.diracCurvatureTerm.eq_1
+#check @IndexTheory.Index.Spin4.diracCurvatureTerm_eq
+#check @IndexTheory.Index.Spin4.diracCurvatureTerm_eq_neg_potential
+#check @IndexTheory.Index.Spin4.diracCurvatureTerm_metric
+#check @IndexTheory.Index.Spin4.fderiv_frameCovDeriv_normal
+#check @IndexTheory.Index.Spin4.localFrameDirac_sq_normal
+#check @IndexTheory.Index.Spin4.tangentSpinConnection_diracSquare_normal
+#check @IndexTheory.Index.Spin4.tangentSpinConnection_normal_apply
+#check @skewAdjoint.submodule.congr_simp
+#check @IndexTheory.Index.CoefficientExtension.compactCutoff
+#check @IndexTheory.Index.CoefficientExtension.compactCutoff.congr_simp
+#check @IndexTheory.Index.CoefficientExtension.compactCutoff_spec
+#check @IndexTheory.Index.CoefficientExtension.compactExtension
+#check @IndexTheory.Index.CoefficientExtension.compactExtension.eq_1
+#check @IndexTheory.Index.CoefficientExtension.compactExtension_eventuallyEq
+#check @IndexTheory.Index.CoefficientExtension.compactExtension_family_eventuallyEq
+#check @IndexTheory.Index.CoefficientExtension.contDiff_compactExtension
+#check @IndexTheory.Index.CoefficientExtension.exists_smooth_compact_cutoff
+#check @IndexTheory.Index.CoefficientExtension.exists_uniform_lipschitzWith_compactExtension
+#check @IndexTheory.Index.CoefficientExtension.fderiv_compactExtension_eventuallyEq
+#check @IndexTheory.Index.CoefficientExtension.hasCompactSupport_compactExtension
+#check @IndexTheory.Index.CoefficientExtension.tsupport_compactExtension_subset
+#check @IndexTheory.Index.CoefficientExtensionLipschitz.exists_lipschitzWith_of_smooth_compactSupport
+#check @IndexTheory.Index.CoefficientExtensionLipschitz.exists_uniform_lipschitzWith_of_smooth_compactSupport
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.contDiffOn_negativeCoefficientField
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.contDiffOn_positiveCoefficientField
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.exists_uniform_lipschitzWith_extendedCoefficients
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedCoefficients_agree_near
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedNegativeCoefficient
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedNegativeCoefficient_properties
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedNegativeExpression_eq_chartExpression_near
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedPositiveCoefficient
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedPositiveCoefficient_properties
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedPositiveExpression_eq_chartExpression_near
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.negativeCoefficientField
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.positiveCoefficientField
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.positiveCoefficientField.match_1
+#check @IndexTheory.Index.ChartCoefficientAlgebra.fderiv_comp_equiv_symm_apply
+#check @IndexTheory.Index.ChartCoefficientAlgebra.principalCoefficient
+#check @IndexTheory.Index.ChartCoefficientAlgebra.principalCoefficient.eq_1
+#check @IndexTheory.Index.ChartCoefficientAlgebra.sum_directional_eq_coefficients
+#check @IndexTheory.Index.ChartCoefficientAlgebra.zeroOrderCoefficient
+#check @IndexTheory.Index.ChartCoefficientAlgebra.zeroOrderCoefficient.eq_1
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.chartCoefficientDomain
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.chartInverse
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.chartInverse.eq_1
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.contDiffAt_chartInverse_comp
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.contDiffAt_pushedFrameDirection
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.contDiffOn_negativePrincipalCoefficient
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.contDiffOn_negativeZerothCoefficient
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.contDiffOn_positivePrincipalCoefficient
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.contDiffOn_positiveZerothCoefficient
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.isOpen_chartCoefficientDomain
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.mem_chartCoefficientDomain
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.negativeChartExpression_eq_coefficients
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.negativePrincipalCoefficient
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.negativeZerothCoefficient
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.positiveChartExpression_eq_coefficients
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.positivePrincipalCoefficient
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.positiveZerothCoefficient
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.pushedFrameDirection
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.pushedFrameDirection.eq_1
+#check @IndexTheory.Index.Spin4.ChartCoefficients4.pushedFrameDirection_eq_mfderiv
+#check @IndexTheory.Index.ChartCutoffCompatibility.chartCoordinates_smoothMultiplier
+#check @IndexTheory.Index.ChartCutoffCompatibility.chartL2_ae_zero_off_inner_of_fixed
+#check @IndexTheory.Index.ChartCutoffCompatibility.chartL2_eq_inner_of_fixed
+#check @IndexTheory.Index.ChartCutoffCompatibility.chartL2_multiplier
+#check @IndexTheory.Index.ChartCutoffCompatibility.exists_chart_test_region
+#check @IndexTheory.Index.Spin4.ChartCutoffCompatibility4.exists_outer_cutoff_chart_region
+#check @IndexTheory.Index.Spin4.ChartCutoffCompatibility4.negativeLocalizedPair_chart_ae_zero
+#check @IndexTheory.Index.Spin4.ChartCutoffCompatibility4.positiveLocalizedPair_chart_ae_zero
+#check @IndexTheory.Index.ChartTestReconstruction.liftTest.eq_1
+#check @IndexTheory.Index.Spin4.ChartFormalTranspose4.CompactTest.negative_compact_test_match
+#check @IndexTheory.Index.Spin4.ChartFormalTranspose4.CompactTest.positive_compact_test_match
+#check @IndexTheory.Index.Spin4.ChartFormalTranspose4.chartWeight_pos
+#check @IndexTheory.Index.Spin4.ChartFormalTranspose4.contDiffOn_chartWeight
+#check @IndexTheory.Index.Spin4.ChartFormalTranspose4.negative_reference_formalTranspose_match
+#check @IndexTheory.Index.Spin4.ChartFormalTranspose4.positive_reference_formalTranspose_match
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest.eq_1
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest.eq_1
+#check @IndexTheory.Index.WeakEquationAETransport.weakEquationOn_congr_ae
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.transposeZero.congr_simp
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_chartL2
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_chartL2_ae
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_coordinates
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_fixed
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_memLp
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.negativeChartTest_output_tendsto
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_chartL2
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_chartL2_ae
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_coordinates
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_fixed
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_memLp
+#check @IndexTheory.Index.Spin4.ChartGraphReconstruction4.positiveChartTest_output_tendsto
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartExpression.eq_1
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartExpression.eq_1
+#check @IndexTheory.Index.Spin4.ChartH1GraphReconstruction4.negative_h1_graph_of_chart_sequence
+#check @IndexTheory.Index.Spin4.ChartH1GraphReconstruction4.positive_h1_graph_of_chart_sequence
+#check @IndexTheory.Index.Spin4.ChartH2GraphReconstruction4.negative_h2_graph_of_chart_sequence
+#check @IndexTheory.Index.Spin4.ChartH2GraphReconstruction4.positive_h2_graph_of_chart_sequence
+#check @IndexTheory.Index.Spin4.ChartH3GraphReconstruction4.negative_h3_graph_of_chart_sequence
+#check @IndexTheory.Index.Spin4.ChartH3GraphReconstruction4.positive_h3_graph_of_chart_sequence
+#check @IndexTheory.Index.Spin4.ChartH4GraphReconstruction4.negative_h4_graph_of_chart_sequence
+#check @IndexTheory.Index.Spin4.ChartH4GraphReconstruction4.positive_h4_graph_of_chart_sequence
+#check @IndexTheory.Index.ChartWeightedDistribution.firstOrder_eq_zero_of_notMem_tsupport
+#check @IndexTheory.Index.ChartWeightedDistribution.integrable_comp_toEuclidean_iff
+#check @IndexTheory.Index.ChartWeightedDistribution.integral_comp_toEuclidean
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.chartWeight
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.contMDiff_density_mul_cutoff
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.integrable_minus_euclidean_raw_pairings
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.integrable_plus_euclidean_raw_pairings
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.memLp_chartWeight_negative_chartL2
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.memLp_chartWeight_positive_chartL2
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.minusTransposeGraph_euclidean_chartL2_test
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.minusTransposeGraph_euclidean_raw_test
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.minusTransposeGraph_weighted_weakEquationOn
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.negativeChartExpression_supported_eq
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.plusTransposeGraph_euclidean_chartL2_test
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.plusTransposeGraph_euclidean_raw_test
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.plusTransposeGraph_weighted_weakEquationOn
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.positiveChartExpression_supported_eq
+#check @IndexTheory.Index.Spin4.ChartWeightedDistribution4.test_support_comp_toEuclidean
+#check @IndexTheory.Index.Spin4.ClassicalCutoffDirac4.exists_negative_pointwise_cutoff_equation
+#check @IndexTheory.Index.Spin4.ClassicalCutoffDirac4.exists_positive_pointwise_cutoff_equation
+#check @IndexTheory.Index.Spin4.ClassicalCutoffDiracC1_4.exists_negative_pointwise_cutoff_equation_C1
+#check @IndexTheory.Index.Spin4.ClassicalCutoffDiracC1_4.exists_positive_pointwise_cutoff_equation_C1
+#check @IndexTheory.Index.Spin4.ClassicalCutoffKernel4.exists_negative_kernel_cutoff_residual
+#check @IndexTheory.Index.Spin4.ClassicalCutoffKernel4.exists_positive_kernel_cutoff_residual
+#check @IndexTheory.Index.Spin4.ClassicalReferenceResidual4.exists_negative_H5_reference_expression
+#check @IndexTheory.Index.Spin4.ClassicalReferenceResidual4.exists_positive_H5_reference_expression
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.bundleCliffordMinus_inner
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.bundleCliffordPlus_inner
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.chiralSymbolMinus_inner
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.chiralSymbolPlus_inner
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.contMDiff_pairingCovector
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.contMDiff_pairingCurrent
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCovector
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCovectorSection
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCovector_apply
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCovector_eq_bundleCliffordPlus
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCovector_localTriv
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrent
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrent.eq_1
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrentSection
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrentSection_inner
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrent_coframe
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrent_inner
+#check @IndexTheory.Index.Spin4.CliffordCurrent4.pairingCurrent_localFormula
+#check @IndexTheory.Index.Spin4.CompletedH1Chart4.negative_cutoff_output_ae
+#check @IndexTheory.Index.Spin4.CompletedH1Chart4.positive_cutoff_output_ae
+#check @IndexTheory.Index.Spin4.ConditionalKernelGlobalZero4.OrdinaryScalarPrincipalUCP4
+#check @IndexTheory.Index.Spin4.ConditionalKernelGlobalZero4.ScalarPrincipalLocalUCP
+#check @IndexTheory.Index.Spin4.ConditionalKernelGlobalZero4.negative_kernel_eq_zero_of_local_UCP
+#check @IndexTheory.Index.Spin4.ConditionalKernelGlobalZero4.positive_kernel_eq_zero_of_local_UCP
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.contMDiff_covariantEnergy
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.contMDiff_covariantPairingCurrent
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantEnergy
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantEnergy.eq_1
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantEnergy_coframe
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantEnergy_self
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCovector
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCovector.congr_simp
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCovector_apply
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrent
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrent.eq_1
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrentSection
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrentSection.congr_simp
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrent_coframe
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.covariantPairingCurrent_inner
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.divergence_covariantPairingCurrent
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.integrable_connectionEnergyPairings
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.integral_connectionLaplacian_pairing
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.integral_negativeConnectionLaplacian_pairing
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.integral_negativeConnectionLaplacian_self
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.integral_positiveConnectionLaplacian_pairing
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.integral_positiveConnectionLaplacian_self
+#check @IndexTheory.Index.Spin4.ConnectionEnergy4.leviCivita_covariantPairingCurrent
+#check @IndexTheory.Index.defaultMetricTangentCoframe.congr_simp
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartDerivative
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartDerivative.congr_simp
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartDerivative.eq_1
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartDerivative_tsupport
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartESectionRepr_chartTangentLift
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartTangentLift
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.chartTangentLift.congr_simp
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionEnergyNorm
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionEnergyNorm_eq_L2
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionEnergyNorm_nonneg
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionEnergyNorm_sq
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionGradientNorm
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionGradientNorm.eq_1
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionGradientNorm_coframe
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionGradientNorm_memLp
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.connectionGradientNorm_nonneg
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.contMDiffAt_apply_of_metricFrame
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.contMDiffAt_chartTangentLift
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.contMDiffAt_inverseFrameCoefficient
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.contMDiff_chartDerivative
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.continuousOn_negativeCutoffDerivativeBound
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.continuousOn_positiveCutoffDerivativeBound
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.continuous_connectionGradientNorm
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.covariantDerivative_cutoff_apply
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.covariantEnergy_self_re_nonneg
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_inverseFrameCoefficientBound
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_negative_H1_le_energy
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_negative_chartDerivative_cutoff_bound
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_negative_derivativeL2_le_energy
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_positive_H1_le_energy
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_positive_chartDerivative_cutoff_bound
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.exists_positive_derivativeL2_le_energy
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.inverseFrameCoefficient
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.inverseFrameCoefficient.eq_1
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.memLp_sqrt_iff_integrable
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.negativeCutoffDerivativeBound
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.norm_covariant_chartTangentLift_le
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.norm_covariant_frame_le_connectionGradientNorm
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.norm_negative_chartDerivative_cutoff_le
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.norm_positive_chartDerivative_cutoff_le
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.positiveCutoffDerivativeBound
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.pushed_chartDerivative
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.smoothEmbeddingH1_uniform_bound_of_chart_bounds
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.sum_inverseFrameCoefficient
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.toReal_eLpNorm_sqrt_eq_sqrt_integral
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.toReal_eLpNorm_two_eq_sqrt_integral_norm_sq
+#check @IndexTheory.Index.Spin4.ConnectionH1Comparison4.toReal_eLpNorm_two_eq_sqrt_integral_sq
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.connectionEnergyNorm_sum_le
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.connectionGradientNorm_cutoff_tsupport
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.connectionGradientNorm_eq_zero_of_eventually_zero
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.connectionGradientNorm_negative_cutoff_le
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.connectionGradientNorm_positive_cutoff_le
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_eLpNorm_le_pushed_of_continuous
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_negativeConnectionChartCoefficientBound
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_negative_cutoff_energy_le_chart
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_negative_energy_le_H1
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_positiveConnectionChartCoefficientBound
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_positive_cutoff_energy_le_chart
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_positive_energy_le_H1
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.exists_two_sided_connection_H1_bound
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.negativeConnectionChartCoefficientBound
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.negative_norm_le_H1
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.positiveConnectionChartCoefficientBound
+#check @IndexTheory.Index.Spin4.ConnectionH1ReverseComparison4.positive_norm_le_H1
+#check @IndexTheory.Index.Spin4.GreenSpinor4.complexAction_decompose
+#check @IndexTheory.Index.Spin4.GreenSpinor4.contMDiff_inner_sections
+#check @IndexTheory.Index.Spin4.GreenSpinor4.integrable_negativeCovariantDerivative_pairings
+#check @IndexTheory.Index.Spin4.GreenSpinor4.integrable_positiveCovariantDerivative_pairings
+#check @IndexTheory.Index.Spin4.GreenSpinor4.integral_complexAction_eq_neg_divergence
+#check @IndexTheory.Index.Spin4.GreenSpinor4.integral_negativeCovariantDerivative_eq_neg
+#check @IndexTheory.Index.Spin4.GreenSpinor4.integral_negativeCovariantDerivative_pairing
+#check @IndexTheory.Index.Spin4.GreenSpinor4.integral_positiveCovariantDerivative_eq_neg
+#check @IndexTheory.Index.Spin4.GreenSpinor4.integral_positiveCovariantDerivative_pairing
+#check @IndexTheory.Index.Spin4.GreenSpinor4.mvfderiv_complex_clm
+#check @IndexTheory.Index.Spin4.CutoffSupport4.multiplierL2_fixed
+#check @IndexTheory.Index.Spin4.CutoffSupport4.negativeCutoffSymbolL2_fixed
+#check @IndexTheory.Index.Spin4.CutoffSupport4.negativeCutoffSymbolSmooth_fixed
+#check @IndexTheory.Index.Spin4.CutoffSupport4.negativeLocalizedPair_fixed
+#check @IndexTheory.Index.Spin4.CutoffSupport4.positiveCutoffSymbolL2_fixed
+#check @IndexTheory.Index.Spin4.CutoffSupport4.positiveCutoffSymbolSmooth_fixed
+#check @IndexTheory.Index.Spin4.CutoffSupport4.positiveLocalizedPair_fixed
+#check @IndexTheory.Index.Spin4.CutoffSupport4.smoothMultiplier_fixed
+#check @IndexTheory.Index.Spin4.metricCovectorSharp.eq_1
+#check @IndexTheory.Index.Spin4.DefiningClassicalFirstJets4.exists_negative_H5_classical_firstJet
+#check @IndexTheory.Index.Spin4.DefiningClassicalFirstJets4.exists_positive_H5_classical_firstJet
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.contMDiff_negativePotential
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.contMDiff_positivePotential
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.continuous_geometricPotentialBound
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.continuous_negativeTwoFormOpNorm
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.continuous_positiveTwoFormOpNorm
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.exists_geometric_dirac_energy_bound
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.exists_uniform_geometricPotentialBound
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.geometricPotentialBound
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.geometricPotentialBound_nonneg
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.geometricSquareMinus_eq_laplacian_add_potential
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.geometricSquarePlus_eq_laplacian_add_potential
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.integrable_negativePotentialPairing
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.integrable_positivePotentialPairing
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.negativePotential
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.negativePotential.eq_1
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.negativeTwoFormOpNorm
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.negativeTwoFormOpNorm_local
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.negative_covariant_energy_le_of_bound
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.negative_dirac_energy_balance
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.norm_metricTwoFormMinus_le
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.norm_metricTwoFormPlus_le
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.norm_negativePotential_le
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.norm_positivePotential_le
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.positivePotential
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.positivePotential.eq_1
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.positiveTwoFormOpNorm
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.positiveTwoFormOpNorm_local
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.positive_covariant_energy_le_of_bound
+#check @IndexTheory.Index.Spin4.DiracEnergyEstimate4.positive_dirac_energy_balance
+#check @IndexTheory.Index.HermitianSectionH1.derivativeL2Linear.eq_1
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.bundleDiracMinus_cutoff_chartFormula
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.bundleDiracPlus_cutoff_chartFormula
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.contMDiff_sectionCoordinates
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.continuousOn_negativeChartCoefficientBound
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.continuousOn_positiveChartCoefficientBound
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.cutoffCoordinates_eq_trivialization_cutoff
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.eLpNorm_le_of_norm_le_add_sum
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.exists_negativeChartCoefficientBound
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.exists_norm_negativeTestOperator_cutoff_le
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.exists_norm_negativeTestOperator_le_H1
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.exists_norm_positiveTestOperator_cutoff_le
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.exists_norm_positiveTestOperator_le_H1
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.exists_positiveChartCoefficientBound
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.exists_smooth_norm_le_pushed_sectionCoordinates
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.fderiv_pushed_apply
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.mvfderiv_eq_fderiv_pushed
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.mvfderiv_inverseChart_eq_fderiv_pushed
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.negativeChartCoefficientBound
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.negativeChartCoefficientBound_nonneg
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.negativeCoordinates_cutoff_eventuallyEq
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.negativeCutoffSection
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.negativeCutoffSection.eq_1
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.norm_apply_le_norm_mul_sum_coordinate
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.norm_bundleDiracMinus_cutoff_le
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.norm_bundleDiracPlus_cutoff_le
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.norm_firstOrder_sum_le
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.norm_pushed_le_of_bound
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.norm_sectionCoordinates
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.norm_toLp_le_of_norm_le_add_sum
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.positiveChartCoefficientBound
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.positiveChartCoefficientBound_nonneg
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.positiveCoordinates_cutoff_eventuallyEq
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.positiveCutoffSection
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.positiveCutoffSection.eq_1
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.sectionCoordinates
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.sectionCoordinates.eq_1
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.sectionCoordinates_tsupport
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.sum_partition_smul
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.toReal_eLpNorm_le_of_norm_le_add_sum
+#check @IndexTheory.Index.Spin4.DiracChartEstimate4.tsupport_norm_cutoff_section
+#check @IndexTheory.Index.Spin4.DiracPeetre4.exists_reference_H1_Peetre
+#check @IndexTheory.Index.Spin4.DiracPeetre4.reference_closed_ranges_finite_kernels
+#check @IndexTheory.Index.Spin4.DiracPeetre4.simultaneous_reference_smooth_Peetre
+#check @IndexTheory.Index.Spin4.DiracPeetre4.sqrt_energy_bound
+#check @IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac.congr_simp
+#check @IndexTheory.Index.Spin4.VariationCompact4.continuous_covectorSizeSq
+#check @IndexTheory.Index.Spin4.VariationCompact4.covectorSizeSq
+#check @IndexTheory.Index.Spin4.VariationCompact4.covectorSizeSq.eq_1
+#check @IndexTheory.Index.Spin4.VariationCompact4.covectorSizeSq_coframe
+#check @IndexTheory.Index.Spin4.VariationCompact4.covectorSizeSq_nonneg
+#check @IndexTheory.Index.Spin4.VariationCompact4.exists_uniform_covectorSizeSq
+#check @IndexTheory.Index.Spin4.VariationCompact4.exists_uniform_variationL2_bound
+#check @IndexTheory.Index.Spin4.VariationCompact4.exists_uniform_variationSmooth_bound
+#check @IndexTheory.Index.Spin4.VariationCompact4.isCompactOperator_negativeH1Dirac_difference
+#check @IndexTheory.Index.Spin4.VariationCompact4.isCompactOperator_positiveH1Dirac_difference
+#check @IndexTheory.Index.Spin4.VariationCompact4.negativeH1Dirac_difference
+#check @IndexTheory.Index.Spin4.VariationCompact4.negativeVariationL2
+#check @IndexTheory.Index.Spin4.VariationCompact4.negativeVariationL2_smooth
+#check @IndexTheory.Index.Spin4.VariationCompact4.negativeVariationL2_unique
+#check @IndexTheory.Index.Spin4.VariationCompact4.negativeVariationSmooth
+#check @IndexTheory.Index.Spin4.VariationCompact4.negativeVariationSmooth.congr_simp
+#check @IndexTheory.Index.Spin4.VariationCompact4.negativeVariationSmooth_apply
+#check @IndexTheory.Index.Spin4.VariationCompact4.norm_negativeVariationSmooth_apply_sq
+#check @IndexTheory.Index.Spin4.VariationCompact4.norm_negativeVariationSmooth_le
+#check @IndexTheory.Index.Spin4.VariationCompact4.norm_positiveVariationSmooth_apply_sq
+#check @IndexTheory.Index.Spin4.VariationCompact4.norm_positiveVariationSmooth_le
+#check @IndexTheory.Index.Spin4.VariationCompact4.positiveH1Dirac_difference
+#check @IndexTheory.Index.Spin4.VariationCompact4.positiveVariationL2
+#check @IndexTheory.Index.Spin4.VariationCompact4.positiveVariationL2_smooth
+#check @IndexTheory.Index.Spin4.VariationCompact4.positiveVariationL2_unique
+#check @IndexTheory.Index.Spin4.VariationCompact4.positiveVariationSmooth
+#check @IndexTheory.Index.Spin4.VariationCompact4.positiveVariationSmooth.congr_simp
+#check @IndexTheory.Index.Spin4.VariationCompact4.positiveVariationSmooth_apply
+#check @IndexTheory.Index.Spin4.determinantVariationEvaluation
+#check @IndexTheory.Index.Spin4.determinantVariationEvaluation_bijective
+#check @IndexTheory.Index.Spin4.determinantVariationEvaluation_coe
+#check @IndexTheory.Index.Spin4.eq_zero_of_pairing_determinantVariation
+#check @IndexTheory.Index.Spin4.eq_zero_of_pairing_positiveSpinorEvaluation
+#check @IndexTheory.Index.Spin4.finrank_real_negativeSpinors
+#check @IndexTheory.Index.Spin4.finrank_real_positiveSpinors
+#check @IndexTheory.Index.Spin4.negativeSpinorEvaluation
+#check @IndexTheory.Index.Spin4.negativeSpinorEvaluation_bijective
+#check @IndexTheory.Index.Spin4.negativeSpinorEvaluation_coe
+#check @IndexTheory.Index.Spin4.negativeSpinorEvaluation_injective
+#check @IndexTheory.Index.Spin4.negativeSpinorEvaluation_norm_sq
+#check @IndexTheory.Index.Spin4.positiveSpinorEvaluation
+#check @IndexTheory.Index.Spin4.positiveSpinorEvaluationEquiv
+#check @IndexTheory.Index.Spin4.positiveSpinorEvaluation_bijective
+#check @IndexTheory.Index.Spin4.positiveSpinorEvaluation_coe
+#check @IndexTheory.Index.Spin4.positiveSpinorEvaluation_injective
+#check @IndexTheory.Index.Spin4.positiveSpinorEvaluation_norm
+#check @IndexTheory.Index.Spin4.positiveSpinorEvaluation_norm_sq
+#check @IndexTheory.Index.Spin4.SpinorFiber
+#check @IndexTheory.Index.Spin4.bivector_conjTranspose
+#check @IndexTheory.Index.Spin4.chiralSymbolEquiv
+#check @IndexTheory.Index.Spin4.chiralSymbolMinus
+#check @IndexTheory.Index.Spin4.chiralSymbolPlus
+#check @IndexTheory.Index.Spin4.chirality_decomposition
+#check @IndexTheory.Index.Spin4.diracPotential_adjoint
+#check @IndexTheory.Index.Spin4.diracPotential_hermitian
+#check @IndexTheory.Index.Spin4.fiberChirality
+#check @IndexTheory.Index.Spin4.fiberChirality.eq_1
+#check @IndexTheory.Index.Spin4.fiberChirality_adjoint
+#check @IndexTheory.Index.Spin4.fiberChirality_apply
+#check @IndexTheory.Index.Spin4.fiberChirality_sq
+#check @IndexTheory.Index.Spin4.fiberRepresentation
+#check @IndexTheory.Index.Spin4.fiberRepresentation.eq_1
+#check @IndexTheory.Index.Spin4.fiberSupertrace
+#check @IndexTheory.Index.Spin4.fiberSupertrace_matrix
+#check @IndexTheory.Index.Spin4.fiberSymbol
+#check @IndexTheory.Index.Spin4.fiberSymbol.eq_1
+#check @IndexTheory.Index.Spin4.fiberSymbol_adjoint
+#check @IndexTheory.Index.Spin4.fiberSymbol_chirality_anticomm
+#check @IndexTheory.Index.Spin4.fiberSymbol_eq
+#check @IndexTheory.Index.Spin4.fiberSymbol_isUnit
+#check @IndexTheory.Index.Spin4.fiberSymbol_mem_negative
+#check @IndexTheory.Index.Spin4.fiberSymbol_mem_positive
+#check @IndexTheory.Index.Spin4.fiberSymbol_sq
+#check @IndexTheory.Index.Spin4.finrank_negativeSpinors
+#check @IndexTheory.Index.Spin4.finrank_positiveSpinors
+#check @IndexTheory.Index.Spin4.inner_positive_negative
+#check @IndexTheory.Index.Spin4.mem_negativeSpinors
+#check @IndexTheory.Index.Spin4.mem_positiveSpinors
+#check @IndexTheory.Index.Spin4.negativeEmbedding
+#check @IndexTheory.Index.Spin4.negativeEmbedding.eq_1
+#check @IndexTheory.Index.Spin4.negativeEmbedding_apply
+#check @IndexTheory.Index.Spin4.negativeProjection
+#check @IndexTheory.Index.Spin4.negativeProjection.eq_1
+#check @IndexTheory.Index.Spin4.negativeProjection_apply
+#check @IndexTheory.Index.Spin4.negativeSpinorEquiv
+#check @IndexTheory.Index.Spin4.negativeSpinorIsometry
+#check @IndexTheory.Index.Spin4.negativeSpinors
+#check @IndexTheory.Index.Spin4.negativeSpinors.eq_1
+#check @IndexTheory.Index.Spin4.norm_fiberSymbol_sq
+#check @IndexTheory.Index.Spin4.norm_negativeEmbedding
+#check @IndexTheory.Index.Spin4.norm_positiveEmbedding
+#check @IndexTheory.Index.Spin4.positiveEmbedding
+#check @IndexTheory.Index.Spin4.positiveEmbedding.eq_1
+#check @IndexTheory.Index.Spin4.positiveEmbedding_apply
+#check @IndexTheory.Index.Spin4.positiveProjection
+#check @IndexTheory.Index.Spin4.positiveProjection.eq_1
+#check @IndexTheory.Index.Spin4.positiveProjection_apply
+#check @IndexTheory.Index.Spin4.positiveSpinorEquiv
+#check @IndexTheory.Index.Spin4.positiveSpinorIsometry
+#check @IndexTheory.Index.Spin4.positiveSpinors
+#check @IndexTheory.Index.Spin4.positiveSpinors.eq_1
+#check @IndexTheory.Index.Spin4.spinLift_conjTranspose
+#check @IndexTheory.Index.Spin4.symbol_conjTranspose
+#check @IndexTheory.Index.Spin4.twoFormClifford_conjTranspose
+#check @IndexTheory.Index.Spin4.twoFormClifford_hermitian
+#check @Matrix.toLpLinAlgEquiv.eq_1
+#check @IndexTheory.Index.Spin4.FiniteGraphAssembly4.negative_graph_approximation_of_local
+#check @IndexTheory.Index.Spin4.FiniteGraphAssembly4.positive_graph_approximation_of_local
+#check @IndexTheory.Index.Spin4.FiniteMixedFrameFields4.exists_finite_mixed_fields
+#check @IndexTheory.Index.Spin4.SpinorFiniteWordBounds4.exists_arbitrary_cutoff_words_le_H1
+#check @IndexTheory.Index.Spin4.SpinorFiniteWordBounds4.exists_arbitrary_cutoff_words_le_H2
+#check @IndexTheory.Index.Spin4.SpinorFiniteWordBounds4.exists_arbitrary_cutoff_words_le_H3
+#check @IndexTheory.Index.Spin4.FirstJetH1Image4.exists_firstJet_Dirac_H1_bound
+#check @IndexTheory.Index.Spin4.FirstJetH1Image4.exists_negative_firstJet_Dirac_H1_cutoff_bound
+#check @IndexTheory.Index.Spin4.FirstJetH1Image4.exists_positive_firstJet_Dirac_H1_cutoff_bound
+#check @IndexTheory.Index.FirstJetH2Estimate.exists_firstJet_image_secondDerivative_bound
+#check @IndexTheory.Index.FirstJetH2Estimate.exists_firstJet_image_secondDerivative_bound.match_1_1
+#check @IndexTheory.Index.Spin4.FirstJetH2Image4.exists_firstJet_Dirac_H2_bound
+#check @IndexTheory.Index.Spin4.FirstJetH2Image4.exists_negative_firstJet_Dirac_H2_cutoff_bound
+#check @IndexTheory.Index.Spin4.FirstJetH2Image4.exists_positive_firstJet_Dirac_H2_cutoff_bound
+#check @IndexTheory.Index.Spin4.FirstJetH3Image4.exists_negative_firstJet_Dirac_H3_cutoff_bound
+#check @IndexTheory.Index.Spin4.FirstJetH3Image4.exists_positive_firstJet_Dirac_H3_cutoff_bound
+#check @IndexTheory.Index.Spin4.FirstJetH3Image4.exists_uniform_firstJet_Dirac_H3_bound
+#check @IndexTheory.Index.CutoffChartLift.exists_cutoff_liftTest
+#check @IndexTheory.Index.FirstOrderJetEstimate.contDiff_firstOrder
+#check @IndexTheory.Index.FirstOrderJetEstimate.exists_firstJet_image_bound
+#check @IndexTheory.Index.FirstOrderJetEstimate.exists_firstJet_image_bound.match_1_1
+#check @IndexTheory.Index.FirstOrderJetEstimate.memLp_firstOrder
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedNegativeCoefficient.congr_simp
+#check @IndexTheory.Index.Spin4.ChartCoefficientExtension4.extendedPositiveCoefficient.congr_simp
+#check @IndexTheory.Index.Spin4.FirstJetImage4.exists_firstJet_Dirac_bound
+#check @IndexTheory.Index.Spin4.FirstJetImage4.exists_negative_firstJet_Dirac_cutoff_bound
+#check @IndexTheory.Index.Spin4.FirstJetImage4.exists_positive_firstJet_Dirac_cutoff_bound
+#check @IndexTheory.Index.Spin4.FirstJetImage4.extendedNegativeExpression_eq_chartExpression_supported
+#check @IndexTheory.Index.Spin4.FirstJetImage4.extendedPositiveExpression_eq_chartExpression_supported
+#check @IndexTheory.Index.Spin4.FirstJetImage4.negative_cutoff_extended_coordinates
+#check @IndexTheory.Index.Spin4.FirstJetImage4.negative_firstJet_extended_coordinates
+#check @IndexTheory.Index.Spin4.FirstJetImage4.positive_cutoff_extended_coordinates
+#check @IndexTheory.Index.Spin4.FirstJetImage4.positive_firstJet_extended_coordinates
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback.eq_1
+#check @IndexTheory.Index.Spin4.SpinorFourthWordBounds4.exists_arbitrary_cutoff_words_le_H4
+#check @IndexTheory.Index.Spin4.SpinorFourthWordBounds4.exists_negative_H4_cutoff_le_words
+#check @IndexTheory.Index.Spin4.SpinorFourthWordBounds4.exists_positive_H4_cutoff_le_words
+#check @IndexTheory.Index.Spin4.GeometricFredholm4.all_smooth_variations_fredholm_same_index
+#check @IndexTheory.Index.Spin4.GeometricFredholm4.annihilator_has_negativeH1_lift
+#check @IndexTheory.Index.Spin4.GeometricFredholm4.annihilator_mem_minusTransposeGraph
+#check @IndexTheory.Index.Spin4.GeometricFredholm4.negativeH1_lower_bound
+#check @IndexTheory.Index.Spin4.GeometricFredholm4.perturbed_positive_index_eq_kernel_difference
+#check @IndexTheory.Index.Spin4.GeometricFredholm4.perturbed_positive_isFredholm
+#check @IndexTheory.Index.Spin4.GeometricFredholm4.positiveH1_lower_bound
+#check @IndexTheory.Index.Spin4.GeometricFredholm4.reference_fredholm_and_index_of_weak_kernel_approx
+#check @IndexTheory.Index.Spin4.GeometricFredholm4.reference_positive_index_eq_kernel_difference
+#check @IndexTheory.Index.Spin4.GeometricFredholm4.reference_positive_isFredholm
+#check @IndexTheory.Index.Spin4.BundleDiracComposition4.geometricForms.congr_simp
+#check @IndexTheory.Index.Spin4.DiracGreen4.divergence_pairingCurrent
+#check @IndexTheory.Index.Spin4.DiracGreen4.integrable_diracPairings
+#check @IndexTheory.Index.Spin4.DiracGreen4.integral_bundleDiracPlus_pairing
+#check @IndexTheory.Index.Spin4.DiracGreen4.leviCivita_pairingCurrent_clifford
+#check @IndexTheory.Index.Spin4.DiracGreen4.leviCivita_pairingCurrent_inner
+#check @IndexTheory.Index.Spin4.DiracGreen4.mvfderiv_pairingCovector
+#check @IndexTheory.Index.Spin4.DiracGreen4.pairingCovector_metricClifford
+#check @IndexTheory.Index.Spin4.DiracGreen4.smoothL2_green
+#check @IndexTheory.Index.Spin4.DiracGreen4.smooth_mem_minusTransposeGraph
+#check @IndexTheory.Index.Spin4.DiracGreen4.smooth_mem_plusTransposeGraph
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.exists_negative_arbitrary_cutoff_derivative_le_oldH1
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.exists_positive_arbitrary_cutoff_derivative_le_oldH1
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.exists_unique_negative_oldH1_cutoff_derivative
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.exists_unique_positive_oldH1_cutoff_derivative
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.negativeDerivative
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.negativeDerivative.congr_simp
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.negativeDerivative_hasWeakPartialDeriv
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.negativeDerivative_smooth
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.negativeDerivative_unique
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.positiveDerivative
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.positiveDerivative.congr_simp
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.positiveDerivative_hasWeakPartialDeriv
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.positiveDerivative_smooth
+#check @IndexTheory.Index.Spin4.H1ChartDerivatives4.positiveDerivative_unique
+#check @IndexTheory.Index.EuclideanSobolevFour.exists_uniform_L4_le_coordinate_L2
+#check @IndexTheory.Index.EuclideanSobolevFour.norm_le_sum_coordinate
+#check @IndexTheory.Index.HermitianSectionChartL4.chartCoordinates_memLp_four
+#check @IndexTheory.Index.HermitianSectionChartL4.exists_unique_completed_chartL4_of_bound
+#check @IndexTheory.Index.HermitianSectionChartL4.smoothChartL4
+#check @IndexTheory.Index.HermitianSectionChartL4.smoothChartL4_ae_smoothChartL2
+#check @IndexTheory.Index.Spin4.ChartL4Four.exists_negative_smooth_chartL4_bound
+#check @IndexTheory.Index.Spin4.ChartL4Four.exists_positive_smooth_chartL4_bound
+#check @IndexTheory.Index.Spin4.ChartL4Four.exists_unique_negative_chartL4
+#check @IndexTheory.Index.Spin4.ChartL4Four.exists_unique_positive_chartL4
+#check @IndexTheory.Index.Spin4.H1Dirac4.exists_negativeH1Dirac
+#check @IndexTheory.Index.Spin4.H1Dirac4.exists_positiveH1Dirac
+#check @IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac
+#check @IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac_perturbed_mem_graph
+#check @IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac_reference_mem_graph
+#check @IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac_smooth
+#check @IndexTheory.Index.Spin4.H1Dirac4.negativeH1Dirac_unique
+#check @IndexTheory.Index.Spin4.H1Dirac4.perturbed_h1_green
+#check @IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac
+#check @IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac.congr_simp
+#check @IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac_perturbed_mem_graph
+#check @IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac_reference_mem_graph
+#check @IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac_smooth
+#check @IndexTheory.Index.Spin4.H1Dirac4.positiveH1Dirac_unique
+#check @IndexTheory.Index.Spin4.H1Dirac4.reference_h1_green
+#check @IndexTheory.Index.Spin4.H1Extension4.exists_unique_negativeH1Dirac
+#check @IndexTheory.Index.Spin4.H1Extension4.exists_unique_positiveH1Dirac
+#check @IndexTheory.Index.Spin4.H1Extension4.h1_green
+#check @IndexTheory.Index.Spin4.H1Extension4.negativeH1Dirac_mem_minusTransposeGraph
+#check @IndexTheory.Index.Spin4.H1Extension4.positiveH1Dirac_mem_plusTransposeGraph
+#check @IndexTheory.Index.Spin4.negativeSmoothEmbedding.eq_1
+#check @IndexTheory.Index.ChartCutoffPairing.coordinates_eq_cutoff_smul_uncut
+#check @IndexTheory.Index.ChartCutoffPairing.pairing_cutoff_coordinates
+#check @IndexTheory.Index.ChartCutoffPairing.pairing_same_cutoff_coordinates
+#check @IndexTheory.Index.LocalL4Products.norm_product_le
+#check @IndexTheory.Index.LocalL4Products.product
+#check @IndexTheory.Index.LocalL4Products.product_apply_ae
+#check @IndexTheory.Index.LocalL4Products.product_apply_ae_of_ae
+#check @IndexTheory.Index.LocalL4Products.product_apply_norm_le
+#check @IndexTheory.Index.Spin4.LocalH1Products4.exists_unique_negative_local_product
+#check @IndexTheory.Index.Spin4.LocalH1Products4.exists_unique_positive_local_product
+#check @IndexTheory.Index.Spin4.LocalSpinorPairing4.exists_negative_unit
+#check @IndexTheory.Index.Spin4.LocalSpinorPairing4.exists_positive_unit
+#check @IndexTheory.Index.Spin4.LocalSpinorPairing4.negativePairing
+#check @IndexTheory.Index.Spin4.LocalSpinorPairing4.negativePairing_apply
+#check @IndexTheory.Index.Spin4.LocalSpinorPairing4.negativePairing_ne_zero
+#check @IndexTheory.Index.Spin4.LocalSpinorPairing4.negativePairing_self
+#check @IndexTheory.Index.Spin4.LocalSpinorPairing4.positivePairing
+#check @IndexTheory.Index.Spin4.LocalSpinorPairing4.positivePairing_apply
+#check @IndexTheory.Index.Spin4.LocalSpinorPairing4.positivePairing_ne_zero
+#check @IndexTheory.Index.Spin4.LocalSpinorPairing4.positivePairing_self
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.exists_arbitrary_cutoff_secondDerivative_le_H2
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.exists_unique_negative_H2_cutoff_secondDerivative
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.exists_unique_positive_H2_cutoff_secondDerivative
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative.congr_simp
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative_defining_coordinate
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative_hasWeakPartialDeriv
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative_smooth
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.negativeSecondDerivative_unique
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative.congr_simp
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative_defining_coordinate
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative_hasWeakPartialDeriv
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative_smooth
+#check @IndexTheory.Index.Spin4.H2ChartDerivatives4.positiveSecondDerivative_unique
+#check @IndexTheory.Index.EuclideanSobolevEight.exists_uniform_L8_le_ordered_second_L2
+#check @IndexTheory.Index.HermitianSectionChartL8.chartCoordinates_memLp_eight
+#check @IndexTheory.Index.HermitianSectionChartL8.exists_unique_completed_chartL8_of_bound
+#check @IndexTheory.Index.HermitianSectionChartL8.smoothChartL8
+#check @IndexTheory.Index.HermitianSectionChartL8.smoothChartL8_ae_smoothChartL2
+#check @IndexTheory.Index.Spin4.ChartL8Four.exists_negative_smooth_chartL8_bound
+#check @IndexTheory.Index.Spin4.ChartL8Four.exists_positive_smooth_chartL8_bound
+#check @IndexTheory.Index.Spin4.ChartL8Four.exists_unique_negative_chartL8
+#check @IndexTheory.Index.Spin4.ChartL8Four.exists_unique_positive_chartL8
+#check @IndexTheory.Index.EuclideanH2Upper.exists_firstOrder_H2_bound
+#check @IndexTheory.Index.H2JetNorm.defining_jet_sum_le_H2
+#check @IndexTheory.Index.H2JetNorm.smooth_oldH1_le_H2
+#check @IndexTheory.Index.H2JetNorm.smooth_oldH1_le_value_add_coordinates
+#check @IndexTheory.Index.H2JetNorm.smooth_second_coordinate_le_H2
+#check @IndexTheory.Index.H2OperatorExtension.exists_unique_completed_map
+#check @IndexTheory.Index.LpDifferenceNorm.norm_toLp_le_of_eq_sub
+#check @IndexTheory.Index.Spin4.DiracCoordinateDifference4.negative_cutoff_output_coordinates
+#check @IndexTheory.Index.Spin4.DiracCoordinateDifference4.positive_cutoff_output_coordinates
+#check @IndexTheory.Index.Spin4.H2DiracExtension4.exists_unique_negative_H2Dirac
+#check @IndexTheory.Index.Spin4.H2DiracExtension4.exists_unique_negative_H2Dirac_of_bound
+#check @IndexTheory.Index.Spin4.H2DiracExtension4.exists_unique_positive_H2Dirac
+#check @IndexTheory.Index.Spin4.H2DiracExtension4.exists_unique_positive_H2Dirac_of_bound
+#check @IndexTheory.Index.Spin4.SmoothH2DiracUpper4.exists_negative_output_chart_H2_bound
+#check @IndexTheory.Index.Spin4.SmoothH2DiracUpper4.exists_negative_smooth_H2_H1_bound
+#check @IndexTheory.Index.Spin4.SmoothH2DiracUpper4.exists_positive_output_chart_H2_bound
+#check @IndexTheory.Index.Spin4.SmoothH2DiracUpper4.exists_positive_smooth_H2_H1_bound
+#check @IndexTheory.Index.HermitianSectionDerivativeL4.derivativeCoordinates_memLp_four
+#check @IndexTheory.Index.HermitianSectionDerivativeL4.exists_unique_completed_derivativeL4_of_bound
+#check @IndexTheory.Index.HermitianSectionDerivativeL4.smoothDerivativeL4
+#check @IndexTheory.Index.HermitianSectionDerivativeL4.smoothDerivativeL4_ae_derivativeL2
+#check @IndexTheory.Index.Spin4.FirstJetL4Four.exists_negative_smooth_derivativeL4_bound
+#check @IndexTheory.Index.Spin4.FirstJetL4Four.exists_positive_smooth_derivativeL4_bound
+#check @IndexTheory.Index.Spin4.FirstJetL4Four.exists_unique_negative_H2_derivativeL4
+#check @IndexTheory.Index.Spin4.FirstJetL4Four.exists_unique_positive_H2_derivativeL4
+#check @IndexTheory.Index.SmoothGraphCompletionEstimate.exists_lift_tendsto_norm
+#check @IndexTheory.Index.Spin4.H2GraphCompletion4.exists_unique_negativeH2_lift_of_smooth_graph
+#check @IndexTheory.Index.Spin4.H2GraphCompletion4.exists_unique_positiveH2_lift_of_smooth_graph
+#check @IndexTheory.Index.HermitianSectionH2WeakProduct.hasWeakPartialDeriv_product_of_smooth_values
+#check @IndexTheory.Index.LocalWeakProduct.bilinear_memLp_and_partial
+#check @IndexTheory.Index.LocalWeakProduct.fderiv_bilinear_apply
+#check @IndexTheory.Index.LocalWeakProduct.hasWeakPartialDeriv_holder_of_smooth_tendsto
+#check @IndexTheory.Index.LocalWeakProduct.holderL_toLp
+#check @IndexTheory.Index.LocalWeakProduct.tendsto_holderL
+#check @IndexTheory.Index.LocalWeakProductBounds.norm_product_and_derivative_le
+#check @IndexTheory.Index.Spin4.H2LocalWeakProducts4.exists_negative_local_weak_product
+#check @IndexTheory.Index.Spin4.H2LocalWeakProducts4.exists_positive_local_weak_product
+#check @IndexTheory.Index.Spin4.H2Realization4.negativeH2Dirac
+#check @IndexTheory.Index.Spin4.H2Realization4.negativeH2Dirac_inclusion
+#check @IndexTheory.Index.Spin4.H2Realization4.negativeH2Dirac_smooth
+#check @IndexTheory.Index.Spin4.H2Realization4.negativeH2Dirac_unique
+#check @IndexTheory.Index.Spin4.H2Realization4.negative_reference_inhomogeneous_regularity
+#check @IndexTheory.Index.Spin4.H2Realization4.positiveH2Dirac
+#check @IndexTheory.Index.Spin4.H2Realization4.positiveH2Dirac_inclusion
+#check @IndexTheory.Index.Spin4.H2Realization4.positiveH2Dirac_smooth
+#check @IndexTheory.Index.Spin4.H2Realization4.positiveH2Dirac_unique
+#check @IndexTheory.Index.Spin4.H2Realization4.positive_reference_inhomogeneous_regularity
+#check @IndexTheory.Index.Spin4.H2Realization4.reference_H2_fredholm_and_index
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.exists_arbitrary_cutoff_thirdDerivative_le_H3
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.exists_unique_negative_H3_cutoff_thirdDerivative
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.exists_unique_positive_H3_cutoff_thirdDerivative
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative.congr_simp
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative_defining_coordinate
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative_hasWeakPartialDeriv
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative_smooth
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.negativeThirdDerivative_unique
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative.congr_simp
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative_defining_coordinate
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative_hasWeakPartialDeriv
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative_smooth
+#check @IndexTheory.Index.Spin4.H3ChartDerivatives4.positiveThirdDerivative_unique
+#check @IndexTheory.Index.Spin4.H3ContinuousChart4.exists_actual_continuous_chiral_charts
+#check @IndexTheory.Index.EuclideanH3Upper.exists_firstOrder_second_output_bound
+#check @IndexTheory.Index.Spin4.H3Dirac4.exists_negative_output_secondJet_H3_bound
+#check @IndexTheory.Index.Spin4.H3Dirac4.exists_positive_output_secondJet_H3_bound
+#check @IndexTheory.Index.Spin4.H3FredholmRealization4.perturbed_H3_fredholm_and_index
+#check @IndexTheory.Index.Spin4.H3FredholmRealization4.reference_H3_fredholm_and_index
+#check @IndexTheory.Index.SmoothGraphCompletionEstimate.exists_unique_lift_norm_and_output
+#check @IndexTheory.Index.Spin4.H3GraphCompletion4.exists_unique_negativeH3_lift_of_smooth_graph
+#check @IndexTheory.Index.Spin4.H3GraphCompletion4.exists_unique_positiveH3_lift_of_smooth_graph
+#check @IndexTheory.Index.Spin4.H3InhomogeneousRegularity4.negative_perturbed_inhomogeneous_regularity
+#check @IndexTheory.Index.Spin4.H3InhomogeneousRegularity4.negative_reference_inhomogeneous_regularity
+#check @IndexTheory.Index.Spin4.H3InhomogeneousRegularity4.positive_perturbed_inhomogeneous_regularity
+#check @IndexTheory.Index.Spin4.H3InhomogeneousRegularity4.positive_reference_inhomogeneous_regularity
+#check @IndexTheory.Index.Spin4.H3Realization4.negativeH3Dirac
+#check @IndexTheory.Index.Spin4.H3Realization4.negativeH3Dirac_inclusion
+#check @IndexTheory.Index.Spin4.H3Realization4.negativeH3Dirac_smooth
+#check @IndexTheory.Index.Spin4.H3Realization4.negativeH3Dirac_unique
+#check @IndexTheory.Index.Spin4.H3Realization4.positiveH3Dirac
+#check @IndexTheory.Index.Spin4.H3Realization4.positiveH3Dirac_inclusion
+#check @IndexTheory.Index.Spin4.H3Realization4.positiveH3Dirac_smooth
+#check @IndexTheory.Index.Spin4.H3Realization4.positiveH3Dirac_unique
+#check @IndexTheory.Index.Spin4.H3SupBound4.exists_actual_cutoff_sup_le_H3
+#check @IndexTheory.Index.Spin4.H3SupBound4.negative_actual_ordered_third_sup_bound
+#check @IndexTheory.Index.Spin4.H3SupBound4.positive_actual_ordered_third_sup_bound
+#check @IndexTheory.Index.H3OperatorExtension.exists_unique_completed_map
+#check @IndexTheory.Index.Spin4.H3Dirac4.exists_negative_smooth_H3_H2_bound
+#check @IndexTheory.Index.Spin4.H3Dirac4.exists_positive_smooth_H3_H2_bound
+#check @IndexTheory.Index.Spin4.H3Dirac4.exists_unique_negative_H3Dirac
+#check @IndexTheory.Index.Spin4.H3Dirac4.exists_unique_positive_H3Dirac
+#check @IndexTheory.Index.Spin4.H3Dirac4.negative_H3_H2_realizations_commute
+#check @IndexTheory.Index.Spin4.H3Dirac4.positive_H3_H2_realizations_commute
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.exists_arbitrary_cutoff_fourthDerivative_le_H4
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.exists_unique_negative_H4_cutoff_fourthDerivative
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.exists_unique_positive_H4_cutoff_fourthDerivative
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative.congr_simp
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative_defining_coordinate
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative_hasWeakPartialDeriv
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative_smooth
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.negativeFourthDerivative_unique
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative.congr_simp
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative_defining_coordinate
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative_hasWeakPartialDeriv
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative_smooth
+#check @IndexTheory.Index.Spin4.H4ChartDerivatives4.positiveFourthDerivative_unique
+#check @IndexTheory.Index.Spin4.H4Dirac4.exists_negative_output_thirdJet_H4_bound
+#check @IndexTheory.Index.Spin4.H4Dirac4.exists_positive_output_thirdJet_H4_bound
+#check @IndexTheory.Index.Spin4.H4FredholmRealization4.perturbed_H4_fredholm_and_index
+#check @IndexTheory.Index.Spin4.H4FredholmRealization4.reference_H4_fredholm_and_index
+#check @IndexTheory.Index.Spin4.H4GraphCompletion4.exists_unique_negativeH4_lift_of_smooth_graph
+#check @IndexTheory.Index.Spin4.H4GraphCompletion4.exists_unique_positiveH4_lift_of_smooth_graph
+#check @IndexTheory.Index.Spin4.H4Realization4.negativeH4Dirac
+#check @IndexTheory.Index.Spin4.H4Realization4.negativeH4Dirac_inclusion
+#check @IndexTheory.Index.Spin4.H4Realization4.negativeH4Dirac_smooth
+#check @IndexTheory.Index.Spin4.H4Realization4.negativeH4Dirac_unique
+#check @IndexTheory.Index.Spin4.H4Realization4.positiveH4Dirac
+#check @IndexTheory.Index.Spin4.H4Realization4.positiveH4Dirac_inclusion
+#check @IndexTheory.Index.Spin4.H4Realization4.positiveH4Dirac_smooth
+#check @IndexTheory.Index.Spin4.H4Realization4.positiveH4Dirac_unique
+#check @IndexTheory.Index.H4OperatorExtension.exists_unique_completed_map
+#check @IndexTheory.Index.Spin4.H4Dirac4.exists_negative_smooth_H4_H3_bound
+#check @IndexTheory.Index.Spin4.H4Dirac4.exists_positive_smooth_H4_H3_bound
+#check @IndexTheory.Index.Spin4.H4Dirac4.exists_unique_negative_H4Dirac
+#check @IndexTheory.Index.Spin4.H4Dirac4.exists_unique_positive_H4Dirac
+#check @IndexTheory.Index.Spin4.H4Dirac4.negative_H4_H3_realizations_commute
+#check @IndexTheory.Index.Spin4.H4Dirac4.positive_H4_H3_realizations_commute
+#check @IndexTheory.Index.Spin4.H5Dirac4.exists_negative_output_fourthJet_H5_bound
+#check @IndexTheory.Index.Spin4.H5GraphCompletion4.exists_unique_negativeH5_lift_of_smooth_graph
+#check @IndexTheory.Index.Spin4.H5GraphCompletion4.exists_unique_positiveH5_lift_of_smooth_graph
+#check @IndexTheory.Index.Spin4.H5Dirac4.exists_positive_output_fourthJet_H5_bound
+#check @IndexTheory.Index.Spin4.H5Dirac4.exists_negative_smooth_H5_H4_bound
+#check @IndexTheory.Index.Spin4.H5Dirac4.exists_positive_smooth_H5_H4_bound
+#check @IndexTheory.Index.Spin4.NegativeL2Space
+#check @IndexTheory.Index.Spin4.NegativeSmoothL2
+#check @IndexTheory.Index.Spin4.PositiveL2Space
+#check @IndexTheory.Index.Spin4.PositiveSmoothL2
+#check @IndexTheory.Index.Spin4.denseRange_negativeSmoothEmbedding
+#check @IndexTheory.Index.Spin4.denseRange_positiveSmoothEmbedding
+#check @IndexTheory.Index.Spin4.negativeSmoothEmbedding
+#check @IndexTheory.Index.Spin4.negativeUnitaryAtlas
+#check @IndexTheory.Index.Spin4.positiveSmoothEmbedding
+#check @IndexTheory.Index.Spin4.positiveUnitaryAtlas
+#check @IndexTheory.Index.Spin4.volumeFinite
+#check @IndexTheory.Index.Spin4.volumeOpenPositive
+#check @IndexTheory.Index.Spin4.LocalReferenceAssembly4.negative_original_graph_approximation_of_chart_sequence
+#check @IndexTheory.Index.Spin4.LocalReferenceAssembly4.negative_reference_chart_preparation
+#check @IndexTheory.Index.Spin4.LocalReferenceAssembly4.negative_reference_graph_approximation_on_chart
+#check @IndexTheory.Index.Spin4.LocalReferenceAssembly4.negative_reference_localized_graph_approximation
+#check @IndexTheory.Index.Spin4.MixedFrameCommonCover4.exists_common_chart_partition
+#check @IndexTheory.Index.Spin4.MixedFrameCommonCover4.exists_finite_common_cutoff_identities
+#check @IndexTheory.Index.Spin4.MixedFrameCutoffVariation4.chartMixedCovector
+#check @IndexTheory.Index.Spin4.MixedFrameCutoffVariation4.chartMixedCovector_fromRealForm
+#check @IndexTheory.Index.Spin4.MixedFrameCutoffVariation4.exists_nested_cutoff_identities
+#check @IndexTheory.Index.Spin4.MixedFrameCutoffVariation4.negative_nested_cutoff_identity
+#check @IndexTheory.Index.Spin4.MixedFrameCutoffVariation4.positive_nested_cutoff_identity
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.compact_cutoff_image
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.contDiffOn_chartMixedCovector
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.contDiffOn_negativeMixedField
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.contDiffOn_positiveMixedField
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.contMDiffOn_mixedCovectorMap
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.exists_compact_mixed_fields
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.exists_compact_nested_variation_fields
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.isOpen_mixedFrameDomain
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.mem_mixedFrameDomain
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.mixedFrameDomain
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.negativeMixedField
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.negativeMixedField_apply
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.positiveMixedField
+#check @IndexTheory.Index.Spin4.MixedFrameSmoothness4.positiveMixedField_apply
+#check @IndexTheory.Index.Spin4.NestedClassicalJets4.exists_negative_H5_nested_firstJet
+#check @IndexTheory.Index.Spin4.NestedClassicalJets4.exists_positive_H5_nested_firstJet
+#check @IndexTheory.Index.Spin4.FirstJetH3Image4.exists_negative_ordered_cutoff_jets_le_H4
+#check @IndexTheory.Index.Spin4.FirstJetH3Image4.exists_positive_ordered_cutoff_jets_le_H4
+#check @IndexTheory.Index.Spin4.PerturbedH1Domain4.mem_perturbed_minus_iff_reference
+#check @IndexTheory.Index.Spin4.PerturbedH1Domain4.mem_perturbed_negative_graph_iff_H1
+#check @IndexTheory.Index.Spin4.PerturbedH1Domain4.mem_perturbed_plus_iff_reference
+#check @IndexTheory.Index.Spin4.PerturbedH1Domain4.mem_perturbed_positive_graph_iff_H1
+#check @IndexTheory.Index.Spin4.PerturbedH1Domain4.variationL2_inner
+#check @IndexTheory.Index.Spin4.VariationCompact4.negativeVariationSmooth.eq_1
+#check @IndexTheory.Index.Spin4.VariationCompact4.positiveVariationSmooth.eq_1
+#check @IndexTheory.Index.Spin4.PerturbedH2Domain4.exists_unique_negative_perturbedH2_lift
+#check @IndexTheory.Index.Spin4.PerturbedH2Domain4.exists_unique_positive_perturbedH2_lift
+#check @IndexTheory.Index.Spin4.PerturbedH2Domain4.mem_negative_perturbed_graph_H1_rhs_iff_H2
+#check @IndexTheory.Index.Spin4.PerturbedH2Domain4.mem_positive_perturbed_graph_H1_rhs_iff_H2
+#check @IndexTheory.Index.Spin4.PerturbedH2Peetre4.exists_perturbed_H2_Peetre_lifts
+#check @IndexTheory.Index.Spin4.PerturbedH2Realization4.negative_perturbed_inhomogeneous_regularity
+#check @IndexTheory.Index.Spin4.PerturbedH2Realization4.perturbed_H2_fredholm_and_index
+#check @IndexTheory.Index.Spin4.PerturbedH2Realization4.positive_perturbed_inhomogeneous_regularity
+#check @IndexTheory.Index.Spin4.PerturbedH3Domain4.exists_perturbed_H3_Peetre_lifts
+#check @IndexTheory.Index.Spin4.PerturbedH4Domain4.exists_perturbed_H4_Peetre_lifts
+#check @IndexTheory.Index.Spin4.PerturbedH5Domain4.exists_perturbed_H5_Peetre_lifts
+#check @IndexTheory.Index.BoundedPerturbationPeetre.lower_bound
+#check @IndexTheory.Index.Spin4.PerturbedPeetre4.exists_perturbed_H1_Peetre
+#check @IndexTheory.Index.Spin4.PositiveReferenceAssembly4.positive_original_graph_approximation_of_chart_sequence
+#check @IndexTheory.Index.Spin4.PositiveReferenceAssembly4.positive_reference_chart_preparation
+#check @IndexTheory.Index.Spin4.PositiveReferenceAssembly4.positive_reference_graph_approximation_on_chart
+#check @IndexTheory.Index.Spin4.PositiveReferenceAssembly4.positive_reference_localized_graph_approximation
+#check @IndexTheory.Index.Spin4.positiveSmoothEmbedding.eq_1
+#check @IndexTheory.Index.Spin4.positiveSpinor_norm_sq
+#check @IndexTheory.Index.Spin4.spinCFrameIsometry
+#check @IndexTheory.Index.Spin4.spinCFrameIsometry_frame
+#check @IndexTheory.Index.Spin4.spinCTangent_matrix_orthogonal
+#check @IndexTheory.Index.Spin4.swQuadratic
+#check @IndexTheory.Index.Spin4.swQuadratic.eq_1
+#check @IndexTheory.Index.Spin4.swQuadraticEndomorphism
+#check @IndexTheory.Index.Spin4.swQuadraticEndomorphism.eq_1
+#check @IndexTheory.Index.Spin4.swQuadraticEndomorphism_apply
+#check @IndexTheory.Index.Spin4.swQuadraticEndomorphism_isometry
+#check @IndexTheory.Index.Spin4.swQuadraticEndomorphism_self
+#check @IndexTheory.Index.Spin4.swQuadraticEndomorphism_trace
+#check @IndexTheory.Index.Spin4.swQuadraticForm
+#check @IndexTheory.Index.Spin4.swQuadraticForm.congr_simp
+#check @IndexTheory.Index.Spin4.swQuadraticForm_apply
+#check @IndexTheory.Index.Spin4.swQuadraticForm_contDiff
+#check @IndexTheory.Index.Spin4.swQuadraticForm_coordinates
+#check @IndexTheory.Index.Spin4.swQuadraticForm_imaginary
+#check @IndexTheory.Index.Spin4.swQuadraticForm_spinC
+#check @IndexTheory.Index.Spin4.swQuadraticReal
+#check @IndexTheory.Index.Spin4.swQuadraticReal.eq_1
+#check @IndexTheory.Index.Spin4.swQuadraticRealDerivative
+#check @IndexTheory.Index.Spin4.swQuadraticRealForm
+#check @IndexTheory.Index.Spin4.swQuadraticRealForm.congr_simp
+#check @IndexTheory.Index.Spin4.swQuadraticRealForm_contDiff
+#check @IndexTheory.Index.Spin4.swQuadraticRealForm_coordinates
+#check @IndexTheory.Index.Spin4.swQuadraticRealForm_exterior_norm_sq
+#check @IndexTheory.Index.Spin4.swQuadraticRealForm_hasStrictFDerivAt_zero
+#check @IndexTheory.Index.Spin4.swQuadraticRealForm_hodge
+#check @IndexTheory.Index.Spin4.swQuadraticRealForm_spinC
+#check @IndexTheory.Index.Spin4.swQuadraticReal_add
+#check @IndexTheory.Index.Spin4.swQuadraticReal_circle
+#check @IndexTheory.Index.Spin4.swQuadraticReal_contDiff
+#check @IndexTheory.Index.Spin4.swQuadraticReal_hasStrictFDerivAt
+#check @IndexTheory.Index.Spin4.swQuadraticReal_hasStrictFDerivAt_zero
+#check @IndexTheory.Index.Spin4.swQuadraticReal_neg
+#check @IndexTheory.Index.Spin4.swQuadraticReal_norm_sq
+#check @IndexTheory.Index.Spin4.swQuadraticReal_selfDual
+#check @IndexTheory.Index.Spin4.swQuadraticReal_smul
+#check @IndexTheory.Index.Spin4.swQuadraticReal_spinC
+#check @IndexTheory.Index.Spin4.swQuadraticReal_zero
+#check @IndexTheory.Index.Spin4.swQuadratic_circle
+#check @IndexTheory.Index.Spin4.swQuadratic_clifford_apply
+#check @IndexTheory.Index.Spin4.swQuadratic_clifford_negative
+#check @IndexTheory.Index.Spin4.swQuadratic_clifford_spinC
+#check @IndexTheory.Index.Spin4.swQuadratic_clifford_spinC_full
+#check @IndexTheory.Index.Spin4.swQuadratic_clifford_spinC_matrix
+#check @IndexTheory.Index.Spin4.swQuadratic_imaginary
+#check @IndexTheory.Index.Spin4.swQuadratic_positive_curvature
+#check @IndexTheory.Index.Spin4.swQuadratic_spinC
+#check @IndexTheory.Index.Spin4.twoFormClifford_injective
+#check @IndexTheory.Index.Spin4.twoFormClifford_trace_extract
+#check @IndexTheory.Index.Spin4.QuadraticAmbientSelection4.polarizationH3
+#check @IndexTheory.Index.Spin4.QuadraticAmbientSelection4.polarizationH3_spec
+#check @IndexTheory.Index.Spin4.QuadraticAmbientSelection4.quadraticH3
+#check @IndexTheory.Index.Spin4.QuadraticAmbientStructure4.inputNormedAddCommGroup
+#check @IndexTheory.Index.Spin4.QuadraticAmbientStructure4.inputRealNormedSpace
+#check @IndexTheory.Index.Spin4.QuadraticAmbientStructure4.outputNormedAddCommGroup
+#check @IndexTheory.Index.Spin4.QuadraticAmbientStructure4.outputRealNormedSpace
+#check @IndexTheory.Index.Spin4.QuadraticAmbientStructure4.polarizationH3_continuous_right
+#check @«termQuadraticOriginalDict%_»
+#check @IndexTheory.Index.Spin4.QuadraticCompletedCalculus4.quadratic_analysis
+#check @IndexTheory.Index.Spin4.QuadraticCompletedRange4.exists_unique_closedPolarizationH3
+#check @IndexTheory.Index.Spin4.QuadraticCompletedRange4.polarizationH3Closed
+#check @IndexTheory.Index.Spin4.QuadraticCompletedRange4.polarizationH3Closed_spec
+#check @IndexTheory.Index.Spin4.QuadraticCompletedRange4.quadraticH3
+#check @IndexTheory.Index.Spin4.QuadraticDerivativeCompact4.factorization_and_compactness
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_circle
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_coordinates
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_frame_norm_sq
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_frame_selfDual
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_imaginary
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_local
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_negative_action
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_positive_curvature
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.bundleQuadratic_real_coefficients
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.contMDiff_bundleQuadratic
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.localQuadratic
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.localQuadratic_overlap
+#check @IndexTheory.Index.Spin4.QuadraticDescent4.quadraticSection
+#check @IndexTheory.Index.Spin4.QuadraticFixedH3Bound4.exists_fixed_smooth_H3_bound
+#check @IndexTheory.Index.Spin4.QuadraticH3Bound4.exists_smooth_polarized_H3_bound
+#check @IndexTheory.Index.Spin4.QuadraticH3Completion4.exists_unique_polarizationH3
+#check @IndexTheory.Index.Spin4.QuadraticH3Completion4.smoothPolarizationH3
+#check @IndexTheory.Index.Spin4.QuadraticSmoothRange4.polarized_mem_allChartRange
+#check @IndexTheory.Index.Spin4.QuadraticSmoothRange4.quadratic_mem_allChartRange
+#check @IndexTheory.Index.Spin4.QuadraticSmoothSection4.exists_nested_chart_identity
+#check @IndexTheory.Index.Spin4.QuadraticSmoothSection4.nested_chart_identity
+#check @IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarized
+#check @IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarized.congr_simp
+#check @IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarizedLinear
+#check @IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarized_apply
+#check @IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarized_coordinates
+#check @IndexTheory.Index.Spin4.QuadraticSmoothSection4.polarized_diagonal
+#check @IndexTheory.Index.Spin4.QuadraticSmoothSection4.quadratic
+#check @IndexTheory.Index.Spin4.QuadraticSmoothSection4.quadratic_coordinates
+#check @IndexTheory.Index.Spin4.QuadraticWordBounds4.exists_cutoff_words_le_H4_product
+#check @IndexTheory.Index.Spin4.Real4ConditionalGlobalZero4.Real4ScalarPrincipalLocalUCP
+#check @IndexTheory.Index.Spin4.Real4ConditionalGlobalZero4.negative_kernel_eq_zero_of_real4_UCP
+#check @IndexTheory.Index.Spin4.Real4ConditionalGlobalZero4.positive_kernel_eq_zero_of_real4_UCP
+#check @IndexTheory.Index.Spin4.Real4ConditionalGlobalZero4.scalarPrincipalLocalUCP_iff_of_isometry
+#check @IndexTheory.Index.Spin4.Real4ConditionalGlobalZero4.scalarPrincipalLocalUCP_of_isometry
+#check @IndexTheory.Index.Spin4.ReferenceFifthJetBound4.exists_reference_fifthJet_bound
+#check @IndexTheory.Index.Spin4.ReferenceFirstJetH4Bound4.exists_reference_firstJet_H4_bound
+#check @IndexTheory.Index.Spin4.ReferenceGraphApproximation4.all_smooth_variations_fredholm_same_index
+#check @IndexTheory.Index.Spin4.ReferenceGraphApproximation4.negative_reference_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceGraphApproximation4.negative_reference_graph_approximation_of_partition
+#check @IndexTheory.Index.Spin4.ReferenceGraphApproximation4.positive_reference_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceGraphApproximation4.positive_reference_graph_approximation_of_partition
+#check @IndexTheory.Index.Spin4.ReferenceGraphApproximation4.reference_fredholm_and_index
+#check @IndexTheory.Index.Spin4.ReferenceH1Domain4.exists_unique_negative_referenceH1_lift
+#check @IndexTheory.Index.Spin4.ReferenceH1Domain4.exists_unique_positive_referenceH1_lift
+#check @IndexTheory.Index.Spin4.ReferenceH1Domain4.mem_negative_reference_graph_iff_H1
+#check @IndexTheory.Index.Spin4.ReferenceH1Domain4.mem_positive_reference_graph_iff_H1
+#check @IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.negative_reference_h1_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.negative_reference_h1_graph_approximation_on_chart
+#check @IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.negative_reference_localized_h1_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.positive_reference_h1_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.positive_reference_h1_graph_approximation_on_chart
+#check @IndexTheory.Index.Spin4.ReferenceH1GraphApproximation4.positive_reference_localized_h1_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH2Domain4.exists_reference_H2_Peetre_lifts
+#check @IndexTheory.Index.Spin4.ReferenceH2Domain4.exists_unique_negative_referenceH2_lift
+#check @IndexTheory.Index.Spin4.ReferenceH2Domain4.exists_unique_positive_referenceH2_lift
+#check @IndexTheory.Index.Spin4.ReferenceH2Domain4.mem_negative_reference_graph_H1_rhs_iff_H2
+#check @IndexTheory.Index.Spin4.ReferenceH2Domain4.mem_positive_reference_graph_H1_rhs_iff_H2
+#check @IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.negative_reference_h2_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.negative_reference_h2_graph_approximation_on_chart
+#check @IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.negative_reference_localized_h2_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.positive_reference_h2_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.positive_reference_h2_graph_approximation_on_chart
+#check @IndexTheory.Index.Spin4.ReferenceH2GraphApproximation4.positive_reference_localized_h2_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH2Localization4.exists_negative_localized_H2_pair
+#check @IndexTheory.Index.Spin4.ReferenceH2Localization4.exists_positive_localized_H2_pair
+#check @IndexTheory.Index.Spin4.ReferenceH2Localization4.negative_finite_H2_graph_assembly
+#check @IndexTheory.Index.Spin4.ReferenceH2Localization4.positive_finite_H2_graph_assembly
+#check @IndexTheory.Index.Spin4.ReferenceH3ChartComposition4.negative_reference_h3_graph_approximation_on_chart
+#check @IndexTheory.Index.Spin4.ReferenceH3ChartComposition4.positive_reference_h3_graph_approximation_on_chart
+#check @IndexTheory.Index.Spin4.ReferenceH3Domain4.exists_reference_H3_Peetre_lifts
+#check @IndexTheory.Index.Spin4.ReferenceH3GraphApproximation4.negative_reference_h3_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH3GraphApproximation4.negative_reference_localized_h3_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH3GraphApproximation4.positive_reference_h3_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH3GraphApproximation4.positive_reference_localized_h3_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH3Localization4.exists_negative_localized_H3_pair
+#check @IndexTheory.Index.Spin4.ReferenceH3Localization4.exists_positive_localized_H3_pair
+#check @IndexTheory.Index.Spin4.ReferenceH3SupportedLocalization4.exists_negative_supported_localized_H3_pair
+#check @IndexTheory.Index.Spin4.ReferenceH3SupportedLocalization4.exists_positive_supported_localized_H3_pair
+#check @IndexTheory.Index.Spin4.ReferenceH4Domain4.exists_reference_H4_Peetre_lifts
+#check @IndexTheory.Index.Spin4.ReferenceH4GraphApproximation4.negative_reference_h4_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH4GraphApproximation4.negative_reference_localized_h4_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH4GraphApproximation4.positive_reference_h4_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH4GraphApproximation4.positive_reference_localized_h4_graph_approximation
+#check @IndexTheory.Index.Spin4.ReferenceH4Localization4.exists_negative_localized_H4_pair
+#check @IndexTheory.Index.Spin4.ReferenceH4Localization4.exists_positive_localized_H4_pair
+#check @IndexTheory.Index.Spin4.ReferenceH4ChartComposition4.negative_reference_h4_graph_approximation_on_chart
+#check @IndexTheory.Index.Spin4.ReferenceH4ChartComposition4.positive_reference_h4_graph_approximation_on_chart
+#check @IndexTheory.Index.Spin4.ReferenceH4SupportedLocalization4.exists_negative_supported_localized_H4_pair
+#check @IndexTheory.Index.Spin4.ReferenceH4SupportedLocalization4.exists_positive_supported_localized_H4_pair
+#check @IndexTheory.Index.Spin4.ReferenceH5Domain4.exists_reference_H5_Peetre_lifts
+#check @IndexTheory.Index.Spin4.RoughH1Chart4.negative_cutoff_output_ae
+#check @IndexTheory.Index.Spin4.RoughH1Chart4.positive_cutoff_output_ae
+#check @IndexTheory.Index.Spin4.RoughH4Chart4.negative_cutoff_output_ae
+#check @IndexTheory.Index.Spin4.RoughH4Chart4.positive_cutoff_output_ae
+#check @IndexTheory.Index.Spin4.RoughPotentialC1_4.negative_potential_contDiffOn
+#check @IndexTheory.Index.Spin4.RoughPotentialC1_4.negative_zeroth_contDiffOn
+#check @IndexTheory.Index.Spin4.RoughPotentialC1_4.positive_potential_contDiffOn
+#check @IndexTheory.Index.Spin4.RoughPotentialC1_4.positive_zeroth_contDiffOn
+#check @IndexTheory.Index.Spin4.RoughVariationChartAE4.negativeVariationH3_chart_ae
+#check @IndexTheory.Index.Spin4.RoughVariationChartAE4.positiveVariationH3_chart_ae
+#check @IndexTheory.Index.Spin4.RoughVariationH4ChartAE4.negativeVariationH4_chart_ae
+#check @IndexTheory.Index.Spin4.RoughVariationH4ChartAE4.positiveVariationH4_chart_ae
+#check @IndexTheory.Index.SmoothH2Assembly.smoothEmbeddingH2_norm_le_H1_add_secondJets
+#check @IndexTheory.Index.Spin4.SmoothH2Peetre4.exists_reference_secondJet_bound
+#check @IndexTheory.Index.Spin4.SmoothH2Peetre4.simultaneous_reference_smooth_H2_Peetre
+#check @IndexTheory.Index.Spin4.SmoothH2Peetre4.simultaneous_reference_smooth_H2_le_H1_graph
+#check @IndexTheory.Index.Spin4.SmoothH3Peetre4.exists_reference_thirdJet_bound
+#check @IndexTheory.Index.Spin4.SmoothH3Peetre4.simultaneous_reference_smooth_H3_Peetre
+#check @IndexTheory.Index.Spin4.SmoothH3Peetre4.simultaneous_reference_smooth_H3_le_H2_graph
+#check @IndexTheory.Index.HermitianSectionH4.fourthDerivativeL2Linear.eq_1
+#check @IndexTheory.Index.SmoothH4Assembly.firstJetLift_thirdDerivativeL2
+#check @IndexTheory.Index.SmoothH4Assembly.smoothEmbeddingH4_norm_le_H3_add_fourthJets
+#check @IndexTheory.Index.Spin4.SmoothH4Peetre4.exists_reference_fourthJet_bound
+#check @IndexTheory.Index.Spin4.SmoothH4Peetre4.simultaneous_reference_smooth_H4_Peetre
+#check @IndexTheory.Index.Spin4.SmoothH4Peetre4.simultaneous_reference_smooth_H4_le_H3_graph
+#check @IndexTheory.Index.SmoothH5Assembly.smoothEmbeddingH5_norm_le_H4_add_fifthJets
+#check @IndexTheory.Index.Spin4.SmoothH5Peetre4.simultaneous_reference_smooth_H5_Peetre
+#check @IndexTheory.Index.Spin4.SmoothH5Peetre4.simultaneous_reference_smooth_H5_le_H4_graph
+#check @IndexTheory.Index.Spin4.SmoothVariationChartAE4.negativeVariationL2_chart_ae
+#check @IndexTheory.Index.Spin4.SmoothVariationChartAE4.positiveVariationL2_chart_ae
+#check @IndexTheory.Index.FiniteJetConvergence.cauchySeq_of_finite_jet_bound
+#check @IndexTheory.Index.FiniteJetConvergence.tendsto_of_finite_jet_bound
+#check @IndexTheory.Index.Spin4.SupportedH1Convergence4.negative_tendsto_chartTest_oldH1
+#check @IndexTheory.Index.Spin4.SupportedH1Convergence4.negative_tendsto_oldH1_of_chart_jets
+#check @IndexTheory.Index.Spin4.SupportedH1Convergence4.negative_tendsto_oldH1_of_raw_chart_jets
+#check @IndexTheory.Index.Spin4.SupportedH1Convergence4.negative_tendsto_oldH1_of_supported_chart
+#check @IndexTheory.Index.Spin4.SupportedH1Convergence4.positive_tendsto_chartTest_oldH1
+#check @IndexTheory.Index.Spin4.SupportedH1Convergence4.positive_tendsto_oldH1_of_chart_jets
+#check @IndexTheory.Index.Spin4.SupportedH1Convergence4.positive_tendsto_oldH1_of_raw_chart_jets
+#check @IndexTheory.Index.Spin4.SupportedH1Convergence4.positive_tendsto_oldH1_of_supported_chart
+#check @IndexTheory.Index.Spin4.SupportedH1Reconstruction4.exists_negative_oldH1_le_chart_of_fixed
+#check @IndexTheory.Index.Spin4.SupportedH1Reconstruction4.exists_negative_oldH1_le_chart_of_support
+#check @IndexTheory.Index.Spin4.SupportedH1Reconstruction4.exists_positive_oldH1_le_chart_of_fixed
+#check @IndexTheory.Index.Spin4.SupportedH1Reconstruction4.exists_positive_oldH1_le_chart_of_support
+#check @IndexTheory.Index.Spin4.SupportedH2Convergence4.exists_unique_negative_H2_limit_of_chart_twoJets
+#check @IndexTheory.Index.Spin4.SupportedH2Convergence4.exists_unique_positive_H2_limit_of_chart_twoJets
+#check @IndexTheory.Index.Spin4.SupportedH2Convergence4.negative_cauchySeq_H2_of_chart_twoJets
+#check @IndexTheory.Index.Spin4.SupportedH2Convergence4.negative_tendsto_H2_of_chart_twoJets
+#check @IndexTheory.Index.Spin4.SupportedH2Convergence4.negative_tendsto_H2_of_raw_chart_twoJets
+#check @IndexTheory.Index.Spin4.SupportedH2Convergence4.positive_cauchySeq_H2_of_chart_twoJets
+#check @IndexTheory.Index.Spin4.SupportedH2Convergence4.positive_tendsto_H2_of_chart_twoJets
+#check @IndexTheory.Index.Spin4.SupportedH2Convergence4.positive_tendsto_H2_of_raw_chart_twoJets
+#check @IndexTheory.Index.HermitianSectionH2.secondDerivativeL2Linear.congr_simp
+#check @IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_negative_H2_cutoff_le_twoJets
+#check @IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_negative_H2_le_twoJets_of_fixed
+#check @IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_negative_H2_le_twoJets_of_support
+#check @IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_negative_cutoff_Dirac_oldH1_le_twoJets
+#check @IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_positive_H2_cutoff_le_twoJets
+#check @IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_positive_H2_le_twoJets_of_fixed
+#check @IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_positive_H2_le_twoJets_of_support
+#check @IndexTheory.Index.Spin4.SupportedH2Reconstruction4.exists_positive_cutoff_Dirac_oldH1_le_twoJets
+#check @IndexTheory.Index.HermitianSectionH3.thirdDerivativeL2Linear.congr_simp
+#check @IndexTheory.Index.Spin4.SupportedH3Convergence4.exists_unique_negative_H3_limit_of_chart_threeJets
+#check @IndexTheory.Index.Spin4.SupportedH3Convergence4.exists_unique_positive_H3_limit_of_chart_threeJets
+#check @IndexTheory.Index.Spin4.SupportedH3Convergence4.negative_cauchySeq_H3_of_chart_threeJets
+#check @IndexTheory.Index.Spin4.SupportedH3Convergence4.negative_cauchySeq_H3_of_chart_threeJets.match_1_1
+#check @IndexTheory.Index.Spin4.SupportedH3Convergence4.negative_tendsto_H3_of_chart_threeJets
+#check @IndexTheory.Index.Spin4.SupportedH3Convergence4.negative_tendsto_H3_of_raw_chart_threeJets
+#check @IndexTheory.Index.Spin4.SupportedH3Convergence4.positive_cauchySeq_H3_of_chart_threeJets
+#check @IndexTheory.Index.Spin4.SupportedH3Convergence4.positive_cauchySeq_H3_of_chart_threeJets.match_1_1
+#check @IndexTheory.Index.Spin4.SupportedH3Convergence4.positive_tendsto_H3_of_chart_threeJets
+#check @IndexTheory.Index.Spin4.SupportedH3Convergence4.positive_tendsto_H3_of_raw_chart_threeJets
+#check @IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_negative_H3_cutoff_le_threeJets
+#check @IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_negative_H3_le_threeJets_of_support
+#check @IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_negative_cutoff_Dirac_H2_le_threeJets
+#check @IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_positive_H3_cutoff_le_threeJets
+#check @IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_positive_H3_le_threeJets_of_support
+#check @IndexTheory.Index.Spin4.SupportedH3Reconstruction4.exists_positive_cutoff_Dirac_H2_le_threeJets
+#check @IndexTheory.Index.HermitianSectionH4.fourthDerivativeL2Linear.congr_simp
+#check @IndexTheory.Index.Spin4.SupportedH4Convergence4.exists_unique_negative_H4_limit_of_chart_fourJets
+#check @IndexTheory.Index.Spin4.SupportedH4Convergence4.exists_unique_positive_H4_limit_of_chart_fourJets
+#check @IndexTheory.Index.Spin4.SupportedH4Convergence4.negative_cauchySeq_H4_of_chart_fourJets
+#check @IndexTheory.Index.Spin4.SupportedH4Convergence4.negative_cauchySeq_H4_of_chart_fourJets.match_1_1
+#check @IndexTheory.Index.Spin4.SupportedH4Convergence4.negative_tendsto_H4_of_chart_fourJets
+#check @IndexTheory.Index.Spin4.SupportedH4Convergence4.negative_tendsto_H4_of_raw_chart_fourJets
+#check @IndexTheory.Index.Spin4.SupportedH4Convergence4.positive_cauchySeq_H4_of_chart_fourJets
+#check @IndexTheory.Index.Spin4.SupportedH4Convergence4.positive_cauchySeq_H4_of_chart_fourJets.match_1_1
+#check @IndexTheory.Index.Spin4.SupportedH4Convergence4.positive_tendsto_H4_of_chart_fourJets
+#check @IndexTheory.Index.Spin4.SupportedH4Convergence4.positive_tendsto_H4_of_raw_chart_fourJets
+#check @IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_negative_H4_cutoff_le_fourJets
+#check @IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_negative_H4_le_fourJets_of_support
+#check @IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_negative_cutoff_Dirac_H3_le_fourJets
+#check @IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_positive_H4_cutoff_le_fourJets
+#check @IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_positive_H4_le_fourJets_of_support
+#check @IndexTheory.Index.Spin4.SupportedH4Reconstruction4.exists_positive_cutoff_Dirac_H3_le_fourJets
+#check @IndexTheory.Index.Spin4.UnextendedKernelBuffer4.exists_negative_unextended_kernel_buffer
+#check @IndexTheory.Index.Spin4.UnextendedKernelBuffer4.exists_positive_unextended_kernel_buffer
+#check @IndexTheory.Index.Spin4.VariationFiniteProduct4.exists_uniform_variation_H1_joint_bound
+#check @IndexTheory.Index.Spin4.VariationFiniteProduct4.exists_uniform_variation_H2_joint_bound
+#check @IndexTheory.Index.Spin4.VariationFiniteProduct4.exists_uniform_variation_H3_joint_bound
+#check @IndexTheory.Index.Spin4.VariationFourthBilinear4.exists_uniform_H4_smoothProduct_bound
+#check @IndexTheory.Index.Spin4.VariationFourthBilinear4.negativeH4SmoothProduct
+#check @IndexTheory.Index.Spin4.VariationFourthBilinear4.negativeH4SmoothProduct_apply
+#check @IndexTheory.Index.Spin4.VariationFourthBilinear4.positiveH4SmoothProduct
+#check @IndexTheory.Index.Spin4.VariationFourthBilinear4.positiveH4SmoothProduct_apply
+#check @IndexTheory.Index.Spin4.VariationFourthProduct4.exists_uniform_variation_H4_joint_bound
+#check @IndexTheory.Index.Spin4.VariationGreen4.diracPairingDifference_addImaginary
+#check @IndexTheory.Index.Spin4.VariationGreen4.divergence_pairingCurrent_perturbed
+#check @IndexTheory.Index.Spin4.VariationGreen4.integrable_perturbedDiracPairings
+#check @IndexTheory.Index.Spin4.VariationGreen4.integral_perturbedBundleDiracPlus_pairing
+#check @IndexTheory.Index.Spin4.VariationGreen4.smoothL2_perturbed_green
+#check @IndexTheory.Index.Spin4.VariationGreen4.smooth_mem_perturbedMinusTransposeGraph
+#check @IndexTheory.Index.Spin4.VariationGreen4.smooth_mem_perturbedPlusTransposeGraph
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedGeometricForms.congr_simp
+#check @IndexTheory.Index.Spin4.VariationWeitzenbock4.perturbedGeometricForms.eq_1
+#check @IndexTheory.Index.Spin4.VariationJointCompletion4.exists_negativeH1_family
+#check @IndexTheory.Index.Spin4.VariationJointCompletion4.exists_positiveH1_family
+#check @IndexTheory.Index.Spin4.VariationJointCompletion4.exists_negativeH2_family
+#check @IndexTheory.Index.Spin4.VariationJointCompletion4.exists_positiveH2_family
+#check @IndexTheory.Index.SpinorVariationH3Bound4.exists_uniform_completed_variation_H3_bound
+#check @IndexTheory.Index.SpinorVariationH3Bound4.exists_uniform_smooth_variation_H3_bound
+#check @IndexTheory.Index.SpinorVariationH3Bound4.negativeVariationH3
+#check @IndexTheory.Index.SpinorVariationH3Bound4.negativeVariationH3_smooth
+#check @IndexTheory.Index.SpinorVariationH3Bound4.negativeVariationH3_unique
+#check @IndexTheory.Index.SpinorVariationH3Bound4.positiveVariationH3
+#check @IndexTheory.Index.SpinorVariationH3Bound4.positiveVariationH3_smooth
+#check @IndexTheory.Index.SpinorVariationH3Bound4.positiveVariationH3_unique
+#check @IndexTheory.Index.Spin4.VariationJointCompletion4.exists_negativeH3_family
+#check @IndexTheory.Index.Spin4.VariationJointCompletion4.exists_positiveH3_family
+#check @IndexTheory.Index.Spin4.VariationJointCompletion4.exists_negativeH4_family
+#check @IndexTheory.Index.Spin4.VariationJointCompletion4.exists_positiveH4_family
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.exists_uniform_H1_smoothProduct_bound
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.exists_uniform_H2_smoothProduct_bound
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.exists_uniform_H3_smoothProduct_bound
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH1SmoothProduct
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH1SmoothProduct_apply
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH2SmoothProduct
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH2SmoothProduct_apply
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH3SmoothProduct
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.negativeH3SmoothProduct_apply
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH1SmoothProduct
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH1SmoothProduct_apply
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH2SmoothProduct
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH2SmoothProduct_apply
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH3SmoothProduct
+#check @IndexTheory.Index.Spin4.VariationSmoothBilinear4.positiveH3SmoothProduct_apply
+#check @IndexTheory.Index.Spin4.VariationUniform4.bundleSymbolMinus_covector_add
+#check @IndexTheory.Index.Spin4.VariationUniform4.bundleSymbolMinus_covector_smul
+#check @IndexTheory.Index.Spin4.VariationUniform4.bundleSymbolPlus_covector_add
+#check @IndexTheory.Index.Spin4.VariationUniform4.bundleSymbolPlus_covector_smul
+#check @IndexTheory.Index.Spin4.VariationUniform4.negativeVariationL2_add
+#check @IndexTheory.Index.Spin4.VariationUniform4.negativeVariationL2_smul
+#check @IndexTheory.Index.Spin4.VariationUniform4.negativeVariationRealLinear
+#check @IndexTheory.Index.Spin4.VariationUniform4.negativeVariationSmooth_add
+#check @IndexTheory.Index.Spin4.VariationUniform4.negativeVariationSmooth_smul
+#check @IndexTheory.Index.Spin4.VariationUniform4.norm_negativeVariationL2_le
+#check @IndexTheory.Index.Spin4.VariationUniform4.norm_negativeVariationL2_sub_le
+#check @IndexTheory.Index.Spin4.VariationUniform4.norm_positiveVariationL2_le
+#check @IndexTheory.Index.Spin4.VariationUniform4.norm_positiveVariationL2_sub_le
+#check @IndexTheory.Index.Spin4.VariationUniform4.positiveVariationL2_add
+#check @IndexTheory.Index.Spin4.VariationUniform4.positiveVariationL2_smul
+#check @IndexTheory.Index.Spin4.VariationUniform4.positiveVariationRealLinear
+#check @IndexTheory.Index.Spin4.VariationUniform4.positiveVariationSmooth_add
+#check @IndexTheory.Index.Spin4.VariationUniform4.positiveVariationSmooth_smul
+#check @IndexTheory.Index.Spin4.WeakChartIntegrability4.integrable_chartDensity_of_integrable_supported
+#check @IndexTheory.Index.Spin4.WeakChartIntegrability4.integrable_chartDensity_smooth_localL2_pairing
+#check @IndexTheory.Index.Spin4.WeakChartIntegrability4.integrable_minus_chart_pairings
+#check @IndexTheory.Index.Spin4.WeakChartIntegrability4.integrable_plus_chart_pairings
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.contMDiff_coefficient_test
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.contMDiff_derivative_test
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.integrable_chartDensity_coefficient_localL2
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.integrable_chartDensity_derivative_localL2
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.integrable_chartDensity_test_localL2
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.integrable_negative_chart_summands
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.integrable_positive_chart_summands
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.integral_negative_chartExpression_eq_sum
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.integral_positive_chartExpression_eq_sum
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.mvfderiv_eq_zero_of_notMem_tsupport
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.negativeChartExpression_eq_sum
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.negativeCoefficientSummand
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.negativeDerivativeSummand
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.positiveChartExpression_eq_sum
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.positiveCoefficientSummand
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.positiveDerivativeSummand
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.tsupport_coefficient_test_subset
+#check @IndexTheory.Index.Spin4.WeakChartSummands4.tsupport_derivative_test_subset
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTest
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTestFunction
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTestFunction.congr_simp
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTestFunction.eq_1
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTestFunction_contMDiff
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTestFunction_tsupport
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTest_coordinates
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.bundleTest_tsupport
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.inner_smoothEmbedding_completed_eq_chartIntegral
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.isCompact_modelTest_supportImage
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.minusTransposeGraph_chartTest
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.minusTransposeGraph_weighted_chartEquation
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback_apply
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback_contMDiff
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback_inverseChart
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.modelTestPullback_tsupport
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.mvfderiv_modelTestPullback
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartExpression
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartExpression_cutoff
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest.congr_simp
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest_coordinates
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest_dirac_local
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.negativeChartTest_dirac_on_target
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.plusTransposeGraph_chartTest
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.plusTransposeGraph_weighted_chartEquation
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartExpression
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartExpression_cutoff
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest.congr_simp
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest_coordinates
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest_dirac_local
+#check @IndexTheory.Index.Spin4.WeakChartTranspose4.positiveChartTest_dirac_on_target
+#check @IndexTheory.Index.Spin4.WeakDirac4.bundleDiracMinus_eq_zero_of_eventually_zero
+#check @IndexTheory.Index.Spin4.WeakDirac4.bundleDiracMinus_eq_zero_of_notMem_tsupport
+#check @IndexTheory.Index.Spin4.WeakDirac4.bundleDiracPlus_eq_zero_of_eventually_zero
+#check @IndexTheory.Index.Spin4.WeakDirac4.bundleDiracPlus_eq_zero_of_notMem_tsupport
+#check @IndexTheory.Index.Spin4.WeakDirac4.isClosed_minusTransposeGraph
+#check @IndexTheory.Index.Spin4.WeakDirac4.isClosed_plusTransposeGraph
+#check @IndexTheory.Index.Spin4.WeakDirac4.mem_minusTransposeGraph
+#check @IndexTheory.Index.Spin4.WeakDirac4.mem_plusTransposeGraph
+#check @IndexTheory.Index.Spin4.WeakDirac4.minusTransposeGraph
+#check @IndexTheory.Index.Spin4.WeakDirac4.minusTransposeGraph.eq_1
+#check @IndexTheory.Index.Spin4.WeakDirac4.minusTransposeGraph_output_unique
+#check @IndexTheory.Index.Spin4.WeakDirac4.minusTransposeResidual
+#check @IndexTheory.Index.Spin4.WeakDirac4.minusTransposeResidual.congr_simp
+#check @IndexTheory.Index.Spin4.WeakDirac4.minusTransposeResidual_local
+#check @IndexTheory.Index.Spin4.WeakDirac4.negativeTestOperator
+#check @IndexTheory.Index.Spin4.WeakDirac4.negativeTestOperator.congr_simp
+#check @IndexTheory.Index.Spin4.WeakDirac4.plusTransposeGraph
+#check @IndexTheory.Index.Spin4.WeakDirac4.plusTransposeGraph.eq_1
+#check @IndexTheory.Index.Spin4.WeakDirac4.plusTransposeGraph_output_unique
+#check @IndexTheory.Index.Spin4.WeakDirac4.plusTransposeResidual
+#check @IndexTheory.Index.Spin4.WeakDirac4.plusTransposeResidual.congr_simp
+#check @IndexTheory.Index.Spin4.WeakDirac4.plusTransposeResidual_local
+#check @IndexTheory.Index.Spin4.WeakDirac4.positiveTestOperator
+#check @IndexTheory.Index.Spin4.WeakDirac4.positiveTestOperator.congr_simp
+#check @IndexTheory.Index.Spin4.WeakDirac4.tsupport_bundleDiracMinus_subset
+#check @IndexTheory.Index.Spin4.WeakDirac4.tsupport_bundleDiracPlus_subset
+#check @IndexTheory.Index.Spin4.WeakGraphCompletion4.exists_lift_of_smooth_graph_approximation
+#check @IndexTheory.Index.Spin4.WeakGraphCompletion4.exists_unique_negativeH1_lift
+#check @IndexTheory.Index.Spin4.WeakGraphCompletion4.exists_unique_positiveH1_lift
+#check @IndexTheory.Index.Spin4.WeakKernelBuffer4.exists_negative_weak_kernel_buffer
+#check @IndexTheory.Index.Spin4.WeakKernelBuffer4.exists_positive_weak_kernel_buffer
+#check @IndexTheory.Index.Spin4.WeakKernelC1_4.exists_negative_weak_kernel_uncut_C1
+#check @IndexTheory.Index.Spin4.WeakKernelC1_4.exists_positive_weak_kernel_uncut_C1
+#check @IndexTheory.Index.WeakKernelClassicalLift4.exists_negative_same_H5_kernel_lift
+#check @IndexTheory.Index.WeakKernelClassicalLift4.exists_positive_same_H5_kernel_lift
+#check @IndexTheory.Index.Spin4.VariationCompact4.negativeVariationL2.congr_simp
+#check @IndexTheory.Index.Spin4.VariationCompact4.positiveVariationL2.congr_simp
+#check @IndexTheory.Index.Spin4.WeakLocalization4.cutoffDifferential
+#check @IndexTheory.Index.Spin4.WeakLocalization4.cutoffDifferential.congr_simp
+#check @IndexTheory.Index.Spin4.WeakLocalization4.inner_negativeCutoffSymbolL2
+#check @IndexTheory.Index.Spin4.WeakLocalization4.inner_negativeCutoffSymbolSmooth
+#check @IndexTheory.Index.Spin4.WeakLocalization4.inner_positiveCutoffSymbolL2
+#check @IndexTheory.Index.Spin4.WeakLocalization4.inner_positiveCutoffSymbolSmooth
+#check @IndexTheory.Index.Spin4.WeakLocalization4.minusTransposeGraph_cutoff
+#check @IndexTheory.Index.Spin4.WeakLocalization4.minusTransposeGraph_partition_sum
+#check @IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolL2
+#check @IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolL2.congr_simp
+#check @IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolL2.eq_1
+#check @IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolL2_smooth
+#check @IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolSmooth
+#check @IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolSmooth.congr_simp
+#check @IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolSmooth.eq_1
+#check @IndexTheory.Index.Spin4.WeakLocalization4.negativeCutoffSymbolSmooth_apply
+#check @IndexTheory.Index.Spin4.WeakLocalization4.negativeTestOperator_cutoff
+#check @IndexTheory.Index.Spin4.WeakLocalization4.plusTransposeGraph_cutoff
+#check @IndexTheory.Index.Spin4.WeakLocalization4.plusTransposeGraph_partition_sum
+#check @IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolL2
+#check @IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolL2.congr_simp
+#check @IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolL2.eq_1
+#check @IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolL2_smooth
+#check @IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolSmooth
+#check @IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolSmooth.congr_simp
+#check @IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolSmooth.eq_1
+#check @IndexTheory.Index.Spin4.WeakLocalization4.positiveCutoffSymbolSmooth_apply
+#check @IndexTheory.Index.Spin4.WeakLocalization4.positiveTestOperator_cutoff
+#check @IndexTheory.Index.LocalWeightFirstJets.exists_weighted_first_jets
+#check @IndexTheory.Index.Spin4.WeightedH1Preparation4.negative_reference_weighted_h1_preparation
+#check @IndexTheory.Index.Spin4.WeightedH1Preparation4.positive_reference_weighted_h1_preparation
+#check @IndexTheory.Index.LocalWeightSecondJets.exists_weighted_second_jets
+#check @IndexTheory.Index.Spin4.WeightedH2Preparation4.negative_reference_weighted_h2_preparation
+#check @IndexTheory.Index.Spin4.WeightedH2Preparation4.positive_reference_weighted_h2_preparation
+#check @IndexTheory.Index.Spin4.WeightedH3Preparation4.negative_reference_weighted_h3_preparation
+#check @IndexTheory.Index.Spin4.WeightedH3Preparation4.positive_reference_weighted_h3_preparation
+#check @IndexTheory.Index.WeightedThirdJetAssembly.assemble
+#check @IndexTheory.Index.Spin4.WeightedH4Preparation4.negative_reference_weighted_h4_preparation
+#check @IndexTheory.Index.Spin4.WeightedH4Preparation4.positive_reference_weighted_h4_preparation
+#check @IndexTheory.Index.WeightedFourthJetAssembly.assemble
+#check @IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_negative_H1_cutoff_le_words
+#check @IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_negative_H2_cutoff_le_words
+#check @IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_negative_H3_cutoff_le_words
+#check @IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_positive_H1_cutoff_le_words
+#check @IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_positive_H2_cutoff_le_words
+#check @IndexTheory.Index.Spin4.SpinorWordReconstruction4.exists_positive_H3_cutoff_le_words
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.contDiffOn_negativeVariationMatrix
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.contDiffOn_positiveVariationMatrix
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_negativeVariation_compactMatrix
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_positiveVariation_compactMatrix
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_uniform_cutoffSymbolSmooth_oldH1_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_uniform_smoothMultiplier_oldH1_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_uniform_variationSmooth_oldH1_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_negativeCutoffSymbolH1
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_negativeScalarH1
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_negativeVariationH1
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_positiveCutoffSymbolH1
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_positiveScalarH1
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.exists_unique_positiveVariationH1
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.negativeVariationMatrix
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.negativeVariationMatrix.eq_1
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.negativeVariationMatrix_chartCoordinates
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.positiveVariationMatrix
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.positiveVariationMatrix.eq_1
+#check @IndexTheory.Index.Spin4.ZeroOrderH1Four.positiveVariationMatrix_chartCoordinates
+#check @IndexTheory.Index.ZeroOrderH1.derivative_matrix_product_toLp_le
+#check @IndexTheory.Index.ZeroOrderH1.exists_matrix_firstJet_bound
+#check @IndexTheory.Index.ZeroOrderH1.exists_smooth_map_oldH1_bound
+#check @IndexTheory.Index.ZeroOrderH1.exists_unique_completed_map
+#check @IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_uniform_cutoffSymbolSmooth_H2_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_uniform_smoothMultiplier_H2_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_uniform_variationSmooth_H2_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_negativeCutoffSymbolH2
+#check @IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_negativeScalarH2
+#check @IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_negativeVariationH2
+#check @IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_positiveCutoffSymbolH2
+#check @IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_positiveScalarH2
+#check @IndexTheory.Index.Spin4.ZeroOrderH2Four.exists_unique_positiveVariationH2
+#check @IndexTheory.Index.ZeroOrderH2.exists_smooth_map_H2_bound
+#check @IndexTheory.Index.ZeroOrderH2.exists_unique_completed_map
+#check @IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_uniform_cutoffSymbolSmooth_H3_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_uniform_smoothMultiplier_H3_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_uniform_variationSmooth_H3_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_negativeCutoffSymbolH3
+#check @IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_negativeScalarH3
+#check @IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_negativeVariationH3
+#check @IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_positiveCutoffSymbolH3
+#check @IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_positiveScalarH3
+#check @IndexTheory.Index.Spin4.ZeroOrderH3Four.exists_unique_positiveVariationH3
+#check @IndexTheory.Index.ZeroOrderH3.exists_smooth_map_H3_bound
+#check @IndexTheory.Index.ZeroOrderH3.exists_unique_completed_map
+#check @IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_uniform_cutoffSymbolSmooth_H4_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_uniform_smoothMultiplier_H4_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_uniform_variationSmooth_H4_bound
+#check @IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_negativeCutoffSymbolH4
+#check @IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_negativeScalarH4
+#check @IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_negativeVariationH4
+#check @IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_positiveCutoffSymbolH4
+#check @IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_positiveScalarH4
+#check @IndexTheory.Index.Spin4.ZeroOrderH4Four.exists_unique_positiveVariationH4
+#check @IndexTheory.Index.ZeroOrderH4.exists_smooth_map_H4_bound
+#check @IndexTheory.Index.ZeroOrderH4.exists_unique_completed_map
+#check @IndexTheory.Index.SplitSubmersionLevelSet.basePoint_mem_parameterDomain
+#check @IndexTheory.Index.SplitSubmersionLevelSet.contDiffOn_parametrization
+#check @IndexTheory.Index.SplitSubmersionLevelSet.coordinateMap
+#check @IndexTheory.Index.SplitSubmersionLevelSet.coordinateMap.eq_1
+#check @IndexTheory.Index.SplitSubmersionLevelSet.exists_smooth_coordinateChart
+#check @IndexTheory.Index.SplitSubmersionLevelSet.fderiv_parametrization
+#check @IndexTheory.Index.SplitSubmersionLevelSet.fderiv_parametrization_basePoint
+#check @IndexTheory.Index.SplitSubmersionLevelSet.fderiv_restrictedMap
+#check @IndexTheory.Index.SplitSubmersionLevelSet.isFredholm_fderiv_restrictedMap_iff
+#check @IndexTheory.Index.SplitSubmersionLevelSet.isOpen_levelNeighborhood
+#check @IndexTheory.Index.SplitSubmersionLevelSet.isOpen_parameterDomain
+#check @IndexTheory.Index.SplitSubmersionLevelSet.kernelProjection
+#check @IndexTheory.Index.SplitSubmersionLevelSet.kernelProjection.congr_simp
+#check @IndexTheory.Index.SplitSubmersionLevelSet.kernelProjection_apply_ker
+#check @IndexTheory.Index.SplitSubmersionLevelSet.kernelProjection_coe
+#check @IndexTheory.Index.SplitSubmersionLevelSet.kernelProjection_parametrization
+#check @IndexTheory.Index.SplitSubmersionLevelSet.levelSetHomeomorph
+#check @IndexTheory.Index.SplitSubmersionLevelSet.parameterDomain
+#check @IndexTheory.Index.SplitSubmersionLevelSet.parameterDomain.eq_1
+#check @IndexTheory.Index.SplitSubmersionLevelSet.parametrization
+#check @IndexTheory.Index.SplitSubmersionLevelSet.parametrization.eq_1
+#check @IndexTheory.Index.SplitSubmersionLevelSet.parametrization_equation
+#check @IndexTheory.Index.SplitSubmersionLevelSet.parametrization_kernelProjection
+#check @IndexTheory.Index.SplitSubmersionLevelSet.splitEquiv
+#check @IndexTheory.Index.SplitSubmersionLevelSet.splitEquiv_apply
+#check @IndexTheory.Index.SplitSubmersionLevelSet.splitEquiv_symm_apply
+#check @IndexTheory.Index.SplitSubmersionLevelSet.surjective_fderiv_restrictedMap_iff
+#check @IndexTheory.Index.SplitSubmersionLevelSet.tangentEquiv
+#check @IndexTheory.Index.SplitSubmersionLevelSet.tangentEquiv_coe
+#check @IndexTheory.Index.SplitSubmersionLevelSet.tangent_equations
+#check @IndexTheory.Index.CoefficientExtension.compactExtension.congr_simp
+#check @IndexTheory.Index.SupportedMollification.exists_supported_local_graph_mollification
+#check @IndexTheory.Index.SupportedMollification.exists_uniform_mollify_support_buffer
+#check @IndexTheory.Index.SupportedMollification.firstOrder_eq_of_coefficients_eq_on_tsupport
+#check @IndexTheory.Index.SupportedMollification.tsupport_firstOrder_subset
+#check @IndexTheory.Index.CoefficientRelocalization.buffered_transport_eq
+#check @IndexTheory.Index.CoefficientRelocalization.exists_buffered_transport_bound
+#check @IndexTheory.Index.CoefficientRelocalization.exists_supported_transport_bound
+#check @IndexTheory.Index.CoefficientRelocalization.exists_uniform_supported_transport_bound
+#check @DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorCovDerivPointwiseInner.congr_simp
+#check @DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorH1Inner.congr_simp
+#check @DifferentialGeometry.Integral.L2.tensorL2Inner.congr_simp
+#check @IndexTheory.Index.shiftedPotential.eq_1
+#check @IndexTheory.Index.tensorEnergyInclusion_denseRange
+#check @IndexTheory.Index.tensorEnergyInclusion_norm_le
+#check @IndexTheory.Index.tensorPotentialEnergyForm
+#check @IndexTheory.Index.tensorPotentialEnergyForm.eq_1
+#check @IndexTheory.Index.tensorPotentialEnergyForm_smooth
+#check @IndexTheory.Index.tensorPotentialResolvent
+#check @IndexTheory.Index.tensorPotentialResolvent_injective
+#check @IndexTheory.Index.tensorPotentialResolvent_isCompactOperator
+#check @IndexTheory.Index.tensorPotentialResolvent_isSelfAdjoint
+#check @IndexTheory.Index.tensorPotentialResolvent_nonnegative
+#check @IndexTheory.Index.tensorPotentialResolvent_norm_le
+#check @IndexTheory.Index.tensorPotentialResolvent_zero
+#check @IndexTheory.Index.tensorPotentialWeakSolution
+#check @IndexTheory.Index.tensorPotentialWeakSolution_equation
+#check @IndexTheory.Index.tensorPotentialWeakSolution_norm_le
+#check @IndexTheory.Index.tensorPotentialWeakSolution_unique
+#check @IndexTheory.Index.tensorPotentialWeakSolution_zero
+#check @IndexTheory.Index.tensorPotentialEnergyForm_eq_inner_smoothOperator
+#check @IndexTheory.Index.tensorPotentialEnergyForm_eq_inner_smoothOperator_smooth
+#check @IndexTheory.Index.tensorPotentialResolvent_smoothOperator
+#check @IndexTheory.Index.tensorPotentialSmoothOperator
+#check @IndexTheory.Index.tensorPotentialSmoothOperator.eq_1
+#check @IndexTheory.Index.tensorPotentialSmoothOperator_eq_of_resolvent_eq
+#check @IndexTheory.Index.tensorPotentialWeakSolution_smoothOperator
+#check @IndexTheory.Index.ThirdJetScalarMultiplier.inverseExtension_thirdJet_ae
+#check @IndexTheory.Index.ThirdJetScalarMultiplier.memLp_top_third_multiplier
+#check @IndexTheory.Index.ThirdJetScalarMultiplier.tendsto_inverseExtension_thirdJet
+#check @IndexTheory.Index.ThirdJetScalarMultiplier.tendsto_thirdJet_smul_eLpNorm
+#check @IndexTheory.Index.ThirdJetScalarMultiplier.thirdProduct
+#check @IndexTheory.Index.ThirdJetScalarMultiplier.thirdProduct.eq_1
+#check @IndexTheory.Index.ThirdJetScalarMultiplier.third_smul_rule
+#check @IndexTheory.Index.ThirdMatrixProduct.directional.eq_1
+#check @IndexTheory.Index.ThirdMatrixProduct.directional
+#check @IndexTheory.Index.ThirdMatrixProduct.exists_thirdJet_bound
+#check @IndexTheory.Index.ThirdMatrixProduct.exists_uniform_finite_third_product_bound
+#check @IndexTheory.Index.ThirdMatrixProduct.exists_uniform_third_product_bound
+#check @IndexTheory.Index.ThirdMatrixProduct.norm_third_product_le
+#check @IndexTheory.Index.ThirdMatrixProduct.orderedJets
+#check @IndexTheory.Index.ThirdMatrixProduct.orderedJets_memLp
+#check @IndexTheory.Index.ThirdMatrixProduct.third_product_memLp
+#check @IndexTheory.Index.ThirdMatrixProduct.third_product_rule
+#check @IndexTheory.Index.ThirdMatrixProduct.third_product_toLp_le
+#check @IndexTheory.Index.TopOrderMixedProducts.apply_L2_sup_bound
+#check @IndexTheory.Index.TopOrderMixedProducts.exists_uniform_bilinear_fourth_product_bound
+#check @IndexTheory.Index.TopOrderMixedProducts.exists_uniform_fourth_product_bound
+#check @IndexTheory.Index.TopOrderMixedProducts.exists_uniform_geometric_fourth_product_bound
+#check @IndexTheory.Index.TopOrderMixedProducts.exists_uniform_mixed_fourth_bound
+#check @IndexTheory.Index.MetricCoefficientTransition.entry.eq_1
+#check @IndexTheory.Index.MetricCoefficientTransition.extendedEntry.congr_simp
+#check @IndexTheory.Index.TransportedH4Piece.chart_at_image
+#check @IndexTheory.Index.TransportedH4Piece.chart_product_transition_at
+#check @IndexTheory.Index.TransportedH4Piece.exists_actual_defining_piece_H4_bound
+#check @IndexTheory.Index.TransportedH4Piece.exists_actual_defining_piece_bound
+#check @IndexTheory.Index.TransportedH4Piece.frameValue
+#check @IndexTheory.Index.TransportedH4Piece.frameValue_transition
+#check @IndexTheory.Index.TransportedH4Piece.linearMapAt_eq_frameValue
+#check @IndexTheory.Index.TransportedH4Piece.targetEntry
+#check @IndexTheory.Index.TransportedH4Piece.targetEntry.eq_1
+#check @IndexTheory.Index.TransportedH4Piece.targetEntry_piece_eq
+#check @IndexTheory.Index.TwistIndexCharacteristic.characteristic_iff_twist_of_index_identities
+#check @IndexTheory.Index.TwistIndexCharacteristic.isCharacteristic_of_common_real_twist_term
+#check @IndexTheory.Index.TwistIndexCharacteristic.isCharacteristic_of_relative_twist_indices
+#check @IndexTheory.Index.TwistIndexCharacteristic.isCharacteristic_of_twist_index_identities
+#check @IndexTheory.Index.TwoFormCoordinates4.changeFrame
+#check @IndexTheory.Index.TwoFormCoordinates4.coordinatesEquiv
+#check @IndexTheory.Index.TwoFormCoordinates4.coordinatesEquiv_apply
+#check @IndexTheory.Index.TwoFormCoordinates4.coordinatesLinearMap
+#check @IndexTheory.Index.TwoFormCoordinates4.coordinatesLinearMap_injective
+#check @IndexTheory.Index.TwoFormCoordinates4.coordinates_changeFrame
+#check @IndexTheory.Index.TwoFormCoordinates4.coordinates_infinitesimalAction
+#check @IndexTheory.Index.TwoFormCoordinates4.coordinates_infinitesimalAction_skew
+#check @IndexTheory.Index.TwoFormCoordinates4.exterior_inner_eq_dotProduct
+#check @IndexTheory.Index.TwoFormCoordinates4.exterior_norm_sq
+#check @IndexTheory.Index.TwoFormCoordinates4.infinitesimalAction
+#check @IndexTheory.Index.TwoFormCoordinates4.infinitesimalAction_apply
+#check @IndexTheory.Index.TwoFormCoordinates4.infinitesimalAction_lie
+#check @IndexTheory.Index.TwoFormCoordinates4.ordered_pairing_eq_two_dotProduct
+#check @IndexTheory.Index.TwoFormCoordinates4.skewMatrix_coordinates
+#check @IndexTheory.Index.TwoFormRepresentation4.action
+#check @IndexTheory.Index.TwoFormRepresentation4.action.eq_1
+#check @IndexTheory.Index.TwoFormRepresentation4.action_intertwines
+#check @IndexTheory.Index.TwoFormRepresentation4.action_skew_commutes_star
+#check @IndexTheory.Index.TwoFormRepresentation4.action_wedgeCoordinates
+#check @IndexTheory.Index.TwoFormRepresentation4.covectorAction
+#check @IndexTheory.Index.TwoFormRepresentation4.covectorAction.eq_1
+#check @IndexTheory.Index.TwoFormRepresentation4.covectorAction_skewMatrix
+#check @IndexTheory.Index.TwoFormRepresentation4.dotProduct_star
+#check @IndexTheory.Index.TwoFormRepresentation4.ext_on_wedgeCoordinates
+#check @IndexTheory.Index.TwoFormRepresentation4.exteriorSquare
+#check @IndexTheory.Index.TwoFormRepresentation4.exteriorSquare.eq_1
+#check @IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_commutes_star
+#check @IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_mul
+#check @IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_one
+#check @IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_orthogonal
+#check @IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_star_pairing
+#check @IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_transpose
+#check @IndexTheory.Index.TwoFormRepresentation4.exteriorSquare_wedgeCoordinates
+#check @IndexTheory.Index.TwoFormRepresentation4.pairFirst
+#check @IndexTheory.Index.TwoFormRepresentation4.pairFirst.eq_1
+#check @IndexTheory.Index.TwoFormRepresentation4.pairSecond
+#check @IndexTheory.Index.TwoFormRepresentation4.pairSecond.eq_1
+#check @IndexTheory.Index.TwoFormRepresentation4.skewMatrix
+#check @IndexTheory.Index.TwoFormRepresentation4.skewMatrix.eq_1
+#check @IndexTheory.Index.TwoFormRepresentation4.skewMatrix_entries
+#check @IndexTheory.Index.TwoFormRepresentation4.skewMatrix_transpose
+#check @IndexTheory.Index.TwoFormRepresentation4.star
+#check @IndexTheory.Index.TwoFormRepresentation4.star.eq_1
+#check @IndexTheory.Index.TwoFormRepresentation4.star_squared
+#check @IndexTheory.Index.TwoFormRepresentation4.trace_star
+#check @IndexTheory.Index.TwoFormRepresentation4.trace_star_action_mul
+#check @IndexTheory.Index.TwoFormRepresentation4.trace_star_conjugate
+#check @IndexTheory.Index.TwoFormRepresentation4.trace_star_conjugate_squared
+#check @IndexTheory.Index.TwoFormRepresentation4.wedgeCoordinates
+#check @IndexTheory.Index.TwoFormRepresentation4.wedgeCoordinates.eq_1
+#check @IndexTheory.Index.TwoFormRepresentation4.wedgeCoordinates_basis
+#check @IndexTheory.Index.TwoFormRepresentation4.wedgeTop
+#check @IndexTheory.Index.TwoFormRepresentation4.wedgeTop.eq_1
+#check @IndexTheory.Index.TwoFormWedge4.coordinates
+#check @IndexTheory.Index.TwoFormWedge4.trace_wedge_eq_neg_two
+#check @IndexTheory.Index.TwoFormWedge4.wedge_apply
+#check @IndexTheory.Index.TwoFormWedge4.wedge_apply_eq_wedgeTop
+#check @IndexTheory.Index.TwoParameterFredholm.complex_surjective_of_regular_realParameterDerivative
+#check @IndexTheory.Index.TwoParameterFredholm.isFredholm_parameterDerivative
+#check @IndexTheory.Index.TwoParameterFredholm.isFredholm_parameterDerivative_add_compact
+#check @IndexTheory.Index.TwoParameterFredholm.parameterDerivative
+#check @IndexTheory.Index.TwoParameterFredholm.parameterDerivative_add_compact_index
+#check @IndexTheory.Index.TwoParameterFredholm.parameterDerivative_apply
+#check @IndexTheory.Index.TwoParameterFredholm.parameterDerivative_index
+#check @IndexTheory.Index.TwoParameterFredholm.realParameterDerivative
+#check @IndexTheory.Index.TwoParameterFredholm.surjective_of_regular_parameterDerivative
+#check @IndexTheory.Index.TwoParameterFredholm.two_real_derivatives_fredholm_and_index
+#check @IndexTheory.Index.UniformSupportedMorrey.exists_uniform_sup_le_gradient_Lp
+#check @IndexTheory.Index.UniformSupportedMorrey.exists_uniform_sup_le_third_operator_L2
+#check @IndexTheory.Index.UniformSupportedMorrey.exists_uniform_vector_sup_le_gradient_Lp
+#check @IndexTheory.Index.UnweightedGraphAdapter.exists_unweighted_local_graph_mollification
+#check @IndexTheory.Index.UnweightedGraphAdapter.smooth_unweight_of_test_conjugation
+#check @IndexTheory.Index.UnweightedGraphAdapter.tendsto_inverseExtension_eLpNorm
+#check @IndexTheory.Index.UnweightedGraphAdapter.unweight_supported_graph_approximation
+#check @IndexTheory.Index.UnweightedH1GraphAdapter.exists_unweighted_local_h1_graph_mollification
+#check @IndexTheory.Index.UnweightedH1GraphAdapter.exists_unweighted_local_h1_graph_sequence
+#check @IndexTheory.Index.UnweightedH2GraphAdapter.exists_unweighted_local_h2_graph_mollification
+#check @IndexTheory.Index.UnweightedH2GraphAdapter.exists_unweighted_local_h2_graph_sequence
+#check @IndexTheory.Index.UnweightedH3GraphAdapter.exists_unweighted_local_h3_graph_mollification
+#check @IndexTheory.Index.UnweightedH4GraphAdapter.exists_unweighted_local_h4_graph_mollification
+#check @IndexTheory.Index.VariablePrincipalIntegration.entry_integration_by_parts
+#check @IndexTheory.Index.VariablePrincipalIntegration.principal_integration_by_parts
+#check @IndexTheory.Index.VariableRellichIdentity.derivative_transport
+#check @IndexTheory.Index.VariableRellichIdentity.principal_transport_cross
+#check @IndexTheory.Index.VariableRellichIdentity.symmetric_flux
+#check @IndexTheory.Index.VectorWeakDerivative.hasWeakPartialDeriv_of_smooth_tendsto_eLpNorm
+#check @IndexTheory.Index.VectorWeakDerivative.hasWeakPartialDeriv_of_smooth_tendsto_toLp
+#check @IndexTheory.Index.VectorWeakDerivative.hasWeakPartialDeriv_of_smooth_tendsto_toLp_volume
+#check @IndexTheory.Index.WeakCoefficientProduct.exists_coefficient_product_Lp
+#check @IndexTheory.Index.WeakCoefficientProduct.hasWeakPartialDeriv_coefficient_product
+#check @IndexTheory.Index.WeakCoefficientProduct.memLp_coefficient_product_and_partial
+#check @IndexTheory.Index.WeakMollifier.fderiv_mollify_eq_mollify_weak_partial
+#check @IndexTheory.Index.WeakMollifier.integrable_weak_mollify_rows
+#check @IndexTheory.Index.WeakMollifier.memLp_fderiv_mollify_and_sq_bound
+#check @IndexTheory.Index.WeakMollifier.tendsto_mollify_and_partial_sub_eLpNorm
+#check @IndexTheory.Index.WeakMollifier.tsupport_mollify_weak_partial_subset
+#check @IndexTheory.Index.WeakPartialSupport.ae_zero_off_closed_of_weak_partial
+#check @IndexTheory.Index.WeightedDivergence.decomposition
+#check @IndexTheory.Index.WeightedDivergence.norm_sq_decomposition
+#check @IndexTheory.Index.WeightedDivergence.symmetricPart
+#check @IndexTheory.Index.WeightedDivergence.symmetricPart.eq_1
+#check @IndexTheory.Index.WeightedDivergence.weightField
+#check @IndexTheory.Index.WeightedDivergence.weightField.eq_1
+#check @IndexTheory.Index.WeightedDivergence.weightField_divergence
+#check @IndexTheory.Index.WeightedDivergence.weightField_drift
+#check @IndexTheory.Index.WeightedDivergence.weightField_transport
+#check @IndexTheory.Index.WeightedDivergence.weighted
+#check @IndexTheory.Index.WeightedDivergenceEnergy.cross_term_commutator
+#check @IndexTheory.Index.WeightedDivergenceEnergy.divergence_smooth
+#check @IndexTheory.Index.WeightedDivergenceEnergy.divergence_support
+#check @IndexTheory.Index.WeightedDivergenceEnergy.integrated_commutator
+#check @IndexTheory.Index.WeightedDivergenceEnergy.supported_decomposition
+#check @IndexTheory.Index.WeightedDivergenceEnergy.symmetricPart_self_adjoint
+#check @IndexTheory.Index.WeightedDivergenceEnergy.symmetricPart_smooth
+#check @IndexTheory.Index.WeightedDivergenceEnergy.symmetricPart_support
+#check @IndexTheory.Index.WeightedDivergenceEnergy.transport_smooth
+#check @IndexTheory.Index.WeightedDivergenceEnergy.transport_support
+#check @IndexTheory.Index.WeightedDivergenceEnergy.weightField_smooth
+#check @IndexTheory.Index.WeightedDivergenceEnergy.weighted_support
+#check @IndexTheory.Index.Spin4.WeightedChartTranspose4.transpose_negativePrincipalCoefficient
+#check @IndexTheory.Index.Spin4.WeightedChartTranspose4.transpose_positivePrincipalCoefficient
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.WeakEquationOn
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.contDiff_transposePrincipal
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.contDiff_transposeZero
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.continuous_firstOrder_scalar_test
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.continuous_transposeZero
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.firstOrder_scalar_test
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.hasCompactSupport_firstOrder_scalar_test
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.hasCompactSupport_transposePrincipal
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.hasCompactSupport_transposeZero
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.integrable_inner_compact_test
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.real_test_of_complex_weighted_test
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.transposePrincipal
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.transposePrincipal.congr_simp
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.transposePrincipal.eq_1
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.transposeZero
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.transposeZero.eq_1
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.vector_equation_of_weighted_tests
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.weakEquationOn_of_complex_weighted_tests
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.weakEquation_of_complex_weighted_tests
+#check @IndexTheory.Index.WeightedFirstOrderDistribution.weak_equation_of_weighted_tests
+
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ActualChartTransport
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.BanachCompactError
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CharacteristicNumbers4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CirclePhaseSlice
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CliffordCoordinateAlgebra4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CliffordKernelSecondOrderBound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CliffordSecondOrder4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CliffordSecondOrderReduction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CliffordSymbol
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ClosedBilinearRange
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ClosedLpRange
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CodifferentialLocalH1
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CodifferentialPairing
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CommonDiracChartCutoffs4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CompactErrorEstimate
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CompactFiberCriticalValues
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CompactPerturbationFredholm
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ComplexLocalThomClass
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ComplexSmoothSections
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ConnectionAdapter
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ConvexifiedWeightEnergy
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CoordinateCliffordEllipticity4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CoordinateCometricBounds4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CorrectedTransport
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CotangentH3SupBound
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CoulombH4SameSubsequence4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CountableCriticalValues
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CovectorH4ChartReality4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CovectorH4LocalC1
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CovectorH4Transition4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CovectorSmoothTransition4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CurvatureTrace
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CutoffCaccioppoli
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CutoffPrincipal4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CutoffReciprocal4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.CutoffSymbolChart4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.DenseBCFLpAgreement
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.DenseClassicalChart
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.DenseComplexClassicalExtension
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.DenseContinuousChart
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.DifferentiatedWeakEquation
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.DivergencePrincipal
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.DonaldsonAdapter
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.DonaldsonBlueprintConsumer
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.DonaldsonCohomologyVanishing
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.DonaldsonGeometricChoices
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.DonaldsonModTwoLift
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.EquivariantImplicitGraph
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.EquivariantOrthogonalRightInverse
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.EquivariantRadialLink
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.EquivariantRadialRegularity
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.EquivariantRadiusPhaseChart
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.EuclideanH4Upper
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.EuclideanH5Upper
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ExpandedWeightedEnergy
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ExponentialPrincipal
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FifthJetCoordinates
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FiniteCokernelSurjectivity
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FiniteFirstOrderComposition
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FiniteFunctionAssembly
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FiniteGradientConvexification
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FiniteH3GraphAssembly
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FiniteH4GraphAssembly
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FiniteLpPointwiseClosure
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FiniteMixedProducts
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FiniteWordEmbeddings
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstDifferentiatedRhsSecondJets
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstDifferentiatedRhsThirdJets
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstJetFifthCoordinateIdentity
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstJetH1Estimate
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstJetH3Estimate
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstJetLift
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstJetScalarMultiplier
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstOrderCancellation
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstOrderCancellationL2
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstOrderClassicalDistribution
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstOrderGraphMollification
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstOrderKernelMoment
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstOrderRemainderBound
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstOrderSmoothCommutator
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FirstOrderWeakPartials
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FixedAntiFixed
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FixedGeometryWordProducts
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FourthJetReciprocal
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FourthJetScalarMultiplier
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FourthMatrixProduct
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FredholmAnnihilatorExtension
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FredholmCriticalValues
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FredholmFamily
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FredholmNormalForm
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FredholmRealification
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FredholmRealizationComparison
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.FredholmRestrictedParameter
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.GeometricChoices4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.GeometricGradientConvexification
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.GeometricKernelBound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.GeometricKernelSquare4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.GradedTrace
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.GraphAmbientRealConjugation
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.H1GraphMollifier
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.H2GraphMollifier
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.H3ContinuousChart
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.H3GraphMollifier
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.H3GraphSupport
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.H4GraphMollifier
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.H4GraphSupport
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianChartZeroConverse
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianConditionalZeroPropagation
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianDefiningClassicalJets
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianFiniteClassicalChart
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianFiniteDerivativeSup
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianFiniteZeroCover
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianH3ActualContinuousChart
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianH3DefiningSup
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianLocalZeroTransport
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionChartAE
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionChartCover
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionChartL2
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionChartReconstruction
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionChartTestReconstruction
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionDefiningH3Norm
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionH1
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionH2
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionH2Rellich
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionH3
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionH3ClosedRange
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionH3Rellich
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionH4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionH4Rellich
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionH5
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionH5Rellich
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionL2
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionL2Overlap
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionLocalL2
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionLocalizedReconstruction
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionNestedCutoff
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionRellich
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionScalarMultiplier
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HermitianSectionWordNorm
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HodgeStar4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HopfHyperplane
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.HopfProjectiveLineClass
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.JointDenseExtension
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.KernelCaccioppoli4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.KernelL2Operator
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.KernelRealScalarSystem4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.KernelUncutC1Neighborhood4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.KernelUncutNeighborhood4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.L2ApproximateIdentity
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.L2ScalarWeight
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.LevelSetFredholmCriticalValues
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.LocalDensities4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.LocalGlobalFirstOrderDistribution
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.LocalMetricFrame
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.LocalWeightFourthJets
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.LocalWeightThirdJets
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.LpPointwiseClosure
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ManifoldFredholmCriticalValues
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ManifoldPontryagin
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MatrixWeakDerivative
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricComplexCotangent
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricComplexTwoFormCore4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricComplexTwoFormModel4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentCodifferentialH1
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentCompletedWords
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentConjugationScalar
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentFiniteRelocalization
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentFiniteWordBounds
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentH1Real
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentH2Real
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentH3Real
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentH4Real
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentH4RealRellich
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentImaginaryH2
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentImaginaryH3
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentImaginaryH4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentImaginaryLow
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentL2Real
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricCotangentOrderedRelocalization
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricFrameAdapter
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricIndexDensities4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricPontryaginForm
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricSignatureCurvature4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricTransitionTransport
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricTwoFormH3WordReconstruction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MetricTwoFormRange4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MixedFrameCotangent
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ModTwoCocycleLifting
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MovingFrames4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.MultiplicationTransport
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.NormalMetricCoframe
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.OrderedThirdMorrey
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.OrderedWordNorm
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.PairedOperatorFredholm
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.PositiveMetricCoframe
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.PositiveNormalCoframe
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.PotentialComparison
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.QuadraticBilinearCalculus
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.QuadraticPolarization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RealJointDenseExtension
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RealScalarSystem4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ReciprocalFirstOrder
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RegularPhaseSlice
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH1DiracFamily4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH1Linearization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH1Peetre4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH1SmoothFamily4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH1TransposeGraph4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH4Assembly4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH4CoefficientL2Family4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH4CompletedGain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH4CompletedIndex4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH4ConditionalComparisonInferred4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH4Inhomogeneous4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH4NamedIndex4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH4NegativeFacade4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH4PositiveFacade4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH4ProductRealization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH4UniformAssembly4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughH5OneStepGain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.RoughVariationL2Adjoint4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ScalarPrincipalCutoff
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ScalarSystemEnergy
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SecondDifferentiatedWeakEquation
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SecondJetScalarMultiplier
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SecondMatrixProduct
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ShiftedPotential
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SignatureCurvature4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SignedKernelL2
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SmoothFiberRellich
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SmoothH3Assembly
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SmoothRealCodifferential4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SmoothRealCovectorPoisson4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SmoothRealCovectorSharp4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SmoothTensorPotential
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleCliffordCompatibility4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleConnection4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleConnectionLaplacian4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleConnectionSmooth4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleCore4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleDirac4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleDiracComposition4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleDiracSmooth4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleSquareTransport4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleSymbol4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleVariation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleVariationWeitzenbock4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCBundleWeitzenbock4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCCliffordFaithfulness4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCCocycleRefinement4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCCocycleTwist4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCCover4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCDefect4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCDefectGeometry4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCDeterminantConnection4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCDeterminantCurvature4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCDeterminantCurvatureDescent4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCGroup4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCIntrinsicCurvatureAction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCKernel4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCLeviCivita4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCLocalLift4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCRotor4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCTransition4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCartanDiracSquare4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCliffordCompatibility4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinConnection4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinCurvature4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinLocalDirac4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinManifoldDiracSquare4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinMetricDiracSquare4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinRepresentation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinWeitzenbock4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorChartCoefficientExtension4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorChartCoefficients4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorChartCutoffCompatibility4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorChartFormalTranspose4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorChartGraphReconstruction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorChartH1GraphReconstruction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorChartH2GraphReconstruction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorChartH3GraphReconstruction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorChartH4GraphReconstruction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorChartWeightedDistribution4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorClassicalCutoffDirac4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorClassicalCutoffDiracC1_4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorClassicalCutoffKernel4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorClassicalReferenceExpression4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorCliffordCurrent4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorCompletedH1Chart4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorConditionalGlobalZero4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorConnectionEnergy4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorConnectionH1Bound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorConnectionH1Equivalence4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorCovariantIntegration4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorCutoffSupport4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorDefiningH5FirstJetAE4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorDiracEnergy4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorDiracH1Bound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorDiracPeetre4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorDiracVariationCompact4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorEvaluation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorFibers4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorFiniteGraphAssembly4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorFiniteMixedFrameFields4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorFiniteWordBounds4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorFirstJetH1Image4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorFirstJetH2Image4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorFirstJetH3Image4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorFirstJetImage4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorFourthWordBounds4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorGeometricFredholm4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorGreen4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH1ChartDerivatives4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH1ChartL4Four
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH1Dirac4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH1Extension4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH1LocalProducts4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH2ChartDerivatives4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH2ChartL8Four
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH2Dirac4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH2FirstJetL4Four
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH2GraphCompletion4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH2LocalWeakProducts4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH2Realization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH3ChartDerivatives4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH3ContinuousChart4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH3Dirac4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH3FredholmRealization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH3GraphCompletion4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH3InhomogeneousRegularity4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH3Realization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH3SupBound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH3UpperRealization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH4ChartDerivatives4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH4Dirac4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH4FredholmRealization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH4GraphCompletion4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH4Realization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH4UpperRealization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH5Dirac4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH5GraphCompletion4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH5PositiveOutput4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorH5UpperBound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorL2Space4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorLocalReferenceGraphApproximation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorMixedFrameCommonCover4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorMixedFrameCutoffVariation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorMixedFrameSmoothness4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorNestedH5FirstJetAE4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorOrderedCutoffH4Bounds4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorPerturbedH1Domain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorPerturbedH2Domain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorPerturbedH2Peetre4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorPerturbedH2Realization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorPerturbedH3Domain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorPerturbedH4Domain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorPerturbedH5Domain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorPerturbedPeetre4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorPositiveLocalReferenceGraphApproximation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadratic4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticAmbientSelection4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticAmbientStructure4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticCompletedCalculus4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticCompletedRange4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticDerivativeCompact4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticDescent4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticFixedH3Bound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticH3Bound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticH3Completion4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticSmoothRange4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticSmoothSection4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorQuadraticWordBounds4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReal4GlobalZero4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceFifthJetBound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceFirstJetH4LiftBound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceGraphApproximation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH1Domain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH1GraphApproximation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH2Domain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH2GraphApproximation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH2Localization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH3ChartComposition4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH3Domain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH3GraphApproximation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH3Localization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH3SupportedLocalization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH4Domain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH4GraphApproximation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH4Localization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH4NegativeChartComposition4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH4PositiveChartComposition4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH4SupportedLocalization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorReferenceH5Domain4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorRoughH1Chart4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorRoughH4Chart4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorRoughPotentialC1_4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorRoughVariationChartAE4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorRoughVariationH4ChartAE4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSmoothH2Peetre4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSmoothH3Peetre4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSmoothH4Peetre4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSmoothH5Peetre4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSmoothVariationChartAE4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSupportedH1Convergence4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSupportedH1Reconstruction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSupportedH2Convergence4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSupportedH2Reconstruction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSupportedH3Convergence4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSupportedH3Reconstruction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSupportedH4Convergence4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorSupportedH4Reconstruction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorUnextendedKernelBuffer4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorVariationFiniteProduct4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorVariationFourthBilinear4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorVariationFourthProduct4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorVariationGreen4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorVariationH1JointRealization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorVariationH2JointRealization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorVariationH3Bound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorVariationH3JointRealization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorVariationH4JointRealization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorVariationSmoothBilinear4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorVariationUniform4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeakChartIntegrability4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeakChartSummands4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeakChartTranspose4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeakDirac4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeakGraphCompletion4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeakKernelBuffer4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeakKernelC1_4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeakKernelClassicalLift4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeakLocalization4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeightedH1Preparation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeightedH2Preparation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeightedH3Preparation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWeightedH4Preparation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorWordReconstruction4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorZeroOrderH1Bound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorZeroOrderH2Bound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorZeroOrderH3Bound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SpinorZeroOrderH4Bound4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SplitSubmersionLevelSet
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SupportedMollification
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.SupportedTransition
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.TensorPotential
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.TensorPotentialOperator
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ThirdJetScalarMultiplier
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.ThirdMatrixProduct
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.TopOrderMixedProducts
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.TransportedH4Piece
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.TwistIndexCharacteristic
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.TwoFormCoordinates4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.TwoFormRepresentation4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.TwoFormWedge4
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.TwoParameterFredholm
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.UniformSupportedMorrey
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.UnweightedGraphAdapter
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.UnweightedH1GraphAdapter
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.UnweightedH2GraphAdapter
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.UnweightedH3GraphAdapter
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.UnweightedH4GraphAdapter
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.VariablePrincipalIntegration
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.VariableRellichIdentity
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.VectorWeakDerivative
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.WeakCoefficientProduct
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.WeakMollifier
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.WeakPartialSupport
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.WeightedDivergence
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.WeightedDivergenceEnergy
+#lint- only unusedArguments simpNF synTaut in IndexTheory.Index.WeightedFirstOrderDistribution

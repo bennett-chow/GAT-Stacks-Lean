@@ -1,0 +1,14 @@
+import RicciFlow.Bamler.Structure.CentredLimitWindowLinkEarlyDriftGenSplit
+
+/-! Axiom check for job J345 (`CentredLimitWindowLinkEarlyDriftGenSplit.lean`). -/
+
+open RicciFlow.Bamler.Structure
+
+#print axioms centredLimitWindowLinkEarlyDriftOfStepCaptureGen_of_steps
+#print axioms centredLimitWindowCylinderFloorCaptureGen_of_link
+#print axioms centredLimitWindowCylinderCaptureGen_of_floorCapture
+#print axioms centredLimitWindowLinkRateGen_hasDerivWithinAt
+#print axioms centredLimitWindowLinkEarlyDriftGen_of_rateDecay
+#print axioms centredLimitWindowLinkEarlyDriftOfStepCaptureGen_of_children
+#print axioms centredLimitWindowLinkWorldlineConvergeGen'
+#print axioms centredLimitWindowLinkCylinderSubconvergeGen_of_capture

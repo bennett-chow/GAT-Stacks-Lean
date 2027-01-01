@@ -1,0 +1,14 @@
+import Continuation.DiracH3Evaluation.ActualNegativeEvaluation
+import Continuation.DiracH3Evaluation.ActualPositiveEvaluation
+import Continuation.DiracH3Evaluation.DenseEvaluationNorm
+import Continuation.DiracH3Evaluation.EuclideanL4
+import Continuation.DiracH3Evaluation.EuclideanL8
+import Continuation.DiracH3Evaluation.Evaluation
+import Continuation.DiracH3Evaluation.EvaluationNorm
+import Continuation.DiracH3Evaluation.HermitianCutoffSup
+import Continuation.DiracH3Evaluation.HermitianGlobalSup
+import Continuation.DiracH3Evaluation.OrderedThirdSup
+import Continuation.DiracH3Evaluation.SupportedMorrey
+import Continuation.DiracH3Evaluation.ThirdOperatorSup
+
+/-! Original H3 point evaluation and its original L2 integral norm law. -/

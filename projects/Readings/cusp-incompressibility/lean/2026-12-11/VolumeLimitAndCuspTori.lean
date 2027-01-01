@@ -1,0 +1,2835 @@
+/-
+Copyright (c) 2026 Ricci Flow Stacks Project contributors. All rights reserved.
+The book contributors reserve all rights in the original book material.
+The upstream cutoff proof material retains its included Apache License 2.0.
+Authors: Ricci Flow Stacks Project contributors
+-/
+/-
+Chapter 16. Lean 4.35.0-rc3, mathlib c55e6e78,
+DifferentialGeometry bafefb7ce5ce7e40417641d67e6e95727b7bba1f.
+-/
+-- A single self-contained reader file for Chapters 16–18, geometry pin bafefb7ce5ce7e40417641d67e6e95727b7bba1f.
+-- The first part is the compact volume and normalized loss argument.
+-- The second part is the fixed-meridian proof with attribution and license.
+-- The final theorem selects the same flow for both arguments.
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeGrowth
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SlabScalarLowerBarrier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialScalarBarrier
+import Mathlib.Topology.Order.MonotoneConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12Enhanced
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EventVolumeAssembly_S14
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordHistoryRestriction.BasicPortC11P
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic
+import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountableDV
+import DifferentialGeometry.Geometry.Hyperbolic.CuspSlice
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.Horocycle
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.LengthTopWA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicScale
+import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImportedMorreyHC2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.BoundaryFluxTop
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyBarrierHbConfDV
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFluxST2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RouteWGlueWA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.WindowComparisonWA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataRightST
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.Ims05HC2ClosedIM6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RetainedBandDataWA2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTopAssemblyV6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryTpwTopRangeWA2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.InteriorImmersionHC_KP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CollarScalarNegHN
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.BallPullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SingleTimeHLow_O81
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.MGLProofC12X
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MetricCompleteness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.WR.A09OfEnhancedC11M
+
+section
+section
+/-! # Normalized volume loss on smooth slabs and through surgery
+
+At positive age `u = t + c`, the normalized volume of a closed Ricci flow has
+derivative minus the weighted integral of `R + n / (2 * u)`. Under the
+parabolic change of variables `t = Q * s`, the metric and the age are both
+divided by `Q`, so this instantaneous integral acquires exactly the time
+Jacobian `Q`.
+
+On a finite three-dimensional surgery history, assume a scalar lower bound at
+time zero and a compact terminal volume comparison for each controlled cap.
+The integral of the defect over selected regions of the smooth stages, from
+any observation time through the final slice, is bounded by the drop of the
+normalized volume. The conclusion includes integrability up to surgery times.
+-/
+
+noncomputable section
+
+open Set Filter MeasureTheory DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Integral.Measure
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.PDE.RicciFlow
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+/-- The normalized Riemannian volume of a metric at age `u`. -/
+def normalizedVolume [SigmaCompactSpace M] (g : SmoothRiemannianMetric I M) (u : ℝ) : ℝ :=
+  u ^ (-(Module.finrank ℝ E : ℝ) / 2) * (riemannianVolumeMeasure I M g univ).toReal
+
+/-- Integral on a spatial set of the scalar curvature above the expanding lower
+barrier, with the same age weight as the normalized volume. -/
+def normalizedScalarDefectIntegral [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M) (u : ℝ) (A : Set M) : ℝ :=
+  u ^ (-(Module.finrank ℝ E : ℝ) / 2) *
+    ∫ x in A, (metricScalarAt g x + (Module.finrank ℝ E : ℝ) / (2 * u))
+      ∂riemannianVolumeMeasure I M g
+
+/-- Dividing the metric and its age by the physical time scale multiplies the
+weighted curvature integral by exactly the Jacobian of the time substitution. -/
+theorem normalizedScalarDefectIntegral_rescale [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M) (A : Set M) {Q u : ℝ} (hQ : 0 < Q) (hu : 0 < u) :
+    normalizedScalarDefectIntegral (scaleMetric Q⁻¹ (inv_pos.mpr hQ) g) (u / Q) A =
+      Q * normalizedScalarDefectIntegral g u A := by
+  let n := Module.finrank ℝ E
+  let p : ℝ := -(n : ℝ) / 2
+  have hvolume : (Real.sqrt Q⁻¹) ^ n = Q ^ p := by
+    rw [← Real.rpow_natCast, ← Real.rpow_div_two_eq_sqrt _ (inv_nonneg.mpr hQ.le),
+      ← Real.rpow_neg_eq_inv_rpow]
+    congr 1
+    dsimp [p]
+    ring
+  have hscalar (x : M) : metricScalarAt (scaleMetric Q⁻¹ (inv_pos.mpr hQ) g) x +
+      (n : ℝ) / (2 * (u / Q)) = Q * (metricScalarAt g x + (n : ℝ) / (2 * u)) := by
+    rw [metricScalarAt_scaleMetric, inv_inv]
+    field_simp
+  unfold normalizedScalarDefectIntegral
+  change (u / Q) ^ p * (∫ x in A, _ + (n : ℝ) / (2 * (u / Q)) ∂_) = _
+  simp_rw [hscalar]
+  rw [volume_scaleMetric, Measure.restrict_smul, integral_smul_measure, smul_eq_mul,
+    ENNReal.toReal_pow, ENNReal.toReal_ofReal (Real.sqrt_nonneg _), hvolume,
+    integral_const_mul, Real.div_rpow hu.le hQ.le]
+  let m := ∫ x in A, (metricScalarAt g x + (n : ℝ) / (2 * u)) ∂riemannianVolumeMeasure I M g
+  change u ^ p / Q ^ p * (Q ^ p * (Q * m)) = Q * (u ^ p * m)
+  rw [← mul_assoc, div_mul_cancel₀ _ (Real.rpow_pos_of_pos hQ p).ne']
+  ring
+
+/-- The integral on a (possibly moving) family of subsets is unchanged by the
+parabolic rescaling once time is integrated. The same physical sets are
+tested at time `Q * s` on both sides. -/
+theorem intervalIntegral_normalizedScalarDefectIntegral_rescale [SigmaCompactSpace M]
+    (g : ℝ → SmoothRiemannianMetric I M) (A : ℝ → Set M) {Q a b c : ℝ} (hQ : 0 < Q)
+    (hu : ∀ s ∈ uIcc a b, 0 < Q * s + c) :
+    (∫ s in a..b, normalizedScalarDefectIntegral
+      (scaleMetric Q⁻¹ (inv_pos.mpr hQ) (g (Q * s))) (s + c / Q) (A (Q * s))) =
+      ∫ t in Q * a..Q * b, normalizedScalarDefectIntegral (g t) (t + c) (A t) := by
+  calc
+    _ = ∫ s in a..b, Q * normalizedScalarDefectIntegral
+        (g (Q * s)) (Q * s + c) (A (Q * s)) := by
+      apply intervalIntegral.integral_congr
+      intro s hs
+      have heq : s + c / Q = (Q * s + c) / Q := by field_simp
+      dsimp only
+      rw [heq, normalizedScalarDefectIntegral_rescale _ _ hQ (hu s hs)]
+    _ = _ := by
+      rw [intervalIntegral.integral_const_mul]
+      exact intervalIntegral.smul_integral_comp_mul_left
+        (fun t => normalizedScalarDefectIntegral (g t) (t + c) (A t)) Q
+
+section Compact
+
+variable [CompactSpace M] {D : RealTimeInterval}
+
+private theorem normalizedScalarDefectIntegral_univ
+    (g : SmoothRiemannianMetric I M) (u : ℝ) :
+    normalizedScalarDefectIntegral g u univ =
+      u ^ (-(Module.finrank ℝ E : ℝ) / 2) *
+        ((∫ x, metricScalarAt g x ∂riemannianVolumeMeasure I M g) +
+          (riemannianVolumeMeasure I M g univ).toReal *
+            ((Module.finrank ℝ E : ℝ) / (2 * u))) := by
+  let := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
+  have hR := (metricScalar_smooth g).continuous.integrable_of_hasCompactSupport
+    (μ := riemannianVolumeMeasure I M g) (HasCompactSupport.of_compactSpace _)
+  simp only [normalizedScalarDefectIntegral, Measure.restrict_univ,
+    integral_add hR (integrable_const _),
+    integral_const, Measure.real_def, smul_eq_mul]
+
+/-- The derivative of the normalized volume is minus the actual scalar defect
+integral on the entire compact slice. -/
+theorem SolutionOn.hasDerivAt_normalizedVolume
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {t c : ℝ} (ht : t ∈ D.regular) (hu : 0 < t + c) :
+    HasDerivAt (fun s => normalizedVolume (S.family.metric s) (s + c))
+      (-normalizedScalarDefectIntegral (S.family.metric t) (t + c) univ) t := by
+  let p : ℝ := -(Module.finrank ℝ E : ℝ) / 2
+  have hw : HasDerivAt (fun s : ℝ => (s + c) ^ p) (p * (t + c) ^ (p - 1)) t := by
+    simpa only [id_eq, one_mul] using
+      (((hasDerivAt_id t).add_const c).rpow_const (p := p) (Or.inl hu.ne'))
+  apply (hw.mul (S.hasDerivAt_volume hS ht)).congr_deriv
+  rw [normalizedScalarDefectIntegral_univ, Real.rpow_sub_one hu.ne']
+  change _ + (t + c) ^ p * (-(∫ x, metricScalarAt (S.family.metric t) x
+    ∂riemannianVolumeMeasure I M (S.family.metric t))) = _
+  dsimp [p]
+  rw [div_mul_eq_div_div]
+  ring
+
+/-- For a fixed measurable subset of a compact slice, its normalized scalar
+defect integral depends continuously on time, including endpoints in the flow
+carrier. -/
+theorem SolutionOn.continuousOn_normalizedScalarDefectIntegral
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {J : Set ℝ} (hJ : J ⊆ D.carrier) {c : ℝ} (hu : ∀ t ∈ J, 0 < t + c)
+    {A : Set M} (hA : MeasurableSet A) :
+    ContinuousOn (fun t => normalizedScalarDefectIntegral (S.family.metric t) (t + c) A) J := by
+  let g := S.family.metric
+  let q := g 0
+  let μ := riemannianVolumeMeasure I M q
+  let := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace q
+  let n : ℝ := Module.finrank ℝ E
+  let F (t : ℝ) (x : M) := S.scalar t x + n / (2 * (t + c))
+  have hρ := riemannianVolumeDensity_family_continuousOn q g
+    hS.smoothMetric.metricTensor_cont.continuousOn_chartGram
+  have hF : ContinuousOn (fun p : ℝ × M => F p.1 p.2) (J ×ˢ univ) := by
+    apply (hS.scalarCont.mono (prod_mono hJ Subset.rfl)).add
+    exact continuousOn_const.div (continuousOn_const.mul (continuousOn_fst.add continuousOn_const))
+      (fun p hp => mul_ne_zero (by norm_num) (hu p.1 hp.1).ne')
+  have hprod := (hρ.mono (prod_mono hJ Subset.rfl)).mul hF
+  have hc := _root_.continuousOn_integral_of_compact_support (μ := μ.restrict A)
+    (f := fun t x => riemannianVolumeDensity q (g t) x * F t x)
+    (s := J) isCompact_univ hprod (fun _ x _ hx => (hx (mem_univ x)).elim)
+  apply ((continuousOn_id.add continuousOn_const).rpow_const
+    (p := -(Module.finrank ℝ E : ℝ) / 2) (fun t ht => Or.inl (hu t ht).ne')).mul
+  apply hc.congr
+  intro t _
+  change (∫ x in A, F t x ∂riemannianVolumeMeasure I M (g t)) =
+    ∫ x in A, riemannianVolumeDensity q (g t) x * F t x ∂μ
+  rw [← integral_indicator hA, integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul q,
+    ← integral_indicator hA]
+  apply integral_congr_ae
+  filter_upwards with x
+  by_cases hx : x ∈ A <;> simp [hx, smul_eq_mul]
+
+/-- On a smooth slab (possibly closed only at its two time endpoints), the
+integrated defect equals the difference of its normalized endpoint volumes. -/
+theorem SolutionOn.intervalIntegral_normalizedScalarDefectIntegral
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {a b c : ℝ} (hab : a ≤ b) (hslab : Icc a b ⊆ D.carrier)
+    (hreg : Ioo a b ⊆ D.regular) (ha : 0 < a + c) :
+    (∫ t in a..b, normalizedScalarDefectIntegral (S.family.metric t) (t + c) univ) =
+      normalizedVolume (S.family.metric a) (a + c) -
+        normalizedVolume (S.family.metric b) (b + c) := by
+  have hu (t : ℝ) (ht : t ∈ Icc a b) : 0 < t + c := ha.trans_le (add_le_add_left ht.1 c)
+  have hcont : ContinuousOn (fun t => -normalizedVolume (S.family.metric t) (t + c)) (Icc a b) :=
+    (((continuousOn_id.add continuousOn_const).rpow_const
+      (fun t ht => Or.inl (hu t ht).ne')).mul ((S.continuousOn_volume hS).mono hslab)).neg
+  have hc := S.continuousOn_normalizedScalarDefectIntegral hS hslab hu MeasurableSet.univ
+  have hint : IntervalIntegrable (fun t => normalizedScalarDefectIntegral (S.family.metric t)
+      (t + c) univ) volume a b := by
+    apply ContinuousOn.intervalIntegrable
+    rwa [uIcc_of_le hab]
+  have heq := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hab hcont
+    (fun t ht => by simpa only [neg_neg, Pi.neg_def] using
+      (S.hasDerivAt_normalizedVolume hS (hreg ht) (hu t ⟨ht.1.le, ht.2.le⟩)).neg) hint
+  simpa only [neg_sub_neg] using heq
+
+/-- Under the scalar lower barrier, the defect in any fixed measurable subset
+of a smooth slab is bounded by the normalized volume drop of the whole flow. -/
+theorem SolutionOn.set_defectIntegral_le_normalizedVolume_drop
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {a b c : ℝ} (hab : a ≤ b) (hslab : Icc a b ⊆ D.carrier)
+    (hreg : Ioo a b ⊆ D.regular) (ha : 0 < a + c)
+    (hscalar : ∀ t ∈ Icc a b, ∀ x,
+      -(Module.finrank ℝ E : ℝ) / (2 * (t + c)) ≤ S.scalar t x)
+    {A : Set M} (hA : MeasurableSet A) :
+    (∫ t in a..b, normalizedScalarDefectIntegral (S.family.metric t) (t + c) A) ≤
+      normalizedVolume (S.family.metric a) (a + c) -
+        normalizedVolume (S.family.metric b) (b + c) := by
+  rw [← S.intervalIntegral_normalizedScalarDefectIntegral hS hab hslab hreg ha]
+  have hu (t : ℝ) (ht : t ∈ Icc a b) : 0 < t + c := ha.trans_le (add_le_add_left ht.1 c)
+  have hint {B : Set M} (hB : MeasurableSet B) :
+      IntervalIntegrable (fun t => normalizedScalarDefectIntegral (S.family.metric t) (t + c) B)
+        volume a b := by
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le hab]
+    exact S.continuousOn_normalizedScalarDefectIntegral hS hslab hu hB
+  apply intervalIntegral.integral_mono_on hab (hint hA) (hint MeasurableSet.univ)
+  intro t ht
+  let g := S.family.metric t
+  let := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
+  unfold normalizedScalarDefectIntegral
+  rw [Measure.restrict_univ]
+  apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg (hu t ht).le _)
+  apply setIntegral_le_integral
+  · exact ((metricScalar_smooth g).continuous.add continuous_const).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  · filter_upwards with x
+    have hb := hscalar t ht x
+    change -(Module.finrank ℝ E : ℝ) / (2 * (t + c)) ≤ metricScalarAt g x at hb
+    rw [neg_div] at hb
+    change 0 ≤ metricScalarAt g x + _
+    linarith only [hb]
+
+end Compact
+
+namespace Surgery.Topology
+
+universe u
+
+variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+
+private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier := borel P.Carrier
+private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+
+/-- A controlled surgery cannot increase the normalized volume past its value
+at any earlier time in the incoming slab. The input comparison is between the
+actual post-surgery volume and a compact part of the terminal regular metric.
+The scalar lower barrier follows from its value at the initial time. -/
+theorem MetricCutCapEvent.normalizedVolume_output_le
+    (E : MetricCutCapEvent P Q a s) {c b : ℝ} (ha : 0 ≤ a) (hc : 0 < c)
+    (hb : b ∈ Ico a s)
+    (hinit : ∀ x, -3 / (2 * (a + c)) ≤ metricScalarAt (E.incoming.flow.base.metric a) x)
+    {F : Set E.incoming.terminalRegularOpen} (hF : IsCompact F)
+    (hcap : riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ ≤
+      riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric F) :
+    normalizedVolume E.outputMetric (s + c) ≤
+      normalizedVolume (E.incoming.flow.base.metric b) (b + c) := by
+  let g := E.incoming.flow.base.metric
+  let Wb := normalizedVolume (g b) (b + c)
+  let w (t : ℝ) := (t + c) ^ (-3 / 2 : ℝ)
+  have hws : 0 < w s := Real.rpow_pos_of_pos (by linarith [hb.1,hb.2]) _
+  let := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace E.outputMetric
+  let := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (g b)
+  have hWb : 0 ≤ Wb := mul_nonneg (Real.rpow_nonneg (by linarith [hb.1]) _) ENNReal.toReal_nonneg
+  have hpre : ∀ᶠ t in 𝓝[<] s, riemannianVolumeMeasure ThreeModel P.Carrier (g t) univ ≤
+      ENNReal.ofReal (Wb / w s) := by
+    filter_upwards [Ioo_mem_nhdsLT hb.2] with t ht
+    have hslab : Icc b t ⊆ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier :=
+      fun _ hy => ⟨hb.1.trans hy.1, hy.2.trans_lt ht.2⟩
+    have hreg : Ioo b t ⊆ (RealTimeInterval.closedOpen a s E.incoming.lt).regular :=
+      fun _ hy => ⟨hb.1.trans_lt hy.1, hy.2.trans ht.2⟩
+    have hbar (v : ℝ) (hv : v ∈ Icc b t) (x : P.Carrier) :
+        -(Module.finrank ℝ ThreeSpace : ℝ) / (2 * (v + c)) ≤ E.incoming.flow.scalar v x := by
+      change -(Module.finrank ℝ ThreeSpace : ℝ) / (2 * (v + c)) ≤
+        metricScalarAt (E.incoming.flow.base.metric v) x
+      simpa only [ThreeSpace, finrank_euclideanSpace_fin, Nat.cast_ofNat] using
+        incomingSlab_scalarLowerBarrier_le ha hc E.incoming hinit (hslab hv) x
+    have h := E.incoming.flow.set_defectIntegral_le_normalizedVolume_drop
+      E.incoming.equation ht.1.le hslab hreg (by linarith [hb.1]) hbar MeasurableSet.empty
+    have hmono : normalizedVolume (g t) (t + c) ≤ Wb := by
+      simpa only [normalizedScalarDefectIntegral, setIntegral_empty, mul_zero,
+        intervalIntegral.integral_zero, sub_nonneg, g, Wb, SolutionOn.family_metric] using h
+    have hwt : w s ≤ w t := Real.rpow_le_rpow_of_nonpos (by linarith [hb.1,ht.1])
+      (by linarith [ht.2]) (by norm_num)
+    let := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (g t)
+    rw [← ENNReal.ofReal_toReal (measure_ne_top _ _)]
+    apply ENNReal.ofReal_le_ofReal
+    apply (le_div_iff₀ hws).2
+    calc
+      _ = w s * (riemannianVolumeMeasure ThreeModel P.Carrier (g t) univ).toReal := mul_comm _ _
+      _ ≤ w t * _ := mul_le_mul_of_nonneg_right hwt ENNReal.toReal_nonneg
+      _ ≤ Wb := by simpa only [normalizedVolume, ThreeSpace, finrank_euclideanSpace_fin,
+        Nat.cast_ofNat, w] using hmono
+  have hend := hcap.trans (E.terminal.volume_compact_le_of_eventually_volume_le hF hpre)
+  have hre := ENNReal.toReal_mono ENNReal.ofReal_ne_top hend
+  rw [ENNReal.toReal_ofReal (div_nonneg hWb hws.le)] at hre
+  have hfinal := (le_div_iff₀ hws).1 hre
+  simpa only [normalizedVolume, ThreeSpace, finrank_euclideanSpace_fin, Nat.cast_ofNat,
+    mul_comm _ (w s), w, Wb] using hfinal
+
+private theorem integral_le_at_right_endpoint {f : ℝ → ℝ} {a s C : ℝ} (has : a < s)
+    (hcont : ∀ b ∈ Ioo a s, ContinuousOn f (Icc a b))
+    (hnn : ∀ t ∈ Ico a s, 0 ≤ f t)
+    (hbound : ∀ b ∈ Ioo a s, (∫ t in a..b, f t) ≤ C) :
+    IntervalIntegrable f volume a s ∧ (∫ t in a..s, f t) ≤ C := by
+  obtain ⟨b, _, hb, hlim⟩ := exists_seq_strictMono_tendsto' has
+  have hint : IntegrableOn f (Ioc a s) volume := by
+    refine integrableOn_Ioc_of_intervalIntegral_norm_bounded_right (I := C) (b := b) ?_ hlim ?_
+    · intro i
+      exact ((hcont (b i) (hb i)).integrableOn_compact isCompact_Icc).mono_set Ioc_subset_Icc_self
+    · apply Eventually.of_forall
+      intro i
+      rw [← intervalIntegral.integral_of_le (hb i).1.le]
+      refine (le_of_eq (intervalIntegral.integral_congr ?_)).trans (hbound (b i) (hb i))
+      intro t ht
+      rw [uIcc_of_le (hb i).1.le] at ht
+      exact Real.norm_of_nonneg (hnn t ⟨ht.1, ht.2.trans_lt (hb i).2⟩)
+  have hi : IntervalIntegrable f volume a s :=
+    (intervalIntegrable_iff_integrableOn_Ioc_of_le has.le).2 hint
+  have hwithin : Tendsto b atTop (𝓝[uIcc a s] s) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hlim, Eventually.of_forall fun i =>
+      (uIcc_of_le has.le).symm ▸ ⟨(hb i).1.le, (hb i).2.le⟩⟩
+  have hconv := ((intervalIntegral.continuousOn_primitive_interval' hi left_mem_uIcc) s
+    right_mem_uIcc).tendsto.comp hwithin
+  exact ⟨hi, le_of_tendsto hconv (Eventually.of_forall fun i => hbound (b i) (hb i))⟩
+
+/-- The space-time scalar defect of a fixed measurable part of the incoming
+slice is integrable all the way to a surgery. Its integral is bounded by the
+difference between the initial and post-surgery normalized volumes. -/
+theorem MetricCutCapEvent.integrable_and_defectIntegral_le_normalizedVolume_drop
+    (E : MetricCutCapEvent P Q a s) {c r : ℝ} (hr : r ∈ Ico a s) (ha : 0 ≤ a) (hc : 0 < c)
+    (hinit : ∀ x, -3 / (2 * (a + c)) ≤ metricScalarAt (E.incoming.flow.base.metric a) x)
+    {F : Set E.incoming.terminalRegularOpen} (hF : IsCompact F)
+    (hcap : riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ ≤
+      riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric F)
+    {A : Set P.Carrier} (hA : MeasurableSet A) :
+    IntervalIntegrable (fun t => normalizedScalarDefectIntegral (E.incoming.flow.base.metric t)
+      (t + c) A) volume r s ∧
+    (∫ t in r..s, normalizedScalarDefectIntegral (E.incoming.flow.base.metric t) (t + c) A) ≤
+      normalizedVolume (E.incoming.flow.base.metric r) (r + c) -
+        normalizedVolume E.outputMetric (s + c) := by
+  have hbar (t : ℝ) (ht : t ∈ Ico a s) (x : P.Carrier) :
+      -(Module.finrank ℝ ThreeSpace : ℝ) / (2 * (t + c)) ≤
+        metricScalarAt (E.incoming.flow.base.metric t) x := by
+    simpa only [ThreeSpace, finrank_euclideanSpace_fin, Nat.cast_ofNat] using
+      incomingSlab_scalarLowerBarrier_le ha hc E.incoming hinit ht x
+  apply integral_le_at_right_endpoint hr.2
+  · intro b hb
+    apply E.incoming.flow.continuousOn_normalizedScalarDefectIntegral E.incoming.equation
+      (fun _ ht => ⟨hr.1.trans ht.1, ht.2.trans_lt hb.2⟩) _ hA
+    intro t ht
+    linarith [ht.1, hr.1]
+  · intro t ht
+    apply mul_nonneg (Real.rpow_nonneg (by linarith [ht.1, hr.1]) _) (integral_nonneg _)
+    intro x
+    have hb := hbar t ⟨hr.1.trans ht.1, ht.2⟩ x
+    rw [neg_div] at hb
+    change 0 ≤ metricScalarAt (E.incoming.flow.base.metric t) x + _
+    linarith only [hb]
+  · intro b hb
+    have hprefix := E.incoming.flow.set_defectIntegral_le_normalizedVolume_drop
+      E.incoming.equation hb.1.le (fun _ ht => ⟨hr.1.trans ht.1, ht.2.trans_lt hb.2⟩)
+      (fun _ ht => ⟨hr.1.trans_lt ht.1, ht.2.trans hb.2⟩)
+      (add_pos_of_nonneg_of_pos (ha.trans hr.1) hc)
+      (fun t ht x => hbar t ⟨hr.1.trans ht.1, ht.2.trans_lt hb.2⟩ x) hA
+    exact hprefix.trans (sub_le_sub_left
+      (E.normalizedVolume_output_le ha hc ⟨hr.1.trans hb.1.le, hb.2⟩ hinit hF hcap) _)
+
+private theorem ObservedHistory.integrable_stages_and_sum_le
+    (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c) {params : CutoffParameters}
+    (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i params)
+    (h0 : ∀ x, -3 / (2 * c) ≤ metricScalarAt (H.initialMetric 0) x)
+    (hcap : ∀ i : Fin H.eventCount, ∃ F : Set (H.event i).incoming.terminalRegularOpen,
+      IsCompact F ∧ riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+        (H.event i).outputMetric univ ≤ riemannianVolumeMeasure ThreeModel
+          (H.event i).incoming.terminalRegularOpen (H.event i).terminal.metric F)
+    (r : Icc (0 : ℝ) H.horizon) (A : (j : Fin (H.eventCount + 1)) → Set (H.stage j).Carrier)
+    (hA : ∀ j, MeasurableSet (A j)) :
+    (∀ i : Fin H.eventCount, IntervalIntegrable (fun t => normalizedScalarDefectIntegral
+      (H.stageMetric i.castSucc t) (t + c) (A i.castSucc)) volume
+        (max r.1 (H.time i.castSucc)) (max r.1 (H.time i.succ))) ∧
+    IntervalIntegrable (fun t => normalizedScalarDefectIntegral
+      (H.stageMetric (Fin.last H.eventCount) t) (t + c) (A (Fin.last H.eventCount))) volume
+        (max r.1 (H.time (Fin.last H.eventCount))) H.horizon ∧
+    (∑ i : Fin H.eventCount, ∫ t in max r.1 (H.time i.castSucc)..max r.1 (H.time i.succ),
+        normalizedScalarDefectIntegral (H.stageMetric i.castSucc t) (t + c) (A i.castSucc)) +
+      (∫ t in max r.1 (H.time (Fin.last H.eventCount))..H.horizon,
+        normalizedScalarDefectIntegral (H.stageMetric (Fin.last H.eventCount) t)
+          (t + c) (A (Fin.last H.eventCount))) ≤
+      normalizedVolume (H.stageMetric (H.activeStage r) r.1) (r.1 + c) -
+        normalizedVolume (H.stageMetric (Fin.last H.eventCount) H.horizon) (H.horizon + c) := by
+  let Wr := normalizedVolume (H.stageMetric (H.activeStage r) r.1) (r.1 + c)
+  let z (j : Fin (H.eventCount + 1)) :=
+    if H.time j ≤ r.1 then Wr else normalizedVolume (H.initialMetric j) (H.time j + c)
+  have hstage := stageInitial_scalarLowerBound_of_history cutoff hc
+    (by simpa [H.time_zero] using h0)
+  have hstep (i : Fin H.eventCount) :
+      IntervalIntegrable (fun t => normalizedScalarDefectIntegral
+        (H.stageMetric i.castSucc t) (t + c) (A i.castSucc)) volume
+          (max r.1 (H.time i.castSucc)) (max r.1 (H.time i.succ)) ∧
+      (∫ t in max r.1 (H.time i.castSucc)..max r.1 (H.time i.succ),
+        normalizedScalarDefectIntegral (H.stageMetric i.castSucc t) (t + c) (A i.castSucc)) ≤
+        z i.castSucc - z i.succ := by
+    by_cases hbefore : H.time i.succ ≤ r.1
+    · have hstart := (H.time_strictMono.monotone (Fin.castSucc_lt_succ (i := i)).le).trans hbefore
+      simp only [z, ite_eq_left hbefore, ite_eq_left hstart, max_eq_left hbefore,
+        max_eq_left hstart, intervalIntegral.integral_same, sub_self, le_refl,
+        IntervalIntegrable.refl, and_self]
+    · have hevent := lt_of_not_ge hbefore
+      have htimes := H.time_strictMono (Fin.castSucc_lt_succ (i := i))
+      have hr : max r.1 (H.time i.castSucc) ∈ Ico (H.time i.castSucc) (H.time i.succ) :=
+        ⟨le_max_right _ _, max_lt hevent htimes⟩
+      have hz : normalizedVolume
+          ((H.event i).incoming.flow.base.metric (max r.1 (H.time i.castSucc)))
+          (max r.1 (H.time i.castSucc) + c) = z i.castSucc := by
+        by_cases hstart : H.time i.castSucc ≤ r.1
+        · have hi : H.activeStage r = i.castSucc := by
+            apply H.activeStage_eq_of_maximal r _ hstart
+            intro k hk
+            by_contra h
+            have hsk : i.succ ≤ k := by
+              rw [Fin.le_iff_val_le_val] at h ⊢
+              simp only [Fin.val_castSucc, Fin.val_succ] at h ⊢
+              omega
+            exact hbefore ((H.time_strictMono.monotone hsk).trans hk)
+          simp only [z, ite_eq_left hstart, max_eq_left hstart, Wr]
+          have h := congrArg (fun j : Fin (H.eventCount + 1) =>
+            normalizedVolume (H.stageMetric j r.1) (r.1 + c)) hi.symm
+          simpa only [stageMetric, Fin.lastCases_castSucc] using h
+        · simp only [z, ite_eq_right hstart, max_eq_right (not_le.mp hstart).le, H.event_initial]
+      obtain ⟨F, hF, hpost⟩ := hcap i
+      have h := ((H.event i).integrable_and_defectIntegral_le_normalizedVolume_drop hr
+        (H.time_nonneg i.castSucc) hc (by rw [H.event_initial]; exact hstage i.castSucc)
+        hF hpost (hA i.castSucc))
+      rw [hz, H.event_output] at h
+      simpa only [stageMetric, Fin.lastCases_castSucc, max_eq_right hevent.le,
+        z, ite_eq_right hbefore] using h
+  have hsum := Finset.sum_le_sum (s := Finset.univ) (fun i _ => (hstep i).2)
+  have htel : (∑ i : Fin H.eventCount, (z i.castSucc - z i.succ)) =
+      z 0 - z (Fin.last H.eventCount) := by
+    have h1 := Fin.sum_univ_castSucc z
+    have h2 := Fin.sum_univ_succ z
+    rw [Finset.sum_sub_distrib]
+    linarith only [h1, h2]
+  rw [htel] at hsum
+  let j := Fin.last H.eventCount
+  let b := max r.1 (H.time j)
+  have hb : b ∈ Icc (H.time j) H.horizon := ⟨le_max_right _ _, max_le r.2.2 H.time_le_horizon⟩
+  have hz : normalizedVolume (H.stageMetric j b) (b + c) = z j := by
+    by_cases ht : H.time j ≤ r.1
+    · have hj : H.activeStage r = j := le_antisymm (Fin.le_last _) (H.le_activeStage r j ht)
+      simp only [Wr, z, ite_eq_left ht, b, max_eq_left ht]
+      have h := congrArg (fun i : Fin (H.eventCount + 1) =>
+        normalizedVolume (H.stageMetric i r.1) (r.1 + c)) hj.symm
+      exact h
+    · simp only [z, ite_eq_right ht, b, max_eq_right (not_le.mp ht).le, H.stageMetric_initial]
+  have hlast : IntervalIntegrable (fun t => normalizedScalarDefectIntegral
+        (H.stageMetric j t) (t + c) (A j)) volume b H.horizon ∧
+      (∫ t in b..H.horizon, normalizedScalarDefectIntegral
+        (H.stageMetric j t) (t + c) (A j)) ≤
+      z j - normalizedVolume (H.stageMetric j H.horizon) (H.horizon + c) := by
+    rw [← hz]
+    by_cases hfin : H.time j < H.horizon
+    · let G := H.finalSlab hfin
+      have hbar (t : ℝ) (ht : t ∈ Icc b H.horizon) (x : (H.stage j).Carrier) :
+          -(Module.finrank ℝ ThreeSpace : ℝ) / (2 * (t + c)) ≤ G.flow.scalar t x := by
+        change -(Module.finrank ℝ ThreeSpace : ℝ) / (2 * (t + c)) ≤ metricScalarAt _ x
+        simpa only [ThreeSpace, finrank_euclideanSpace_fin, Nat.cast_ofNat] using
+          closedSlab_scalarLowerBarrier_le hfin (H.time_nonneg j) hc G
+            (by dsimp [G]; rw [H.final_initial]; exact hstage j) ⟨hb.1.trans ht.1, ht.2⟩ x
+      have h := G.flow.set_defectIntegral_le_normalizedVolume_drop G.equation hb.2
+        (fun _ ht => ⟨hb.1.trans ht.1, ht.2⟩) (fun _ ht => ⟨hb.1.trans_lt ht.1, ht.2⟩)
+        (add_pos_of_nonneg_of_pos ((H.time_nonneg j).trans hb.1) hc) hbar (hA j)
+      have hint : IntervalIntegrable (fun t => normalizedScalarDefectIntegral
+          (G.flow.family.metric t) (t + c) (A j)) volume b H.horizon := by
+        apply ContinuousOn.intervalIntegrable
+        rw [uIcc_of_le hb.2]
+        exact G.flow.continuousOn_normalizedScalarDefectIntegral G.equation
+          (fun _ ht => ⟨hb.1.trans ht.1, ht.2⟩)
+          (fun _ ht => add_pos_of_nonneg_of_pos ((H.time_nonneg j).trans (hb.1.trans ht.1)) hc)
+          (hA j)
+      change H.time (Fin.last H.eventCount) < H.horizon at hfin
+      simpa only [stageMetric, j, G, Fin.lastCases_last, dite_eq_left hfin,
+        SolutionOn.family_metric] using And.intro hint h
+    · have heq : b = H.horizon := le_antisymm hb.2 ((not_lt.mp hfin).trans hb.1)
+      simp only [heq, intervalIntegral.integral_same, sub_self, le_refl, IntervalIntegrable.refl,
+        and_self]
+  have hz0 : z 0 = Wr := by simp only [z, H.time_zero, ite_eq_left r.2.1]
+  rw [hz0] at hsum
+  refine ⟨fun i => (hstep i).1, hlast.1, ?_⟩
+  exact (add_le_add hsum hlast.2).trans_eq (by dsimp only [j, Wr]; ring)
+
+/-- On a finite observed history the summed scalar defect of selected spatial
+sets is bounded by the normalized volume drop from any starting time to the
+observation horizon. A stage ending before the starting time contributes a
+zero-length interval. Each event uses the compact-core volume comparison of
+the controlled cap construction, and the initial scalar bound propagates
+through its actual geometric cutoff records. -/
+theorem ObservedHistory.sum_defectIntegral_le_normalizedVolume_drop
+    (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c) {params : CutoffParameters}
+    (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i params)
+    (h0 : ∀ x, -3 / (2 * c) ≤ metricScalarAt (H.initialMetric 0) x)
+    (hcap : ∀ i : Fin H.eventCount, ∃ F : Set (H.event i).incoming.terminalRegularOpen,
+      IsCompact F ∧ riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+        (H.event i).outputMetric univ ≤ riemannianVolumeMeasure ThreeModel
+          (H.event i).incoming.terminalRegularOpen (H.event i).terminal.metric F)
+    (r : Icc (0 : ℝ) H.horizon) (A : (j : Fin (H.eventCount + 1)) → Set (H.stage j).Carrier)
+    (hA : ∀ j, MeasurableSet (A j)) :
+    (∑ i : Fin H.eventCount, ∫ t in max r.1 (H.time i.castSucc)..max r.1 (H.time i.succ),
+        normalizedScalarDefectIntegral (H.stageMetric i.castSucc t) (t + c) (A i.castSucc)) +
+      (∫ t in max r.1 (H.time (Fin.last H.eventCount))..H.horizon,
+        normalizedScalarDefectIntegral (H.stageMetric (Fin.last H.eventCount) t)
+          (t + c) (A (Fin.last H.eventCount))) ≤
+      normalizedVolume (H.stageMetric (H.activeStage r) r.1) (r.1 + c) -
+        normalizedVolume (H.stageMetric (Fin.last H.eventCount) H.horizon) (H.horizon + c) := by
+  exact (H.integrable_stages_and_sum_le hc cutoff h0 hcap r A hA).2.2
+
+/-- Integrate a real-valued observation on a finite surgery history, starting at
+any time. On the interior of each stage after the starting time, the observation
+is the intrinsic scalar defect integral on a specified measurable spatial set.
+Values at the finitely many surgery times and at either endpoint are arbitrary. -/
+theorem ObservedHistory.integrable_and_integral_le_normalizedVolume_drop_of_stage_eq
+    (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c) {params : CutoffParameters}
+    (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i params)
+    (h0 : ∀ x, -3 / (2 * c) ≤ metricScalarAt (H.initialMetric 0) x)
+    (hcap : ∀ i : Fin H.eventCount, ∃ F : Set (H.event i).incoming.terminalRegularOpen,
+      IsCompact F ∧ riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+        (H.event i).outputMetric univ ≤ riemannianVolumeMeasure ThreeModel
+          (H.event i).incoming.terminalRegularOpen (H.event i).terminal.metric F)
+    (r : Icc (0 : ℝ) H.horizon) (A : (j : Fin (H.eventCount + 1)) → Set (H.stage j).Carrier)
+    (hA : ∀ j, MeasurableSet (A j)) {d : ℝ → ℝ}
+    (hd : ∀ j, ∀ t ∈ interior (H.stageDomain j), r.1 < t →
+      d t = normalizedScalarDefectIntegral (H.stageMetric j t) (t + c) (A j)) :
+    IntervalIntegrable d volume r.1 H.horizon ∧
+    (∫ t in r.1..H.horizon, d t) ≤
+      normalizedVolume (H.stageMetric (H.activeStage r) r.1) (r.1 + c) -
+        normalizedVolume (H.stageMetric (Fin.last H.eventCount) H.horizon) (H.horizon + c) := by
+  obtain ⟨hpre, hlast, hbound⟩ := H.integrable_stages_and_sum_le hc cutoff h0 hcap r A hA
+  let cuts (j : Fin (H.eventCount + 1)) := max r.1 (H.time j)
+  let K (j : Fin (H.eventCount + 1)) (t : ℝ) :=
+    normalizedScalarDefectIntegral (H.stageMetric j t) (t + c) (A j)
+  let j := Fin.last H.eventCount
+  have hcuts : Monotone cuts := fun _ _ h => max_le_max_left _ (H.time_strictMono.monotone h)
+  have heq (i : Fin H.eventCount) :
+      EqOn d (K i.castSucc) (uIoo (cuts i.castSucc) (cuts i.succ)) := by
+    rw [uIoo_of_le (hcuts (Fin.castSucc_lt_succ (i := i)).le)]
+    intro t ht
+    have hrt := (le_max_left _ _).trans_lt ht.1
+    apply hd i.castSucc t _ hrt
+    have hlo := (le_max_right _ _).trans_lt ht.1
+    have hhi := (lt_max_iff.mp ht.2).resolve_left (not_lt.mpr hrt.le)
+    simpa only [stageDomain, Fin.lastCases_castSucc, interior_Ico, mem_Ioo] using And.intro hlo hhi
+  have hlast_eq : EqOn d (K j) (uIoo (cuts j) H.horizon) := by
+    rw [uIoo_of_le (max_le r.2.2 H.time_le_horizon)]
+    intro t ht
+    apply hd j t _ ((le_max_left _ _).trans_lt ht.1)
+    simpa only [j, stageDomain, Fin.lastCases_last, interior_Icc, mem_Ioo]
+      using And.intro ((le_max_right _ _).trans_lt ht.1) ht.2
+  have hi (i : Fin H.eventCount) : IntervalIntegrable d volume (cuts i.castSucc) (cuts i.succ) :=
+    (hpre i).congr_uIoo (heq i).symm
+  have hend : IntervalIntegrable d volume (cuts j) H.horizon := hlast.congr_uIoo hlast_eq.symm
+  have hp (k : Fin (H.eventCount + 1)) : IntervalIntegrable d volume (cuts 0) (cuts k) :=
+    Fin.induction (IntervalIntegrable.refl) (fun i ih => ih.trans (hi i)) k
+  have hzero : cuts 0 = r.1 := by simp only [cuts, H.time_zero, max_eq_left r.2.1]
+  refine ⟨hzero ▸ (hp j).trans hend, ?_⟩
+  let P (k : Fin (H.eventCount + 1)) := ∫ t in cuts 0..cuts k, d t
+  have hpart (i : Fin H.eventCount) :
+      (∫ t in cuts i.castSucc..cuts i.succ, K i.castSucc t) = P i.succ - P i.castSucc := by
+    rw [← intervalIntegral.integral_congr_uIoo (heq i)]
+    have h := intervalIntegral.integral_add_adjacent_intervals (hp i.castSucc) (hi i)
+    dsimp only [P]
+    linarith only [h]
+  have htel : (∑ i : Fin H.eventCount, (P i.succ - P i.castSucc)) = P j := by
+    have h1 := Fin.sum_univ_castSucc P
+    have h2 := Fin.sum_univ_succ P
+    have hP : P 0 = 0 := intervalIntegral.integral_same
+    rw [Finset.sum_sub_distrib]
+    dsimp only [j]
+    linarith only [h1, h2, hP]
+  change (∑ i : Fin H.eventCount, ∫ t in cuts i.castSucc..cuts i.succ, K i.castSucc t) +
+    (∫ t in cuts j..H.horizon, K j t) ≤ _ at hbound
+  simp_rw [hpart] at hbound
+  rw [htel, ← intervalIntegral.integral_congr_uIoo hlast_eq] at hbound
+  dsimp only [P] at hbound
+  rwa [intervalIntegral.integral_add_adjacent_intervals (hp j) hend, hzero] at hbound
+
+end Surgery.Topology
+
+end DifferentialGeometry.PDE.RicciFlow
+end
+
+section
+/-! # The normalized volume at infinity on a surgery flow
+
+The finite histories in an observation tower give the same Riemannian metric
+at a common time. Their normalized volumes therefore define one function. Its
+monotonicity follows from the finite-history volume estimate; in particular,
+its drop across any two positive multiples of times tending to infinity vanishes.
+-/
+
+noncomputable section
+
+open Set Filter MeasureTheory
+open scoped Manifold Topology
+
+namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+open Geometry.Curvature Integral.Measure
+
+universe u
+
+private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier := borel P.Carrier
+private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+    SigmaCompactSpace G.terminalRegularOpen :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp
+    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+
+/-- Each controlled surgery compares its output volume with the volume of a
+compact subset of its terminal regular metric. The prepared-cap volume debit
+implies this inequality on dropping its nonnegative debit term. -/
+def ObservedHistory.HasCompactCapVolumeBound (H : ObservedHistory.{u}) : Prop :=
+  ∀ i : Fin H.eventCount, ∃ F : Set (H.event i).incoming.terminalRegularOpen,
+    IsCompact F ∧ riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+      (H.event i).outputMetric univ ≤ riemannianVolumeMeasure ThreeModel
+        (H.event i).incoming.terminalRegularOpen (H.event i).terminal.metric F
+
+private theorem same_stage_normalizedVolume
+    {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
+    (hs : P = Q) (hg : HEq g h) (age : ℝ) :
+    normalizedVolume g age = normalizedVolume h age := by
+  subst Q
+  rw [eq_of_heq hg]
+
+namespace ObservationTower
+
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+
+/-- The age-normalized volume of the actual slice observed at time `t`. At a
+surgery instant the observed slice has the output metric. -/
+def normalizedVolumeAt (c t : ℝ) (ht : 0 ≤ t) : ℝ :=
+  let H := T.observe t ht
+  normalizedVolume (H.stageMetric (Fin.last H.eventCount) t) (t + c)
+
+/-- Taking a later observation gives the same normalized volume at an earlier
+time, including a post-surgery slice at that time. -/
+theorem normalizedVolumeAt_eq_slice (c : ℝ) {t b : ℝ} (ht : 0 ≤ t) (htb : t ≤ b) :
+    let H := T.observe b (ht.trans htb)
+    T.normalizedVolumeAt c t ht =
+      normalizedVolume (H.stageMetric (H.activeStage ⟨t, ht, htb⟩) t) (t + c) := by
+  let x : Icc (0 : ℝ) t := ⟨t, ht, le_rfl⟩
+  have hs := T.observe_slice_stage t b ht (ht.trans htb) htb x
+  have hm := T.observe_slice_metric t b ht (ht.trans htb) htb x
+  have hlast : (T.observe t ht).activeStage x = Fin.last (T.observe t ht).eventCount :=
+    (T.observe t ht).activeStage_at_horizon
+  change (T.observe t ht).stage ((T.observe t ht).activeStage x) = _ at hs
+  rw [hlast] at hs hm
+  exact same_stage_normalizedVolume hs hm _
+
+/-- A single initial scalar bound and the controlled events through the later
+time suffice to compare the two normalized volumes. -/
+theorem normalizedVolumeAt_le {a b c : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hc : 0 < c)
+    (h0 : InitialScalarBarrier g c) {params : CutoffParameters}
+    (cutoff : ∀ i, GeometricCutoffRecord (T.observe b (ha.trans hab)) i params)
+    (hcap : (T.observe b (ha.trans hab)).HasCompactCapVolumeBound) :
+    T.normalizedVolumeAt c b (ha.trans hab) ≤ T.normalizedVolumeAt c a ha := by
+  let H := T.observe b (ha.trans hab)
+  let r : Icc (0 : ℝ) H.horizon := ⟨a, ha, hab⟩
+  have hinit := (T.observeInitial b (ha.trans hab)).stageZero_scalarLowerBound h0
+  have hinit' : ∀ y, -3 / (2 * c) ≤ metricScalarAt (H.initialMetric 0) y := by
+    simpa only [ObservedHistory.time_zero, zero_add, H] using hinit
+  have h := H.integrable_and_integral_le_normalizedVolume_drop_of_stage_eq hc cutoff hinit' hcap r
+    (fun _ => ∅) (fun _ => MeasurableSet.empty) (d := fun _ => 0)
+    (fun _ _ _ _ => by simp only [normalizedScalarDefectIntegral, setIntegral_empty, mul_zero])
+  rw [T.normalizedVolumeAt_eq_slice c ha hab]
+  simpa only [intervalIntegral.integral_zero, sub_nonneg, H, r, normalizedVolumeAt,
+    observe_horizon] using h.2
+
+/-- The same volume function on a real time argument. For negative arguments
+it takes its value at time zero. -/
+def normalizedVolumeCurve (c t : ℝ) : ℝ :=
+  T.normalizedVolumeAt c (max t 0) (le_max_right _ _)
+
+@[simp] theorem normalizedVolumeCurve_of_nonneg (c : ℝ) {t : ℝ} (ht : 0 ≤ t) :
+    T.normalizedVolumeCurve c t = T.normalizedVolumeAt c t ht := by
+  unfold normalizedVolumeCurve
+  simp only [max_eq_left ht]
+
+theorem normalizedVolumeCurve_nonneg {c : ℝ} (hc : 0 ≤ c) (t : ℝ) :
+    0 ≤ T.normalizedVolumeCurve c t :=
+  mul_nonneg (Real.rpow_nonneg ((le_max_right t 0).trans (le_add_of_nonneg_right hc)) _)
+    ENNReal.toReal_nonneg
+
+variable {c : ℝ} (hc : 0 < c) (h0 : InitialScalarBarrier g c)
+  {params : ℝ → CutoffParameters}
+  (cutoff : ∀ b (hb : 0 < b), ∀ i, GeometricCutoffRecord (T.observe b hb.le) i (params b))
+  (hcap : ∀ b (hb : 0 < b), (T.observe b hb.le).HasCompactCapVolumeBound)
+
+include hc h0 cutoff hcap
+
+/-- The normalized volumes decrease through every smooth slab and surgery. -/
+theorem normalizedVolumeCurve_antitone : Antitone (T.normalizedVolumeCurve c) := by
+  intro a b hab
+  by_cases hb : 0 < b
+  · have hle : max a 0 ≤ b := max_le hab hb.le
+    rw [T.normalizedVolumeCurve_of_nonneg c hb.le]
+    exact T.normalizedVolumeAt_le (le_max_right a 0) hle hc h0 (cutoff b hb) (hcap b hb)
+  · have hb' : b ≤ 0 := le_of_not_gt hb
+    simp only [normalizedVolumeCurve, max_eq_right hb', max_eq_right (hab.trans hb'), le_refl]
+
+/-- The normalized volume converges to its nonnegative infimum at infinite
+time. This identifies one limit for every sequence of physical times. -/
+theorem tendsto_normalizedVolumeCurve :
+    Tendsto (T.normalizedVolumeCurve c) atTop (𝓝 (⨅ t : ℝ, T.normalizedVolumeCurve c t)) :=
+  tendsto_atTop_ciInf (T.normalizedVolumeCurve_antitone hc h0 cutoff hcap)
+    ⟨0, fun _ ⟨t, ht⟩ => ht ▸ T.normalizedVolumeCurve_nonneg hc.le t⟩
+
+/-- On time intervals whose endpoints both escape to infinity, the difference
+of the two normalized volumes tends to zero. -/
+theorem tendsto_normalizedVolumeCurve_sub {ι : Type*} {l : Filter ι} {a b : ι → ℝ}
+    (ha : Tendsto a l atTop) (hb : Tendsto b l atTop) :
+    Tendsto (fun i => T.normalizedVolumeCurve c (a i) - T.normalizedVolumeCurve c (b i))
+      l (𝓝 0) := by
+  have h := T.tendsto_normalizedVolumeCurve hc h0 cutoff hcap
+  simpa only [Function.comp_apply, sub_self] using (h.comp ha).sub (h.comp hb)
+
+/-- Replacing the age `t + c` by `t + d` preserves the asymptotic volume.
+Setting `d = 0` gives the limit of the unshifted parabolic normalization
+`t ^ (-3 / 2) * Vol(t)` used on the rescaled slices. -/
+theorem tendsto_normalizedVolumeCurve_change_shift (d : ℝ) :
+    Tendsto (T.normalizedVolumeCurve d) atTop (𝓝 (⨅ t : ℝ, T.normalizedVolumeCurve c t)) := by
+  let p : ℝ := -3 / 2
+  have hdiv : Tendsto (fun t : ℝ => (d - c) / (t + c)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_right _ c tendsto_id)
+  have hratio : Tendsto (fun t : ℝ => (t + d) / (t + c)) atTop (𝓝 1) := by
+    apply (show Tendsto (fun t : ℝ => 1 + (d - c) / (t + c)) atTop (𝓝 1) by
+      simpa only [add_zero] using hdiv.const_add 1).congr'
+    filter_upwards [eventually_gt_atTop (-c)] with t ht
+    field_simp [(by linarith : t + c ≠ 0)]
+    ring
+  have hp : Tendsto (fun t : ℝ => ((t + d) / (t + c)) ^ p) atTop (𝓝 1) := by
+    simpa only [Real.one_rpow] using hratio.rpow_const (p := p) (Or.inl one_ne_zero)
+  apply (show Tendsto (fun t : ℝ => ((t + d) / (t + c)) ^ p * T.normalizedVolumeCurve c t)
+      atTop (𝓝 (⨅ t : ℝ, T.normalizedVolumeCurve c t)) by
+    simpa only [one_mul] using hp.mul (T.tendsto_normalizedVolumeCurve hc h0 cutoff hcap)).congr'
+  filter_upwards [eventually_gt_atTop (max 0 (-d))] with t ht
+  have ht0 := (le_max_left 0 (-d)).trans_lt ht
+  have htd : 0 < t + d := by linarith [(le_max_right 0 (-d)).trans_lt ht]
+  have htc := add_pos ht0 hc
+  rw [T.normalizedVolumeCurve_of_nonneg c ht0.le, T.normalizedVolumeCurve_of_nonneg d ht0.le,
+    Real.div_rpow htd.le htc.le]
+  simp only [normalizedVolumeAt, normalizedVolume, ThreeSpace, finrank_euclideanSpace_fin,
+    Nat.cast_ofNat]
+  change (t + d) ^ p / (t + c) ^ p * ((t + c) ^ p * _) = (t + d) ^ p * _
+  rw [← mul_assoc, div_mul_cancel₀ _ (Real.rpow_pos_of_pos htc p).ne']
+
+end ObservationTower
+
+end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end
+
+section
+/-! # The volume of the parabolically rescaled observed slice
+
+A positive parabolic scale changes the full Riemannian volume by its
+inverse half-dimension power. Measuring a whole slice requires no marked
+point, so the same identification works when surgery has removed the last
+component. The positive-time limit records the normalized volume using
+the metric actually placed on the slice.
+-/
+
+noncomputable section
+open Set Filter MeasureTheory
+open scoped Manifold ContDiff Topology
+namespace DifferentialGeometry.PDE.RicciFlow
+open Integral.Measure Geometry.Riemannian
+
+section CompactMetric
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  [CompactSpace M]
+
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+/-- The normalized volume is the full Riemannian volume in the actual
+metric obtained by dividing by the positive age. -/
+theorem volume_inverse_scale_eq_normalizedVolume (g : SmoothRiemannianMetric I M)
+    {age : ℝ} (h : 0 < age) :
+    (riemannianVolumeMeasure I M (scaleMetric age⁻¹ (inv_pos.mpr h) g) univ).toReal =
+      normalizedVolume g age := by
+  have hp : (Real.sqrt age⁻¹) ^ Module.finrank ℝ E =
+      age ^ (-(Module.finrank ℝ E : ℝ) / 2) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_div_two_eq_sqrt _ (inv_nonneg.mpr h.le),
+      ← Real.rpow_neg_eq_inv_rpow]
+    congr 1
+    ring
+  rw [volume_scale_apply, ENNReal.toReal_mul, ENNReal.toReal_pow,
+    ENNReal.toReal_ofReal (Real.sqrt_nonneg _), hp, normalizedVolume]
+
+end CompactMetric
+
+namespace Surgery.Topology.ObservationTower
+universe u
+variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+
+private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier := borel P.Carrier
+private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+
+/-- The carrier observed at a positive time, including the post-surgery
+stage when the observation horizon is an event. -/
+abbrev positiveTimeStage (T : ObservationTower P g) (t : Ioi (0 : ℝ)) : OrientedThreeStage :=
+  let H := T.observe t t.2.le
+  H.stage (Fin.last H.eventCount)
+
+/-- The flowing metric divided by the observation time. -/
+def rescaledSliceMetric (T : ObservationTower P g) (t : Ioi (0 : ℝ)) :
+    (T.positiveTimeStage t).Metric :=
+  let H := T.observe t t.2.le
+  scaleMetric (t : ℝ)⁻¹ (inv_pos.mpr t.2) (H.stageMetric (Fin.last H.eventCount) t)
+
+/-- Volume of the entire observation in the metric divided by its positive
+time, with no choice of a point in a possibly empty stage. -/
+def rescaledSliceVolume (T : ObservationTower P g) (t : Ioi (0 : ℝ)) : ℝ :=
+  (riemannianVolumeMeasure ThreeModel (T.positiveTimeStage t).Carrier (T.rescaledSliceMetric t)
+    univ).toReal
+
+/-- This is the unshifted normalized-volume curve on every positive observed
+slice, including a post-surgery output and an empty carrier. -/
+theorem rescaledSliceVolume_eq_curve (T : ObservationTower P g) (t : Ioi (0 : ℝ)) :
+    T.rescaledSliceVolume t = T.normalizedVolumeCurve 0 t := by
+  let H := T.observe t t.2.le
+  let i := Fin.last H.eventCount
+  rw [T.normalizedVolumeCurve_of_nonneg 0 t.2.le]
+  simpa only [rescaledSliceVolume, rescaledSliceMetric, positiveTimeStage, normalizedVolumeAt, add_zero, H, i]
+    using volume_inverse_scale_eq_normalizedVolume (H.stageMetric i t) t.2
+
+/-- The actual volumes in the metrics divided by time converge to the
+infimum of the shifted volume curve. -/
+theorem tendsto_rescaledSliceVolume (T : ObservationTower P g) {c : ℝ} (hc : 0 < c)
+    (h₀ : InitialScalarBarrier g c) {params : ℝ → CutoffParameters}
+    (cutoff : ∀ b (hb : 0 < b), ∀ i, GeometricCutoffRecord (T.observe b hb.le) i (params b))
+    (hcap : ∀ b (hb : 0 < b), (T.observe b hb.le).HasCompactCapVolumeBound) :
+    Tendsto T.rescaledSliceVolume atTop (𝓝 (⨅ s : ℝ, T.normalizedVolumeCurve c s)) := by
+  rw [show T.rescaledSliceVolume = fun t : Ioi (0 : ℝ) => T.normalizedVolumeCurve 0 t from
+    funext T.rescaledSliceVolume_eq_curve]
+  exact tendsto_comp_val_Ioi_atTop.mpr
+    (T.tendsto_normalizedVolumeCurve_change_shift hc h₀ cutoff hcap 0)
+
+/-- Every ball, at any center or radius, has at most the total volume of its
+own rescaled slice. -/
+theorem rescaled_ballVolume_le_total (T : ObservationTower P g) (t : Ioi (0 : ℝ))
+    (x : (T.positiveTimeStage t).Carrier) (r : ℝ) :
+    riemannianVolumeMeasure ThreeModel _ (T.rescaledSliceMetric t)
+      (riemannianBallOf (T.rescaledSliceMetric t) x r) ≤ ENNReal.ofReal (T.rescaledSliceVolume t) := by
+  let μ := riemannianVolumeMeasure ThreeModel (T.positiveTimeStage t).Carrier (T.rescaledSliceMetric t)
+  let _ : IsFiniteMeasure μ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
+  change μ _ ≤ ENNReal.ofReal (μ univ).toReal
+  rw [ENNReal.ofReal_toReal (measure_ne_top _ _)]
+  exact measure_mono (subset_univ _)
+
+/-- If total rescaled volume tends to zero, the ratio volume/r³ is eventually
+small at every center and every radius above a fixed positive lower bound.
+There is just one time threshold for all those centers and radii. -/
+theorem eventually_all_rescaled_balls_small (T : ObservationTower P g)
+    (h : Tendsto T.rescaledSliceVolume atTop (𝓝 0)) {r₀ w : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w) :
+    ∀ᶠ t : Ioi (0 : ℝ) in atTop, ∀ (x : (T.positiveTimeStage t).Carrier) (r : ℝ), r₀ ≤ r →
+      riemannianVolumeMeasure ThreeModel _ (T.rescaledSliceMetric t)
+        (riemannianBallOf (T.rescaledSliceMetric t) x r) < ENNReal.ofReal (w * r ^ 3) := by
+  have hsmall := h.eventually_lt_const (mul_pos hw (pow_pos hr₀ 3))
+  filter_upwards [hsmall] with t ht
+  intro x r hle
+  have hr := hr₀.trans_le hle
+  apply (T.rescaled_ballVolume_le_total t x r).trans_lt
+  apply (ENNReal.ofReal_lt_ofReal_iff (mul_pos hw (pow_pos hr 3))).mpr
+  exact ht.trans_le (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr₀.le hle 3) hw.le)
+
+/-- A ball retaining a positive volume along a cofinal sequence of
+observations forces at least the same lower bound for limiting total volume.
+The marked points and radii may vary from observation to observation. -/
+theorem le_rescaled_volume_limit_of_ball_lower (T : ObservationTower P g) {V v : ℝ}
+    (h : Tendsto T.rescaledSliceVolume atTop (𝓝 V)) {α : Type*} {l : Filter α} [NeBot l]
+    (times : α → Ioi (0 : ℝ)) (late : Tendsto times l atTop)
+    (centers : ∀ i, (T.positiveTimeStage (times i)).Carrier) (radii : α → ℝ)
+    (balls : ∀ᶠ i in l, v ≤ (riemannianVolumeMeasure ThreeModel _
+      (T.rescaledSliceMetric (times i)) (riemannianBallOf (T.rescaledSliceMetric (times i))
+        (centers i) (radii i))).toReal) : v ≤ V := by
+  apply ge_of_tendsto (h.comp late)
+  filter_upwards [balls] with i hi
+  let μ := riemannianVolumeMeasure ThreeModel (T.positiveTimeStage (times i)).Carrier
+    (T.rescaledSliceMetric (times i))
+  let _ : IsFiniteMeasure μ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
+  exact hi.trans (ENNReal.toReal_mono (measure_ne_top μ univ) (measure_mono (subset_univ _)))
+
+end Surgery.Topology.ObservationTower
+end DifferentialGeometry.PDE.RicciFlow
+end
+
+section
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter MeasureTheory
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+
+namespace RicciFlowStacksProject
+universe u
+variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+
+private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier := borel P.Carrier
+private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+
+/-- The volume in the metric actually used to take pointed limits and place
+the truncations on a native regular surgery slice. -/
+def regularSliceRescaledVolume {T : ObservationTower P g} (s : RegularSlice T) : ℝ :=
+  (riemannianVolumeMeasure ThreeModel s.stage.Carrier s.normalizedMetric univ).toReal
+
+/-- A regular slice and the observation ending at its time give exactly the
+same scaled metric and hence exactly the same Riemannian volume measure. -/
+theorem regularSliceRescaledVolume_eq_observed {T : ObservationTower P g} (s : RegularSlice T) :
+    regularSliceRescaledVolume s = T.rescaledSliceVolume ⟨s.time, s.positive⟩ := rfl
+
+/-- Sampling along any cofinal family of regular times preserves the
+limiting volume, in precisely the normalized metrics of the late slices. -/
+theorem tendsto_regular_slice_volumes_of_rescaled {T : ObservationTower P g} {V : ℝ}
+    (h : Tendsto T.rescaledSliceVolume atTop (𝓝 V))
+    {α : Type*} {l : Filter α} (slices : α → RegularSlice T)
+    (late : Tendsto (fun i => (slices i).time) l atTop) :
+    Tendsto (fun i => regularSliceRescaledVolume (slices i)) l (𝓝 V) := by
+  let clock : α → Ioi (0 : ℝ) := fun i => ⟨(slices i).time, (slices i).positive⟩
+  have hclock : Tendsto clock l atTop := tendsto_Ioi_atTop.mpr late
+  simp_rw [regularSliceRescaledVolume_eq_observed]
+  exact h.comp hclock
+
+/-- At each point whose finite curvature radius is bounded below by the
+same positive scale, the late slice satisfies the native volume-collapse
+inequality. The time threshold is uniform in the marked point. -/
+theorem eventually_collapsed_where_curvatureRadius_ge (T : ObservationTower P g)
+    (h : Tendsto T.rescaledSliceVolume atTop (𝓝 0)) {a w : ℝ} (ha : 0 < a) (hw : 0 < w) :
+    ∀ᶠ t : Ioi (0 : ℝ) in atTop, ∀ (x : (T.positiveTimeStage t).Carrier),
+      ENNReal.ofReal a ≤ curvatureRadius (T.rescaledSliceMetric t) x →
+        volumeCollapsedAtCurvatureScale (T.rescaledSliceMetric t) w x := by
+  filter_upwards [T.eventually_all_rescaled_balls_small h ha hw] with t hsmall
+  intro x hscale r hr hR
+  rw [hR] at hscale
+  exact (hsmall x r ((ENNReal.ofReal_le_ofReal_iff hr.le).1 hscale)).le
+
+end RicciFlowStacksProject
+
+end
+
+/-! # The enhanced surgery flow has volume-controlled caps
+
+Lean 4.35.0-rc3 and DifferentialGeometry revision
+`bafefb7ce5ce7e40417641d67e6e95727b7bba1f`.
+-/
+
+noncomputable section
+open Set Filter MeasureTheory
+open scoped Topology
+open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open GC.LongTime
+universe u
+
+namespace RicciFlowStacksProject
+
+private local instance {P : OrientedThreeStage.{u}} {a t : ℝ} (G : P.IncomingSlab a t) :
+    SigmaCompactSpace G.terminalRegularOpen :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp
+    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+
+/-- The whole outgoing slice is bounded by a compact part of the incoming
+terminal regular region, separately for every event of the observation. -/
+def compactCapVolume (H : ObservedHistory.{u}) : Prop :=
+  ∀ i : Fin H.eventCount, ∃ K : Set (H.event i).incoming.terminalRegularOpen, IsCompact K ∧
+    riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ ≤
+      riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+        (H.event i).terminal.metric K
+
+/-- At every real horizon the restricted history has the same fitted
+caps as its integer parent. The horizon may itself be a surgery time. -/
+def observedCutoffsOfAnalyticProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    (b : ℝ) (hb : 0 ≤ b) :
+    ∀ i, GeometricCutoffRecord (F.observation.observe b hb) i Hp.parameters := by
+  let r : Icc (0 : ℝ) (F.tower.history ⌈b⌉₊).horizon :=
+    ⟨b, hb, by rw [F.tower.horizon_eq]; exact Nat.le_ceil b⟩
+  exact (F.tower.history ⌈b⌉₊).restrictRecords r (Hp.records ⌈b⌉₊)
+
+/-- The analytic surgery profile supplies the compact comparison for the
+very same flow at all events of every real-time observation. -/
+theorem compactCapVolume_of_analyticProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    (b : ℝ) (hb : 0 ≤ b) : compactCapVolume (F.observation.observe b hb) :=
+  fun i => Ch12.event_volume_le_compact_S14 (observedCutoffsOfAnalyticProfile Hp b hb i)
+
+/-- At time zero, the scalar bound of the profile is the initial scalar
+bound on the given metric, through the tower's initial isometry. -/
+theorem initialScalarBarrier_of_analyticProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
+    InitialScalarBarrier g Hp.scalarShift := by
+  let H := F.observation.observe 0 le_rfl
+  let bound (t : Ici (0 : ℝ)) : Prop :=
+    let J := F.observation.observe t t.2
+    ∀ y : (J.stage (Fin.last J.eventCount)).Carrier,
+      -3 / (2 * Hp.scalarShift) ≤
+        Geometry.Curvature.metricScalarAt (J.stageMetric (Fin.last J.eventCount) t) y
+  let z : Ici (0 : ℝ) := ⟨max 0 0, le_max_right (0 : ℝ) 0⟩
+  have hzero : z = ⟨0, show (0 : ℝ) ≤ 0 from le_rfl⟩ := Subtype.ext (max_self (0 : ℝ))
+  have hz : bound z := by
+    simpa only [zero_add, bound, z, postStage, postMetric] using Hp.scalar_lower 0 le_rfl
+  have hl : bound ⟨0, show (0 : ℝ) ≤ 0 from le_rfl⟩ := hzero ▸ hz
+  change ∀ y : (H.stage (Fin.last H.eventCount)).Carrier,
+    -3 / (2 * Hp.scalarShift) ≤
+      Geometry.Curvature.metricScalarAt (H.stageMetric (Fin.last H.eventCount) 0) y at hl
+  have hlast : Fin.last H.eventCount = 0 := by
+    apply Fin.ext
+    exact H.eventCount_eq_zero_of_horizon_zero rfl
+  rw [hlast] at hl
+  have hmetric : H.stageMetric 0 0 = H.initialMetric 0 := by
+    simpa only [H.time_zero] using H.stageMetric_initial 0
+  rw [hmetric] at hl
+  let d := F.observation.observeInitial 0 le_rfl
+  intro x
+  exact (hl (d.map x)).trans_eq (d.metricScalarAt_map x)
+
+/-- The profile bounds the volume at every pair of times, with the same
+shift as its scalar lower bound. In the parabolically rescaled metrics the
+unshifted volumes approach the infimum of this monotone curve. -/
+theorem normalizedVolume_of_analyticProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
+    Antitone (F.observation.normalizedVolumeCurve Hp.scalarShift) ∧
+      Tendsto (F.observation.normalizedVolumeCurve 0) atTop
+        (𝓝 (⨅ t : ℝ, F.observation.normalizedVolumeCurve Hp.scalarShift t)) := by
+  let T := F.observation
+  have records (b : ℝ) (hb : 0 < b) :
+      ∀ i, GeometricCutoffRecord (T.observe b hb.le) i Hp.parameters :=
+    observedCutoffsOfAnalyticProfile Hp b hb.le
+  have hcap (b : ℝ) (hb : 0 < b) : (T.observe b hb.le).HasCompactCapVolumeBound :=
+    compactCapVolume_of_analyticProfile Hp b hb.le
+  have h₀ := initialScalarBarrier_of_analyticProfile Hp
+  exact ⟨T.normalizedVolumeCurve_antitone Hp.scalarShift_pos h₀ records hcap,
+    T.tendsto_normalizedVolumeCurve_change_shift Hp.scalarShift_pos h₀ records hcap 0⟩
+
+/-- The limiting volume measured on the entire post-surgery slice in the
+actual metric divided by time, including an empty output carrier. -/
+theorem rescaledSliceVolumes_of_analyticProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
+    Tendsto F.observation.rescaledSliceVolume atTop
+      (𝓝 (⨅ s : ℝ, F.observation.normalizedVolumeCurve Hp.scalarShift s)) := by
+  apply F.observation.tendsto_rescaledSliceVolume Hp.scalarShift_pos
+    (initialScalarBarrier_of_analyticProfile Hp)
+    (params := fun _ => Hp.parameters)
+  · intro b hb
+    exact observedCutoffsOfAnalyticProfile Hp b hb.le
+  · intro b hb
+    exact compactCapVolume_of_analyticProfile Hp b hb.le
+
+/-- The same volumes measured with the native regular metrics used for
+pointed limits and for placing the hyperbolic truncations. -/
+theorem tendsto_late_regular_slice_volumes {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {α : Type*} {l : Filter α} (slices : α → RegularSlice F.observation)
+    (late : Tendsto (fun i => (slices i).time) l atTop) :
+    Tendsto (fun i => regularSliceRescaledVolume (slices i)) l
+      (𝓝 (⨅ t : ℝ, F.observation.normalizedVolumeCurve Hp.scalarShift t)) := by
+  exact tendsto_regular_slice_volumes_of_rescaled (rescaledSliceVolumes_of_analyticProfile Hp)
+    slices late
+
+/-- A zero limiting volume on the chosen flow forces uniform collapse at
+each finite curvature radius bounded below by a common positive scale. -/
+theorem zero_limit_forces_collapse_above_scale {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    (hzero : (⨅ s : ℝ, F.observation.normalizedVolumeCurve Hp.scalarShift s) = 0)
+    {a w : ℝ} (ha : 0 < a) (hw : 0 < w) :
+    ∀ᶠ t : Ioi (0 : ℝ) in atTop, ∀ (x : (F.observation.positiveTimeStage t).Carrier),
+      ENNReal.ofReal a ≤ Geometry.Collapse.curvatureRadius (F.observation.rescaledSliceMetric t) x →
+      Geometry.Collapse.volumeCollapsedAtCurvatureScale (F.observation.rescaledSliceMetric t) w x := by
+  have h := rescaledSliceVolumes_of_analyticProfile Hp
+  rw [hzero] at h
+  exact eventually_collapsed_where_curvatureRadius_ge F.observation h ha hw
+
+/-- For every initial closed oriented three-dimensional stage and metric,
+there is a single global flow of decaying surgery accuracy whose fitted
+caps have the compact volume comparison and whose normalized volumes
+converge at infinity. -/
+theorem exists_enhanced_surgery_with_cap_volume (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    ∃ (δ : ℝ → ℝ) (F : GC.Interface.RawSurgery P g) (E : Ch11.EnhancedSurgeryProfileFull_C11F F δ),
+      AntitoneOn δ (Ici 0) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
+      (∀ b (hb : 0 ≤ b), compactCapVolume (F.observation.observe b hb)) ∧
+        let c := E.toAnalyticSurgeryProfile.scalarShift
+        Antitone (F.observation.normalizedVolumeCurve c) ∧
+          Tendsto F.observation.rescaledSliceVolume atTop
+            (𝓝 (⨅ t : ℝ, F.observation.normalizedVolumeCurve c t)) := by
+  obtain ⟨δ, F, hδ, hdecay, ⟨E⟩⟩ := exists_surgery_with_decaying_accuracy_enhanced P g
+  exact ⟨δ, F, E, hδ, hdecay, compactCapVolume_of_analyticProfile E.toAnalyticSurgeryProfile,
+    (normalizedVolume_of_analyticProfile E.toAnalyticSurgeryProfile).1,
+    rescaledSliceVolumes_of_analyticProfile E.toAnalyticSurgeryProfile⟩
+
+end RicciFlowStacksProject
+end
+
+section
+/-!
+# The finite time available to a persistent compressing disk
+
+The area upper support comes from moving a minimizing disk with a prescribed
+boundary. Here `D` is the part of the Gauss–Bonnet term left after both boundary
+errors have been paid. This argument needs no differentiability of the least area.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter
+open scoped Topology
+
+namespace RicciFlow.Geometrization.HamiltonCuspDisk
+
+/-- Integrating factor and primitive for `A' ≤ 3 A / (4(t+c)) − D`. -/
+def compensatedArea (c D : ℝ) (A : ℝ → ℝ) (t : ℝ) : ℝ :=
+  (t + c) ^ (-(3 / 4) : ℝ) * A t + 4 * D * (t + c) ^ (1 / 4 : ℝ)
+
+/-- The derivative of the compensated area of a differentiable comparison disk. -/
+theorem hasDerivAt_compensatedArea {c D t : ℝ} {B : ℝ → ℝ} {v : ℝ}
+    (ht : 0 < t + c) (hB : HasDerivAt B v t) :
+    HasDerivAt (compensatedArea c D B)
+      ((t + c) ^ (-(3 / 4) : ℝ) * (v - 3 * B t / (4 * (t + c)) + D)) t := by
+  have htime : HasDerivAt (fun s : ℝ => s + c) 1 t := (hasDerivAt_id t).add_const c
+  have hpow (p : ℝ) : HasDerivAt (fun s : ℝ => (s + c) ^ p)
+      (p * (t + c) ^ (p - 1)) t := by
+    simpa only [Function.comp_def, mul_one] using
+      (Real.hasDerivAt_rpow_const (p := p) (Or.inl ht.ne')).comp t htime
+  change HasDerivAt (fun s : ℝ => (s + c) ^ (-(3 / 4) : ℝ) * B s +
+    4 * D * (s + c) ^ (1 / 4 : ℝ)) _ t
+  apply (((hpow (-(3 / 4))).mul hB).add ((hpow (1 / 4)).const_mul (4 * D))).congr_deriv
+  rw [Real.rpow_sub ht, Real.rpow_one, show (1 / 4 - 1 : ℝ) = -(3 / 4) by norm_num]
+  rw [div_mul_eq_div_div]
+  ring
+
+/-- A touching disk supplies a touching upper support after the integrating factor. -/
+theorem compensatedArea_upper_support {c D t : ℝ} {A B : ℝ → ℝ} {v : ℝ}
+    (ht : 0 < t + c) (hcontact : B t = A t) (hmajor : A ≤ᶠ[𝓝[>] t] B)
+    (hd : HasDerivAt B v t) (hrate : v ≤ 3 * A t / (4 * (t + c)) - D) :
+    ∃ φ : ℝ → ℝ, ∃ d : ℝ, φ t = compensatedArea c D A t ∧
+      compensatedArea c D A ≤ᶠ[𝓝[>] t] φ ∧ HasDerivAt φ d t ∧ d ≤ 0 := by
+  refine ⟨compensatedArea c D B, _, by simp only [compensatedArea, hcontact],
+    ?_, hasDerivAt_compensatedArea ht hd, ?_⟩
+  · filter_upwards [hmajor, self_mem_nhdsWithin] with s hs hts
+    have hp : 0 < s + c := by linarith [show t < s from hts]
+    exact add_le_add (mul_le_mul_of_nonneg_left hs (Real.rpow_nonneg hp.le _)) le_rfl
+  · exact mul_nonpos_of_nonneg_of_nonpos (Real.rpow_nonneg ht.le _)
+      (by rw [hcontact]; linarith)
+
+/-- On a continuous window the infimum of disk areas obeys the exact integrated
+inequality as soon as touching competitors obey the first variation bound. -/
+theorem compensatedArea_antitone {c D T H : ℝ} {A : ℝ → ℝ} (hT : 0 < T + c)
+    (hc : ContinuousOn A (Icc T H))
+    (hs : ∀ t ∈ Ioo T H, ∃ (B : ℝ → ℝ) (v : ℝ), B t = A t ∧
+      A ≤ᶠ[𝓝[>] t] B ∧ HasDerivAt B v t ∧ v ≤ 3 * A t / (4 * (t + c)) - D) :
+    AntitoneOn (compensatedArea c D A) (Icc T H) := by
+  have hpow (p : ℝ) : ContinuousOn (fun t : ℝ => (t + c) ^ p) (Icc T H) := by
+    apply (continuous_id.add continuous_const).continuousOn.rpow_const
+    exact fun t ht => Or.inl (show t + c ≠ 0 by linarith [ht.1])
+  apply DifferentialGeometry.antitoneOn_of_deriv_upper_support_le_pos
+    (((hpow _).mul hc).add (continuousOn_const.mul (hpow _)))
+  intro t ht ε hε
+  obtain ⟨B, v, he, hm, hd, hv⟩ := hs t ht
+  obtain ⟨φ, d, heq, hmajor, hder, hsign⟩ :=
+    compensatedArea_upper_support (by linarith [ht.1]) he hm hd hv
+  exact ⟨φ, d, heq, hmajor, hder.hasDerivWithinAt, hsign.trans hε.le⟩
+
+/-- A nonnegative area at the later time gives an explicit upper bound on that
+time. This also applies after patching smooth windows across surgeries. -/
+theorem disk_time_bound {c D T H : ℝ} {A : ℝ → ℝ} (hT : 0 < T + c) (hTH : T ≤ H)
+    (hD : 0 < D) (hA : 0 ≤ A H)
+    (hbound : compensatedArea c D A H ≤ compensatedArea c D A T) :
+    H + c ≤ ((T + c) ^ (1 / 4 : ℝ) +
+      ((T + c) ^ (-(3 / 4) : ℝ) * A T) / (4 * D)) ^ (4 : ℕ) := by
+  have hH : 0 < H + c := by linarith
+  have hx := mul_nonneg (Real.rpow_nonneg hH.le (-(3 / 4) : ℝ)) hA
+  change _ + 4 * D * (H + c) ^ (1 / 4 : ℝ) ≤ _ + 4 * D * (T + c) ^ (1 / 4 : ℝ) at hbound
+  have hroot : (H + c) ^ (1 / 4 : ℝ) ≤ (T + c) ^ (1 / 4 : ℝ) +
+      ((T + c) ^ (-(3 / 4) : ℝ) * A T) / (4 * D) := by
+    rw [← sub_le_iff_le_add', le_div_iff₀ (by positivity)]
+    linarith
+  have hfour := pow_le_pow_left₀ (Real.rpow_nonneg hH.le _) hroot 4
+  have heval : ((H + c) ^ (1 / 4 : ℝ)) ^ (4 : ℕ) = H + c := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hH.le]
+    norm_num
+  rwa [heval] at hfour
+
+/-- Equality in the scalar comparison up to a chosen terminal time `H`. This
+scalar example calibrates the deadline independently of the geometry of a disk. -/
+def equalityArea (c D H t : ℝ) : ℝ :=
+  4 * D * (t + c) ^ (3 / 4 : ℝ) * ((H + c) ^ (1 / 4 : ℝ) - (t + c) ^ (1 / 4 : ℝ))
+
+theorem compensated_equalityArea {c D H t : ℝ} (ht : 0 < t + c) :
+    compensatedArea c D (equalityArea c D H) t = 4 * D * (H + c) ^ (1 / 4 : ℝ) := by
+  have hp := Real.rpow_pos_of_pos ht (3 / 4 : ℝ)
+  simp only [compensatedArea, equalityArea, Real.rpow_neg ht.le]
+  field_simp [hp.ne']
+  ring
+
+theorem hasDerivAt_equalityArea {c D H t : ℝ} (ht : 0 < t + c) :
+    HasDerivAt (equalityArea c D H) (3 * equalityArea c D H t / (4 * (t + c)) - D) t := by
+  have hd : DifferentiableAt ℝ (equalityArea c D H) t := by
+    have hpow (p : ℝ) : DifferentiableAt ℝ (fun z : ℝ => (z + c) ^ p) t :=
+      (differentiableAt_id.add_const c).rpow_const (Or.inl ht.ne')
+    exact ((differentiableAt_const _).mul (hpow _)).mul ((differentiableAt_const _).sub (hpow _))
+  have hc := hasDerivAt_compensatedArea (D := D) ht hd.hasDerivAt
+  have he : compensatedArea c D (equalityArea c D H) =ᶠ[𝓝 t]
+      fun _ => 4 * D * (H + c) ^ (1 / 4 : ℝ) := by
+    filter_upwards [eventually_gt_nhds (show -c < t by linarith)] with s hs
+    exact compensated_equalityArea (by linarith)
+  have hzero := (hc.congr_of_eventuallyEq he.symm).unique (hasDerivAt_const t _)
+  have hbracket := (mul_eq_zero.mp hzero).resolve_left (Real.rpow_pos_of_pos ht _).ne'
+  exact hd.hasDerivAt.congr_deriv (by linarith)
+
+theorem equalityArea_positive_until {c D H t : ℝ} (hD : 0 < D) (ht : 0 < t + c) (htH : t < H) :
+    0 < equalityArea c D H t ∧ equalityArea c D H H = 0 := by
+  refine ⟨?_, by simp [equalityArea]⟩
+  have hdiff := sub_pos.mpr (Real.rpow_lt_rpow ht.le (by linarith : t + c < H + c)
+    (by norm_num : 0 < (1 / 4 : ℝ)))
+  exact mul_pos (mul_pos (by positivity) (Real.rpow_pos_of_pos ht _)) hdiff
+
+end RicciFlow.Geometrization.HamiltonCuspDisk
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter
+open scoped Topology
+
+namespace RicciFlow.Geometrization.HamiltonCuspDisk
+
+/-- The exact integrating factor also works through countably many exceptional
+times. The one-sided inputs allow a downward jump at surgery. All hypotheses
+refer only to the specified finite interval. -/
+theorem compensatedArea_le_of_surgery_comparisons
+    {A : ℝ → ℝ} {T H c D : ℝ} {E : Set ℝ} (hE : E.Countable) (hT : 0 < T + c) (hTH : T ≤ H)
+    (hleft : ∀ t ∈ Ioc T H, ∀ ε > (0 : ℝ), ∀ᶠ s in 𝓝[<] t, A t ≤ Real.exp ε * A s)
+    (hright : ∀ t ∈ Ico T H ∩ E, ∀ ε > (0 : ℝ), ∀ᶠ s in 𝓝[>] t, A s ≤ Real.exp ε * A t)
+    (hsupp : ∀ t ∈ Ico T H \ E, ∃ (B : ℝ → ℝ) (v : ℝ), B t = A t ∧
+      A ≤ᶠ[𝓝[>] t] B ∧ HasDerivAt B v t ∧ v ≤ 3 * A t / (4 * (t + c)) - D) :
+    compensatedArea c D A H ≤ compensatedArea c D A T := by
+  let F := compensatedArea c D A
+  let f : ℝ → ℝ := fun t => F (min t H)
+  have hF (t : ℝ) (ht : T ≤ t) (b : ℝ) : ContinuousAt (compensatedArea c D (fun _ => b)) t :=
+    (hasDerivAt_compensatedArea (by linarith : 0 < t + c) (hasDerivAt_const t b)).continuousAt
+  have hl (t : ℝ) (ht : t ∈ Ioc T H) (η : ℝ) (hη : 0 < η) :
+      ∀ᶠ s in 𝓝[<] t, F t ≤ F s + η := by
+    have lim : ContinuousAt (fun ε : ℝ => compensatedArea c D
+        (fun _ => Real.exp (-ε) * A t) t) 0 := by unfold compensatedArea; fun_prop
+    have he : ∀ᶠ ε : ℝ in 𝓝[>] 0, F t - η < compensatedArea c D
+        (fun _ => Real.exp (-ε) * A t) t := lim.continuousWithinAt.tendsto.eventually_const_lt
+      (by simpa only [F, compensatedArea, neg_zero, Real.exp_zero, one_mul] using sub_lt_self (F t) hη)
+    have hp : ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < ε := self_mem_nhdsWithin
+    obtain ⟨ε, hε, he'⟩ := (hp.and he).exists
+    have hz := (hF t ht.1.le (Real.exp (-ε) * A t)).continuousWithinAt
+      (s := Iio t) |>.tendsto.eventually_const_lt he'
+    filter_upwards [hz, hleft t ht ε hε, Ioo_mem_nhdsLT ht.1] with s hs hAs hst
+    have hsA : Real.exp (-ε) * A t ≤ A s := by
+      rw [Real.exp_neg, ← div_eq_inv_mul, div_le_iff₀ (Real.exp_pos _)]
+      simpa only [mul_comm (Real.exp ε)] using hAs
+    have hb : compensatedArea c D (fun _ => Real.exp (-ε) * A t) s ≤ F s :=
+      add_le_add (mul_le_mul_of_nonneg_left hsA
+        (Real.rpow_nonneg (by linarith [hst.1] : 0 ≤ s + c) _)) le_rfl
+    linarith
+  have hr (t : ℝ) (ht : t ∈ Ico T H ∩ E) (η : ℝ) (hη : 0 < η) :
+      ∀ᶠ s in 𝓝[>] t, F s ≤ F t + η := by
+    have lim : ContinuousAt (fun ε : ℝ => compensatedArea c D
+        (fun _ => Real.exp ε * A t) t) 0 := by unfold compensatedArea; fun_prop
+    have he : ∀ᶠ ε : ℝ in 𝓝[>] 0, compensatedArea c D (fun _ => Real.exp ε * A t) t < F t + η :=
+      lim.continuousWithinAt.tendsto.eventually_lt_const
+        (by simpa only [F, compensatedArea, Real.exp_zero, one_mul] using lt_add_of_pos_right (F t) hη)
+    have hp : ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < ε := self_mem_nhdsWithin
+    obtain ⟨ε, hε, he'⟩ := (hp.and he).exists
+    have hz := (hF t ht.1.1 (Real.exp ε * A t)).continuousWithinAt
+      (s := Ioi t) |>.tendsto.eventually_lt_const he'
+    filter_upwards [hz, hright t ht ε hε, self_mem_nhdsWithin] with s hs hAs hst
+    have hb : F s ≤ compensatedArea c D (fun _ => Real.exp ε * A t) s :=
+      add_le_add (mul_le_mul_of_nonneg_left hAs
+        (Real.rpow_nonneg (by linarith [ht.1.1, show t < s from hst] : 0 ≤ s + c) _)) le_rfl
+    exact hb.trans hs.le
+  have result : f H ≤ f T := by
+    apply DifferentialGeometry.Analysis.le_initial_of_left_lsc_off_countable_DV hE (a := T) _ _ _ H hTH
+    · intro t htT _ η hη
+      by_cases htH : t ≤ H
+      · obtain ⟨p, hp, hsp⟩ := mem_nhdsLT_iff_exists_Ioo_subset.mp (hl t ⟨htT, htH⟩ η hη)
+        refine ⟨t - p, sub_pos.mpr hp, fun s _ hps hst _ => ?_⟩
+        have h := hsp ⟨by linarith, hst⟩
+        change F t ≤ F s + η at h
+        simpa only [f, min_eq_left htH, min_eq_left (hst.le.trans htH)] using h
+      · refine ⟨t - H, by linarith, fun s _ hs _ _ => ?_⟩
+        have hsH : H ≤ s := by linarith
+        simp only [f, min_eq_right (by linarith : H ≤ t), min_eq_right hsH]
+        linarith
+    · intro t htE htT η hη
+      by_cases htH : t < H
+      · obtain ⟨p, hp, hsp⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp (hr t ⟨⟨htT, htH⟩, htE⟩ η hη)
+        refine ⟨min p H - t, sub_pos.mpr (lt_min hp htH), fun s hts hs => ?_⟩
+        have hsm : s < min p H := by linarith
+        have h := hsp ⟨hts, hsm.trans_le (min_le_left _ _)⟩
+        change F s ≤ F t + η at h
+        simpa only [f, min_eq_left htH.le, min_eq_left (hsm.le.trans (min_le_right _ _))] using h
+      · refine ⟨1, one_pos, fun s hts _ => ?_⟩
+        simp only [f, min_eq_right (le_of_not_gt htH), min_eq_right ((le_of_not_gt htH).trans hts.le)]
+        linarith
+    · intro t htT htE
+      by_cases htH : t < H
+      · obtain ⟨B, v, he, hm, hd, hv⟩ := hsupp t ⟨⟨htT, htH⟩, htE⟩
+        obtain ⟨φ, d, he', hm', hd', hv'⟩ :=
+          compensatedArea_upper_support (by linarith : 0 < t + c) he hm hd hv
+        refine ⟨φ, d, by simpa only [f, F, min_eq_left htH.le] using he', ?_, hd', hv'⟩
+        filter_upwards [hm', Ioo_mem_nhdsGT htH] with s hs hsH
+        simpa only [f, F, min_eq_left hsH.2.le] using hs
+      · refine ⟨fun _ => F H, 0, by simp [f, min_eq_right (le_of_not_gt htH)], ?_,
+          hasDerivAt_const t _, le_rfl⟩
+        filter_upwards [self_mem_nhdsWithin] with s hs
+        simp only [f, min_eq_right ((le_of_not_gt htH).trans (show t < s from hs).le), le_refl]
+  simpa only [f, F, min_self, min_eq_left hTH] using result
+
+end RicciFlow.Geometrization.HamiltonCuspDisk
+
+set_option autoImplicit false
+noncomputable section
+open Set Filter MeasureTheory Bundle Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open scoped ContDiff Manifold Topology ENNReal
+
+namespace RicciFlow.Geometrization.HamiltonCuspDisk
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+section Length
+variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace V] {I : ModelWithCorners ℝ E V}
+  {X : Type*} [TopologicalSpace X] [ChartedSpace V X] [IsManifold I ∞ X]
+
+/-- Mathlib's path length with the tangent norms supplied by the indicated
+Riemannian metric, including on a manifold with boundary. -/
+def metricPathELength (g : SmoothRiemannianMetric I X) (γ : ℝ → X) (a b : ℝ) : ℝ≥0∞ :=
+  letI : RiemannianBundle (fun x : X => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
+  Manifold.pathELength I γ a b
+
+theorem metricPathELength_eq_lintegral (g : SmoothRiemannianMetric I X) (γ : ℝ → X) (a b : ℝ) :
+    metricPathELength g γ a b = ∫⁻ t in Icc a b, ENNReal.ofReal (Real.sqrt
+      (g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1))) := by
+  let : RiemannianBundle (fun x : X => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
+  rw [metricPathELength, pathELength_eq_lintegral_mfderiv_Icc]
+  apply lintegral_congr
+  intro t
+  rw [← ofReal_norm, norm_eq_sqrt_real_inner]
+  rfl
+
+/-- A smooth curve on a compact time interval has finite metric length. -/
+theorem metricPathELength_ne_top (g : SmoothRiemannianMetric I X) {γ : ℝ → X}
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (a b : ℝ) : metricPathELength g γ a b ≠ (⊤ : ℝ≥0∞) := by
+  let speed (t : ℝ) := Real.sqrt (g.inner (γ t)
+    (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1))
+  have hc : Continuous speed := (GC.LongTime.CuspP1.continuous_speed_CPA g γ _
+    (GC.LongTime.CuspP1.continuous_velocity_CPA γ hγ)).sqrt
+  obtain ⟨B, hB⟩ := (isCompact_Icc (a := a) (b := b)).bddAbove_image hc.continuousOn
+  rw [metricPathELength_eq_lintegral]
+  apply ne_top_of_le_ne_top (b := ENNReal.ofReal B * volume (Icc a b))
+  · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top measure_Icc_lt_top.ne
+  · calc
+      _ ≤ ∫⁻ _ in Icc a b, ENNReal.ofReal B := by
+        apply lintegral_mono_ae
+        filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+        exact ENNReal.ofReal_le_ofReal (hB ⟨t, ht, rfl⟩)
+      _ = _ := by rw [lintegral_const, Measure.restrict_apply_univ]
+
+end Length
+
+/-- The *same* smooth curve at two horospherical depths. No change in slope,
+choice of coordinates on the torus, or reparametrization is required. -/
+theorem cusp_slice_length (H : HyperbolicCusp) (r : EuclideanHalfSpace 1)
+    {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ γ) (a b : ℝ) :
+    metricPathELength H.metric ((cuspSlice r) ∘ γ) a b =
+      ENNReal.ofReal (Real.exp (-(r.val 0) / 2)) * metricPathELength H.torusMetric γ a b := by
+  rw [metricPathELength_eq_lintegral, metricPathELength_eq_lintegral, ← lintegral_const_mul' _ _
+    ENNReal.ofReal_ne_top]
+  apply lintegral_congr
+  intro t
+  have hchain := mfderiv_comp t ((cuspSlice_contMDiff r).mdifferentiable (by simp) (γ t))
+    (hγ.mdifferentiable (by simp) t)
+  simp only [Function.comp_apply, hchain, ContinuousLinearMap.comp_apply, H.cuspSlice_inner]
+  rw [Real.sqrt_mul (Real.exp_pos _).le, ← Real.exp_half, ENNReal.ofReal_mul (Real.exp_pos _).le]
+
+/-- Every sufficiently deep copy of the fixed curve is shorter than the chosen
+positive length. The initial length is finite because the curve is smooth. -/
+theorem eventually_cusp_slice_length_lt (H : HyperbolicCusp) {γ : ℝ → Torus}
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ γ) (a b : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ R : ℝ, ∃ hR : 0 ≤ R, ∀ (r : ℝ) (hr : R ≤ r),
+      metricPathELength H.metric ((cuspSlice (halfPoint r (hR.trans hr))) ∘ γ) a b < ENNReal.ofReal ε := by
+  let L := (metricPathELength H.torusMetric γ a b).toReal
+  have hdiv : Tendsto (fun r : ℝ => -(r / 2)) atTop atBot :=
+    tendsto_neg_atTop_atBot.comp (tendsto_id.atTop_div_const (by norm_num : 0 < (2 : ℝ)))
+  have hlim : Tendsto (fun r : ℝ => Real.exp (-(r / 2)) * L) atTop (𝓝 0) := by
+    simpa only [Function.comp_apply, zero_mul] using (Real.tendsto_exp_atBot.comp hdiv).mul_const L
+  obtain ⟨R, hR⟩ := eventually_atTop.1 (hlim.eventually_lt_const hε)
+  refine ⟨max R 0, le_max_right _ _, fun r hr => ?_⟩
+  rw [cusp_slice_length H _ hγ]
+  have hL : ENNReal.ofReal L = metricPathELength H.torusMetric γ a b :=
+    ENNReal.ofReal_toReal (metricPathELength_ne_top H.torusMetric hγ a b)
+  rw [← hL, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
+  apply ENNReal.ofReal_lt_ofReal_iff_of_nonneg (mul_nonneg (Real.exp_pos _).le ENNReal.toReal_nonneg) |>.mpr
+  change Real.exp (-r / 2) * L < ε
+  simpa only [neg_div] using hR r ((le_max_left _ _).trans hr)
+
+/-- Unit-speed torus geodesics in the zero slice have ambient acceleration of
+norm precisely one half in the complete hyperbolic model. A truncation can be
+chosen at any prescribed depth. -/
+theorem unit_horocycle_acceleration {H : FiniteVolumeHyperbolicModel} (τ : HyperbolicTruncation H)
+    (j : Fin τ.count) {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ γ)
+    (hgeo : IsGeodesic (τ.cusp j).torusMetric γ) (t : ℝ)
+    (hunit : (τ.cusp j).torusMetric.inner (γ t)
+      (mfderiv 𝓘(ℝ, ℝ) torusModel γ t 1) (mfderiv 𝓘(ℝ, ℝ) torusModel γ t 1) = 1) :
+    let β := fun s => τ.cuspMap j (γ s, halfZero)
+    let acc := covDerivAlong H.metric β (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) β s 1) t
+    Real.sqrt (H.metric.inner (β t) acc acc) = 1 / 2 := by
+  dsimp only
+  rw [GC.LongTime.horocycle_acceleration_CV hγ hgeo]
+  let e := fun x : Torus => τ.cuspMap j (cuspSlice halfZero x)
+  have hc : ContMDiff torusModel (𝓡 3) ∞ e :=
+    (τ.cuspEmbedding j).contMDiff.comp (cuspSlice_contMDiff halfZero)
+  have he : ∀ v : TangentSpace torusModel (γ t),
+      H.metric.inner (e (γ t)) (mfderiv torusModel (𝓡 3) e (γ t) v)
+        (mfderiv torusModel (𝓡 3) e (γ t) v) = (τ.cusp j).torusMetric.inner (γ t) v v := by
+    intro v
+    dsimp only [e]
+    rw [show (fun x : Torus => τ.cuspMap j (cuspSlice halfZero x)) = (τ.cuspMap j) ∘
+      (cuspSlice halfZero) from rfl, mfderiv_comp _ ((τ.cuspEmbedding j).contMDiff.mdifferentiable
+      (by simp) _) ((cuspSlice_contMDiff halfZero).mdifferentiable (by simp) _)]
+    simp only [ContinuousLinearMap.comp_apply]
+    rw [τ.cuspIsometry, (τ.cusp j).cuspSlice_inner]
+    have hz : halfZero.val 0 = 0 := rfl
+    simp [hz]
+  change 1 / 2 * H.metric.inner (e (γ t))
+    (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (e ∘ γ) t 1) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (e ∘ γ) t 1) = _
+  rw [mfderiv_comp t (hc.mdifferentiable (by simp) _) (hγ.mdifferentiable (by simp) t)]
+  simp only [ContinuousLinearMap.comp_apply, he, hunit, mul_one]
+
+end RicciFlow.Geometrization.HamiltonCuspDisk
+
+set_option autoImplicit false
+noncomputable section
+open Set Filter Function TopologicalSpace
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime GC.LongTime.CuspP1
+open scoped ContDiff Manifold Topology
+
+namespace RicciFlow.Geometrization.HamiltonCuspDisk
+
+universe u
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+  {cores : PersistentHyperbolicCores F K}
+
+/-- The least area of actual spanning disks in the prescribed exterior at time
+`t`, using the post-surgery metric and the transported rim on that slice. -/
+def meridianArea (M : PrescribedCuspMeridianTop_CPQ cores) (t : ℝ) : ℝ :=
+  morreyAreaS F.observation M.exterior.region M.exterior.start M.transported t
+
+/-- Starting sufficiently late, the genuine prescribed meridian has touching
+area competitors on every regular window. The Plateau disk, the two boundary
+estimates, the comparison-map velocity, the scalar lower bound, and the
+Ricci evolution of the window metric are obtained from the native geometry. -/
+theorem eventually_meridian_area_support {δ : ℝ → ℝ} (profile : AnalyticSurgeryProfile F δ)
+    (M : PrescribedCuspMeridianTop_CPQ cores) :
+    ∃ T : ℝ, M.exterior.start < T ∧ 1 ≤ T ∧ ∀ t, T ≤ t → t ∉ F.observation.eventTimes →
+      ∃ (B : ℝ → ℝ) (v : ℝ), B t = meridianArea M t ∧
+        meridianArea M ≤ᶠ[𝓝[>] t] B ∧ HasDerivAt B v t ∧
+        v < 3 * meridianArea M t / (4 * (t + profile.scalarShift)) - Real.pi := by
+  obtain ⟨T₁, -, hflux⟩ := M.boundary_sub_flux_lt_pi_CV
+  obtain ⟨a, ha, T₂, h₂, -, h₂pos, hPlateau⟩ := M.exists_eventual_confined_morrey_disk_HC2 0
+  let T := max (max T₁ T₂) (M.exterior.start + 1)
+  have h₁T : T₁ ≤ T := (le_max_left _ _).trans (le_max_left _ _)
+  have h₂T : T₂ ≤ T := (le_max_right _ _).trans (le_max_left _ _)
+  have hstart : M.exterior.start < T := (lt_add_one _).trans_le (le_max_right _ _)
+  refine ⟨T, hstart, h₂pos.trans h₂T, ?_⟩
+  intro t hTt hevent
+  have ht := hstart.trans_le hTt
+  obtain ⟨I, D, G, Φ, hI, htI, hG, hD, hG₀, hRic, hΦ, hΦ₀, hspeed, hmaps⟩ :=
+    window_data_flux_of_no_event_ST2 cores M.exterior M.model M.port M.loop M.transported
+      M.prescribed ht hevent
+  obtain ⟨ρ, hρ, hreg, -, -, γU, q, hrim, hemb, hMorrey, hrange, -, -, -, -, hloc⟩ :=
+    hPlateau T h₂T t hTt
+  have hbar := morreyAreaS_barrier_of_confined_morrey_HC_conf_DV profile M.exterior.region
+    M.exterior.start M.transported ht.le (by linarith [h₂pos.trans (h₂T.trans hTt)])
+    hI htI hG hD hG₀ hΦ hΦ₀ (fun r hr hrstart => by
+      obtain ⟨ι, hi, hγ, hW⟩ := hmaps r hr hrstart
+      exact ⟨ι, hi, hγ, mapsTo_iff_image_subset.mpr hW.subset⟩)
+    (hRic t htI) a ha ρ hρ hreg γU q hrim hemb hMorrey hrange hloc
+  obtain ⟨V, B, v, hV, htV, hd, heq, hmajor, hv⟩ := hbar (by
+    intro w Q φ _ hext hφ hm hdeg htrace hconf
+    obtain ⟨-, N, hN, hDN, hQ⟩ := hext
+    exact hflux t ht.le (h₁T.trans hTt) G Φ hG₀ hspeed _ γU Q φ N hN hDN
+      (contMDiff_subtype_val.comp_contMDiffOn hQ) hrim hφ hm hdeg htrace hconf)
+  refine ⟨B, v, heq, ?_, hd, hv⟩
+  filter_upwards [nhdsWithin_le_nhds (hV.mem_nhds htV), self_mem_nhdsWithin] with s hVs hts
+  exact hmajor s ⟨hVs, ht.le.trans (show t < s from hts).le⟩
+
+end RicciFlow.Geometrization.HamiltonCuspDisk
+
+set_option autoImplicit false
+noncomputable section
+open Set Filter Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime GC.LongTime.CuspP1
+open scoped ContDiff Manifold Topology
+
+namespace RicciFlow.Geometrization.HamiltonCuspDisk
+
+universe u
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+  {K : ℕ} {cores : PersistentHyperbolicCores F K}
+
+/-- One minimizing disk sits inside an open patch on which the stage map carries
+its prescribed boundary and has the indicated quadratic metric bound. Before
+surgery this is a substantive geometric confinement assertion. -/
+def RetainsMeridianDisk (M : PrescribedCuspMeridianTop_CPQ cores)
+    {s t : ℝ} (hs : M.exterior.start ≤ s) (ht : M.exterior.start ≤ t) (ε : ℝ) : Prop :=
+  ∃ (v : C(closedDisk, (postStage F.observation s).Carrier)) (U : Set (postStage F.observation s).Carrier)
+    (φ : (postStage F.observation s).Carrier → (postStage F.observation t).Carrier),
+    DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧ DiskWeakJordanTrace (M.transported s hs) v ∧
+    range v ⊆ M.exterior.region s ∧ riemannianDiskArea (postMetric F.observation s) v ≤ meridianArea M s ∧
+    range v ⊆ U ∧ IsOpen U ∧ ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U ∧
+    MapsTo φ (U ∩ M.exterior.region s) (M.exterior.region t) ∧
+    (∀ θ, φ (M.transported s hs θ) = M.transported t ht θ) ∧
+    ∀ p ∈ U, ∀ w : TangentSpace (𝓡 3) p, (postMetric F.observation t).inner (φ p)
+      (mfderiv (𝓡 3) (𝓡 3) φ p w) (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
+      Real.exp ε * (postMetric F.observation s).inner p w w
+
+theorem RetainsMeridianDisk.area_le {M : PrescribedCuspMeridianTop_CPQ cores}
+    {s t ε : ℝ} {hs : M.exterior.start ≤ s} {ht : M.exterior.start ≤ t}
+    (h : RetainsMeridianDisk M hs ht ε) :
+    meridianArea M t ≤ Real.exp ε * meridianArea M s := by
+  obtain ⟨v, U, φ, hv, htrace, hW, hA, hU, hopen, hφ, hmaps, hrim, hg⟩ := h
+  exact le_mul_of_smoothTransport_IF F.observation M.exterior.region M.exterior.start M.transported
+    (meridianArea M) hs ht (fun _ hv htr hW => morreyAreaS_le F.observation M.exterior.region M.exterior.start
+    M.transported t ht hv htr hW) (Real.exp_pos _) v hv htrace hW hA φ hopen hU hφ hmaps hrim hg
+
+private theorem meridianArea_rebase (M : PrescribedCuspMeridianTop_CPQ cores)
+    {T s : ℝ} (hT : M.exterior.start ≤ T) (hs : T ≤ s) :
+    morreyAreaS F.observation M.exterior.region T (fun t ht => M.transported t (hT.trans ht)) s =
+      meridianArea M s := by
+  rw [meridianArea, morreyAreaS_eq _ _ _ _ _ hs, morreyAreaS_eq _ _ _ _ _ (hT.trans hs)]
+
+/-- After a late starting time the surgery rule is needed only on the incoming
+side of an event. On regular windows and on the outgoing side we derive the
+disk comparison by transporting actual minimizers through smooth stage maps. -/
+theorem eventually_one_sided_disk_transport (M : PrescribedCuspMeridianTop_CPQ cores) :
+    ∃ T₀ : ℝ, ∃ h₀ : M.exterior.start < T₀, ∀ (t : ℝ) (ht : T₀ < t) (ε : ℝ), 0 < ε →
+      (t ∉ F.observation.eventTimes →
+        ∀ᶠ s in 𝓝[<] t, ∀ hs : M.exterior.start ≤ s,
+          RetainsMeridianDisk M hs (h₀.trans ht).le ε) ∧
+      (∀ᶠ s in 𝓝[>] t, ∀ hs : M.exterior.start ≤ s,
+        RetainsMeridianDisk M (h₀.trans ht).le hs ε) := by
+  obtain ⟨Ta, ha, -, -, hmin⟩ := exists_smooth_minimizer_HC2_WA M 0
+  let T₀ := max Ta (M.exterior.start + 1)
+  have h₀ : M.exterior.start < T₀ := (lt_add_one _).trans_le (le_max_right _ _)
+  have ha₀ : Ta ≤ T₀ := le_max_left _ _
+  let γ : (t : ℝ) → T₀ ≤ t → freeLoop (postStage F.observation t).Carrier :=
+    fun t ht => M.transported t (h₀.le.trans ht)
+  have hmin' : ∀ s (hs : T₀ ≤ s), ∃ v : C(closedDisk, (postStage F.observation s).Carrier),
+      DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧ DiskWeakJordanTrace (γ s hs) v ∧
+      range v ⊆ M.exterior.region s ∧ riemannianDiskArea (postMetric F.observation s) v ≤
+        morreyAreaS F.observation M.exterior.region T₀ γ s := by
+    intro s hs
+    obtain ⟨v, hsm, htr, hW, hA⟩ := hmin T₀ ha₀ s hs
+    exact ⟨v, hsm, htr, hW, hA.le⟩
+  refine ⟨T₀, h₀, ?_⟩
+  intro t ht ε hε
+  have hstart := h₀.trans ht
+  constructor
+  · intro hregular
+    obtain ⟨I, D, G, Φ, hI, htI, hG, hD, hG₀, -, hΦ, hΦ₀, hi⟩ :=
+      window_data_of_no_event_ST cores M.exterior M.model M.port M.loop M.transported
+        M.prescribed hstart hregular
+    have hopen := hI.inter D.regular_isOpen
+    have htJ : t ∈ I ∩ D.regular := ⟨htI, mem_of_mem_nhds hD⟩
+    have hcmp (e : ℝ) (he : 0 < e) := eventually_comparison_of_window_WA G D hG hopen.uniqueDiffOn
+      (fun r hr => D.regular_subset hr.2) htJ (fun p => Φ p.1 p.2)
+      (hΦ.mono (prod_mono inter_subset_left subset_rfl)) (fun x => by rw [hΦ₀]; rfl) he
+    have hc := ht_left_of_window_WA F.observation M.exterior.region T₀ γ ht.le hmin' hI htI hG₀
+      (fun r hr hr₀ => hi r hr (h₀.le.trans hr₀)) (fun e he => by
+        have hc := hcmp e he
+        rw [hopen.nhdsWithin_eq htJ] at hc
+        exact hc.mono fun _ hh p w => (hh p w).1) ε hε
+    obtain ⟨δ, hδ, hmove⟩ := hc
+    filter_upwards [Ioo_mem_nhdsLT ht, Ioo_mem_nhdsLT (show t - δ < t by linarith)] with s hs hs'
+    intro hss
+    obtain ⟨v, U, φ, hsm, htr, hW, hA, hrest⟩ := hmove s hs.1.le hs'.1 hs.2
+    exact ⟨v, U, φ, hsm, htr, hW, hA.trans_eq (meridianArea_rebase M h₀.le hs.1.le), hrest⟩
+  · obtain ⟨v, hsm, htr, hW, hA⟩ := hmin' t ht.le
+    obtain ⟨b₁, htb₁, hreg⟩ := exists_noEvent_right_interval_ST F.observation t
+    obtain ⟨b, D, G, Φ, htb, -, hG, hI, -, hG₀, -, -, hΦ, hΦ₀, hi⟩ :=
+      window_data_right_of_no_event_ST cores M.exterior M.model M.port M.loop M.transported
+        M.prescribed hstart htb₁ hreg
+    have hcmp := eventually_comparison_of_window_WA G D hG (uniqueDiffOn_Ico t b) hI
+      (left_mem_Ico.2 htb) (fun p => Φ p.1 p.2) hΦ (fun x => by rw [hΦ₀]; rfl) hε
+    have hfilter : 𝓝[>] t ≤ 𝓝[Ico t b] t := nhdsWithin_le_of_mem (Ico_mem_nhdsGT htb)
+    have hcmp' := hcmp.filter_mono hfilter
+    filter_upwards [hcmp', Ioo_mem_nhdsGT htb] with s hs hsI
+    intro hss
+    obtain ⟨ι, hι, hrim, hregion⟩ := hi s ⟨hsI.1.le, hsI.2⟩ hss
+    refine ⟨v, univ, (Φ s).trans ι, hsm, htr, hW, hA.trans_eq (meridianArea_rebase M h₀.le ht.le),
+      subset_univ _, isOpen_univ, ((Φ s).trans ι).contMDiff.contMDiffOn,
+      fun p hp => hregion.subset ⟨p, hp.2, rfl⟩, hrim, ?_⟩
+    intro p _ w
+    have hmetric := (hs p w).2
+    rw [hι, hG₀] at hmetric
+    rw [← pullbackMetricCross_trans_inner_WA, Diffeomorph.pullbackMetricCross_inner] at hmetric
+    exact hmetric
+
+end RicciFlow.Geometrization.HamiltonCuspDisk
+
+set_option autoImplicit false
+noncomputable section
+open Set Filter
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime GC.LongTime.CuspP1
+open scoped Topology
+
+namespace RicciFlow.Geometrization.HamiltonCuspDisk
+
+universe u
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+  {K : ℕ} {cores : PersistentHyperbolicCores F K}
+
+/-- Once the incoming disk stays in a retained patch at each intervening
+surgery, its nonnegative area at `H` forces an explicit bound on `H`.
+No Plateau, chart velocity, local differential inequality, comparison of areas,
+or differentiability of the infimum is assumed. In particular, the initial
+area at `T` is computed on that slice of the same flow. -/
+theorem fixed_meridian_time_bound {δ : ℝ → ℝ} (profile : AnalyticSurgeryProfile F δ)
+    (M : PrescribedCuspMeridianTop_CPQ cores) :
+    ∃ T₀ : ℝ, M.exterior.start < T₀ ∧
+      ∀ {T H : ℝ}, T₀ ≤ T → T ≤ H →
+      (∀ t ∈ Ioc T H ∩ F.observation.eventTimes, ∀ ht : M.exterior.start ≤ t,
+        ∀ ε > (0 : ℝ), ∀ᶠ s in 𝓝[<] t, ∀ hs : M.exterior.start ≤ s, RetainsMeridianDisk M hs ht ε) →
+      H + profile.scalarShift ≤ ((T + profile.scalarShift) ^ (1 / 4 : ℝ) +
+        ((T + profile.scalarShift) ^ (-(3 / 4) : ℝ) * meridianArea M T) / (4 * Real.pi)) ^ (4 : ℕ) := by
+  obtain ⟨Ta, hMa, h1, hsupp⟩ := eventually_meridian_area_support profile M
+  obtain ⟨Tb, hMb, htrans⟩ := eventually_one_sided_disk_transport M
+  let T₀ := max Ta (Tb + 1)
+  have ha : Ta ≤ T₀ := le_max_left _ _
+  have hb : Tb < T₀ := (lt_add_one _).trans_le (le_max_right _ _)
+  refine ⟨T₀, hMa.trans_le ha, ?_⟩
+  intro T H hT hTH hbefore
+  have hTpos : 0 < T + profile.scalarShift := by linarith [h1.trans (ha.trans hT), profile.scalarShift_pos]
+  apply disk_time_bound hTpos hTH Real.pi_pos (morreyAreaS_nonneg _ _ _ _ H)
+  apply compensatedArea_le_of_surgery_comparisons (countable_eventTimes_WA F.observation) hTpos hTH
+  · intro t ht ε hε
+    have hbt := hb.trans_le (hT.trans ht.1.le)
+    have hstart := hMb.trans hbt
+    have hmove : ∀ᶠ s in 𝓝[<] t, ∀ hs : M.exterior.start ≤ s, RetainsMeridianDisk M hs hstart.le ε := by
+      by_cases hE : t ∈ F.observation.eventTimes
+      · exact hbefore t ⟨ht, hE⟩ hstart.le ε hε
+      · exact (htrans t hbt ε hε).1 hE
+    filter_upwards [hmove, Ioo_mem_nhdsLT hstart] with s hs hst
+    exact (hs hst.1.le).area_le
+  · intro t ht ε hε
+    have hbt := hb.trans_le (hT.trans ht.1.1)
+    filter_upwards [(htrans t hbt ε hε).2, self_mem_nhdsWithin] with s hs hst
+    exact (hs ((hMb.trans hbt).le.trans (show t < s from hst).le)).area_le
+  · intro t ht
+    obtain ⟨B, v, he, hm, hd, hv⟩ := hsupp t (ha.trans (hT.trans ht.1.1)) ht.2
+    exact ⟨B, v, he, hm, hd, hv.le⟩
+
+end RicciFlow.Geometrization.HamiltonCuspDisk
+
+set_option autoImplicit false
+noncomputable section
+open Set Filter Function Manifold TopologicalSpace
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime GC.LongTime.CuspP1
+open scoped ContDiff Manifold Topology ENNReal
+
+namespace RicciFlow.Geometrization.HamiltonCuspDisk
+universe u
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+
+/-- Every recorded retained sphere in a sufficiently accurate surgery is
+disjoint from an immersed Morrey disk with negative scalar curvature on its
+rim, throughout a left neighborhood of the event. The band and its curvature,
+scale, gradient and distance estimates are obtained from the cutoff record. -/
+theorem negative_rim_disk_misses_recorded_necks
+    (N : ℕ) (i : Fin (F.observation.history N).eventCount) {p : CutoffParameters}
+    (R : GeometricCutoffRecord (F.observation.history N) i p)
+    (hδ : ∀ b : ((F.observation.history N).event i).RetainedBoundaryIndex,
+      R.delta b.1.1 ≤ 1 / 40000) :
+    ∃ d : ℝ, 0 < d ∧ ∀ (s : ℝ) (hs0 : 0 ≤ s) (hsh : s ≤ (F.observation.history N).horizon)
+      (hact : (F.observation.history N).activeStage ⟨s, hs0, hsh⟩ = i.castSucc),
+      (F.observation.history N).time i.succ - d ≤ s → s < (F.observation.history N).time i.succ →
+      ∀ (b : ((F.observation.history N).event i).RetainedBoundaryIndex)
+        (U : Opens (postStage F.observation s).Carrier) (G : SmoothRiemannianMetric (𝓡 3) U)
+        (γ : freeLoop U) (q : C(closedDisk, U)),
+        IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) γ → IsMorreyDisk G γ q →
+        (∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
+          G.inner y = ((postMetric F.observation s).restrictOpen U).inner y) →
+        (∀ Q : ℂ → U, SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) q Q →
+          ∀ z ∈ Metric.ball (0 : ℂ) 1, Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
+        let w := (⟨Subtype.val, continuous_subtype_val⟩ : C(U, (postStage F.observation s).Carrier)).comp q
+        (∀ θ : loopCircle, metricScalarAt (postMetric F.observation s) (diskTrace w θ) < 0) →
+        Disjoint (range w) (sliceHomeo_SG2 F.observation N i s hs0 hsh hact '' neckSlab_SG2 R b {50}) := by
+  obtain ⟨d, hd, hbands⟩ := retained_band_data_WA2 N i R hδ
+  refine ⟨d, hd, ?_⟩
+  intro s hs0 hsh hact hlow hhi b U G γ q hγ hMor hloc himm w hnegative
+  obtain ⟨Nb, Z, c, hc, hN, hZ, hcl, hdZ, hR, hseam⟩ := hbands s hs0 hsh hact hlow hhi b
+  let gs := scaleMetric c hc (postMetric F.observation s)
+  let band := {p | p ∈ Nb ∧ |Z p| < 20}
+  have hclosed : IsClosed {p | 0 ≤ metricScalarAt gs p} :=
+    isClosed_le continuous_const (metricScalar_smooth gs).continuous
+  have hband : closure band ⊆ {p | 0 ≤ metricScalarAt gs p} :=
+    closure_minimal (fun x hx => (by norm_num : (0 : ℝ) ≤ 1 / 2).trans (hR x hx.1 hx.2)) hclosed
+  have htrace (θ : loopCircle) : diskTrace w θ ∉ closure band := by
+    intro hx
+    have hp : 0 ≤ metricScalarAt gs (diskTrace w θ) := hband hx
+    rw [show gs = scaleMetric c hc (postMetric F.observation s) from rfl,
+      metricScalarAt_scaleMetric] at hp
+    exact (not_lt_of_ge hp) (mul_neg_of_pos_of_neg (inv_pos.mpr hc) (hnegative θ))
+  have hstable := fun (σ : ℝ) (hσ : 0 < σ) =>
+    ims05_radius_bound_HC2_closed_IM6 s U G γ q Set.univ hγ hMor hloc (subset_univ _)
+      (by simp) himm hσ
+  have hno := not_mem_middle_sphere_of_stability_bound_NK gs
+    (diskSmoothInterior_comp_val_IM6 (E := EuclideanSpace ℝ (Fin 3)) hMor.smoothInterior)
+    hN hZ hcl hdZ hR htrace (ims05_radius_bound_scale_IM6 c hc (postMetric F.observation s)
+      hstable (σ := 1 / 2) (by norm_num))
+  rw [Set.disjoint_left]
+  rintro z ⟨a, rfl⟩ hmiddle
+  exact hno a (hseam hmiddle)
+
+end RicciFlow.Geometrization.HamiltonCuspDisk
+
+set_option autoImplicit false
+noncomputable section
+open Set Filter Function TopologicalSpace
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime GC.LongTime.CuspP1
+open scoped Topology Manifold ContDiff
+
+namespace RicciFlow.Geometrization.HamiltonCuspDisk
+universe u
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+  {K : ℕ} {cores : PersistentHyperbolicCores F K}
+
+/-- The incoming cutoff comparison is a theorem for the actual analytically
+admissible surgery with decaying accuracy. All area estimates use its own stages. -/
+theorem eventually_incoming_meridian_disk {δ : ℝ → ℝ} (profile : AnalyticSurgeryProfile F δ)
+    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (M : PrescribedCuspMeridianTop_CPQ cores) :
+    ∃ T : ℝ, M.exterior.start ≤ T ∧ ∀ (t : ℝ), T < t → t ∈ F.observation.eventTimes →
+      ∀ htstart : M.exterior.start ≤ t, ∀ ε > (0 : ℝ),
+        ∀ᶠ s in 𝓝[<] t, ∀ hs : M.exterior.start ≤ s, RetainsMeridianDisk M hs htstart ε := by
+  obtain ⟨Bc, hcollar⟩ := exists_late_collar_SG profile hdec
+  obtain ⟨Bδ, hδ⟩ := hdec (1 / 40000) (by norm_num)
+  obtain ⟨Bneg, hnegative⟩ := cores.accuracy_decay (1 / 2000) (by norm_num)
+  obtain ⟨Bstable, hstable⟩ := h6_of_HC2_closed_IM6 M
+  obtain ⟨d, hd, Bdisk, hstartDisk, -, -, hPlateau⟩ :=
+    M.exists_eventual_confined_morrey_disk_interior_immersion_HC_KP M.exterior.start
+  let T := max (max Bc Bδ) (max Bneg (max Bstable Bdisk))
+  have hBc : Bc ≤ T := (le_max_left _ _).trans (le_max_left _ _)
+  have hBδ : Bδ ≤ T := (le_max_right _ _).trans (le_max_left _ _)
+  have hBneg : Bneg ≤ T := (le_max_left _ _).trans (le_max_right _ _)
+  have hBstable : Bstable ≤ T := (le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
+  have hBdisk : Bdisk ≤ T := (le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
+  refine ⟨T, hstartDisk.trans hBdisk, ?_⟩
+  intro t₀ ht₀ hE hstart ε hε
+  have hlate := (hstartDisk.trans hBdisk).trans_lt ht₀
+  obtain ⟨N, Fs, Ls, hFL, J, hJh, hst, htJ, a, b, hJab, htab, hEab, Φ, C, ha,
+    -, hJo, ⟨w₀⟩, -, -, -, -, -, hleft, hright, hrim, htransport⟩ :=
+    exists_tpw_Top_range_WA2 cores M hlate
+  obtain ⟨i, hi, rfl, rfl⟩ :=
+    window_event_stages_SG2 F.observation N hE hJo hJh htJ hleft hright
+  have hcol : ∀ j : ((F.observation.history N).event i).RetainedBoundaryIndex,
+      100 < (((profile.records N i).static j).delta)⁻¹ := fun j =>
+    hcollar N i j (by change Bc < (F.observation.history N).time i.succ; rw [hi]; exact hBc.trans_lt ht₀)
+  have hsmall : ∀ j : ((F.observation.history N).event i).RetainedBoundaryIndex,
+      (profile.records N i).delta j.1.1 ≤ 1 / 40000 := by
+    intro j
+    have h := (profile.records N i).delta_le j.1.1
+    rw [profile.accuracy_eq] at h
+    exact h.trans (hδ _ (by change Bδ < (F.observation.history N).time i.succ; rw [hi]; exact hBδ.trans_lt ht₀)).le
+  obtain ⟨KD, hcompact, hconf⟩ :=
+    exists_retained_confinement_WA2 M N i (profile.records N i) hcol hFL J hJh hst
+  obtain ⟨d₁, hd₁, hslab⟩ :=
+    scalar_nonneg_on_retained_slab_NK2 F.observation N i (profile.records N i) hsmall
+  obtain ⟨d₂, hd₂, hband⟩ := retained_band_data_WA2 N i (profile.records N i) hsmall
+  obtain ⟨η, hη, hmetric⟩ := htransport KD hcompact ε hε
+  filter_upwards [Ioo_mem_nhdsLT ht₀, Ioo_mem_nhdsLT ha,
+      Ioo_mem_nhdsLT (show t₀ - d₁ < t₀ by linarith),
+      Ioo_mem_nhdsLT (show t₀ - d₂ < t₀ by linarith),
+      Ioo_mem_nhdsLT (show t₀ - η < t₀ by linarith)] with s hsT hsa hs₁ hs₂ hsη
+  intro hs
+  have hsab : s ∈ Icc a b := ⟨hsa.1.le, hsT.2.le.trans htab.2⟩
+  have hsJ := hJab hsab
+  have hact := hleft s (hJh s hsJ).1 (hJh s hsJ).2 hsJ hsT.2
+  obtain ⟨hopen, hsmooth, hmaps, htrace, hmetric'⟩ :=
+    hmetric s hsab hsT.2 (abs_lt.mpr ⟨by linarith [hsη.1], by linarith [hsT.2]⟩) w₀
+  have hs₁' : (F.observation.history N).time i.succ - d₁ ≤ s := by rw [hi]; exact hs₁.1.le
+  have hs₂' : (F.observation.history N).time i.succ - d₂ ≤ s := by rw [hi]; exact hs₂.1.le
+  have hs' : s < (F.observation.history N).time i.succ := by rw [hi]; exact hsT.2
+  have hsDisk := hBdisk.trans hsT.1.le
+  obtain ⟨ρ, hρ, hregion, -, -, γU, q, hγ, hsm, hm, hW, hint, -, -, hweak, hloc,
+    ⟨Q, hQ⟩, himm⟩ := hPlateau Bdisk le_rfl s hsDisk
+  have hkept := hconf s hs hsJ hact (hrim s hsab)
+    (cores.scalar_neg_on_collar_of_accuracy_HN M.model (M.exterior.after_cores.trans hs)
+      (hnegative s (hBneg.trans hsT.1.le)).le)
+    (hslab s (hJh s hsJ).1 (hJh s hsJ).2 hact hs₁' hs')
+    (hband s (hJh s hsJ).1 (hJh s hsJ).2 hact hs₂' hs')
+    (hstable s hs (hBstable.trans hsT.1.le)) _ _ γU q hsm hm
+    (fun z => (hloc z).mono fun y hy => hy.1) hweak hW hint himm
+  have hA := morreyAreaS_eq_area_HC_AT F.observation M.exterior.region Bdisk
+    (fun t ht => M.transported t (hstartDisk.trans ht)) s hsDisk d hd ρ hρ hregion γU q hγ hsm hm hW
+  refine ⟨_, _, _, (hQ.comp ⟨Subtype.val, continuous_subtype_val⟩ contMDiff_subtype_val).smoothUpToBoundary,
+    hweak, hW, hA.symm.le.trans_eq (meridianArea_rebase M hstartDisk hsDisk), hkept,
+    hopen, hsmooth, hmaps, htrace, fun p hp w => hmetric' p (image_mono interior_subset hp) w⟩
+
+/-- If a primitive compressing meridian persisted in the exterior, the same
+finite time would bound every sufficiently late slice. -/
+theorem no_persistent_compressing_meridian {δ : ℝ → ℝ} (profile : AnalyticSurgeryProfile F δ)
+    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
+    IsEmpty (PrescribedCuspMeridianTop_CPQ cores) := by
+  refine ⟨fun M => ?_⟩
+  obtain ⟨T₀, -, hend⟩ := fixed_meridian_time_bound profile M
+  obtain ⟨Tb, -, hin⟩ := eventually_incoming_meridian_disk profile hdec M
+  let T := max T₀ Tb
+  let B := ((T + profile.scalarShift) ^ (1 / 4 : ℝ) +
+    ((T + profile.scalarShift) ^ (-(3 / 4) : ℝ) * meridianArea M T) / (4 * Real.pi)) ^ (4 : ℕ)
+  let H := max T (B - profile.scalarShift + 1)
+  have hH := hend (le_max_left _ _ : T₀ ≤ T) (le_max_left _ _ : T ≤ H)
+    (fun t ht hstart => hin t ((le_max_right _ _ : Tb ≤ T).trans_lt ht.1.1) ht.2 hstart)
+  change H + profile.scalarShift ≤ B at hH
+  have hHigh : B - profile.scalarShift + 1 ≤ H := le_max_right _ _
+  linarith
+
+/-- The peripheral torus injects into its reconstructed slice component. If there were a
+kernel, the native persistence theorem would supply the prescribed compressing
+meridian eliminated by the disk-area argument. -/
+theorem cusp_incompressible_via_fixed_meridian (hK : lateDerivativeOrder ≤ K)
+    {δ : ℝ → ℝ} (profile : AnalyticSurgeryProfile F δ)
+    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
+    (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
+    (s : Fin (L.decomposition j C).boundary.count) (x : GC.Endpoint.Torus) :
+    Function.Injective (FundamentalGroup.map ((L.decomposition j C).reconstructionAtlas.torusInPrime
+      (L.decomposition j C).reconstruction s) x) := by
+  by_contra h
+  obtain ⟨M⟩ := exists_primitive_meridian_top_CPA3 K hK δ ⟨profile⟩ hdec L j hj C s x h
+  exact (no_persistent_compressing_meridian (cores := L.cores) profile hdec).false M
+
+end RicciFlow.Geometrization.HamiltonCuspDisk
+
+open RicciFlow.Geometrization.HamiltonCuspDisk
+
+/-
+Portions of the cutoff-window comparison adapt the proof of
+GC.LongTime.CuspP1.hpkt_of_leaves_WA2 in DifferentialGeometry:
+Copyright 2026 The DifferentialGeometry contributors.
+Upstream file: DifferentialGeometry/Geometry/Flow/RicciFlow/LongTime/CuspP1/HtLeftPacketLeavesWA2.lean
+Revision: bafefb7ce5ce7e40417641d67e6e95727b7bba1f.
+The book proves its direct left-filter conclusion for a specific minimizing
+disk, uses the collar accuracy on the marked model, and integrates the result
+to an explicit deadline and a based fundamental-group statement.
+The license of the upstream material follows.
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+-/
+end
+
+section
+set_option autoImplicit false
+noncomputable section
+open Set Filter MeasureTheory
+open scoped Manifold ContDiff Topology
+namespace DifferentialGeometry.PDE.RicciFlow
+open Integral.Measure
+
+section CompactVolume
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  [CompactSpace M]
+
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+/-- An actual nonempty compact Riemannian manifold has positive normalized
+volume at every positive age. This holds in every dimension. -/
+theorem normalizedVolume_pos_of_nonempty (g : SmoothRiemannianMetric I M) {age : ℝ}
+    (hAge : 0 < age) [Nonempty M] : 0 < normalizedVolume g age := by
+  let μ := riemannianVolumeMeasure I M g
+  let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure g
+  let _ : IsFiniteMeasure μ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
+  have hpos : 0 < μ univ := isOpen_univ.measure_pos μ Set.univ_nonempty
+  have hreal : 0 < (μ univ).toReal := ENNReal.toReal_pos hpos.ne' (measure_ne_top _ _)
+  exact mul_pos (Real.rpow_pos_of_pos hAge _) hreal
+
+/-- At a strictly positive age, zero normalized volume detects an empty
+compact stage. -/
+theorem normalizedVolume_eq_zero_iff_isEmpty (g : SmoothRiemannianMetric I M) {age : ℝ}
+    (hAge : 0 < age) : normalizedVolume g age = 0 ↔ IsEmpty M := by
+  constructor
+  · intro hzero
+    apply not_nonempty_iff.mp
+    intro hM
+    let _ := hM
+    exact (normalizedVolume_pos_of_nonempty g hAge).ne' hzero
+  · intro hM
+    have hu : (Set.univ : Set M) = ∅ := Set.univ_eq_empty_iff.mpr hM
+    simp [normalizedVolume, hu]
+
+/-- A fixed metric in positive dimension has normalized volume tending to
+zero at infinite age. Its volume is computed with the original metric. -/
+theorem tendsto_normalizedVolume_of_fixed_metric (g : SmoothRiemannianMetric I M)
+    (hn : 0 < Module.finrank ℝ E) : Tendsto (normalizedVolume g) atTop (𝓝 0) := by
+  have he : 0 < (Module.finrank ℝ E : ℝ) / 2 := by positivity
+  have h := (tendsto_rpow_neg_atTop he).mul_const ((riemannianVolumeMeasure I M g univ).toReal)
+  change Tendsto (fun u : ℝ => u ^ (-(Module.finrank ℝ E : ℝ) / 2) * _) atTop (𝓝 0)
+  simpa only [neg_div, zero_mul] using h
+
+end CompactVolume
+end DifferentialGeometry.PDE.RicciFlow
+
+namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+universe u
+namespace ObservationTower
+variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+
+/-- The normalized volume detects emptiness at every nonnegative observation
+time. The slicing convention uses the surgery output at an event. -/
+theorem normalizedVolumeCurve_eq_zero_iff_stage_empty (T : ObservationTower P g) {c t : ℝ}
+    (hc : 0 < c) (ht : 0 ≤ t) :
+    let H := T.observe t ht
+    T.normalizedVolumeCurve c t = 0 ↔ IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := by
+  rw [T.normalizedVolumeCurve_of_nonneg c ht]
+  exact normalizedVolume_eq_zero_iff_isEmpty _ (add_pos_of_nonneg_of_pos ht hc)
+
+/-- Once a compatible observation is empty, every later observed stage is
+empty and the number of recorded surgeries stays fixed. Only the topology
+of the record enters: a surgery must have nonempty source. -/
+theorem empty_stage_persists_without_further_events (T : ObservationTower P g) {s : ℝ}
+    (hs : 0 ≤ s) :
+    let J := T.observe s hs
+    IsEmpty (J.stage (Fin.last J.eventCount)).Carrier →
+      ∀ b (hsb : s ≤ b),
+        let H := T.observe b (hs.trans hsb)
+        IsEmpty (H.stage (Fin.last H.eventCount)).Carrier ∧ H.eventCount = J.eventCount := by
+  intro J hEmpty b hsb H
+  let u : Icc (0 : ℝ) H.horizon := ⟨s, hs, hsb⟩
+  let v : Icc (0 : ℝ) J.horizon := ⟨s, hs, le_rfl⟩
+  have he := T.observe_slice_stage s b hs (hs.trans hsb) hsb v
+  change J.stage (J.activeStage v) = H.stage (H.activeStage u) at he
+  have hlast : J.activeStage v = Fin.last J.eventCount := J.activeStage_at_horizon
+  rw [hlast] at he
+  have hi : IsEmpty (H.stage (H.activeStage u)).Carrier := he ▸ hEmpty
+  have hfinal := @ObservedHistory.empty_stage_is_last H (H.activeStage u) hi
+  refine ⟨hfinal ▸ hi, ?_⟩
+  have hc := (T.observe_restrict s b hs (hs.trans hsb) hsb).count_eq
+  change (H.restrict u).eventCount = J.eventCount at hc
+  rwa [ObservedHistory.restrict_eventCount, hfinal, Fin.val_last] at hc
+
+/-- Vanishing is absorbing at all real observation horizons, including surgery
+times. No component can reappear after any empty observed slice. -/
+theorem all_later_stages_empty_of_empty (T : ObservationTower P g) {c s : ℝ} (hc : 0 < c)
+    (hs : 0 ≤ s) (hmono : Antitone (T.normalizedVolumeCurve c)) :
+    let J := T.observe s hs
+    IsEmpty (J.stage (Fin.last J.eventCount)).Carrier →
+      ∀ b (hsb : s ≤ b),
+        let H := T.observe b (hs.trans hsb)
+        IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := by
+  intro J hEmpty b hsb H
+  have Hs := (T.normalizedVolumeCurve_eq_zero_iff_stage_empty hc hs).2 hEmpty
+  have Hb : T.normalizedVolumeCurve c b = 0 :=
+    le_antisymm ((hmono hsb).trans_eq Hs) (T.normalizedVolumeCurve_nonneg hc.le b)
+  exact (T.normalizedVolumeCurve_eq_zero_iff_stage_empty hc (hs.trans hsb)).1 Hb
+
+/-- For a compatible surgery flow, the initial scalar lower barrier, geometric
+cutoff records and eventwise cap-volume comparison imply that every stage
+after the first observed empty slice is empty. -/
+theorem all_later_stages_empty_of_geometric_cutoff (T : ObservationTower P g)
+    {c s : ℝ} (hc : 0 < c) (hs : 0 ≤ s) (h0 : InitialScalarBarrier g c)
+    {params : ℝ → CutoffParameters}
+    (cutoff : ∀ b (hb : 0 < b), ∀ i, GeometricCutoffRecord (T.observe b hb.le) i (params b))
+    (hcap : ∀ b (hb : 0 < b), (T.observe b hb.le).HasCompactCapVolumeBound) :
+    let J := T.observe s hs
+    IsEmpty (J.stage (Fin.last J.eventCount)).Carrier →
+      ∀ b (hsb : s ≤ b),
+        let H := T.observe b (hs.trans hsb)
+        IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := by
+  apply T.all_later_stages_empty_of_empty hc hs
+  exact T.normalizedVolumeCurve_antitone hc h0 cutoff hcap
+
+/-- If an empty slice occurs, the infimum of the nonnegative normalized-volume
+curve is zero, without using a converse about collapsed nonempty solutions. -/
+theorem infimum_normalizedVolumeCurve_of_empty (T : ObservationTower P g) {c s : ℝ}
+    (hc : 0 < c) (hs : 0 ≤ s) :
+    let J := T.observe s hs
+    IsEmpty (J.stage (Fin.last J.eventCount)).Carrier →
+      (⨅ t : ℝ, T.normalizedVolumeCurve c t) = 0 := by
+  intro J hEmpty
+  have hz := (T.normalizedVolumeCurve_eq_zero_iff_stage_empty hc hs).2 hEmpty
+  have hb : BddBelow (range (T.normalizedVolumeCurve c)) :=
+    ⟨0, fun _ ⟨t, ht⟩ => ht ▸ T.normalizedVolumeCurve_nonneg hc.le t⟩
+  exact le_antisymm ((ciInf_le hb s).trans_eq hz)
+    (le_ciInf (fun t => T.normalizedVolumeCurve_nonneg hc.le t))
+
+end ObservationTower
+end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end
+
+section
+set_option autoImplicit false
+noncomputable section
+open Set Filter MeasureTheory Manifold
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open GC.LongTime
+open scoped Manifold ContDiff Topology ENNReal
+
+namespace RicciFlowStacksProject
+universe u
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+
+private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier := borel P.Carrier
+private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (Y : FiniteVolumeHyperbolicModel.{u}) : MeasurableSpace Y.Carrier := borel Y.Carrier
+private local instance (Y : FiniteVolumeHyperbolicModel.{u}) : BorelSpace Y.Carrier := ⟨rfl⟩
+
+/-- At positive time the library's post-stage convention and the actual
+observed horizon describe exactly the same rescaled Riemannian volume. -/
+theorem postMetric_volume_eq_rescaled (T : ObservationTower P g) (t : Ioi (0 : ℝ)) :
+    (riemannianVolumeMeasure ThreeModel (postStage T t).Carrier
+      (scaleMetric (t : ℝ)⁻¹ (inv_pos.mpr t.2) (postMetric T t)) univ).toReal =
+        T.rescaledSliceVolume t := by
+  let f (a : {v : ℝ // 0 ≤ v}) : ℝ :=
+    let J := T.observe a a.2
+    let i := Fin.last J.eventCount
+    (riemannianVolumeMeasure ThreeModel (J.stage i).Carrier
+      (scaleMetric (t : ℝ)⁻¹ (inv_pos.mpr t.2) (J.stageMetric i a)) univ).toReal
+  have h : (⟨max (t : ℝ) 0, le_max_right (t : ℝ) 0⟩ : {v : ℝ // 0 ≤ v}) =
+      (⟨(t : ℝ), le_of_lt t.property⟩ : {v : ℝ // 0 ≤ v}) :=
+    Subtype.ext (max_eq_left t.2.le)
+  calc
+    _ = f ⟨max (t : ℝ) 0, le_max_right (t : ℝ) 0⟩ := rfl
+    _ = f ⟨(t : ℝ), le_of_lt t.property⟩ := congrArg f h
+    _ = _ := rfl
+
+/-- The unit ball about the marked point of a finite-volume hyperbolic
+manifold has a strictly positive, finite real volume. -/
+theorem hyperbolic_base_ball_positive (Y : FiniteVolumeHyperbolicModel.{u}) :
+    0 < (ballVolume Y.metric Y.basepoint 1).toReal := by
+  let μ := riemannianVolumeMeasure ThreeModel Y.Carrier Y.metric
+  let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure Y.metric
+  have hx : Y.basepoint ∈ riemannianBallOf Y.metric Y.basepoint 1 := by
+    change riemannianEDistOf _ _ _ < ENNReal.ofReal 1
+    rw [riemannianEDistOf_self]
+    norm_num
+  have hp := (isOpen_riemannianBallOf Y.metric Y.basepoint 1).measure_pos μ ⟨_, hx⟩
+  exact ENNReal.toReal_pos hp.ne'
+    (ne_top_of_le_ne_top Y.finite_volume.ne (measure_mono (subset_univ _)))
+
+/-- The embedded image of the model unit ball occupies at least two-thirds
+of its model volume as soon as the core chart has accuracy at most 1/16. -/
+theorem persistent_core_unit_ball_image (C : PersistentHyperbolicCores F K) (i : Fin C.count)
+    {t : ℝ} (ht : C.start ≤ t) (hacc : C.accuracy t ≤ 1 / 16) :
+    ENNReal.ofReal (2 / 3) * ballVolume (C.model i).metric (C.model i).basepoint 1 ≤
+      riemannianVolumeMeasure ThreeModel (postStage F.observation t).Carrier
+        (scaleMetric t⁻¹ (inv_pos.mpr (C.start_pos.trans_le ht)) (postMetric F.observation t))
+        (C.map i t ht '' riemannianBallOf (C.model i).metric (C.model i).basepoint 1) := by
+  let Y := C.model i
+  let U := C.ballOpen_BD i t
+  have ha := C.accuracy_pos t ht
+  have hr : (16 : ℝ) ≤ (C.accuracy t)⁻¹ := by
+    rw [le_inv_comm₀ (by norm_num) ha]
+    simpa using hacc
+  have hin : riemannianBallOf Y.metric Y.basepoint (2 * (1 / 8 : ℝ)⁻¹) ⊆ (U : Set Y.Carrier) :=
+    riemannianBallOf_mono _ _ (by norm_num; exact hr)
+  have hinj : Function.Injective (fun x : U => C.map i t ht x.val) := by
+    intro x y hxy
+    let ex : C.domain i t := ⟨x.val, C.advertised_ball i t ht x.2⟩
+    let ey : C.domain i t := ⟨y.val, C.advertised_ball i t ht y.2⟩
+    have h : ex = ey := (C.embedding i t ht).isEmbedding.injective hxy
+    have hv : ex.val = ey.val := congrArg (fun z : C.domain i t => z.val) h
+    exact Subtype.ext hv
+  have hk2 : 2 ≤ ⌈(C.accuracy t)⁻¹⌉₊ := by
+    have hceil : (2 : ℝ) ≤ (⌈(C.accuracy t)⁻¹⌉₊ : ℝ) :=
+      (show (2 : ℝ) ≤ (C.accuracy t)⁻¹ by linarith).trans (Nat.le_ceil _)
+    exact_mod_cast hceil
+  apply Ch12.image_volume_lower_single_O81 (F := F) (U := U) (Hm := Y) (δ := 1 / 8)
+    (y := Y.basepoint) (R := 1) (S := riemannianBallOf Y.metric Y.basepoint 1)
+    (C.start_pos.trans_le ht) ((C.smooth i t ht).mono (C.advertised_ball i t ht))
+    ⟨C.isLocalDiffeomorph_mapBall_BD i t ht (by linarith), hinj⟩ hin
+  · intro k hk x hx
+    exact (C.metric_error i t ht k (hk.trans (hk2.trans (le_max_right _ _))) x (hin hx)).trans_le
+      (by linarith)
+  · norm_num
+  · change riemannianEDistOf _ _ _ < ENNReal.ofReal (1 / 8 : ℝ)⁻¹
+    rw [riemannianEDistOf_self]
+    norm_num
+  · norm_num
+  · norm_num
+  · exact isOpen_riemannianBallOf _ _ _
+  · intro x hx
+    exact (show riemannianEDistOf _ _ _ < ENNReal.ofReal 1 from hx).le
+
+/-- A persistent core forces a positive contribution to the limiting
+total normalized volume of this very flow. -/
+theorem persistent_core_volume_floor (C : PersistentHyperbolicCores F K) (i : Fin C.count)
+    {V : ℝ} (h : Tendsto F.observation.rescaledSliceVolume atTop (𝓝 V)) :
+    (2 / 3 : ℝ) * (ballVolume (C.model i).metric (C.model i).basepoint 1).toReal ≤ V := by
+  obtain ⟨B, hB⟩ := C.accuracy_decay (1 / 16) (by norm_num)
+  let T : Ioi (0 : ℝ) := ⟨max C.start B, C.start_pos.trans_le (le_max_left _ _)⟩
+  apply ge_of_tendsto h
+  filter_upwards [eventually_ge_atTop T] with t ht
+  have hs : C.start ≤ (t : ℝ) := (le_max_left _ _).trans ht
+  have hBt : B ≤ (t : ℝ) := (le_max_right _ _).trans ht
+  have himg := persistent_core_unit_ball_image C i hs (hB t hBt).le
+  let b := scaleMetric (t : ℝ)⁻¹ (inv_pos.mpr t.2) (postMetric F.observation t)
+  let μ := riemannianVolumeMeasure ThreeModel (postStage F.observation t).Carrier b
+  let _ : IsFiniteMeasure μ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace b
+  have htot : ENNReal.ofReal (2 / 3) * ballVolume (C.model i).metric (C.model i).basepoint 1 ≤ μ univ :=
+    himg.trans (measure_mono (subset_univ _))
+  rw [← postMetric_volume_eq_rescaled F.observation t]
+  have hreal := ENNReal.toReal_mono (measure_ne_top μ univ) htot
+  simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 2 / 3)] using hreal
+
+/-- If total rescaled volume tends to zero, the actual persistent family has
+no hyperbolic model. -/
+theorem persistent_cores_empty_of_zero_limit (C : PersistentHyperbolicCores F K)
+    (h : Tendsto F.observation.rescaledSliceVolume atTop (𝓝 0)) : C.count = 0 := by
+  by_contra hn
+  let i : Fin C.count := ⟨0, Nat.pos_of_ne_zero hn⟩
+  have hv := persistent_core_volume_floor C i h
+  exact (not_le_of_gt (mul_pos (by norm_num : (0 : ℝ) < 2 / 3)
+    (hyperbolic_base_ball_positive (C.model i)))) hv
+
+/-- With no persistent hyperbolic core, the coverage of late thick points
+forces every finite curvature-radius ball on every sufficiently late output
+slice to have the stated small volume ratio. Event times are included. -/
+theorem zero_limit_forces_all_finite_curvature_radii_thin (C : PersistentHyperbolicCores F K)
+    (h : Tendsto F.observation.rescaledSliceVolume atTop (𝓝 0)) {w : ℝ} (hw : 0 < w) :
+    ∃ B : ℝ, ∃ hB : C.start ≤ B, ∀ t (ht : B ≤ t),
+      let b := scaleMetric t⁻¹ (inv_pos.mpr (C.start_pos.trans_le (hB.trans ht)))
+        (postMetric F.observation t)
+      ∀ (x : (postStage F.observation t).Carrier) (r : ℝ), 0 < r →
+        curvatureRadius b x = ENNReal.ofReal r → ballVolume b x r < ENNReal.ofReal (w * r ^ 3) := by
+  obtain ⟨B, hB⟩ := C.accuracy_decay w hw
+  have hempty := persistent_cores_empty_of_zero_limit C h
+  refine ⟨max C.start B, le_max_left _ _, ?_⟩
+  intro t ht b x r hr hR
+  by_contra! hvol
+  have hs := (le_max_left C.start B).trans ht
+  have ha := (hB t ((le_max_right C.start B).trans ht)).le
+  have hm : ENNReal.ofReal (C.accuracy t * r ^ 3) ≤ ballVolume b x r :=
+    (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right ha (pow_nonneg hr.le 3))).trans hvol
+  obtain ⟨i, _⟩ := C.thick_covered t hs x r hr hR hm
+  exact Fin.elim0 (Fin.cast hempty i)
+
+/-- The late cut family pairs precisely its cut tori with model cusp
+boundaries. A zero limiting total volume leaves that list empty on every
+sufficiently late component. -/
+theorem zero_limit_leaves_no_cusp_tori {slices : ℕ → RegularSlice F.observation}
+    (L : LateCutFamily F K slices) (h : Tendsto F.observation.rescaledSliceVolume atTop (𝓝 0))
+    (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier) :
+    (L.decomposition j C).boundary.count = 0 := by
+  have hempty := persistent_cores_empty_of_zero_limit L.cores h
+  by_contra hn
+  let i : Fin (L.decomposition j C).boundary.count := ⟨0, Nat.pos_of_ne_zero hn⟩
+  exact Fin.elim0 (Fin.cast hempty (L.port j hj ⟨C, i⟩).1)
+
+end RicciFlowStacksProject
+end
+
+section
+set_option autoImplicit false
+noncomputable section
+open Set Filter MeasureTheory Manifold
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open GC.LongTime
+open scoped Manifold ContDiff Topology ENNReal BigOperators
+
+namespace RicciFlowStacksProject
+universe u
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+
+private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier := borel P.Carrier
+private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (Y : FiniteVolumeHyperbolicModel.{u}) : MeasurableSpace Y.Carrier := borel Y.Carrier
+private local instance (Y : FiniteVolumeHyperbolicModel.{u}) : BorelSpace Y.Carrier := ⟨rfl⟩
+
+/-- The density factor from the inverse lower quadratic-form comparison in
+dimension three. It tends to one as the metric error goes to zero. -/
+def coreDensityFactor (a : ℝ) : ℝ := Real.sqrt (((1 - a)⁻¹) ^ (3 : ℕ))
+
+private theorem persistent_mapBall_injective (C : PersistentHyperbolicCores F K) (i : Fin C.count)
+    {t : ℝ} (ht : C.start ≤ t) : Function.Injective (C.mapBall_BD i t ht) := by
+  intro x y hxy
+  let ex : C.domain i t := ⟨x.val, C.advertised_ball i t ht x.2⟩
+  let ey : C.domain i t := ⟨y.val, C.advertised_ball i t ht y.2⟩
+  have he : ex = ey := (C.embedding i t ht).isEmbedding.injective hxy
+  have hv : ex.val = ey.val := congrArg (fun z : C.domain i t => z.val) he
+  exact Subtype.ext hv
+
+/-- A measurable region in an advertised model ball has volume at most the
+chart density factor times the volume of its actual transported image. -/
+theorem persistent_region_volume_le (C : PersistentHyperbolicCores F K) (i : Fin C.count)
+    {t : ℝ} (ht : C.start ≤ t) (ha : C.accuracy t < 1)
+    (S : Set (C.model i).Carrier) (hS : MeasurableSet S)
+    (hin : S ⊆ (C.ballOpen_BD i t : Set (C.model i).Carrier)) :
+    riemannianVolumeMeasure ThreeModel (C.model i).Carrier (C.model i).metric S ≤
+      ENNReal.ofReal (coreDensityFactor (C.accuracy t)) *
+        riemannianVolumeMeasure ThreeModel (postStage F.observation t).Carrier
+          (scaleMetric t⁻¹ (inv_pos.mpr (C.start_pos.trans_le ht)) (postMetric F.observation t))
+          (C.map i t ht '' S) := by
+  let U := C.ballOpen_BD i t
+  let _ : MeasurableSpace U := borel U
+  let _ : BorelSpace U := ⟨rfl⟩
+  let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+  let b := scaleMetric t⁻¹ (inv_pos.mpr (C.start_pos.trans_le ht)) (postMetric F.observation t)
+  let φ := C.mapBall_BD i t ht
+  let p := C.pulledMetric_BD i t ht ha
+  let A : Set U := Subtype.val ⁻¹' S
+  have hA : MeasurableSet A := hS.preimage continuous_subtype_val.measurable
+  have hφ (x : U) (v w : TangentSpace ThreeModel x) :
+      p.inner x v w = b.inner (φ x) (mfderiv ThreeModel ThreeModel φ x v)
+        (mfderiv ThreeModel ThreeModel φ x w) := by
+    change _ = t⁻¹ * (postMetric F.observation t).inner (φ x) _ _
+    rw [C.pulledMetric_inner_BD, C.mfderiv_mapBall_apply_BD, C.mfderiv_mapBall_apply_BD]
+    rfl
+  have himg : φ '' A = C.map i t ht '' S := by
+    ext y
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      exact ⟨x.val,hx,rfl⟩
+    · rintro ⟨x,hx,rfl⟩
+      exact ⟨⟨x,hin hx⟩,hx,rfl⟩
+  have hvol := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
+    p b φ (C.isLocalDiffeomorph_mapBall_BD i t ht ha) (persistent_mapBall_injective C i ht) hφ hA
+  rw [himg] at hvol
+  have hmodel := Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
+    (C.model i).metric U hS hin
+  have hpos : 0 < 1 - C.accuracy t := sub_pos.mpr ha
+  have hcomp (x : U) (_ : x ∈ A) (v : TangentSpace ThreeModel x) :
+      (C.refMetric_BD i t).inner x v v ≤ (1 - C.accuracy t)⁻¹ * p.inner x v v := by
+    rw [inv_mul_eq_div, le_div_iff₀ hpos, mul_comm]
+    exact (C.pulledMetric_comparison_BD i t ht ha x v).1
+  have hcompare := PDE.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on
+    p (C.refMetric_BD i t) hA (inv_pos.mpr hpos) hcomp
+  apply le_trans hmodel.symm.le
+  simpa only [hvol, finrank_euclideanSpace_fin, coreDensityFactor] using hcompare
+
+/-- All model balls of the same finite radius have pairwise disjoint
+images in the one observed metric. The common density factor multiplies
+the observed total just once. -/
+theorem sum_model_balls_le_scaled_slice (C : PersistentHyperbolicCores F K) (t : Ioi (0 : ℝ))
+    (ht : C.start ≤ (t : ℝ)) (ha : C.accuracy t < 1) {R : ℝ}
+    (hR : R ≤ (C.accuracy t)⁻¹) :
+    ∑ i : Fin C.count, ballVolume (C.model i).metric (C.model i).basepoint R ≤
+      ENNReal.ofReal (coreDensityFactor (C.accuracy t) * F.observation.rescaledSliceVolume t) := by
+  classical
+  let S := fun i : Fin C.count => riemannianBallOf (C.model i).metric (C.model i).basepoint R
+  let images := fun i : Fin C.count => C.map i t ht '' S i
+  let b := scaleMetric (t : ℝ)⁻¹ (inv_pos.mpr t.2) (postMetric F.observation t)
+  let μ := riemannianVolumeMeasure ThreeModel (postStage F.observation t).Carrier b
+  let _ : IsFiniteMeasure μ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace b
+  have hin (i : Fin C.count) : S i ⊆ (C.ballOpen_BD i t : Set _) := riemannianBallOf_mono _ _ hR
+  have hdis : ((Finset.univ : Finset (Fin C.count)) : Set (Fin C.count)).PairwiseDisjoint images := by
+    intro i _ j _ hij
+    exact (C.disjoint t ht hij).mono
+      (image_mono ((hin i).trans (C.advertised_ball i t ht)))
+      (image_mono ((hin j).trans (C.advertised_ball j t ht)))
+  have hmeas (i : Fin C.count) (_ : i ∈ (Finset.univ : Finset (Fin C.count))) :
+      MeasurableSet (images i) := by
+    let U := C.ballOpen_BD i t
+    let A : Set U := Subtype.val ⁻¹' S i
+    have hA : IsOpen A := (isOpen_riemannianBallOf _ _ _).preimage continuous_subtype_val
+    have hEq : C.mapBall_BD i t ht '' A = images i := by
+      ext y
+      constructor
+      · rintro ⟨x,hx,rfl⟩
+        exact ⟨x.val,hx,rfl⟩
+      · rintro ⟨x,hx,rfl⟩
+        exact ⟨⟨x,hin i hx⟩,hx,rfl⟩
+    rw [← hEq]
+    exact ((C.isLocalDiffeomorph_mapBall_BD i t ht ha).isOpenMap A hA).measurableSet
+  have hsum : ∑ i, μ (images i) ≤ μ univ := by
+    rw [← measure_biUnion_finset hdis hmeas]
+    exact measure_mono (subset_univ _)
+  have htot : μ univ = ENNReal.ofReal (F.observation.rescaledSliceVolume t) := by
+    rw [← postMetric_volume_eq_rescaled F.observation t, ENNReal.ofReal_toReal (measure_ne_top μ _)]
+  calc
+    _ ≤ ∑ i : Fin C.count, ENNReal.ofReal (coreDensityFactor (C.accuracy t)) * μ (images i) := by
+      exact Finset.sum_le_sum fun i _ => persistent_region_volume_le C i ht ha (S i)
+        (isOpen_riemannianBallOf _ _ _).measurableSet (hin i)
+    _ = ENNReal.ofReal (coreDensityFactor (C.accuracy t)) * ∑ i, μ (images i) := by
+      rw [Finset.mul_sum]
+    _ ≤ ENNReal.ofReal (coreDensityFactor (C.accuracy t)) * μ univ := by gcongr
+    _ = _ := by rw [htot, ENNReal.ofReal_mul (show 0 ≤ coreDensityFactor _ from Real.sqrt_nonneg _)]
+
+
+/-- The chart accuracy of the actual persistent family tends to zero as
+the positive time of the observation tends to infinity. -/
+theorem persistent_accuracy_tendsto_zero (C : PersistentHyperbolicCores F K) :
+    Tendsto (fun t : Ioi (0 : ℝ) => C.accuracy t) atTop (𝓝 0) := by
+  apply tendsto_order.mpr
+  constructor
+  · intro a ha
+    filter_upwards [eventually_ge_atTop (⟨C.start,C.start_pos⟩ : Ioi (0 : ℝ))] with t ht
+    exact ha.trans (C.accuracy_pos t ht)
+  · intro b hb
+    obtain ⟨B,hB⟩ := C.accuracy_decay b hb
+    let T : Ioi (0 : ℝ) := ⟨max C.start B, C.start_pos.trans_le (le_max_left _ _)⟩
+    filter_upwards [eventually_ge_atTop T] with t ht
+    exact hB t ((le_max_right _ _).trans ht)
+
+/-- At any fixed positive radius the total volume of all the model balls
+is bounded by the limiting volume of the rescaled flow. -/
+theorem sum_model_balls_le_limit (C : PersistentHyperbolicCores F K) {V : ℝ}
+    (h : Tendsto F.observation.rescaledSliceVolume atTop (𝓝 V)) (R : ℝ) :
+    ∑ i : Fin C.count, ballVolume (C.model i).metric (C.model i).basepoint R ≤ ENNReal.ofReal V := by
+  have hz := persistent_accuracy_tendsto_zero C
+  have hfac : Tendsto (fun t : Ioi (0 : ℝ) => coreDensityFactor (C.accuracy t)) atTop (𝓝 1) := by
+    have hsub := (tendsto_const_nhds (x := (1 : ℝ))).sub hz
+    have hi := hsub.inv₀ (by norm_num)
+    have hp := hi.pow 3
+    simpa only [Function.comp_apply, sub_zero, inv_one, one_pow, Real.sqrt_one, coreDensityFactor] using
+      hp.sqrt
+  have hlim : Tendsto (fun t : Ioi (0 : ℝ) =>
+      ENNReal.ofReal (coreDensityFactor (C.accuracy t) * F.observation.rescaledSliceVolume t))
+      atTop (𝓝 (ENNReal.ofReal V)) := by
+    exact ENNReal.continuous_ofReal.continuousAt.tendsto.comp (by simpa using hfac.mul h)
+  apply ge_of_tendsto hlim
+  let A : ℝ := max R 1 + 1
+  have hA : 1 < A := by dsimp [A]; linarith [le_max_right R 1]
+  have hstart := eventually_ge_atTop (⟨C.start,C.start_pos⟩ : Ioi (0 : ℝ))
+  have hsmall := (tendsto_order.mp hz).2 A⁻¹ (inv_pos.mpr (by linarith))
+  filter_upwards [hstart, hsmall] with t ht ha
+  have hx : A ≤ (C.accuracy t)⁻¹ := (le_inv_comm₀ (by linarith) (C.accuracy_pos t ht)).2 ha.le
+  apply sum_model_balls_le_scaled_slice C t ht
+  · exact ha.trans (inv_lt_one_of_one_lt₀ hA)
+  · exact (show R ≤ A by dsimp [A]; linarith [le_max_left R 1]).trans hx
+
+/-- Integer balls centered at a model's marked point exhaust its true
+Riemannian volume. Connectedness gives finite intrinsic distance to the mark. -/
+theorem hyperbolic_model_ball_exhaustion (Y : FiniteVolumeHyperbolicModel.{u}) :
+    Tendsto (fun n : ℕ => ballVolume Y.metric Y.basepoint n) atTop
+      (𝓝 (riemannianVolumeMeasure ThreeModel Y.Carrier Y.metric univ)) := by
+  let _ : TopologicalSpace.MetrizableSpace Y.Carrier := Manifold.metrizableSpace ThreeModel Y.Carrier
+  let μ := riemannianVolumeMeasure ThreeModel Y.Carrier Y.metric
+  let B := fun n : ℕ => riemannianBallOf Y.metric Y.basepoint n
+  have hm : Monotone B := fun i j hij => riemannianBallOf_mono _ _ (by exact_mod_cast hij)
+  have he : (⋃ n, B n) = univ := by
+    apply Set.eq_univ_of_forall
+    intro y
+    let d := riemannianEDistOf Y.metric Y.basepoint y
+    have hd : d ≠ ⊤ := riemannianEDistOf_ne_top_of_preconnected Y.metric _ _
+    obtain ⟨n, hn⟩ := exists_nat_gt d.toReal
+    apply Set.mem_iUnion.mpr ⟨n, ?_⟩
+    change d < ENNReal.ofReal n
+    rw [← ENNReal.ofReal_toReal hd]
+    exact ENNReal.ofReal_lt_ofReal_iff (ENNReal.toReal_nonneg.trans_lt hn) |>.mpr hn
+  have h := tendsto_measure_iUnion_atTop (μ := μ) hm
+  rwa [he] at h
+
+/-- The total volume of the entire persistent hyperbolic models, including
+all their cusp ends, is at most the limiting total rescaled volume of the
+same flow. -/
+theorem sum_persistent_model_volumes_le (C : PersistentHyperbolicCores F K) {V : ℝ}
+    (h : Tendsto F.observation.rescaledSliceVolume atTop (𝓝 V)) :
+    ∑ i : Fin C.count, riemannianVolumeMeasure ThreeModel (C.model i).Carrier
+      (C.model i).metric univ ≤ ENNReal.ofReal V := by
+  exact le_of_tendsto' (tendsto_finsetSum Finset.univ
+    (fun i _ => hyperbolic_model_ball_exhaustion (C.model i))) (fun n => sum_model_balls_le_limit C h n)
+
+/-- The two distinct persistent models in the two-observer picture are
+both charged to the same limiting rescaled volume. Other cores may occur. -/
+theorem two_persistent_model_volumes_le (C : PersistentHyperbolicCores F K)
+    (i j : Fin C.count) (hij : i ≠ j) {V : ℝ}
+    (h : Tendsto F.observation.rescaledSliceVolume atTop (𝓝 V)) :
+    riemannianVolumeMeasure ThreeModel (C.model i).Carrier (C.model i).metric univ +
+      riemannianVolumeMeasure ThreeModel (C.model j).Carrier (C.model j).metric univ ≤
+      ENNReal.ofReal V := by
+  classical
+  let m := fun k : Fin C.count =>
+    riemannianVolumeMeasure ThreeModel (C.model k).Carrier (C.model k).metric univ
+  calc
+    m i + m j = ∑ k ∈ ({i, j} : Finset (Fin C.count)), m k := by simp [hij]
+    _ ≤ ∑ k : Fin C.count, m k := Finset.sum_le_sum_of_subset (Finset.subset_univ _)
+    _ ≤ _ := sum_persistent_model_volumes_le C h
+
+/-- A common positive model volume gives an explicit integer bound on
+the number of persistent models in this family. -/
+theorem persistent_core_count_le_floor (C : PersistentHyperbolicCores F K) {V c : ℝ}
+    (h : Tendsto F.observation.rescaledSliceVolume atTop (𝓝 V)) (hc : 0 < c)
+    (hfloor : ∀ i : Fin C.count, ENNReal.ofReal c ≤ riemannianVolumeMeasure ThreeModel
+      (C.model i).Carrier (C.model i).metric univ) : C.count ≤ ⌊V / c⌋₊ := by
+  have hv : 0 ≤ V := ge_of_tendsto h (Eventually.of_forall (fun _ => ENNReal.toReal_nonneg))
+  have hsum := (Finset.sum_le_sum (s := (Finset.univ : Finset (Fin C.count)))
+    (fun i _ => hfloor i)).trans (sum_persistent_model_volumes_le C h)
+  have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hsum
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    ENNReal.toReal_mul, ENNReal.toReal_natCast, ENNReal.toReal_ofReal hc.le, ENNReal.toReal_ofReal hv] at hreal
+  exact (Nat.le_floor_iff (div_nonneg hv hc.le)).2 ((le_div_iff₀ hc).2 hreal)
+
+/-- A single positive constant works for every persistent family of every
+such flow. The geometric input producing the constant is the dimension-three
+Margulis theorem at sectional curvature −1/4. -/
+theorem uniform_persistent_core_count :
+    ∃ c : ℝ, 0 < c ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
+      {F : GC.Interface.RawSurgery P g} {K : ℕ} (C : PersistentHyperbolicCores F K) {V : ℝ},
+      Tendsto F.observation.rescaledSliceVolume atTop (𝓝 V) → C.count ≤ ⌊V / c⌋₊ := by
+  obtain ⟨a,c,ha,hc,hfloor⟩ := Ch11.External.exists_thick_ball_volume_lower_C12X.{u}
+  refine ⟨c, hc, ?_⟩
+  intro P g F K C V h
+  apply persistent_core_count_le_floor C h hc
+  intro i
+  obtain ⟨x,hx⟩ := hfloor (C.model i)
+  have hself : x ∈ riemannianBallOf (C.model i).metric x a := by
+    change riemannianEDistOf _ _ _ < ENNReal.ofReal a
+    rw [riemannianEDistOf_self]
+    exact ENNReal.ofReal_pos.mpr ha
+  exact (hx x hself).trans (measure_mono (subset_univ _))
+
+end RicciFlowStacksProject
+end
+
+section
+set_option autoImplicit false
+noncomputable section
+open Set Filter Topology
+open DifferentialGeometry.Integral.Measure
+open scoped ENNReal BigOperators
+open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open GC.LongTime RicciFlow.Geometrization.HamiltonCuspDisk
+
+namespace RicciFlowStacksProject
+universe u
+
+/-- One global surgery flow starting at the prescribed metric supports the cap
+volume accounting, the limiting normalized volume, and the incompressible late
+cusp tori on every sequence of surviving regular slices. -/
+theorem exists_surgery_with_volume_limit_and_incompressible_cusps
+    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    ∃ (δ : ℝ → ℝ) (F : GC.Interface.RawSurgery P g) (E : Ch11.EnhancedSurgeryProfileFull_C11F F δ),
+      AntitoneOn δ (Ici 0) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
+      (∀ b (hb : 0 ≤ b), compactCapVolume (F.observation.observe b hb)) ∧
+      (let c := E.toAnalyticSurgeryProfile.scalarShift
+       Antitone (F.observation.normalizedVolumeCurve c) ∧
+         Tendsto F.observation.rescaledSliceVolume atTop
+           (𝓝 (⨅ t : ℝ, F.observation.normalizedVolumeCurve c t))) ∧
+      ∀ (K : ℕ), lateDerivativeOrder ≤ K → ∀ slices : ℕ → RegularSlice F.observation,
+        (∀ j : ℕ, (j : ℝ) < (slices j).time) → (∀ j : ℕ, Nonempty (slices j).stage.Carrier) →
+        ∃ L : LateCutFamily F K slices,
+          (∀ j : ℕ, L.first ≤ j → ∀ C : ConnectedComponents (slices j).stage.Carrier,
+            (L.decomposition j C).reconstructionAtlas.Incompressible (L.decomposition j C).reconstruction) ∧
+          (∑ i : Fin L.cores.count, riemannianVolumeMeasure ThreeModel (L.cores.model i).Carrier
+            (L.cores.model i).metric univ ≤ ENNReal.ofReal
+              (⨅ t : ℝ, F.observation.normalizedVolumeCurve E.toAnalyticSurgeryProfile.scalarShift t)) ∧
+          ((⨅ t : ℝ, F.observation.normalizedVolumeCurve E.toAnalyticSurgeryProfile.scalarShift t) = 0 →
+            L.cores.count = 0 ∧ ∀ j : ℕ, L.first ≤ j →
+              ∀ C : ConnectedComponents (slices j).stage.Carrier, (L.decomposition j C).boundary.count = 0) := by
+  obtain ⟨δ, F, E, ha, hd, hcap, hvol⟩ := exists_enhanced_surgery_with_cap_volume P g
+  refine ⟨δ, F, E, ha, hd, hcap, hvol, ?_⟩
+  intro K hK slices htimes hne
+  obtain ⟨L⟩ := Ch11.exists_late_cut_family_of_enhanced_C11M F K hK δ ⟨E⟩ hd slices htimes hne
+  refine ⟨L, fun j hj C s x =>
+    cusp_incompressible_via_fixed_meridian hK E.toAnalyticSurgeryProfile hd L j hj C s x,
+    sum_persistent_model_volumes_le L.cores hvol.2, ?_⟩
+  intro hzero
+  have h := hvol.2
+  rw [hzero] at h
+  exact ⟨persistent_cores_empty_of_zero_limit L.cores h, zero_limit_leaves_no_cusp_tori L h⟩
+
+end RicciFlowStacksProject
+end
+
+section
+set_option autoImplicit false
+noncomputable section
+open Set Filter
+open scoped Manifold Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open RicciFlow.Geometrization.HamiltonCuspDisk
+
+namespace RicciFlowStacksProject
+universe u
+
+/-- Arbitrarily late nonempty regular slices are equivalent to nonemptiness of
+every observed slice, even on the output side of a surgery event. -/
+theorem arbitrarily_late_nonempty_iff_all_observations {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : ObservationTower P g) :
+    hasArbitrarilyLateNonemptySlices T ↔
+      ∀ t (ht : 0 ≤ t),
+        let H := T.observe t ht
+        Nonempty (H.stage (Fin.last H.eventCount)).Carrier := by
+  constructor
+  · intro h t ht H
+    by_contra hn
+    obtain ⟨s, hts, hs⟩ := h t
+    have hempty := (T.empty_stage_persists_without_further_events ht
+      (not_nonempty_iff.mp hn) s.time hts.le).1
+    exact not_nonempty_iff.mpr hempty hs
+  · intro h B
+    obtain ⟨s, hBs⟩ := exists_regular_slice_after T B
+    exact ⟨s, hBs, h s.time s.positive.le⟩
+
+/-- The extinction and survival routes can be selected on the very same
+enhanced flow. In the first branch all later observed stages are empty.
+In the second the chosen sequence actually exists and each sufficiently
+late component has the stated torus inclusions. -/
+theorem empty_tail_or_late_incompressible_cusps {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {δ : ℝ → ℝ} {F : GC.Interface.RawSurgery P g} (E : Ch11.EnhancedSurgeryProfileFull_C11F F δ)
+    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ) (hK : lateDerivativeOrder ≤ K) :
+    (∃ s : RegularSlice F.observation, IsEmpty s.stage.Carrier ∧
+      (∀ b (hsb : s.time ≤ b),
+        let H := F.observation.observe b (s.positive.le.trans hsb)
+        IsEmpty (H.stage (Fin.last H.eventCount)).Carrier ∧
+          H.eventCount = (F.observation.observe s.time s.positive.le).eventCount) ∧
+      (⨅ t : ℝ, F.observation.normalizedVolumeCurve E.toAnalyticSurgeryProfile.scalarShift t) = 0) ∨
+    (∀ t (ht : 0 ≤ t),
+      let H := F.observation.observe t ht
+      Nonempty (H.stage (Fin.last H.eventCount)).Carrier) ∧
+    ∃ slices : ℕ → RegularSlice F.observation, (∀ j : ℕ, (j : ℝ) < (slices j).time) ∧
+      (∀ j : ℕ, Nonempty (slices j).stage.Carrier) ∧
+      ∃ L : LateCutFamily F K slices, ∀ j : ℕ, L.first ≤ j →
+        ∀ C : ConnectedComponents (slices j).stage.Carrier,
+          (L.decomposition j C).reconstructionAtlas.Incompressible (L.decomposition j C).reconstruction := by
+  rcases empty_slice_or_arbitrarily_late F.observation with ⟨s, hs⟩ | hlate
+  · exact Or.inl ⟨s, hs, F.observation.empty_stage_persists_without_further_events s.positive.le hs,
+      F.observation.infimum_normalizedVolumeCurve_of_empty E.toAnalyticSurgeryProfile.scalarShift_pos
+        s.positive.le hs⟩
+  · choose slices ht hne using fun j : ℕ => hlate (j : ℝ)
+    obtain ⟨L⟩ := Ch11.exists_late_cut_family_of_enhanced_C11M F K hK δ ⟨E⟩ hdec slices ht hne
+    exact Or.inr ⟨(arbitrarily_late_nonempty_iff_all_observations F.observation).1 hlate,
+      slices, ht, hne, L, fun j hj C s x =>
+      cusp_incompressible_via_fixed_meridian hK E.toAnalyticSurgeryProfile hdec L j hj C s x⟩
+
+end RicciFlowStacksProject
+end
+
+#print axioms GC.LongTime.exists_surgery_with_decaying_accuracy_enhanced
+#print axioms GC.LongTime.Ch11.exists_late_cut_family_of_enhanced_C11M
+#print axioms RicciFlowStacksProject.exists_enhanced_surgery_with_cap_volume
+#print axioms RicciFlow.Geometrization.HamiltonCuspDisk.cusp_incompressible_via_fixed_meridian
+#print axioms RicciFlowStacksProject.exists_surgery_with_volume_limit_and_incompressible_cusps
+#print axioms RicciFlowStacksProject.sum_persistent_model_volumes_le
+#print axioms RicciFlowStacksProject.uniform_persistent_core_count
+#print axioms RicciFlowStacksProject.persistent_core_unit_ball_image
+#print axioms RicciFlowStacksProject.zero_limit_forces_all_finite_curvature_radii_thin
+#print axioms RicciFlowStacksProject.arbitrarily_late_nonempty_iff_all_observations
+#print axioms RicciFlowStacksProject.empty_tail_or_late_incompressible_cusps

@@ -1,0 +1,14 @@
+import RicciFlow.Bamler.Structure.NoncollapsedRFLimitTdrrmNeighbourhood
+
+/-! Axiom audit of the neighbourhood child of `Lem_tdrrm` (Claude C). -/
+
+open RicciFlow.Bamler.Structure
+
+#print NoncollapsedRFLimitTdrrmNeighbourhoodStatement
+#print NoncollapsedRFLimitTdrrmNeighbourhoodSmoothStatement
+#check @noncollapsedRFLimitTdrrmNeighbourhood_of_child
+#print axioms noncollapsedRFLimitTdrrmNeighbourhood_of_child
+#check @NoncollapsedRFLimit.exists_tdrrmConverges_liminf_rowRadius_pos
+#print axioms NoncollapsedRFLimit.exists_tdrrmConverges_liminf_rowRadius_pos
+#check @NoncollapsedRFLimit.ofReal_le_rowRadius_of_rmBoundedOn
+#print axioms NoncollapsedRFLimit.ofReal_le_rowRadius_of_rmBoundedOn

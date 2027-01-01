@@ -1,0 +1,16 @@
+import RicciFlow.Bamler.Structure.CodimTwoConeSameChartsCoordProof
+import RicciFlow.Bamler.Structure.CodimTwoConeSameChartsRadialProof
+import RicciFlow.Bamler.Structure.CodimTwoConeSameChartsMetricProof
+import RicciFlow.Bamler.Structure.CodimTwoConeSameChartsExhaustionProof
+
+/-! Axiom audit of the four same-chart transfer children over their named children. -/
+
+open RicciFlow.Bamler.Structure
+
+#print axioms codimTwoConeSameChartsCoordTransfer_of_drift
+#print axioms codimTwoConeSameChartsCoordDrift_of_transfer
+#print axioms codimTwoConeSameChartsRadialTransfer_of_drift
+#print axioms codimTwoConeSameChartsRadialDrift_of_transfer
+#print axioms codimTwoConeSameChartsMetricTransfer_of_drift
+#print axioms codimTwoConeSameChartsMetricDrift_of_transfer
+#print axioms codimTwoConeSameChartsExhaustionTransfer_of_control

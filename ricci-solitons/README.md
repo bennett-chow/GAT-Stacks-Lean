@@ -1,0 +1,108 @@
+[GAT Stacks Lean](../README.md) · [Ricci Solitons in Stacks](https://ricciflow.org/sitemap/#ricci-solitons)
+
+# Ricci Solitons
+
+## Lean sources
+
+The volume of large balls detects the geometry of a noncompact soliton far from its center.
+
+### The asymptotic volume ratio of a shrinker
+
+**Selected results formalized in Lean**  
+Bennett Chow and Peng Lu
+
+For a complete connected four-dimensional gradient shrinking Ricci soliton in the stated normalization, the normalized ball volumes have a limit. This is the volume ratio of Chow, Lu and Yang.
+
+[GitHub repository](../projects/AVR/README.md) · [Source in Lean](../projects/AVR/RicciFlow/VolumeDichotomy/ChowLuYangAVR.lean)
+
+### Vanishing of the volume ratio
+
+**Selected results formalized in Lean**  
+Bennett Chow and Peng Lu
+
+For a complete connected nonflat four-dimensional gradient shrinker with nonnegative Ricci curvature, the Carrillo–Ni argument gives zero asymptotic volume ratio.
+
+[GitHub repository](../projects/CarrilloNi/README.md) · [Source in Lean](../projects/CarrilloNi/RicciFlow/VolumeDichotomy/CarrilloNiFourDimensional.lean#L49)
+
+### Excluding a cylindrical case
+
+**Selected results formalized in Lean**  
+Bennett Chow and Peng Lu
+
+This part of the zero-volume-ratio argument isolates the cylindrical alternative. The geometric hypotheses for the exclusion must be checked at the application.
+
+[GitHub repository](../projects/Cylinder/README.md) · [Source in Lean](../projects/Cylinder/RicciFlow/VolumeDichotomy/ZeroAVRCylinderExclusion.lean)
+
+### Mass on a regular time slice
+
+**Selected results formalized in Lean**  
+Bennett Chow and Peng Lu
+
+The argument uses compact subsets of a regular slice to control the mass there. The source records the required slice hypotheses.
+
+[GitHub repository](../projects/RegularSlice/README.md) · [Source in Lean](../projects/RegularSlice/RicciFlow/VolumeDichotomy/RegularSliceCompactMass.lean)
+
+### Curvature of the ambient shrinker
+
+**Selected results formalized in Lean**  
+Bennett Chow and Peng Lu
+
+The soliton equation relates derivatives of curvature to the potential. This is one ingredient of the volume argument.
+
+[GitHub repository](../projects/Ambient/README.md) · [Source in Lean](../projects/Ambient/RicciFlow/VolumeDichotomy/AmbientSolitonCurvature.lean)
+
+### Splitting and scalar curvature
+
+**Selected results formalized in Lean**  
+Bennett Chow and Peng Lu
+
+The source treats the scalar-curvature average in a three-fold splitting argument. The splitting hypotheses are part of the input.
+
+[GitHub repository](../projects/Split/README.md) · [Source in Lean](../projects/Split/RicciFlow/VolumeDichotomy/ClosedThreeSplitScalarMean.lean)
+
+### Sublevel sets and asymptotic volume
+
+**Selected results formalized in Lean**  
+Bennett Chow and Peng Lu
+
+The project studies sublevel flux, volume asymptotics and model energy bounds. The direct Fang–Li curvature-radius estimate remains open in this edition.
+
+[GitHub repository](../projects/Shrinkers/README.md) · [Source in Lean](../projects/Shrinkers/RicciFlow/Geometry/Metric/RicciSoliton/AsymptoticVolume.lean)
+
+### Volume growth of four-dimensional shrinking singularity models
+
+**Conditional Lean result**  
+Bennett Chow and Peng Lu
+
+For a connected complete noncompact four-dimensional gradient shrinker arising as a classical singularity model of a closed Ricci flow, the volume ratio is positive and finite or volume grows at most quadratically. The proof assumes Bamler’s Proposition 17.1.
+
+[GitHub repository](../projects/Volume/README.md) · [Source in Lean](../projects/Volume/RicciFlow/VolumeDichotomy/ClassicalDichotomyInTheOriginalShrinkerScale.lean#L40)
+
+### Two-radius rigidity
+
+**Selected results formalized in Lean**  
+Bennett Chow and the project contributors
+
+For a biaxial soliton with the specified smooth bolt and differentiated conical end, the argument identifies the metric and normalized potential with those of Feldman, Ilmanen and Knopf. The chart and end conditions are inputs.
+
+[GitHub repository](../projects/AC4/README.md) · [Source in Lean](../projects/AC4/TwoRadius.lean#L56)
+
+### Uniqueness of the four-dimensional Bryant soliton
+
+**Conditional Lean result**  
+Bennett Chow and Peng Lu
+
+The spherical-end argument assumes positive mass rigidity in the smooth and isolated-orbifold cases. The rigidity input is still required.
+
+[GitHub repository](../projects/Bryant/README.md) · [Source in Lean](../projects/Bryant/RicciFlow/Geometry/Metric/RicciSoliton/Bryant/Four/FromPositiveMass.lean)
+
+### Curvature growth of four-dimensional solitons
+
+**Statements only**  
+RicciFlow contributors
+
+Chow, Freedman, Shin and Zhang study bounded curvature in the steady case and at most quadratic growth in the shrinking case. Both targets are statements in this edition.
+
+[GitHub repository](../projects/CFSZ/README.md) · [Source in Lean](../projects/CFSZ/RicciFlow/CFSZ/Specifications.lean)
+
+[Source credits and versions](../projects/CREDITS.md)

@@ -1,0 +1,938 @@
+/-
+No license is granted by this file.
+-/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceKernelInputs_S53
+import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.InverseSqrtScalarDistance
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBackwardFlow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
+
+/-!
+# The truncated scalar-curvature radius on a canonical slice
+A scalar gradient estimate is only available above a positive threshold q.
+Capping the curvature radius at its threshold value gives a globally Lipschitz
+function on each component, with the sharp chain-rule constant C/2.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open scoped Manifold ContDiff Topology ENNReal
+
+namespace RicciFlow.Book.CanonicalRadius
+
+universe u
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeModel ∞ M] [T2Space M]
+
+/-- The scalar-curvature radius stopped at the threshold height q. -/
+def scalarRadius (q R : ℝ) : ℝ := (Real.sqrt (max q R))⁻¹
+
+/-- Only the scalar differential above q enters this spatial estimate. -/
+def gradientAbove (g : SmoothRiemannianMetric ThreeModel M) (q C : ℝ) : Prop :=
+  ∀ z, q < metricScalarAt g z → ∀ v : TangentSpace ThreeModel z,
+    |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt g) z v)| ≤
+      C * metricScalarAt g z * Real.sqrt (metricScalarAt g z) * Real.sqrt (g.inner z v v)
+
+private theorem radius_one_side (g : SmoothRiemannianMetric ThreeModel M) {q C l r : ℝ}
+    (hq : 0 < q) (hC : 0 ≤ C) (hgrad : gradientAbove g q C) (hl : q < l)
+    {x y : M} (hr : 0 ≤ r) (hxy : y ∈ riemannianClosedBallOf g x r) :
+    scalarRadius l (metricScalarAt g y) - scalarRadius l (metricScalarAt g x) ≤ C / 2 * r := by
+  let m := max l (metricScalarAt g y)
+  have hm : 0 < m := (hq.trans hl).trans_le (le_max_left _ _)
+  by_cases hx : m ≤ metricScalarAt g x
+  · have hx' : l ≤ metricScalarAt g x := (le_max_left _ _).trans hx
+    unfold scalarRadius
+    rw [max_eq_right hx']
+    -- The path-length lemma uses only one metric in its metric-family bundle.
+    let family : SolutionOn (I := ThreeModel) (M := M) (RealTimeInterval.univ 0) := ⟨⟨fun _ => g⟩⟩
+    exact inv_sqrt_sub_inv_sqrt_scalar_le_of_threshold_gradient_bound family (s := 0)
+      hC (hl.trans_le (le_max_left _ _)) hgrad hx (le_max_right _ _) hr hxy
+  · have hmax : max l (metricScalarAt g x) ≤ m :=
+      max_le (le_max_left _ _) (le_of_not_ge hx)
+    have hpos : 0 < max l (metricScalarAt g x) := (hq.trans hl).trans_le (le_max_left _ _)
+    have hcomp := inv_anti₀ (Real.sqrt_pos.mpr hpos) (Real.sqrt_le_sqrt hmax)
+    dsimp only [scalarRadius]
+    exact (sub_nonpos.mpr hcomp).trans (mul_nonneg (by positivity) hr)
+
+/-- The exact threshold is allowed, including points at which R = q.
+The gradient bound is needed only on the open set where R exceeds q. -/
+theorem truncated_radius_lipschitz (g : SmoothRiemannianMetric ThreeModel M) {q C r : ℝ}
+    (hq : 0 < q) (hC : 0 ≤ C) (hgrad : gradientAbove g q C)
+    {x y : M} (hr : 0 ≤ r) (hxy : y ∈ riemannianClosedBallOf g x r) :
+    |scalarRadius q (metricScalarAt g y) - scalarRadius q (metricScalarAt g x)| ≤ C / 2 * r := by
+  have hyx : x ∈ riemannianClosedBallOf g y r := by
+    change riemannianEDistOf g y x ≤ ENNReal.ofReal r
+    rw [riemannianEDistOf_comm]
+    exact hxy
+  have hcontinuity (R : ℝ) : ContinuousAt (fun l => scalarRadius l R) q := by
+    apply ContinuousAt.inv₀
+    · exact (continuousAt_id.max continuousAt_const).sqrt
+    · exact (Real.sqrt_pos.mpr (hq.trans_le (le_max_left _ _))).ne'
+  have hlim := ((hcontinuity (metricScalarAt g y)).sub (hcontinuity (metricScalarAt g x))).abs
+  apply le_of_tendsto (hlim.tendsto.mono_left (show 𝓝[>] q ≤ 𝓝 q from nhdsWithin_le_nhds))
+  filter_upwards [self_mem_nhdsWithin] with l hl
+  change |scalarRadius l (metricScalarAt g y) - scalarRadius l (metricScalarAt g x)| ≤ C / 2 * r
+  exact abs_le.mpr ⟨by linarith [radius_one_side g hq hC hgrad hl hr hyx],
+    radius_one_side g hq hC hgrad hl hr hxy⟩
+
+
+private theorem compare_heights {A B k K : ℝ} (hA : 0 < A) (hB : 0 < B) (hk : 0 < k)
+    (hK : 0 < K) (hlower : k / Real.sqrt A ≤ 1 / Real.sqrt B)
+    (hupper : 1 / Real.sqrt B ≤ K / Real.sqrt A) : A / K ^ 2 ≤ B ∧ B ≤ A / k ^ 2 := by
+  have ha := Real.sqrt_pos.mpr hA
+  have hb := Real.sqrt_pos.mpr hB
+  have hs := (div_le_div_iff₀ ha hb).mp hlower
+  have hl := (div_le_div_iff₀ hb ha).mp hupper
+  rw [one_mul] at hs hl
+  have hsmall := pow_le_pow_left₀ (mul_nonneg hk.le hb.le) hs 2
+  have hlarge := pow_le_pow_left₀ ha.le hl 2
+  rw [mul_pow, Real.sq_sqrt hB.le, Real.sq_sqrt hA.le] at hsmall
+  rw [mul_pow, Real.sq_sqrt hB.le, Real.sq_sqrt hA.le] at hlarge
+  constructor
+  · exact (div_le_iff₀ (sq_pos_of_pos hK)).mpr (by linarith)
+  · exact (le_div_iff₀ (sq_pos_of_pos hk)).mpr (by linarith)
+
+/-- A known fraction of the scalar radius buys two-sided control of the
+curvature height. All scalar curvatures in the conclusion are truncated at q;
+thus the statement also holds when the untruncated scalar changes sign. -/
+theorem height_comparison_on_ball (g : SmoothRiemannianMetric ThreeModel M) {q C r η : ℝ}
+    (hq : 0 < q) (hC : 0 ≤ C) (hgrad : gradientAbove g q C)
+    {x y : M} (hr : 0 ≤ r) (hxy : y ∈ riemannianClosedBallOf g x r)
+    (hη : 0 ≤ η) (hη1 : η < 1) (hbudget : C / 2 * r ≤ η * scalarRadius q (metricScalarAt g x)) :
+    max q (metricScalarAt g x) / (1 + η)^2 ≤ max q (metricScalarAt g y) ∧
+      max q (metricScalarAt g y) ≤ max q (metricScalarAt g x) / (1 - η)^2 := by
+  let A := max q (metricScalarAt g x)
+  let B := max q (metricScalarAt g y)
+  have hA : 0 < A := hq.trans_le (le_max_left _ _)
+  have hB : 0 < B := hq.trans_le (le_max_left _ _)
+  have h := abs_le.mp (truncated_radius_lipschitz g hq hC hgrad hr hxy)
+  change C / 2 * r ≤ η * (Real.sqrt A)⁻¹ at hbudget
+  change -(C / 2 * r) ≤ (Real.sqrt B)⁻¹ - (Real.sqrt A)⁻¹ ∧
+    (Real.sqrt B)⁻¹ - (Real.sqrt A)⁻¹ ≤ C / 2 * r at h
+  apply compare_heights hA hB (by linarith : 0 < 1 - η) (by linarith : 0 < 1 + η)
+  · rw [div_eq_mul_inv, one_div]
+    nlinarith [h.1]
+  · rw [one_div, div_eq_mul_inv]
+    nlinarith [h.2]
+
+/-- A point with scalar Q > 9q/4 has a genuine high-curvature core:
+within distance 1/(C √Q), the untruncated scalar lies between 4Q/9 and 4Q. -/
+theorem high_curvature_core (g : SmoothRiemannianMetric ThreeModel M) {q C : ℝ}
+    (hq : 0 < q) (hC : 0 < C) (hgrad : gradientAbove g q C)
+    {x y : M} (hhigh : 9 * q / 4 < metricScalarAt g x)
+    (hxy : y ∈ riemannianClosedBallOf g x (1 / (C * Real.sqrt (metricScalarAt g x)))) :
+    4 * metricScalarAt g x / 9 ≤ metricScalarAt g y ∧
+      metricScalarAt g y ≤ 4 * metricScalarAt g x := by
+  let Q := metricScalarAt g x
+  have hQ : 0 < Q := by dsimp only [Q]; linarith
+  have hxmax : max q Q = Q := max_eq_right (by dsimp only [Q]; linarith)
+  have hsQ := Real.sqrt_pos.mpr hQ
+  have hr : 0 ≤ 1 / (C * Real.sqrt Q) := by positivity
+  have hbudget : C / 2 * (1 / (C * Real.sqrt Q)) ≤ (1 / 2) * scalarRadius q Q := by
+    rw [scalarRadius, hxmax]
+    apply le_of_eq
+    field_simp [hC.ne', hsQ.ne']
+  have h := height_comparison_on_ball g hq hC.le hgrad hr hxy
+    (show (0 : ℝ) ≤ 1 / 2 by norm_num) (by norm_num) hbudget
+  change max q Q / (1 + 1 / 2)^2 ≤ max q (metricScalarAt g y) ∧
+    max q (metricScalarAt g y) ≤ max q Q / (1 - 1 / 2)^2 at h
+  rw [hxmax] at h
+  have hl : 4 * Q / 9 ≤ max q (metricScalarAt g y) := by
+    convert h.1 using 1
+    ring
+  have hu : max q (metricScalarAt g y) ≤ 4 * Q := by
+    convert h.2 using 1
+    ring
+  have hlow : q < 4 * Q / 9 := by dsimp only [Q]; linarith
+  have hy : q < metricScalarAt g y := (lt_max_iff.mp (hlow.trans_le hl)).resolve_left (lt_irrefl _)
+  rw [max_eq_right hy.le] at hl hu
+  exact ⟨hl,hu⟩
+
+
+variable [SigmaCompactSpace M]
+
+private theorem local_gradient_of_canonical (g : SmoothRiemannianMetric ThreeModel M)
+    (U : TopologicalSpace.Opens M) {q eps C₁ C₂ : ℝ}
+    (hgood : ∀ z ∈ U, q < metricScalarAt g z →
+      Nonempty (FiniteHorn.SpatialCanonicalWitness g eps C₁ C₂ z)) :
+    gradientAbove (g.restrictOpen U) q C₂ := by
+  let : IsManifold ThreeModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold ThreeModel 1 U := IsManifold.of_le (n := ∞) (by decide)
+  have hf : metricScalarAt (g.restrictOpen U) = (metricScalarAt g) ∘ (Subtype.val : U → M) := by
+    funext z
+    exact metricScalarAt_restrictOpen g U z
+  intro z hz v
+  rw [metricScalarAt_restrictOpen] at hz
+  obtain ⟨W⟩ := hgood z z.property hz
+  have hd := mfderiv_comp z ((metricScalar_smooth g).mdifferentiableAt (by simp))
+    ((contMDiff_subtype_val (I := ThreeModel) (U := U) (n := ∞)).mdifferentiableAt (by simp))
+  have h := W.gradient (mfderiv ThreeModel ThreeModel (Subtype.val : U → M) z v)
+  rw [hf, hd, ContinuousLinearMap.comp_apply, Function.comp_apply,
+    SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply] at ⊢
+  simpa only [mfderiv_subtype_val_apply] using h
+
+/-- At a selected point of scalar Q, canonical geometry is needed only above
+4Q and only inside this one open ball. It forces the actual scalar to stay
+below 16Q throughout the ball of radius 1/(2 C₂ √Q). -/
+theorem seed_ball_of_local_canonical (g : SmoothRiemannianMetric ThreeModel M)
+    (x : M) {eps C₁ C₂ : ℝ} (hC : 0 < C₂) (hQ : 0 < metricScalarAt g x)
+    (hgood : ∀ y ∈ riemannianBallOf g x (1 / (2 * C₂ * Real.sqrt (metricScalarAt g x))),
+      4 * metricScalarAt g x < metricScalarAt g y →
+        Nonempty (FiniteHorn.SpatialCanonicalWitness g eps C₁ C₂ y)) :
+    ∀ y ∈ riemannianBallOf g x (1 / (2 * C₂ * Real.sqrt (metricScalarAt g x))),
+      metricScalarAt g y ≤ 16 * metricScalarAt g x := by
+  let Q := metricScalarAt g x
+  let r := 1 / (2 * C₂ * Real.sqrt Q)
+  have hr : 0 < r := by dsimp only [r,Q]; positivity
+  let U : TopologicalSpace.Opens M := ⟨riemannianBallOf g x r,
+    isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist g x) continuous_const⟩
+  have hx : x ∈ U := by
+    change riemannianEDistOf g x x < ENNReal.ofReal r
+    rw [riemannianEDistOf_self]
+    exact ENNReal.ofReal_pos.mpr hr
+  let p : U := ⟨x,hx⟩
+  have hp : metricScalarAt (g.restrictOpen U) p = Q := metricScalarAt_restrictOpen g U p
+  have hmax : max (4 * Q) Q = 4 * Q := max_eq_left (by dsimp [Q]; linarith)
+  have hscale : Real.sqrt (4 * Q) = 2 * Real.sqrt Q := by
+    rw [Real.sqrt_mul (show 0 ≤ (4 : ℝ) by norm_num)]
+    norm_num
+  have hbudget : C₂ / 2 * r ≤
+      (1 / 2) * scalarRadius (4 * Q) (metricScalarAt (g.restrictOpen U) p) := by
+    rw [hp,scalarRadius,hmax,hscale]
+    dsimp only [r]
+    apply le_of_eq
+    field_simp [hC.ne',(Real.sqrt_pos.mpr hQ).ne']
+  have grad := local_gradient_of_canonical g U hgood
+  intro y hy
+  let z : U := ⟨y,hy⟩
+  have hdist := Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
+    g U p z (r := r) (Subset.rfl) hy
+  have hc := height_comparison_on_ball (g.restrictOpen U) (show 0 < 4 * Q by dsimp [Q]; positivity)
+    hC.le grad hr.le (show z ∈ riemannianClosedBallOf (g.restrictOpen U) p r from hdist.le)
+    (show (0 : ℝ) ≤ 1 / 2 by norm_num) (by norm_num) hbudget
+  have hu := hc.2
+  rw [hp,hmax,metricScalarAt_restrictOpen] at hu
+  exact (le_max_right (4 * Q) (metricScalarAt g y)).trans (hu.trans_eq (by ring))
+
+end RicciFlow.Book.CanonicalRadius
+
+/-!
+# Crossing every recent cutoff or finding the cap where a trace starts
+
+The history may contain many surgeries in the test interval. The stage index
+at its bottom is chosen from the actual finite record. A single material
+spacetime patch represents the original terminal open set in the survivor case.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open scoped Manifold ContDiff NNReal ENNReal Topology
+
+namespace RicciFlow.Book.NeckTrace
+
+universe u
+variable (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1)) {T : ℝ}
+  (G : (H.stage last).IncomingSlab (H.time last) T) (L : G.TerminalLimitMetric)
+
+/-- A time fraction shared by every terminal height of one trajectory estimate. -/
+def theta (C : ℝ≥0) : ℝ := 1 / (8 * (1 + C))
+
+/-- Choose the bottom stage so that a cutoff exactly at the bottom is
+represented by its forward metric. Only strict later events must be crossed. -/
+theorem stage_at_bottom {c : ℝ} (hc : 0 ≤ c) :
+    ∃ first : Fin (H.eventCount + 1), first ≤ last ∧ H.time first ≤ c ∧
+      ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → c < H.time j.succ := by
+  by_cases hlast : H.time last ≤ c
+  · refine ⟨last, le_rfl, hlast, ?_⟩
+    intro j before after
+    exact False.elim ((not_lt_of_ge after) (before.trans_lt j.castSucc_lt_succ))
+  · have late := lt_of_not_ge hlast
+    let t : Icc (0 : ℝ) H.horizon := ⟨c, hc, late.le.trans (H.time_le_horizon_at last)⟩
+    refine ⟨H.activeStage t,
+      H.time_strictMono.le_iff_le.mp ((H.activeStage_time_le t).trans late.le),
+      H.activeStage_time_le t, ?_⟩
+    intro j before _
+    by_contra! earlier
+    exact (not_lt_of_ge (H.le_activeStage t j.succ earlier)) (before.trans_lt j.castSucc_lt_succ)
+
+/-- The time and reciprocal-curvature budgets at terminal scalar scale 3P. -/
+theorem window_budget (C : ℝ≥0) {P : ℝ} (hP : 0 < P) :
+    0 < theta C ∧ theta C ≤ 1 / 4 ∧ 6 * C * theta C ≤ 1 ∧
+      6 * C * (T - (T - theta C / (3 * P))) * (3 * P) ≤ 1 := by
+  have den : 0 < 8 * (1 + (C : ℝ)) := by positivity
+  have pos : 0 < theta C := one_div_pos.mpr den
+  have small : theta C ≤ 1 / 4 := by
+    exact one_div_le_one_div_of_le (by norm_num) (by linarith [C.coe_nonneg])
+  have used : 6 * C * theta C ≤ 1 := by
+    rw [theta, ← mul_div_assoc, mul_one, div_le_iff₀ den, one_mul]
+    linarith [C.coe_nonneg]
+  refine ⟨pos, small, used, ?_⟩
+  have eq : 6 * C * (T - (T - theta C / (3 * P))) * (3 * P) = 6 * C * theta C := by
+    field_simp [hP.ne']
+    ring
+  rwa [eq]
+
+/-- The same open footprint has a Ricci flow on the entire closed test window.
+The restriction identities identify its metric with each actual surgical stage. -/
+def MaterialPatch (first : Fin (H.eventCount + 1)) (rise : first ≤ last)
+    (K : Set G.terminalRegularOpen) (c P : ℝ) (phi : ℝ → ℝ) : Prop :=
+  let f := H.backwardSurvivorIncomingFootprintMap first last rise G K
+  (∀ x ∈ K, Nonempty (BackwardPointTrace H first last rise x.val)) ∧
+  range f = K ∧ Function.Injective f ∧ ∃ (flow : ℝ → SmoothRiemannianMetric ThreeModel
+      (H.backwardSurvivorIncomingFootprint first last rise G K)) (hc : c ≤ T),
+    (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
+      ∀ v ∈ Icc (H.time j.castSucc) (H.time j.succ),
+        flow v = ((H.backwardSurvivorSlabMetric first last rise j hf hl v).restrictOpen
+          (H.backwardSurvivorIncomingDomain first last rise G)).restrictOpen
+            (H.backwardSurvivorIncomingFootprint first last rise G K)) ∧
+    (∀ v ∈ Icc (H.time last) T,
+      flow v = (H.backwardSurvivorIncomingMetric first last rise G L v).restrictOpen
+        (H.backwardSurvivorIncomingFootprint first last rise G K)) ∧
+    flow T = localPullMetric L.metric f
+      (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last rise G K) ∧
+    IsSolutionOn ({ base := { metric := flow } } : SolutionOn (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingFootprint first last rise G K)
+      (RealTimeInterval.closed c T hc)) ∧
+    ∀ v ∈ Icc c T, ∀ y, normSq0S (flow v) y 4 (metricRm04At (flow v) y) ≤
+      (4 * Real.sqrt 3 * (3 * P + phi (12 * P) + phi 0)) ^ 2
+
+/-- A failed trace has its actual terminal point, cutoff event, partial
+backward trace and born cap point. The upper bounds refer to that cap. -/
+def RecentCap (first : Fin (H.eventCount + 1)) (rise : first ≤ last)
+    (K : Set G.terminalRegularOpen) (c P : ℝ) (C : ℝ≥0) (p : CutoffParameters)
+    (records : ∀ j : Fin H.eventCount, c < H.time j.succ →
+      GeometricCutoffRecord H j p) : Prop :=
+  ∃ x ∈ K, ¬ Nonempty (BackwardPointTrace H first last rise x.val) ∧
+    ∃ (j : Fin H.eventCount), ∃ hc : c < H.time j.succ, first ≤ j.castSucc ∧
+      ∃ hl : j.succ ≤ last, ∃ path : BackwardPointTrace H j.succ last hl x.val,
+      ∃ b : (H.event j).RetainedBoundaryIndex, ∃ v : ThreeBall,
+        let S := (records j hc).static b
+        let born := path.point j.succ le_rfl hl
+        (H.event j).transition.trace.presentation
+          ((H.event j).transition.trace.capping.cap b.val v) =
+          Sum.inl born ∧ born = S.inclusion (S.witness.cap v) ∧
+        metricScalarAt (H.event j).outputMetric born < 6 * P ∧ S.neck.scale < 12 * P ∧
+        0 < S.neck.scale * (T - H.time j.succ) ∧
+        S.neck.scale * (T - H.time j.succ) < 4 * theta C
+
+/-- Fix the bottom and retain which recent records are used on the exceptional branch. -/
+def WindowAlternative (K : Set G.terminalRegularOpen) (P : ℝ) (C : ℝ≥0) (phi : ℝ → ℝ)
+    (p : CutoffParameters) (records : ∀ j : Fin H.eventCount,
+      T - theta C / (3 * P) < H.time j.succ → GeometricCutoffRecord H j p) : Prop :=
+  let c := T - theta C / (3 * P)
+  ∃ first : Fin (H.eventCount + 1), ∃ rise : first ≤ last, H.time first ≤ c ∧
+    (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → c < H.time j.succ) ∧
+    (MaterialPatch H last G L first rise K c P phi ∨
+      RecentCap H last G first rise K c P C p records)
+
+/-- For a family of sufficiently accurate canonical cap records, the alternative
+is geometric. At a first failed crossing the scalar bound follows the trace,
+and converts the positive scalar of the newly inserted cap to a bound on its
+surgical scale. In the other case all the traces supply one material flow. -/
+theorem material_flow_or_cap (D : ℝ) (hD : StandardCap.transitionEnd < D) :
+    ∃ ε : ℝ, 0 < ε ∧
+      ∀ (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1)) {T : ℝ}
+        (G : (H.stage last).IncomingSlab (H.time last) T) (L : G.TerminalLimitMetric)
+        (K : Set G.terminalRegularOpen), IsOpen K →
+      ∀ (q P : ℝ) (C : ℝ≥0) (phi : ℝ → ℝ), 0 < q → q ≤ 3 * P → 0 < P →
+      0 ≤ T - theta C / (3 * P) →
+      G.flow.base.metric (H.time last) = H.initialMetric last →
+      (∀ x ∈ K, metricScalarAt L.metric x ≤ 4 * P) →
+      (∀ j : Fin H.eventCount, j.succ ≤ last →
+        ∀ y : (H.stage j.castSucc).Carrier, ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ),
+        q < (H.event j).incoming.flow.scalar v y →
+          |derivWithin (fun t => (H.event j).incoming.flow.scalar t y) (Iic v) v| ≤
+            C * (H.event j).incoming.flow.scalar v y ^ 2) →
+      (∀ y ∈ K, ∀ v ∈ Ioo (H.time last) T, q < G.flow.scalar v y.val →
+        |derivWithin (fun t => G.flow.scalar t y.val) (Iic v) v| ≤
+          C * G.flow.scalar v y.val ^ 2) →
+      AdmissiblePinchingFunction phi →
+      (∀ j : Fin H.eventCount, j.succ ≤ last → PhiAlmostNonnegative (H.event j).incoming.flow
+        (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
+      PhiAlmostNonnegative G.flow (Ico (H.time last) T) phi →
+      ∀ (p : CutoffParameters) (records : ∀ j : Fin H.eventCount,
+        T - theta C / (3 * P) < H.time j.succ → GeometricCutoffRecord H j p),
+      D ≤ p.modelRadius → p.modelAccuracy ≤ ε → 2 ≤ p.modelOrder →
+      (∀ j hj b, ((records j hj).static b).hasCanonicalWindow) →
+      WindowAlternative H last G L K P C phi p records := by
+  obtain ⟨ε,hε,capPositive⟩ :=
+    exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u} D hD
+  refine ⟨ε,hε,?_⟩
+  intro H last T G L K hK q P C phi hq hqP hP room initial scalar deriv final adm pin endpin
+    p records large accurate order canonical
+  let c := T - theta C / (3 * P)
+  obtain ⟨first,rise,early,cross⟩ := stage_at_bottom H last room
+  obtain ⟨θpos,θquarter,budget,timeBudget⟩ := window_budget (T := T) C hP
+  have hcs : c ≤ T := sub_le_self _ (div_nonneg θpos.le (by positivity))
+  obtain outcome := H.backward_traces_on_set_or_recent_presented_cap first last rise G L initial K
+    hq hqP θquarter budget cross (fun x hx => (scalar x hx).trans (by linarith))
+    (fun j _ hl => deriv j hl) final
+    (fun j hf hl => (records j (cross j hf hl)).old_eq_retained)
+    (fun j hf hl => (records j (cross j hf hl)).static)
+    (fun j hf hl b v => capPositive _ large accurate order _ (canonical j (cross j hf hl) b) v)
+  refine ⟨first,rise,early,cross,?_⟩
+  rcases outcome with allTraces | ⟨x,hx,j,hf,hl,path,b,v,failed,pres,born,low,scale,age,young,_⟩
+  · left
+    obtain ⟨cover,flow,slabs,terminal,metric,sol,bounds⟩ :=
+      H.exists_backwardSurvivorIncomingFootprint_curvature_bound first last rise G L initial K
+        hq hqP adm (fun j _ hl => deriv j hl) final (fun j _ hl => pin j hl) endpin
+        (fun x hx => (scalar x hx).trans (by linarith)) allTraces early hcs timeBudget
+    exact ⟨allTraces, cover.trans hK.interior_eq,
+      H.backwardSurvivorIncomingFootprintMap_injective first last rise G K, flow, hcs, slabs,
+      terminal, metric, sol, by
+      simpa only [show 4 * (3 * P) = 12 * P by ring] using bounds⟩
+  · right
+    exact ⟨x,hx,failed,j,cross j hf hl,hf,hl,path,b,v,pres,born,by linarith,
+      by linarith,age,young⟩
+
+/-- A lower bound on all the recorded cutoff heights rules out a cap with
+height strictly below 12P. Thus a full smooth material flow exists. -/
+theorem material_of_cutoff_scales {K : Set G.terminalRegularOpen} {P : ℝ} {C : ℝ≥0}
+    {phi : ℝ → ℝ} {p : CutoffParameters}
+    {records : ∀ j : Fin H.eventCount, T - theta C / (3 * P) < H.time j.succ →
+      GeometricCutoffRecord H j p}
+    (outcome : WindowAlternative H last G L K P C phi p records)
+    (fine : ∀ j hj b, 12 * P ≤ ((records j hj).static b).neck.scale) :
+    ∃ first : Fin (H.eventCount + 1), ∃ rise : first ≤ last,
+      H.time first ≤ T - theta C / (3 * P) ∧
+      MaterialPatch H last G L first rise K (T - theta C / (3 * P)) P phi := by
+  obtain ⟨first,rise,early,_,branch⟩ := outcome
+  refine ⟨first,rise,early,?_⟩
+  rcases branch with patch | cap
+  · exact patch
+  · obtain ⟨x,hx,failed,j,hj,hfirst,hl,path,b,v,_,_,_,scale,_⟩ := cap
+    exact False.elim ((not_lt_of_ge (fine j hj b)) scale)
+
+end RicciFlow.Book.NeckTrace
+
+/-!
+# A cap birth has a curvature scale comparable to the terminal height
+
+The upper cap-model bound and the reciprocal scalar estimate on an actual
+partial trace give the direction missing from the backward alternative.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.PDE.RicciFlow.Surgery DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open scoped Manifold ContDiff NNReal
+
+namespace RicciFlow.Book.NeckTrace
+
+universe u
+
+/-- Quantify the lower scalar at the beginning of a short trace. -/
+theorem birth_scalar_lower {P q terminal birth err : ℝ} (hP : 0 < P) (hq : 0 < q)
+    (threshold : q ≤ P / 3) (height : 4 * P / 9 ≤ terminal)
+    (recip : |(max q birth)⁻¹ - (max q terminal)⁻¹| ≤ err)
+    (time : err ≤ 1 / (18 * P)) : 2 * P / 5 < birth := by
+  have base : 0 < 4 * P / 9 := by positivity
+  have hi := inv_anti₀ base (height.trans (le_max_right q terminal))
+  have inv : (max q birth)⁻¹ < (2 * P / 5)⁻¹ := by
+    calc (max q birth)⁻¹ ≤ (4 * P / 9)⁻¹ + 1 / (18 * P) := by linarith [(abs_le.mp recip).2]
+      _ < (2 * P / 5)⁻¹ := by field_simp; linarith
+  have bpos : 0 < 2 * P / 5 := by positivity
+  have grows := (inv_lt_inv₀ (hq.trans_le (le_max_left q birth)) bpos).mp inv
+  rcases lt_max_iff.mp grows with lo | yes
+  · linarith
+  · exact yes
+
+/-- A single dimensional cap constant works for all births in sufficiently
+accurate canonical charts. The time estimate is measured from this very
+birth to the marked terminal slice, across every event met by the trace. -/
+theorem comparable_cap_at_birth :
+    ∃ B : ℝ, 0 < B ∧ ∀ (H : ObservedHistory.{u}) (j : Fin H.eventCount)
+      (last : Fin (H.eventCount + 1)) (hl : j.succ ≤ last) {T : ℝ}
+      (G : (H.stage last).IncomingSlab (H.time last) T) (L : G.TerminalLimitMetric),
+    G.flow.base.metric (H.time last) = H.initialMetric last →
+    ∀ (x : G.terminalRegularOpen) (path : BackwardPointTrace H j.succ last hl x.val)
+      (q P θ : ℝ) (C : ℝ≥0), 0 < q → q ≤ P / 3 → 0 < P →
+    4 * P / 9 ≤ metricScalarAt L.metric x →
+    6 * C * θ ≤ 1 → T - θ / (3 * P) ≤ H.time j.succ →
+    (∀ k : Fin H.eventCount, j.succ ≤ k.castSucc → k.succ ≤ last →
+      ∀ y : (H.stage k.castSucc).Carrier, ∀ v ∈ Ioo (H.time k.castSucc) (H.time k.succ),
+        q < (H.event k).incoming.flow.scalar v y →
+          |derivWithin (fun t => (H.event k).incoming.flow.scalar t y) (Iic v) v| ≤
+            C * (H.event k).incoming.flow.scalar v y ^ 2) →
+    (∀ v ∈ Ioo (H.time last) T, q < G.flow.scalar v x.val →
+      |derivWithin (fun t => G.flow.scalar t x.val) (Iic v) v| ≤ C * G.flow.scalar v x.val ^ 2) →
+    ∀ {fixed : StaticCapScaffold} {D accuracy : ℝ} {m : ℕ} {b : (H.event j).RetainedBoundaryIndex}
+      (chart : (H.event j).PresentedStaticCap fixed D m accuracy b), chart.hasCanonicalWindow →
+      StandardCap.transitionEnd < D → accuracy ≤ 1 / 2 → 2 ≤ m → ∀ v : ThreeBall,
+      path.point j.succ le_rfl hl = chart.inclusion (chart.witness.cap v) →
+      let birth := metricScalarAt (H.event j).outputMetric (path.point j.succ le_rfl hl)
+      2 * P / 5 < birth ∧ birth ≤ B * chart.neck.scale := by
+  obtain ⟨B,hB,model⟩ := exists_uniform_presented_cap_scalar_abs_bound_of_canonical_window.{u}
+  refine ⟨B,hB,?_⟩
+  intro H j last hl T G L initial x path q P θ C hq small hP height budget time
+    bound final fixed D accuracy m b chart canonical large precise order v born birth
+  have recip := path.inv_max_scalar_initial_sub_incoming_terminal_le G L initial x hq
+    (fun k hf hk t ht high => bound k hf hk _ t ht high) final
+  rw [← H.event_output j] at recip
+  have spent : (C : ℝ) * (T - H.time j.succ) ≤ 1 / (18 * P) := by
+    have low := mul_le_mul_of_nonneg_left (show T - H.time j.succ ≤ θ / (3 * P) by linarith) C.2
+    calc (C : ℝ) * (T - H.time j.succ) ≤ C * (θ / (3 * P)) := low
+      _ ≤ 1 / (18 * P) := by
+        rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) (by positivity)]
+        nlinarith [mul_le_mul_of_nonneg_right budget hP.le]
+  refine ⟨birth_scalar_lower hP hq small height recip spent,?_⟩
+  have cap := model (H.event j) large precise order chart canonical v
+  dsimp only [birth]
+  rw [born, ← chart.scalar_eq (H.event j)]
+  exact (le_abs_self _).trans cap
+
+end RicciFlow.Book.NeckTrace
+
+/-!
+# Choosing the backward windows on one subsequence
+
+The geometric witnesses may depend on the required chart size, accuracy, and
+derivative order. For each fixed test only sufficiently late rows are used.
+-/
+set_option autoImplicit false
+noncomputable section
+open Filter Set
+open scoped Topology NNReal
+
+namespace RicciFlow.Book.NeckTrace
+
+/-- Increase the allowable time-derivative constant to run the same genuine
+trace theorem on progressively shorter test windows. The sharp estimates
+along a partial trace continue to use the original geometric constant. -/
+def testConstant (C : ℝ≥0) (k : ℕ) : ℝ≥0 := C + k
+
+theorem test_fraction_limit (C : ℝ≥0) :
+    Tendsto (fun n => theta (testConstant C n)) atTop (𝓝 0) := by
+  apply squeeze_zero (fun n => (window_budget (T := 0) (testConstant C n) (P := 1) one_pos).1.le)
+    (fun n => ?_) (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+  dsimp [theta,testConstant]
+  push_cast
+  apply one_div_le_one_div_of_le (by positivity)
+  linarith [C.coe_nonneg, Nat.cast_nonneg (α := ℝ) n]
+
+/-- Fixed regular rows, or increasingly demanding exceptional observations
+on a single strictly increasing sequence of rows. -/
+theorem choose_history_rows {good bad : ℕ → ℕ → Prop}
+    (test : ∀ k, ∀ᶠ i in atTop, good i k ∨ bad i k) :
+    (∃ k, ∃ f : ℕ → ℕ, StrictMono f ∧ ∀ j, good (f j) k) ∨
+    (∃ f : ℕ → ℕ, StrictMono f ∧ ∀ j, bad (f j) j) := by
+  by_cases stable : ∃ k, ∃ᶠ i in atTop, good i k
+  · obtain ⟨k,hk⟩ := stable
+    obtain ⟨f,hf,rows⟩ := extraction_of_frequently_atTop hk
+    exact Or.inl ⟨k,f,hf,rows⟩
+  · right
+    apply extraction_forall_of_eventually (P := fun k i => bad i k)
+    intro k
+    have fails : ∀ᶠ i in atTop, ¬good i k := not_frequently.mp (fun h => stable ⟨k,h⟩)
+    filter_upwards [test k,fails] with i alternative excludes
+    exact alternative.resolve_left excludes
+
+/-- Reciprocal curvature changes little along the actual retained path.
+Convert it to an absolute scalar difference in terminal curvature units. -/
+theorem scalar_drift_on_partial_trace {P x y Δ C : ℝ} (hP : 0 < P) (hx : 0 < x)
+    (hy : 0 < y) (upperX : x ≤ 6 * P) (upperY : y ≤ 4 * P)
+    (h : |x⁻¹ - y⁻¹| ≤ C * Δ) :
+    |x - y| / P ≤ 24 * C * (P * Δ) := by
+  have prod : |x - y| = |x⁻¹ - y⁻¹| * (x * y) := by
+    rw [← abs_of_pos (mul_pos hx hy), ← abs_mul]
+    rw [show (x⁻¹ - y⁻¹) * (x * y) = -(x - y) by field_simp; ring, abs_neg]
+  rw [prod, div_le_iff₀ hP]
+  calc |x⁻¹ - y⁻¹| * (x * y) ≤ (C * Δ) * ((6 * P) * (4 * P)) :=
+        mul_le_mul h (mul_le_mul upperX upperY hy.le (by positivity)) (mul_nonneg hx.le hy.le)
+          ((abs_nonneg _).trans h)
+    _ = 24 * C * (P * Δ) * P := by ring
+
+/-- An actual sequence of births with shrinking test windows has vanishing
+age under each of the three metric normalizations. The cap scales admit a
+finite, strictly positive limit in distance units. -/
+theorem physical_cap_age_limits {P S ℓ Δ drift θ : ℕ → ℝ} {A B C : ℝ}
+    (hA : 0 < A) (hB : 0 < B) (pos : ∀ n, 0 < P n) (radius : ∀ n, 0 < ℓ n)
+    (actual : Tendsto (fun n => P n * (ℓ n) ^ 2) atTop (𝓝 A))
+    (time : ∀ n, 0 ≤ Δ n) (early : ∀ n, P n * Δ n ≤ θ n)
+    (vanishes : Tendsto θ atTop (𝓝 0))
+    (lower : ∀ n, 2 * P n / 5 ≤ B * S n) (upper : ∀ n, S n ≤ 12 * P n)
+    (driftNonneg : ∀ n, 0 ≤ drift n) (freeze : ∀ n, drift n ≤ C * (P n * Δ n)) :
+    Tendsto (fun n => P n * Δ n) atTop (𝓝 0) ∧
+    Tendsto (fun n => S n * Δ n) atTop (𝓝 0) ∧
+    Tendsto (fun n => Δ n / (ℓ n) ^ 2) atTop (𝓝 0) ∧
+    Tendsto drift atTop (𝓝 0) ∧
+    ∃ σ ∈ Icc (2 * A / (5 * B)) (12 * A), ∃ f : ℕ → ℕ, StrictMono f ∧
+      Tendsto (fun j => S (f j) * (ℓ (f j)) ^ 2) atTop (𝓝 σ) := by
+  have htime := squeeze_zero (fun n => mul_nonneg (pos n).le (time n)) early vanishes
+  have positive (n : ℕ) : 0 < S n := by
+    apply pos_of_mul_pos_right (show 0 < B * S n by linarith [lower n,pos n]) hB.le
+  have hcap := squeeze_zero (fun n => mul_nonneg (positive n).le (time n))
+    (fun n => by simpa only [mul_assoc] using mul_le_mul_of_nonneg_right (upper n) (time n))
+    (show Tendsto (fun n => 12 * (P n * Δ n)) atTop (𝓝 0) by simpa using htime.const_mul 12)
+  have hphysical := htime.div actual hA.ne'
+  change Tendsto (fun n => (P n * Δ n) / (P n * (ℓ n) ^ 2)) atTop (𝓝 (0 / A)) at hphysical
+  rw [zero_div] at hphysical
+  have hsqueeze := squeeze_zero driftNonneg freeze
+    (show Tendsto (fun n => C * (P n * Δ n)) atTop (𝓝 0) by
+      simpa using htime.const_mul C)
+  refine ⟨htime,hcap,?_,hsqueeze,?_⟩
+  · apply hphysical.congr
+    intro n
+    field_simp [(pos n).ne', (radius n).ne']
+  · let y := fun n => S n * (ℓ n) ^ 2
+    have lo (n : ℕ) : (2 / (5 * B)) * (P n * (ℓ n) ^ 2) ≤ y n := by
+      have hc : 2 / (5 * B) * P n ≤ S n := by
+        rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+        linarith [lower n]
+      simpa only [y,mul_assoc] using mul_le_mul_of_nonneg_right hc (sq_nonneg (ℓ n))
+    have hi (n : ℕ) : y n ≤ 12 * (P n * (ℓ n) ^ 2) := by
+      simpa only [y,mul_assoc] using mul_le_mul_of_nonneg_right (upper n) (sq_nonneg (ℓ n))
+    have ev : ∀ᶠ n in atTop, y n ∈ Icc 0 (24 * A) := by
+      filter_upwards [actual.eventually (eventually_lt_nhds (show A < 2 * A by linarith))] with n hn
+      exact ⟨mul_nonneg (positive n).le (sq_nonneg _), by linarith [hi n]⟩
+    obtain ⟨σ,_,f,hf,lim⟩ := isCompact_Icc.tendsto_subseq' ev.frequently
+    have slim := actual.comp hf.tendsto_atTop
+    refine ⟨σ,⟨?_,?_⟩,f,hf,lim⟩
+    · have le := le_of_tendsto_of_tendsto' (slim.const_mul (2 / (5 * B))) lim (fun j => lo (f j))
+      convert le using 1; ring
+    · exact le_of_tendsto_of_tendsto' lim (slim.const_mul 12) (fun j => hi (f j))
+
+end RicciFlow.Book.NeckTrace
+
+/-!
+# One scale of the terminal backward-history test
+-/
+set_option autoImplicit false
+noncomputable section
+open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.PDE.RicciFlow.Surgery DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open scoped Manifold ContDiff NNReal Topology
+
+namespace RicciFlow.Book.NeckTrace
+
+universe u
+variable (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1)) {T : ℝ}
+  (G : (H.stage last).IncomingSlab (H.time last) T) (L : G.TerminalLimitMetric)
+
+/-- Every member of the terminal open ball has a smooth material history
+back to the lower endpoint, including across the intervening cutoffs. -/
+def CommonHistory (K : Set G.terminalRegularOpen) (P : ℝ) (C : ℝ≥0) (k : ℕ)
+    (phi : ℝ → ℝ) : Prop :=
+  let c := T - theta (testConstant C k) / (3 * P)
+  ∃ first, ∃ rise : first ≤ last, H.time first ≤ c ∧
+    (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → c < H.time j.succ) ∧
+    MaterialPatch H last G L first rise K c P phi
+
+/-- A genuine partial trace ends in the ball of the identified canonical
+surgery cap. Its scale, elapsed time and scalar change are the actual
+quantities on this very path. The parameters certify a growing chart. -/
+def CapHistory (K : Set G.terminalRegularOpen) (k : ℕ) (S Δ drift : ℝ)
+    (fixed : StaticCapScaffold) (P : ℝ) : Prop :=
+  ∃ (p : CutoffParameters) (j : Fin H.eventCount) (record : GeometricCutoffRecord H j p)
+    (x : G.terminalRegularOpen), x ∈ K ∧
+    ∃ hl : j.succ ≤ last, ∃ path : BackwardPointTrace H j.succ last hl x.val,
+    ∃ (b : (H.event j).RetainedBoundaryIndex) (v : ThreeBall),
+    let chart := record.static b
+    let born := path.point j.succ le_rfl hl
+    p.fixed = fixed ∧ StandardCap.transitionEnd + 1 + k ≤ p.modelRadius ∧
+      p.modelAccuracy ≤ 1 / ((k:ℝ) + 1) ∧ k + 2 ≤ p.modelOrder ∧ chart.hasCanonicalWindow ∧
+      (H.event j).transition.trace.presentation ((H.event j).transition.trace.capping.cap b.val v) =
+        Sum.inl born ∧ born = chart.inclusion (chart.witness.cap v) ∧
+      S = chart.neck.scale ∧ Δ = T - H.time j.succ ∧
+      drift = |metricScalarAt (H.event j).outputMetric born - metricScalarAt L.metric x| / P
+
+/-- Choose the cutoff parameters only on the late events crossed by this
+window. All inequalities refer to the same cap record and the same trace. -/
+theorem present_history_at_order :
+    ∃ B : ℝ, 0 < B ∧ ∀ k : ℕ, ∃ ε : ℝ, 0 < ε ∧
+      ∀ (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1)) {T : ℝ}
+        (G : (H.stage last).IncomingSlab (H.time last) T) (L : G.TerminalLimitMetric)
+        (K : Set G.terminalRegularOpen), IsOpen K →
+      ∀ (q P : ℝ) (C : ℝ≥0) (phi : ℝ → ℝ), 0 < q → q ≤ P / 3 → 0 < P →
+      let U := testConstant C k
+      let c := T - theta U / (3 * P)
+      0 ≤ c →
+      G.flow.base.metric (H.time last) = H.initialMetric last →
+      (∀ x ∈ K, 4 * P / 9 ≤ metricScalarAt L.metric x ∧ metricScalarAt L.metric x ≤ 4 * P) →
+      (∀ j : Fin H.eventCount, j.succ ≤ last →
+        ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
+        q < (H.event j).incoming.flow.scalar t y →
+        |derivWithin (fun s => (H.event j).incoming.flow.scalar s y) (Iic t) t| ≤
+          C * (H.event j).incoming.flow.scalar t y ^ 2) →
+      (∀ x ∈ K, ∀ t ∈ Ioo (H.time last) T, q < G.flow.scalar t x.val →
+        |derivWithin (fun s => G.flow.scalar s x.val) (Iic t) t| ≤ C * G.flow.scalar t x.val ^ 2) →
+      AdmissiblePinchingFunction phi →
+      (∀ j : Fin H.eventCount, j.succ ≤ last → PhiAlmostNonnegative (H.event j).incoming.flow
+        (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
+      PhiAlmostNonnegative G.flow (Ico (H.time last) T) phi →
+      ∀ (fixed : StaticCapScaffold) (p : CutoffParameters)
+        (records : ∀ j : Fin H.eventCount, c < H.time j.succ → GeometricCutoffRecord H j p),
+      p.fixed = fixed → StandardCap.transitionEnd + 1 + k ≤ p.modelRadius →
+      p.modelAccuracy ≤ ε → k + 2 ≤ p.modelOrder →
+      (∀ j hj b, ((records j hj).static b).hasCanonicalWindow) →
+      CommonHistory H last G L K P C k phi ∨
+      ∃ S Δ drift : ℝ, CapHistory H last G L K k S Δ drift fixed P ∧
+        0 < Δ ∧ P * Δ ≤ theta U ∧ 2 * P / 5 ≤ B * S ∧ S ≤ 12 * P ∧ 0 ≤ drift ∧
+        drift ≤ (24 * C) * (P * Δ) := by
+  obtain ⟨B,hB,cap⟩ := comparable_cap_at_birth.{u}
+  refine ⟨B,hB,?_⟩
+  intro k
+  let D := StandardCap.transitionEnd + 1 + (k:ℝ)
+  have hd : StandardCap.transitionEnd < D := by dsimp [D]; linarith [Nat.cast_nonneg (α := ℝ) k]
+  obtain ⟨ε,hε,alt⟩ := material_flow_or_cap.{u} D hd
+  refine ⟨min ε (min (1 / 2) (1 / ((k:ℝ) + 1))),lt_min hε (lt_min (by norm_num) (by positivity)),?_⟩
+  intro H last T G L K hopen q P C phi hq small hP U c room initial heights deriv final
+    adm pin endpin fixed p records scaffold size precise order canonical
+  have coe : (C:ℝ) ≤ U := by
+    dsimp [U,testConstant]
+    push_cast
+    linarith [Nat.cast_nonneg (α := ℝ) k]
+  have order2 : 2 ≤ p.modelOrder := by omega
+  have ε1 := precise.trans (min_le_left _ _)
+  have ε2 := precise.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have εk := precise.trans ((min_le_right _ _).trans (min_le_right _ _))
+  obtain ⟨first,rise,early,cross,win⟩ := alt H last G L K hopen q P U phi hq (by linarith)
+    hP room initial (fun x hx => (heights x hx).2)
+    (fun j hl y t ht high => (deriv j hl y t ht high).trans
+      (mul_le_mul_of_nonneg_right coe (sq_nonneg _)))
+    (fun x hx t ht high =>
+      (final x hx t ht high).trans (mul_le_mul_of_nonneg_right coe (sq_nonneg _)))
+    adm pin endpin p records size ε1 order2 canonical
+  rcases win with flow | ⟨x,hx,_,j,hc,_,hl,path,b,v,pres,born,upper,top,_,_⟩
+  · exact Or.inl ⟨first,rise,early,cross,flow⟩
+  let chart := (records j hc).static b
+  let point := path.point j.succ le_rfl hl
+  let Δ := T - H.time j.succ
+  let Rb := metricScalarAt (H.event j).outputMetric point
+  let Rt := metricScalarAt L.metric x
+  have dt : 0 < Δ := sub_pos.mpr ((H.time_strictMono.monotone hl).trans_lt G.lt)
+  obtain ⟨θpos,_,budget,_⟩ := window_budget (T := T) U hP
+  have used : 6 * (C:ℝ) * theta U ≤ 1 :=
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left coe (by norm_num)) θpos.le).trans budget
+  have low := cap H j last hl G L initial x path q P (theta U) C hq small hP (heights x hx).1
+    used hc.le (fun j _ hj => deriv j hj) (final x hx) chart (canonical j hc b)
+      (hd.trans_le size) ε2 order2 v born
+  have hh := path.inv_max_scalar_initial_sub_incoming_terminal_le G L initial x hq
+    (fun j _ hj t ht high => deriv j hj _ t ht high) (final x hx)
+  rw [← H.event_output j] at hh
+  change |(max q Rb)⁻¹ - (max q Rt)⁻¹| ≤ C * Δ at hh
+  have lb : 2 * P / 5 < Rb := low.1
+  have lt : 4 * P / 9 ≤ Rt := (heights x hx).1
+  rw [max_eq_right (show q ≤ Rb by linarith),max_eq_right (show q ≤ Rt by linarith)] at hh
+  have dtime : P * Δ ≤ theta U := by
+    have short : Δ < theta U / (3 * P) := by
+      dsimp only [Δ]
+      change T - theta U / (3 * P) < _ at hc
+      linarith
+    have := (lt_div_iff₀ (show 0 < 3 * P by positivity)).mp short
+    nlinarith [mul_pos hP dt]
+  refine Or.inr ⟨chart.neck.scale,Δ,|Rb - Rt| / P,?_,dt,dtime,lb.le.trans low.2,top.le,
+    div_nonneg (abs_nonneg _) hP.le,?_⟩
+  · exact ⟨p,j,records j hc,x,hx,hl,path,b,v,scaffold,size,εk,order,
+      canonical j hc b,pres,born,rfl,rfl,rfl⟩
+  · exact scalar_drift_on_partial_trace hP (by linarith) (by linarith) upper.le (heights x hx).2 hh
+
+end RicciFlow.Book.NeckTrace
+
+noncomputable section
+open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.PDE.RicciFlow.Surgery DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set Filter GC.LongTime GC.LongTime.Ch12 RicciFlow.Book.CanonicalRadius RicciFlow.Book.NeckTrace
+open scoped Topology Manifold ContDiff NNReal ENNReal
+
+namespace RicciFlow.Book.SurgeryCapHistory
+
+universe u
+variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+  (Fs : GC.Interface.RawSurgery P₀ g₀) (s : RegularSlice Fs.observation)
+
+/-- Physical scalar curvature at the original moving point. -/
+abbrev height (z : s.stage.Carrier) : ℝ :=
+  metricScalarAt ((sliceSlabR_O3 Fs s).flow.base.metric s.time) z
+
+/-- Points within a small fixed fraction of a scalar-gradient radius, in
+the actual observed stage. This footprint fits inside the second limit. -/
+def footprint (z : s.stage.Carrier) (C : ℝ) :
+    Set ((sliceSlabR_O3 Fs s).restrictIncoming le_rfl (sliceSlabR_O3 Fs s).lt le_rfl).terminalRegularOpen :=
+  Subtype.val ⁻¹' riemannianBallOf ((sliceSlabR_O3 Fs s).flow.base.metric s.time)
+    z (1 / (64 * C * Real.sqrt (height Fs s z)))
+
+/-- The actual original stage ball admits one backward flow on the physical
+interval of duration theta(Ctime+k)/(3P). -/
+def Unbroken (z : s.stage.Carrier) (C : ℝ) (Ctime : ℝ≥0) (k : ℕ) (phi : ℝ → ℝ) : Prop :=
+  let H := (sliceHistoryR_O3 Fs s).toHistory
+  let last := Fin.last H.eventCount
+  let slab := sliceSlabR_O3 Fs s
+  let G := slab.restrictIncoming le_rfl slab.lt le_rfl
+  CommonHistory H last G (slab.endpointTerminalLimitMetric _) (footprint Fs s z C)
+    (height Fs s z) Ctime k phi
+
+/-- The actual birth chart and terminal trace of a point in that same small
+ball, with the same standard-cap scaffold as the original surgery profile. -/
+def Born (z : s.stage.Carrier) (C : ℝ) (fixed : StaticCapScaffold) (k : ℕ)
+    (S Δ drift : ℝ) : Prop :=
+  let H := (sliceHistoryR_O3 Fs s).toHistory
+  let last := Fin.last H.eventCount
+  let slab := sliceSlabR_O3 Fs s
+  let G := slab.restrictIncoming le_rfl slab.lt le_rfl
+  CapHistory H last G (slab.endpointTerminalLimitMetric _) (footprint Fs s z C)
+    k S Δ drift fixed (height Fs s z)
+
+variable {Fs s}
+
+set_option maxHeartbeats 2000000 in
+/-- For every size, accuracy and order request there is a late time after
+which all regular high marks pass one of the two actual geometric tests. -/
+theorem regular_history_at_order {δ : ℝ → ℝ}
+    (Hp : GC.LongTime.AnalyticSurgeryProfile Fs δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
+    (hP5 : P5_O3 Hp) :
+    ∃ phi : ℝ → ℝ, AdmissiblePinchingFunction phi ∧ ∃ B : ℝ, 0 < B ∧ ∀ k : ℕ,
+      ∃ T₀ : ℝ, ∀ (s : RegularSlice Fs.observation), T₀ ≤ s.time → ∀ z : s.stage.Carrier,
+      let P := height Fs s z
+      1 ≤ P → (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ P / 3 →
+      Unbroken Fs s z Hp.C2 Ctime k phi ∨
+        ∃ S Δ drift : ℝ, Born Fs s z Hp.C2 Hp.parameters.fixed k S Δ drift ∧
+          0 < Δ ∧ P * Δ ≤ theta (testConstant Ctime k) ∧ 2 * P / 5 ≤ B * S ∧ S ≤ 12 * P ∧
+          0 ≤ drift ∧ drift ≤ (24 * Ctime) * (P * Δ) := by
+  obtain ⟨phi,adm,pin⟩ := slice_pinching_O3 Hp
+  obtain ⟨B,hB,test⟩ := present_history_at_order.{u}
+  refine ⟨phi,adm,B,hB,?_⟩
+  intro k
+  obtain ⟨ε,hε,run⟩ := test k
+  obtain ⟨Trec,lateRecords⟩ := hP5 (StandardCap.transitionEnd + 1 + k) ε (k + 2) hε
+  refine ⟨max 0 Trec + 1,?_⟩
+  intro s hT z P pone small
+  let H := (sliceHistoryR_O3 Fs s).toHistory
+  let last := Fin.last H.eventCount
+  let slab := sliceSlabR_O3 Fs s
+  let G := slab.restrictIncoming le_rfl slab.lt le_rfl
+  let L := slab.endpointTerminalLimitMetric (H.stage last)
+  let U := testConstant Ctime k
+  let c := s.time - theta U / (3 * P)
+  let q := (Hp.parameters.neckRadius s.time ^ 2)⁻¹
+  let g := slab.flow.base.metric s.time
+  let K := footprint Fs s z Hp.C2
+  have openK : IsOpen K :=
+    (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist g z) continuous_const).preimage
+      continuous_subtype_val
+  have pos : 0 < P := zero_lt_one.trans_le pone
+  have cpos := zero_lt_one.trans_le Hp.C2_ge_one
+  have qpos : 0 < q := inv_pos.mpr (sq_pos_of_pos (Hp.parameters.neckRadius_pos _ s.positive.le))
+  have grad : gradientAbove g q Hp.C2 := fun y hy v => (sliceSlab_canonical_O3 Hp s y hy).choose.gradient v
+  have high : 9 * q / 4 < metricScalarAt g z := by change 9 * q / 4 < P; change q ≤ P / 3 at small; linarith
+  have scalars (x : G.terminalRegularOpen) (hx : x ∈ K) :
+      4 * P / 9 ≤ metricScalarAt L.metric x ∧ metricScalarAt L.metric x ≤ 4 * P := by
+    have big : 1 / (64 * Hp.C2 * Real.sqrt P) ≤ 1 / (Hp.C2 * Real.sqrt P) := by
+      apply one_div_le_one_div_of_le (mul_pos cpos (Real.sqrt_pos.mpr pos))
+      nlinarith [mul_pos cpos (Real.sqrt_pos.mpr pos)]
+    have core := high_curvature_core g qpos cpos grad high (y := x.val)
+      ((show riemannianEDistOf g z x.val < _ from hx).le.trans (ENNReal.ofReal_le_ofReal big))
+    have physical : metricScalarAt L.metric x = metricScalarAt g x.val :=
+      metricScalarAt_restrictOpen g G.terminalRegularOpen x
+    rw [physical]
+    exact core
+  obtain ⟨_,quarter,_,_⟩ := window_budget (T := s.time) U pos
+  have length : theta U / (3 * P) ≤ 1 := (div_le_iff₀ (by positivity)).mpr (by linarith)
+  have floor : Trec ≤ c := by dsimp only [c]; linarith [le_max_right 0 Trec]
+  have room : 0 ≤ c := by dsimp only [c]; linarith [le_max_left 0 Trec]
+  obtain ⟨p,_,_,scaffold,size,precise,order,recs,canonical⟩ := lateRecords (sliceIndexR_O3 Fs s)
+  let H₀ := Fs.tower.history (sliceIndexR_O3 Fs s)
+  let k₀ := sliceStageR_O3 Fs s
+  let records : ∀ j : Fin H.eventCount, c < H.time j.succ → GeometricCutoffRecord H j p :=
+    fun j hj => H₀.geometricCutoffRecordOfPrefix k₀
+      (recs (Fin.castLE (Nat.le_of_lt_succ k₀.isLt) j) (floor.trans hj.le))
+  exact run H last G L K openK q P Ctime phi qpos small pos room (sliceSlabR_initial_O3 Fs s)
+    scalars (fun j _ => sliceHistory_eventSlabsDerivative_O3 Hp s Ctime q hP2 le_rfl j (Fin.castSucc_lt_last j))
+    (fun y _ v hv high => sliceSlab_derivative_O3 Hp s Ctime q hP2 le_rfl y.val v hv high)
+    adm (fun j _ => (pin s).1 j) (pin s).2.2 Hp.parameters.fixed p records scaffold size precise order
+    (fun j hj b => canonical _ _ b)
+
+end RicciFlow.Book.SurgeryCapHistory
+
+namespace RicciFlow.Book.SurgeryCapHistory
+
+universe u
+variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Fs : GC.Interface.RawSurgery P₀ g₀}
+
+/-- The limit records one of two geometric histories on rows of the given
+regular observations. A fixed window remains positive in distance units,
+or actual new canonical caps appear at a vanishing time with nondegenerate
+cut scale and frozen scalar along their own partial traces. -/
+theorem regular_history_subsequence {δ : ℝ → ℝ}
+    (Hp : GC.LongTime.AnalyticSurgeryProfile Fs δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
+    (hP5 : P5_O3 Hp) (sl : ℕ → RegularSlice Fs.observation)
+    (z : ∀ n, (sl n).stage.Carrier) (ℓ : ℕ → ℝ) (radius : ∀ n, 0 < ℓ n)
+    (late : Tendsto (fun n => (sl n).time) atTop atTop)
+    (small : Tendsto ℓ atTop (𝓝 0)) {A : ℝ} (hA : 0 < A)
+    (scale : Tendsto (fun n => height Fs (sl n) (z n) * (ℓ n)^2) atTop (𝓝 A))
+    (below : Tendsto (fun n => (Hp.parameters.neckRadius (sl n).time ^ 2)⁻¹ /
+      height Fs (sl n) (z n)) atTop (𝓝 0)) :
+    let P := fun n => height Fs (sl n) (z n)
+    ∃ phi : ℝ → ℝ, AdmissiblePinchingFunction phi ∧ ∃ B : ℝ, 0 < B ∧
+      ((∃ k : ℕ, ∃ f : ℕ → ℕ, StrictMono f ∧
+        (∀ j, Unbroken Fs (sl (f j)) (z (f j)) Hp.C2 Ctime k phi) ∧
+        Tendsto (fun j => (theta (testConstant Ctime k)/(3*P (f j)))/(ℓ (f j))^2)
+          atTop (𝓝 (theta (testConstant Ctime k)/(3*A)))) ∨
+      ∃ σ ∈ Icc (2*A/(5*B)) (12*A), ∃ f k : ℕ → ℕ, StrictMono f ∧ StrictMono k ∧
+        ∃ S Δ drift : ℕ → ℝ,
+        (∀ j, Born Fs (sl (f j)) (z (f j)) Hp.C2 Hp.parameters.fixed (k j) (S j) (Δ j) (drift j)) ∧
+        (∀ j, 0 < Δ j ∧ 2*P (f j)/5 ≤ B*S j ∧ S j ≤ 12*P (f j)) ∧
+        Tendsto (fun j => S j*(ℓ (f j))^2) atTop (𝓝 σ) ∧
+        Tendsto (fun j => P (f j)*Δ j) atTop (𝓝 0) ∧ Tendsto (fun j => S j*Δ j) atTop (𝓝 0) ∧
+        Tendsto (fun j => Δ j/(ℓ (f j))^2) atTop (𝓝 0) ∧ Tendsto drift atTop (𝓝 0)) := by
+  intro P
+  have sq : Tendsto (fun n => (ℓ n)^2) atTop (𝓝[>] 0) :=
+    tendsto_nhdsWithin_iff.mpr ⟨by simpa using small.pow 2,
+      .of_forall (fun n => sq_pos_of_pos (radius n))⟩
+  have high : Tendsto P atTop atTop := (scale.pos_mul_atTop hA (tendsto_inv_nhdsGT_zero.comp sq)).congr
+    (fun n => by change P n * (ℓ n)^2 * ((ℓ n)^2)⁻¹ = P n; field_simp [(radius n).ne'])
+  obtain ⟨phi,adm,B,hB,observed⟩ := regular_history_at_order Hp Ctime hP2 hP5
+  let good := fun i k => Unbroken Fs (sl i) (z i) Hp.C2 Ctime k phi
+  let bad := fun i k => ∃ S Δ drift, Born Fs (sl i) (z i) Hp.C2 Hp.parameters.fixed k S Δ drift ∧
+    0 < Δ ∧ P i*Δ ≤ theta (testConstant Ctime k) ∧ 2*P i/5 ≤ B*S ∧ S ≤ 12*P i ∧
+    0 ≤ drift ∧ drift ≤ 24*Ctime*(P i*Δ) ∧ 1 ≤ P i
+  have test (k : ℕ) : ∀ᶠ i in atTop, good i k ∨ bad i k := by
+    obtain ⟨T₀,run⟩ := observed k
+    filter_upwards [late.eventually_ge_atTop T₀,high.eventually_ge_atTop 1,
+      below.eventually (eventually_lt_nhds (show (0:ℝ) < 1/3 by norm_num))] with i T one ratio
+    have hP : 0 < P i := zero_lt_one.trans_le one
+    have hq : (Hp.parameters.neckRadius (sl i).time ^ 2)⁻¹ ≤ P i/3 := by
+      have bound := (div_lt_iff₀ hP).mp ratio
+      linarith only [bound]
+    rcases run (sl i) T (z i) one hq with ok | ⟨S,Δ,d,cap,age,early,low,top,positive,freeze⟩
+    · exact Or.inl ok
+    · exact Or.inr ⟨S,Δ,d,cap,age,early,low,top,positive,freeze,one⟩
+  refine ⟨phi,adm,B,hB,?_⟩
+  rcases choose_history_rows test with ⟨k,f,hf,common⟩ | ⟨f,hf,born⟩
+  · left
+    refine ⟨k,f,hf,common,?_⟩
+    let θ := theta (testConstant Ctime k)
+    have coeff := (scale.comp hf.tendsto_atTop).const_mul 3
+    have rule := (tendsto_const_nhds (x := θ)).div coeff (by positivity : 3*A ≠ 0)
+    change Tendsto (fun j => θ/(3*(P (f j)*(ℓ (f j))^2))) atTop (𝓝 (θ/(3*A))) at rule
+    apply rule.congr (fun j => ?_)
+    rw [div_div, mul_assoc]
+  · right
+    choose S Δ drift cap age early low top positive freeze one using born
+    obtain ⟨pa,sa,da,dr,σ,hσ,g,hg,scale'⟩ := physical_cap_age_limits hA hB
+      (fun j => zero_lt_one.trans_le (one j)) (fun j => radius (f j)) (scale.comp hf.tendsto_atTop)
+      (fun j => (age j).le) early (test_fraction_limit Ctime) low top positive freeze
+    refine ⟨σ,hσ,f ∘ g,g,hf.comp hg,hg,S ∘ g,Δ ∘ g,drift ∘ g,(fun j => cap (g j)),
+      (fun j => ⟨age _,low _,top _⟩),scale',pa.comp hg.tendsto_atTop,sa.comp hg.tendsto_atTop,
+      da.comp hg.tendsto_atTop,dr.comp hg.tendsto_atTop⟩
+
+end RicciFlow.Book.SurgeryCapHistory

@@ -1,0 +1,8909 @@
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
+import DifferentialGeometry.Analysis.Elliptic.Operator.Variational
+import Mathlib.Analysis.Normed.Module.Connected
+import IndexTheory
+import IndexTheory.Skeleton
+import IndexTheory.Examples.Stokes
+import Mathlib.Tactic.Linter
+import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Defs
+import DifferentialGeometry.Geometry.Metric.BundleAlternating
+
+/-! Reproducible trust and declaration-linter queries for the delivered code. -/
+
+#print axioms IndexTheory.eulerPolynomial4_traceFree
+#print axioms IndexTheory.eulerPolynomial4_weylTensor
+#print axioms IndexTheory.eulerDensity4_weylOperator
+#print axioms IndexTheory.eulerDensity4_ricciFlat
+#print axioms IndexTheory.ricciFlat_energy_of_normalized_identity
+#print axioms IndexTheory.eulerPolynomial4_roundSphere
+#print axioms IndexTheory.eulerPolynomial4_surfaceProduct
+#print axioms IndexTheory.angularCoefficientCancellation
+#print axioms IndexTheory.CurvatureCoordinates4.pfaffianCoefficient_eq_eulerPolynomial
+#print axioms IndexTheory.exteriorDerivative_combineAngularNumerators4
+#print axioms IndexTheory.metricEulerDensity4
+#print axioms IndexTheory.Skeleton.ClosedFormula
+#print axioms IndexTheory.Skeleton.ALEFormula
+#print axioms IndexTheory.Skeleton.RicciFlatALEEnergyFormula
+#print axioms IndexTheory.Skeleton.ALEConclusions
+#print axioms IndexTheory.Skeleton.ClosedTheoremGoal
+
+#check IndexTheory.metricEulerDensity4
+#check IndexTheory.Skeleton.ClosedFormula
+#check IndexTheory.Skeleton.CurvatureIntegrable
+#check IndexTheory.Skeleton.ALEFormula
+#check IndexTheory.Skeleton.RicciFlatALEEnergyFormula
+#check IndexTheory.Skeleton.ALEConclusions
+#check IndexTheory.Skeleton.ClosedTheoremGoal
+
+#print axioms DifferentialGeometry.Topology.BallChart.closedBallAtlas
+#print axioms IndexTheory.unitClosedBallAtlas
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inter
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.punctureBalls
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.isCompact_punctureBalls
+#print axioms DifferentialGeometry.Topology.cylinderBoundaryAtlas
+#print axioms IndexTheory.boundary_density_interiorProduct_metricVolumeForm
+#print axioms IndexTheory.integralTopForm_eq_boundary_of_exteriorDerivativeAtInterior
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopFormOn_exteriorDerivative_eq_boundary
+#print axioms IndexTheory.integralTopForm_exteriorDerivative_eq_zero
+#print axioms IndexTheory.boundaryVolumeForm_eq_metricVolumeForm
+#print axioms IndexTheory.boundaryVolumeForm
+#print axioms IndexTheory.boundaryVolumeForm_ne_zero
+#print axioms IndexTheory.boundaryOrientation
+#print axioms IndexTheory.boundary_contraction_eq_flux
+#print axioms IndexTheory.integralTopForm_pullback
+#print axioms IndexTheory.integralTopForm_pullback_of_reversesOrientation
+#print axioms IndexTheory.integralTopFormOn_pullback
+#print axioms IndexTheory.integrable_topFormDensity_pullback
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.volume_frontier_eq_zero
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.map_volume_inducedMetric
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integral_inducedMetric_eq_setIntegral
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_inclusion
+#print axioms IndexTheory.EulerForm.four_eq_curvatureDensity
+#print axioms IndexTheory.EulerForm.integralTopFormOn_four
+#print axioms IndexTheory.EulerForm.integrableOn_metricEulerDensity4
+#print axioms IndexTheory.EulerForm.integralTopFormOn_four_of_ricciFlat
+#print axioms IndexTheory.CurvatureCoordinates4.tensor_bianchi
+#print axioms IndexTheory.CurvatureCoordinates4.tensor_ofTensor
+#print axioms IndexTheory.CurvatureCoordinates4.fullTensorNormSq_eq_tensor_sum
+#print axioms IndexTheory.wedge_two_two_apply
+#print axioms IndexTheory.curvatureTwoFormAt_apply
+#print axioms IndexTheory.MetricCurvature4.framePfaffianAt_eq_metricEulerPolynomial
+#print axioms IndexTheory.metricEulerDensity4_contMDiff
+#print axioms IndexTheory.EulerForm.fourAt_eq_framePfaffian
+#print axioms IndexTheory.EulerForm.four_opposite
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivativeAtInterior_pullback
+#print axioms IndexTheory.integralTopForm_changeMetric
+#print axioms IndexTheory.integrable_topFormDensity_changeMetric
+#print axioms IndexTheory.integralTopFormOn_changeMetric
+#print axioms IndexTheory.integralTopForm_add
+#print axioms IndexTheory.integrable_topFormDensity
+#print axioms IndexTheory.integralTopFormOn_biUnion_finset
+#print axioms IndexTheory.integralTopForm_opposite
+#print axioms IndexTheory.interiorProduct
+#print axioms IndexTheory.interiorProduct_apply_vectors
+#print axioms IndexTheory.metricVolumeContractionAt
+#print axioms IndexTheory.metricVolumeContractionAt_injective
+#print axioms IndexTheory.interiorProduct_metricVolumeForm_injective
+#print axioms IndexTheory.metricVolumeContractionAt_surjective
+#print axioms IndexTheory.metricVolumeContractionAtEquiv
+#print axioms IndexTheory.metricVolumeContractionAtEquiv_symm_apply
+#print axioms IndexTheory.metricVolumeContractionInv
+#print axioms IndexTheory.interiorProduct_metricVolumeContractionInv
+#print axioms IndexTheory.metricVolumeContractionInv_interiorProduct
+#print axioms IndexTheory.existsUnique_interiorProduct_metricVolumeForm
+#print axioms IndexTheory.MetricCurvature4.tensor_coefficients
+#print axioms IndexTheory.MetricCurvature4.riemannNormSq_eq_coordinates
+#print axioms IndexTheory.MetricCurvature4.ricciNormSq_eq_coordinates
+#print axioms IndexTheory.MetricCurvature4.scalar_eq_coordinates
+#print axioms IndexTheory.MetricCurvature4.pfaffianCoefficient_eq_metricEulerPolynomial
+#print axioms IndexTheory.MetricCurvature4.metricEulerDensity4_eq_pfaffianCoefficient
+#print axioms IndexTheory.metricVolumeFormAt
+#print axioms IndexTheory.metricVolumeForm
+#print axioms IndexTheory.metricVolumeForm_apply
+#print axioms IndexTheory.metricVolumeFormAt_apply_orthonormalBasis
+#print axioms IndexTheory.metricVolumeForm_apply_orthonormalBasis
+#print axioms IndexTheory.metricVolumeFormAt_opposite
+#print axioms IndexTheory.exists_pos_metricOrthonormalBasis
+#print axioms IndexTheory.metricVolumeFormAt_apply_basis
+#print axioms IndexTheory.metricVolumeFormAt_apply_basis_eq_signed_sqrt_det
+#print axioms IndexTheory.metricVolumeFormAt_changeMetric
+#print axioms IndexTheory.topFormDensity_changeMetric
+#print axioms IndexTheory.topForm_curryLeft_comp_tangent
+#print axioms IndexTheory.topForm_curryLeft_comp_ne_zero
+#print axioms IndexTheory.sub_normal_mem_range
+#print axioms IndexTheory.topForm_curryLeft_comp_eq_normal_coefficient
+#print axioms DifferentialGeometry.DifferentialForm.pullbackContraction
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inducedMetric
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.volumeForm_inclusion
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.topFormDensity_inclusion
+#print axioms IndexTheory.topFormDensity
+#print axioms IndexTheory.eq_topFormDensity_smul
+#print axioms IndexTheory.topFormDensity_unique
+#print axioms IndexTheory.topFormDensity_apply_eq_div
+#print axioms IndexTheory.topFormDensity_volumeForm
+#print axioms DifferentialGeometry.DifferentialForm.orientation
+#print axioms DifferentialGeometry.DifferentialForm.orientation_orientation
+#print axioms DifferentialGeometry.DifferentialForm.basis_orientation_eq_iff
+#print axioms IndexTheory.metricVolumeFormAt_pullback
+#print axioms IndexTheory.metricVolumeForm_pullback
+#print axioms IndexTheory.topFormDensity_pullback
+#print axioms DifferentialGeometry.MetricUnitTangent.chartedSpace
+#print axioms DifferentialGeometry.MetricUnitTangent.isManifold
+#print axioms DifferentialGeometry.MetricUnitTangent.inclusion
+#print axioms DifferentialGeometry.MetricUnitTangent.projection
+#print axioms DifferentialGeometry.MetricUnitTangent.contMDiff_iff
+#print axioms DifferentialGeometry.MetricUnitTangent.mfderiv_inclusion_injective
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalSection
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalSection_unit
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalSection_lift
+#print axioms DifferentialGeometry.MetricUnitTangent.fiberParametrization
+#print axioms DifferentialGeometry.MetricUnitTangent.fiberParametrization_injective
+#print axioms DifferentialGeometry.MetricUnitTangent.mem_range_fiberParametrization
+#print axioms DifferentialGeometry.MetricUnitTangent.exists_localTrivialization
+#print axioms IndexTheory.exists_pos_metricOrthonormalFrame
+#print axioms IndexTheory.metricOrthonormalBasis_toMatrix_apply
+#print axioms IndexTheory.contMDiffOn_metricOrthonormalFrame_toMatrix
+#print axioms IndexTheory.metricOrthonormalBasis_toMatrix_mem_specialOrthogonalGroup
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative_coord
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative_orthogonal
+#print axioms DifferentialGeometry.MetricUnitTangent.contMDiff_vec_fiberParametrization
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative_fiberParametrization
+#print axioms IndexTheory.exteriorDerivativeAtInterior_interiorProduct_metricVolumeForm
+#print axioms IndexTheory.exteriorDerivative_interiorProduct_metricVolumeForm_apply
+#print axioms IndexTheory.topFormDensity_eq_of_eq_smul
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_pullback_exteriorDerivative_eq_boundary
+
+#print axioms IndexTheory.metricEulerDensity4_of_constant_sectional_curvature
+#print axioms IndexTheory.metricEulerDensity4_roundSphere
+#print axioms IndexTheory.metricEulerDensity4_eq_zero_of_flat
+#print axioms IndexTheory.CurvatureCoordinates4.matrix_ofMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.matrixEquiv
+#print axioms IndexTheory.CurvatureCoordinates4.exists_curvature_array_of_matrix
+#print axioms DifferentialGeometry.Analysis.exists_smooth_sphere_derivative_homotopy
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinderLowerBoundaryDiffeomorph
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinderUpperBoundaryDiffeomorph
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinder_boundary_faces_cover
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinder_boundary_faces_disjoint
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_cylinder_boundary
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_pullback_eq_of_closed_cylinder
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.closedBallBoundaryDiffeomorph
+#print axioms DifferentialGeometry.DifferentialForm.contractionAlongLinearMap
+#print axioms DifferentialGeometry.DifferentialForm.contractionAlongLinearMap_apply
+#print axioms IndexTheory.AngularForm.zeroNumerator
+#print axioms IndexTheory.AngularForm.zeroNumerator_apply
+#print axioms IndexTheory.AngularForm.zeroNumerator_opposite
+#print axioms IndexTheory.AngularForm.zeroNumerator_fiberParametrization
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_apply_orthonormal
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_skew_last
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_opposite
+#print axioms DifferentialGeometry.MultilinearSection.contractionAlongLinearMaps
+#print axioms ContinuousMultilinearMap.three_alternatization_apply_of_skew
+#print axioms IndexTheory.AngularForm.oneNumerator
+#print axioms IndexTheory.AngularForm.oneNumerator_apply
+#print axioms IndexTheory.AngularForm.oneNumerator_fiberParametrization
+#print axioms IndexTheory.AngularForm.oneNumerator_opposite
+#print axioms DifferentialGeometry.Geometry.Connection.connectionFormCovDeriv_commutator
+#print axioms DifferentialGeometry.Geometry.Connection.connectionFormCurvature_pullback
+#print axioms DifferentialGeometry.Geometry.Connection.connectionFormExteriorDerivative_differential
+#print axioms DifferentialGeometry.Geometry.Connection.leviCivitaConnectionFormInChart_curvature
+#print axioms DifferentialGeometry.Geometry.Connection.leviCivitaDifferentialAlongInChart_apply
+#print axioms DifferentialGeometry.Geometry.Connection.leviCivitaDifferentialAlongInChart_curvature
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivativeChart_apply
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivativeChart_curvature
+#print axioms IndexTheory.metricVolumeFormAt_chartBasis
+#print axioms IndexTheory.wedge_one_three_apply
+#print axioms IndexTheory.topFormDensity_restrictOpen
+#print axioms IndexTheory.integralTopForm_restrictOpen
+#print axioms IndexTheory.topFormDensity_timeFirst_pos
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinder_time_mfderiv_ne_zero
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinder_time_outwardNormal_pos
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinder_time_outwardNormal_neg
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinderUpperBoundaryDiffeomorph_preservesOrientation
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.cylinderLowerBoundaryDiffeomorph_preservesOrientation
+
+#print axioms IndexTheory.AngularForm.four
+#print axioms IndexTheory.AngularForm.four_opposite
+#print axioms IndexTheory.AngularForm.four_fiberParametrizationOfBasis
+#print axioms IndexTheory.AngularForm.integral_four_fiberParametrizationOfBasis
+#print axioms DifferentialGeometry.LocalDegree.sphereOutwardDeterminant_linearSphereDiffeomorph
+#print axioms DifferentialGeometry.LocalDegree.linearSphereDiffeomorph_preservesOrientation
+#print axioms DifferentialGeometry.LocalDegree.linearSphereDiffeomorph_preservesOrientation_opposite
+#print axioms IndexTheory.integralTopForm_linearSphereDiffeomorph
+#print axioms IndexTheory.integral_normalizedLinearMap_radial_four
+#print axioms IndexTheory.exists_sphere_integral_eq_sign_det
+#print axioms IndexTheory.integralTopForm_pullback_eq_of_open_cylinder
+#print axioms DifferentialGeometry.LocalDegree.contMDiff_sphereMap
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_eq_zero_of_finrank
+#print axioms ContinuousAlternatingMap.sum_apply_update_eq_sum_basis_mul
+#print axioms IndexTheory.metricVolumeForm_localRep_fderiv
+#print axioms ContinuousAlternatingMap.apply_eq_zero_of_common_kernel
+#print axioms IndexTheory.AngularForm.metricVolume_tautologicalCovariantDerivative_eq_zero
+#print axioms IndexTheory.AngularForm.exteriorDerivative_zeroNumerator_apply
+#print axioms IndexTheory.tensor0SModelInChart_fderiv_leviCivita
+#print axioms IndexTheory.metricVolumeForm_totalNabla_eq_zero
+#print axioms DifferentialGeometry.Tensor0SBundle.totalNabla0SFun_product_apply
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_totalNabla_apply_orthonormal
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_second_bianchi
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_skew_first
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_totalNabla_skew_last
+#print axioms ContinuousAlternatingMap.apply_four_eq_transverse
+#print axioms ContinuousAlternatingMap.sum_skew_contraction_four
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_eq_normal_contraction
+#print axioms IndexTheory.AngularForm.exteriorDerivative_zeroNumerator_eq_volumeCurvature
+#print axioms Orientation.exists_orthonormalBasis_first_eq
+#print axioms IndexTheory.exists_pos_metricOrthonormalBasis_first_eq
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_curvature_alternation
+#print axioms IndexTheory.AngularForm.exteriorDerivative_four
+#print axioms IndexTheory.AngularForm.exteriorDerivative_oneNumerator_apply
+#print axioms DifferentialGeometry.MetricUnitTangent.contMDiff_fiberParametrizationOfBasis_along
+#print axioms DifferentialGeometry.MetricUnitTangent.frameCoordinates
+#print axioms DifferentialGeometry.MetricUnitTangent.sum_frameCoordinates
+#print axioms DifferentialGeometry.MetricUnitTangent.frameCoordinates_ne_zero
+#print axioms DifferentialGeometry.MetricUnitTangent.contMDiff_frameCoordinates
+#print axioms DifferentialGeometry.MetricUnitTangent.normalizedFrameCoordinates
+#print axioms DifferentialGeometry.MetricUnitTangent.normalizedFrameCoordinates_reconstruct
+#print axioms DifferentialGeometry.MetricUnitTangent.frameCoordinates_norm_sq
+#print axioms IndexTheory.Residue.radialCylinderMap
+#print axioms IndexTheory.Residue.radialCylinderDomain
+#print axioms IndexTheory.Residue.closedCylinder_subset_radialCylinderDomain
+#print axioms IndexTheory.Residue.radialCylinderCoordinates
+#print axioms IndexTheory.Residue.contractionCylinder
+#print axioms IndexTheory.Residue.projection_contractionCylinder
+#print axioms IndexTheory.Residue.vec_contractionCylinder
+#print axioms IndexTheory.Residue.contractionCylinder_zero
+#print axioms IndexTheory.Residue.contractionCylinder_one
+#print axioms IndexTheory.Residue.boundaryCoordinates
+#print axioms IndexTheory.Residue.normalizedBoundaryCoordinates
+#print axioms IndexTheory.Residue.fieldContractionCylinder
+#print axioms IndexTheory.Residue.vec_fieldContractionCylinder_one
+#print axioms IndexTheory.Residue.projection_fieldContractionCylinder
+#print axioms IndexTheory.Residue.fieldContractionCylinder_zero
+#print axioms DifferentialGeometry.DifferentialForm.ofContDiff
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_ofContDiff_apply
+#print axioms ContinuousAlternatingMap.extDeriv_curryLeft
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_radial
+#print axioms CovariantDerivative.connector_mfderiv_const_base
+
+#print axioms ContinuousAlternatingMap.extDeriv_curryLeft_comp_apply
+#print axioms ContinuousAlternatingMap.extDeriv_smul_radial
+#print axioms DifferentialGeometry.Integral.fderiv_radialIntegral_self_add
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_radialPrimitive
+#print axioms IndexTheory.exists_primitive_topForm
+#print axioms IndexTheory.exists_sphere_integral_eq_localDegree
+#print axioms IndexTheory.integralTopFormOn_exteriorDerivative_unitBall
+#print axioms DifferentialGeometry.DifferentialForm.pullback_const
+#print axioms IndexTheory.integralTopForm_radialCylinder_four
+#print axioms ContinuousLinearEquiv.toDiffeomorph_preservesOrientation_modelSpace_iff
+#print axioms LinearEquiv.smulOfNeZero_toDiffeomorph_preservesOrientation
+#print axioms IndexTheory.integralTopFormOn_pullback_pos_smul
+#print axioms IndexTheory.integralTopFormOn_pullback_pos_smul_unitBall
+#print axioms IndexTheory.integralTopForm_radialCylinder_radius_four
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inclusionOpen
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inclusionOpen_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_pullback_sub_eq_of_cylinder
+#print axioms IndexTheory.integralTopForm_pullback_sub_eq_of_open_cylinder
+#print axioms DifferentialGeometry.DifferentialForm.contMDiff_opens_coefficients
+#print axioms DifferentialGeometry.DifferentialForm.exists_compactSupport_extension_on_isCompact
+#print axioms IndexTheory.integralTopFormOn_restrictOpen
+#print axioms IndexTheory.exists_compactSupport_integral_extension_on_isCompact
+#print axioms IndexTheory.integralTopForm_radialCylinder_restrictOpen_four
+#print axioms IndexTheory.integralTopFormOn_openDiffeomorph
+#print axioms DifferentialGeometry.MetricUnitTangent.normalizeAlong
+#print axioms DifferentialGeometry.MetricUnitTangent.base_normalizeAlong
+#print axioms DifferentialGeometry.MetricUnitTangent.vec_normalizeAlong
+#print axioms DifferentialGeometry.MetricUnitTangent.affineCylinder
+#print axioms DifferentialGeometry.MetricUnitTangent.base_affineCylinder
+#print axioms DifferentialGeometry.MetricUnitTangent.affineCylinder_zero
+#print axioms DifferentialGeometry.MetricUnitTangent.affineCylinder_one
+#print axioms IndexTheory.AngularForm.integral_four_cylinder
+#print axioms IndexTheory.AngularForm.integral_four_normalizeAlong_eq_of_inner_pos
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.outwardUnitNormalMap
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.base_outwardUnitNormalMap
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.vec_outwardUnitNormalMap
+#print axioms IndexTheory.AngularForm.integral_four_boundaryField_eq_outwardNormal
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inner_inclusion_outwardNormal_pos_of_head_neg
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.normalizedBoundaryField
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.base_normalizedBoundaryField
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.vec_normalizedBoundaryField
+#print axioms IndexTheory.AngularForm.integral_four_outwardField_eq_normal
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopFormOn_interior
+#print axioms IndexTheory.integralTopFormOn_punctured_domains
+#print axioms IndexTheory.AngularForm.integral_euler_add_boundary_section_eq_zero
+#print axioms IndexTheory.Residue.exactCylinderIdentity
+#print axioms IndexTheory.Residue.exactCylinderIdentityInCoordinates
+#print axioms IndexTheory.Residue.exactCylinderIdentity_of_field
+#print axioms IndexTheory.Residue.exists_normalizedBoundary_integral_eq_localDegree
+#print axioms IndexTheory.Residue.exists_field_residue_eq_localDegree
+
+#print axioms DifferentialGeometry.Topology.BallChart.frontier_ball_union_compl
+#print axioms DifferentialGeometry.Topology.BallChart.frontier_punctured_domain
+#print axioms DifferentialGeometry.Topology.BallChart.isClopen_punctured_frontier_piece
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryFrontierHomeomorph
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryFrontierHomeomorph_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryFrontierHomeomorph_symm_apply_val
+#print axioms DifferentialGeometry.Topology.BallChart.pairwise_disjoint_punctured_frontier_pieces
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_punctured_boundary
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfFrontierSubset
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfFrontierSubset_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfFrontierSubset_symm_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedBoundaryPiece
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedOuterBoundaryDiffeomorph
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedOuterBoundaryDiffeomorph_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedOuterBoundaryDiffeomorph_symm_apply_val
+#print axioms DifferentialGeometry.Topology.BallChart.frontier_closedBall_image
+#print axioms DifferentialGeometry.Topology.BallChart.closedBallBoundaryDiffeomorph
+#print axioms DifferentialGeometry.Topology.BallChart.closedBallBoundaryDiffeomorph_apply_val
+#print axioms DifferentialGeometry.Topology.BallChart.closedBallBoundaryDiffeomorph_symm_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedInnerBoundaryDiffeomorph
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedInnerBoundaryDiffeomorph_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedInnerBoundaryDiffeomorph_symm_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inclusion_outwardNormal_eq_levelSetOutwardNormal
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.inclusion_outwardNormal_eq_of_subset
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorph_preservesOrientation_of_subset
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_punctured_outer_boundary
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_punctured_outer_boundary_pullback
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.normalizedSubdomainField
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.base_normalizedSubdomainField
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.vec_normalizedSubdomainField
+#print axioms DifferentialGeometry.MetricUnitTangent.frameCoordinates_fderiv_at_zero
+#print axioms DifferentialGeometry.MetricUnitTangent.exists_frameCoordinates_localDegree_eq_index
+#print axioms IndexTheory.Residue.exists_field_residue_eq_index
+#print axioms IndexTheory.exists_positive_ball_chart_frame
+#print axioms IndexTheory.Residue.exists_residue_ball_of_nondegenerate_zero
+#print axioms IndexTheory.metricVolumeFormAt_apply_basis_pos_iff
+#print axioms IndexTheory.metricVolumeFormAt_apply_basis_neg_iff
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.chart_radius_outwardNormal_neg_of_subset_compl_ball
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.chartSphereDiffeomorph_preservesOppositeOrientation
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.puncturedInnerBoundaryDiffeomorph_preservesOppositeOrientation
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_punctured_inner_boundary
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.integralTopForm_punctured_boundary_eq_outer_sub_sum
+#print axioms IndexTheory.AngularForm.integral_four_punctured_field_outer_eq_normal
+#print axioms DifferentialGeometry.Topology.exists_pairwise_disjoint_chosen_chart_closedBalls
+#print axioms Diffeomorph.toAmbientPartialDiffeomorph
+#print axioms Diffeomorph.toAmbientPartialDiffeomorph_apply
+#print axioms Diffeomorph.toAmbientPartialDiffeomorph_symm_apply
+#print axioms DifferentialGeometry.Topology.BallChart.ofScaledPartialDiffeomorph
+#print axioms DifferentialGeometry.Topology.BallChart.ofScaledPartialDiffeomorph_apply
+#print axioms DifferentialGeometry.Topology.BallChart.ofScaledPartialDiffeomorph_image_closedBall
+#print axioms DifferentialGeometry.Topology.BallChart.ofScaledPartialDiffeomorph_image_ball
+#print axioms MeasureTheory.integrableOn_compl_closedBall_fun_norm
+#print axioms MeasureTheory.integral_compl_closedBall_fun_norm
+#print axioms MeasureTheory.integrableOn_compl_closedBall_rpow_norm
+#print axioms MeasureTheory.integral_rpow_norm_compl_closedBall
+#print axioms MeasureTheory.integrableOn_compl_closedBall_of_norm_le_rpow
+#print axioms MeasureTheory.integral_norm_compl_closedBall_le_of_norm_le_rpow
+#print axioms IndexTheory.CurvatureCoordinates4.ricciNormSq_le_four_fullTensorNormSq
+#print axioms IndexTheory.CurvatureCoordinates4.scalar_sq_le_four_ricciNormSq
+#print axioms IndexTheory.ricciNormSq_le_four_riemannNormSq
+#print axioms IndexTheory.metricScalar_sq_le_four_ricciNormSq
+#print axioms IndexTheory.abs_metricEulerDensity4_le_riemannNormSq
+#print axioms IndexTheory.integrable_ricciNormSq_of_riemannNormSq
+#print axioms IndexTheory.integrable_metricScalar_sq_of_riemannNormSq
+#print axioms IndexTheory.integrable_metricEulerDensity4_of_riemannNormSq
+#print axioms IndexTheory.integral_abs_metricEulerDensity4_le_riemannNormSq
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.exists_smooth_ambient_field_germ
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.det_linearization_ambient_field_germ
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.exists_nondegenerate_ambient_field_germ
+
+#print axioms OpenPartialHomeomorph.image_interior_of_subset_source
+#print axioms DifferentialGeometry.Topology.BallChart.interior_closedBall_image
+#print axioms IndexTheory.integralTopFormOn_punctured_chartBalls
+#print axioms IndexTheory.AngularForm.integral_euler_add_normal_eq_sum_field_residues
+#print axioms IndexTheory.AngularForm.integral_euler_punctured_add_normal_eq_sum_field_spheres
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.normalizedSubdomainField_inner_eq_ambient
+#print axioms DifferentialGeometry.Topology.exists_pairwise_disjoint_positive_ballCharts
+#print axioms DifferentialGeometry.Topology.exists_pairwise_disjoint_positive_ballCharts_of_injective
+#print axioms Diffeomorph.toAmbientPartialDiffeomorph_image
+#print axioms DifferentialGeometry.Topology.exists_pairwise_disjoint_positive_ballCharts_of_open_charts
+#print axioms DifferentialGeometry.VectorField.exists_outward_gradient_indexSum_eq_eulerChar
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.exists_outward_gradient_ambient_indices_eq_eulerChar
+#print axioms IndexTheory.integrableOn_riemannNormSq_of_isCompact
+#print axioms IndexTheory.integrableOn_ricciNormSq_of_isCompact
+#print axioms IndexTheory.integrableOn_metricScalar_sq_of_isCompact
+#print axioms IndexTheory.integrableOn_metricEulerDensity4_of_isCompact
+#print axioms IndexTheory.integralOn_metricEulerDensity4_eq_curvature_integrals
+#print axioms IndexTheory.EulerForm.integralTopFormOn_four_eq_curvature_integrals
+#print axioms IndexTheory.Residue.exists_pairwise_disjoint_residue_ballCharts
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.exists_outward_gradient_residue_ballCharts
+#print axioms IndexTheory.chernGaussBonnet_compact_domain
+#print axioms IndexTheory.chernGaussBonnet_compact_domain_curvature
+#print axioms IndexTheory.chernGaussBonnet_closed
+#print axioms IndexTheory.chernGaussBonnet_closed_curvature
+#print axioms IndexTheory.closed_theorem_goal
+#print axioms Diffeomorph.mfderiv_toAmbientPartialDiffeomorph
+#print axioms Diffeomorph.toAmbientPartialDiffeomorph_preservesOrientation
+#print axioms DifferentialGeometry.Topology.BallChart.ofScaledPartialDiffeomorph_preservesOrientation
+
+
+/-! A concrete compact-domain consumer on the literal unit closed ball in R⁴.
+Its Euler characteristic is computed independently by contractibility. -/
+
+noncomputable section
+open Set Metric Manifold
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry
+open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+
+namespace IndexTheory
+
+example (g : SmoothRiemannianMetric (𝓡 4) Euclidean4)
+    (o : ManifoldOrientation (𝓡 4) Euclidean4 4) :
+    let C := unitClosedBallAtlas 3
+    let _ := C.toChartedSpace
+    let _ := C.isManifold
+    (1 : ℝ) = integralTopFormOn g o (EulerForm.four g o) (closedBall (0 : Euclidean4) 1) +
+      integralTopForm (inducedMetric (C.inducedMetric g))
+        (boundaryOrientation (C.inducedMetric g) (C.orientation o))
+        (DifferentialForm.pullback (C.outwardUnitNormalMap g)
+          (C.outwardUnitNormalMap g).contMDiff (AngularForm.four g o)) := by
+  let C := unitClosedBallAtlas 3
+  let _ := C.toChartedSpace
+  let _ := C.isManifold
+  let _ : ContractibleSpace (closedBall (0 : Euclidean4) 1) :=
+    Metric.contractibleSpace_closedBall (by norm_num)
+  have h := chernGaussBonnet_compact_domain C (isCompact_closedBall _ _) g o
+  dsimp only at h ⊢
+  have hχ : Homology.eulerChar ℚ (TopCat.of (closedBall (0 : Euclidean4) 1)) = 1 :=
+    Homology.eulerChar_of_contractible ℚ
+  simpa only [hχ,Int.cast_one] using h.2
+
+end IndexTheory
+
+
+
+open scoped Manifold ContDiff
+open Set Metric DifferentialGeometry IndexTheory
+
+private local instance : Fact
+    (Module.finrank ℝ (EuclideanSpace ℝ (Fin 5)) = 4 + 1) := ⟨by simp⟩
+
+example : Skeleton.ClosedTheoremGoal
+    (M := sphere (0 : EuclideanSpace ℝ (Fin 5)) 1) := closed_theorem_goal
+
+
+#print axioms IndexTheory.orthogonalSphereAction
+#print axioms IndexTheory.exists_smooth_orthogonalSphereQuotient
+#print axioms IndexTheory.exists_roundMetric_orthogonalSphereQuotient
+#print axioms IndexTheory.exists_roundVolume_orthogonalSphereQuotient
+
+section
+open Metric
+variable (Γ : Type) [Group Γ] [Finite Γ]
+local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+example (ρ : Γ →* (EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)))
+    (hfree : ∀ a : Γ, ∀ x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
+      ρ a (x : EuclideanSpace ℝ (Fin 4)) = x → a = 1) :
+    letI := IndexTheory.orthogonalSphereAction ρ
+    IsCoveringMap (Quotient.mk (MulAction.orbitRel Γ
+      (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))) := by
+  obtain ⟨_, _, _, hp, _⟩ :=
+    IndexTheory.exists_smooth_orthogonalSphereQuotient (n := 3) ρ hfree
+  exact hp
+end
+
+#print axioms IndexTheory.integralTopForm_pullback_finiteCover
+#print axioms IndexTheory.exists_deformationRetraction_of_exterior_collar
+#print axioms IndexTheory.exists_homotopyEquiv_of_exterior_collar
+#print axioms IndexTheory.exteriorCollarTruncation
+#print axioms IndexTheory.subset_exteriorCollarTruncation
+#print axioms IndexTheory.monotone_exteriorCollarTruncation
+#print axioms IndexTheory.isCompact_exteriorCollarTruncation
+#print axioms IndexTheory.iUnion_exteriorCollarTruncation
+#print axioms IndexTheory.exists_homotopyEquiv_exteriorCollarTruncation
+#print axioms IndexTheory.finiteHomologyType_and_eulerChar_exterior_collar
+#print axioms IndexTheory.iteratedFDeriv_comp_nonzero_smul
+#print axioms IndexTheory.norm_iteratedFDeriv_comp_pos_smul
+#print axioms IndexTheory.norm_iteratedFDeriv_rescale_le
+#print axioms IndexTheory.norm_iteratedFDeriv_rescale_le_uniform
+#print axioms IndexTheory.mfderiv_preimage_continuousLinearEquiv
+#print axioms IndexTheory.rescaleMetricOnOpen
+#print axioms IndexTheory.rescaleMetricOnOpen_inner
+#print axioms IndexTheory.metricCoefficientsOnOpen
+#print axioms IndexTheory.metricCoefficientsOnOpen_apply
+#print axioms IndexTheory.metricCoefficientsOnOpen_of_not_mem
+#print axioms IndexTheory.metricCoefficientsOnOpen_rescale
+#print axioms IndexTheory.norm_rescaleMetricOnOpen_coefficients_le
+#print axioms IndexTheory.riemannNormSq_scaleMetric
+#print axioms IndexTheory.ricciNormSq_scaleMetric
+#print axioms IndexTheory.metricEulerDensity4_scaleMetric
+#print axioms IndexTheory.metricVolumeFormAt_scaleMetric_four
+#print axioms IndexTheory.EulerForm.four_scaleMetric
+#print axioms IndexTheory.EulerForm.integralTopFormOn_four_scaleMetric
+#print axioms IndexTheory.integral_scaleMetric_four
+#print axioms IndexTheory.integral_riemannNormSq_scaleMetric
+#print axioms IndexTheory.integral_ricciNormSq_scaleMetric
+#print axioms IndexTheory.integral_scalarSq_scaleMetric
+#print axioms IndexTheory.AngularForm.boundaryExpression
+#print axioms IndexTheory.AngularForm.continuous_boundaryExpression
+#print axioms IndexTheory.AngularForm.four_apply_boundaryExpression
+#print axioms IndexTheory.AngularForm.projectionDifferential_normalizeAlong
+#print axioms IndexTheory.AngularForm.pullback_normalizeAlong_apply_boundaryExpression
+#print axioms IndexTheory.AngularForm.integral_outwardNormal_scaleMetric
+#print axioms IndexTheory.integrableOn_scaleMetric_iff
+#print axioms IndexTheory.integrableOn_riemannNormSq_scaleMetric_iff
+#print axioms IndexTheory.integrableOn_metricEulerDensity4_scaleMetric_iff
+
+#print axioms IndexTheory.orthogonalRepresentationSpaceFormGroup
+#print axioms IndexTheory.card_orthogonalRepresentationSpaceFormGroup
+#print axioms IndexTheory.orthogonalSphereQuotientHomeomorph
+#print axioms IndexTheory.orthogonalSphereQuotientHomeomorph_projection
+#print axioms IndexTheory.orthogonalSphereQuotientHomeomorph_symm_projection
+#print axioms IndexTheory.orthogonalSphereQuotientManifold
+#print axioms IndexTheory.orthogonalSphereQuotientManifold_carrier
+#print axioms IndexTheory.orthogonalSphereQuotientOrientedDiffeomorph
+#print axioms IndexTheory.orthogonalSphereProjection
+#print axioms IndexTheory.orthogonalSphereProjection_surjective
+#print axioms IndexTheory.orthogonalSphereProjection_eq_iff
+#print axioms IndexTheory.orthogonalSphereQuotientOrientedDiffeomorph_projection
+#print axioms IndexTheory.orthogonalSphereProjection_isLocalDiffeomorph
+#print axioms IndexTheory.orthogonalSphereProjection_isCoveringMap
+#print axioms IndexTheory.orthogonalSphereProjection_encard_fiber
+#print axioms IndexTheory.orthogonalSphereProjection_positive
+#print axioms IndexTheory.exists_unique_roundMetric_orientedOrthogonalSphereQuotient
+#print axioms IndexTheory.orientedOrthogonalSphereRoundMetric
+#print axioms IndexTheory.localPullMetric_orientedOrthogonalSphereRoundMetric
+#print axioms IndexTheory.integralTopForm_pullback_orthogonalSphereProjection
+#print axioms IndexTheory.riemannianVolumeMeasure_map_orthogonalSphereProjection
+#print axioms IndexTheory.orthogonalSphereProjection_prod_isLocalDiffeomorph
+#print axioms IndexTheory.orthogonalSphereProjection_radial_isLocalDiffeomorph
+#print axioms IndexTheory.radialSphereOrientation
+#print axioms IndexTheory.radialOrthogonalSphereQuotientOrientation
+#print axioms IndexTheory.orthogonalSphereProjection_radial_positive
+#print axioms IndexTheory.orthogonalSphereProjection_prod_encard_fiber
+#print axioms IndexTheory.orthogonalSphereProjection_prod_isCoveringMap
+#print axioms IndexTheory.puncturedOrthogonalProjection
+#print axioms IndexTheory.puncturedOrthogonalProjection_radius
+#print axioms IndexTheory.puncturedOrthogonalProjection_direction
+#print axioms IndexTheory.puncturedOrthogonalProjection_isCoveringMap
+#print axioms IndexTheory.puncturedOrthogonalProjection_encard_fiber
+#print axioms IndexTheory.puncturedOrthogonalProjection_smul
+#print axioms IndexTheory.puncturedOrthogonalProjection_eq_iff
+#print axioms IndexTheory.orthogonalPuncturedAction
+#print axioms IndexTheory.puncturedOrthogonalProjection_surjective
+#print axioms IndexTheory.puncturedOrthogonalQuotientHomeomorph
+#print axioms IndexTheory.puncturedOrthogonalQuotientHomeomorph_projection
+#print axioms IndexTheory.puncturedOrthogonalQuotientHomeomorph_symm_projection
+#print axioms IndexTheory.puncturedOrthogonalProjection_isLocalDiffeomorph
+#print axioms IndexTheory.puncturedOrthogonalProjection_radial_isLocalDiffeomorph
+#print axioms IndexTheory.AngularForm.metricNormSqFirstDerivative
+#print axioms IndexTheory.AngularForm.metricNormalizeFirstDerivative
+#print axioms IndexTheory.AngularForm.hasFDerivAt_metricNormalize
+#print axioms IndexTheory.AngularForm.continuous_metricNormalize
+#print axioms IndexTheory.AngularForm.continuous_metricNormalizeFirstDerivative
+#print axioms IndexTheory.AngularForm.tautologicalCovariantDerivative_normalizeAlong_coord
+#print axioms IndexTheory.AngularForm.metricVolumeFormAt_apply_eq_signed_sqrt_det_mul_det
+#print axioms IndexTheory.AngularForm.abs_metricVolumeFormAt_sub_apply
+#print axioms IndexTheory.basisMetricGram_det_pos
+#print axioms IndexTheory.metricInverseInBasis_matrix_inv
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_apply_basis
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_apply_matrix_inv
+#print axioms IndexTheory.subset_rescaleMetricOnOpen_domain
+#print axioms IndexTheory.metricCoefficientsOnOpen_restrictSubset_eventuallyEq
+#print axioms IndexTheory.iteratedFDeriv_metricCoefficientsOnOpen_restrictSubset
+#print axioms IndexTheory.rescaleMetricOnOpen_restrictSubset_inner
+#print axioms IndexTheory.AngularForm.continuous_metricVolumeFormAt_apply
+#print axioms IndexTheory.AngularForm.continuous_volumeCurvatureTensor_apply
+#print axioms IndexTheory.AngularForm.continuous_boundaryExpression_metric
+#print axioms IndexTheory.exteriorCollarRadius
+#print axioms IndexTheory.exteriorCollarRadius_of_mem
+#print axioms IndexTheory.exteriorCollarRadius_apply
+#print axioms IndexTheory.continuous_exteriorCollarRadius
+#print axioms IndexTheory.exteriorCollarTruncation_eq_radius_sublevel
+#print axioms IndexTheory.isClosed_exteriorCollarTruncation
+#print axioms IndexTheory.subset_interior_exteriorCollarTruncation
+#print axioms IndexTheory.interior_exteriorCollarTruncation
+#print axioms IndexTheory.frontier_exteriorCollarTruncation
+#print axioms IndexTheory.closure_interior_exteriorCollarTruncation
+#print axioms IndexTheory.exists_smoothBoundaryAtlas_exteriorCollarTruncation
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfCylinder
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfCylinder_apply_val
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorphOfCylinder_symm_apply
+#print axioms IndexTheory.exteriorCollarRadius_eventuallyEq_endCoordinate
+#print axioms IndexTheory.mfderiv_exteriorCollarRadius
+#print axioms IndexTheory.inclusion_outwardNormal_exteriorCollarTruncation
+#print axioms IndexTheory.quadratic_bounds_of_norm_sub_inner_le
+#print axioms IndexTheory.metric_inner_bounds_of_coefficient_norm_le_half
+#print axioms IndexTheory.exists_norm_le_of_multilinear_bilinear_components
+#print axioms IndexTheory.iteratedFDeriv_bilinear_apply_const
+#print axioms IndexTheory.exists_norm_iteratedFDeriv_le_of_scalar_components
+#print axioms IndexTheory.exists_iteratedFDeriv_decay_of_scalar_components
+#print axioms IndexTheory.tendstoUniformlyOn_iteratedFDeriv_rescale
+#print axioms IndexTheory.tendstoUniformlyOn_twoJet_rescale
+#print axioms IndexTheory.chartGramOnE_eq_metricCoefficientsOnOpen
+#print axioms IndexTheory.chartGramOnE_eventuallyEq_metricCoefficientsOnOpen
+#print axioms IndexTheory.contDiffAt_metricCoefficientsOnOpen
+#print axioms IndexTheory.chartRiemannTensor_abs_le_of_metric_jet_bounds
+#print axioms IndexTheory.chartRiemannTensor_eq_metricCoefficients_twoJet
+#print axioms IndexTheory.chartChristoffel_eq_metricCoefficients_twoJet
+#print axioms IndexTheory.exists_inverse_bound_of_near_matrix
+#print axioms IndexTheory.exists_inverse_bound_of_near_gram
+#print axioms IndexTheory.bilinearComponentMap
+#print axioms IndexTheory.bilinearComponentMap_apply
+#print axioms IndexTheory.tendstoUniformlyOn_metricCoefficientMatrix_error_twoJet_rescale
+
+
+
+
+
+#print axioms IndexTheory.radialSphereMap_isLocalDiffeomorphAt
+#print axioms IndexTheory.mfderiv_radialSphereMap
+#print axioms IndexTheory.radialSphereMap_positive
+#print axioms IndexTheory.radialSphereInverse_isLocalDiffeomorphAt
+#print axioms IndexTheory.radialSphereInverse_positive
+#print axioms IndexTheory.puncturedOrthogonalProjection_radial_positive
+#print axioms IndexTheory.prodComm_preserves_timeFirstOrientation
+#print axioms IndexTheory.AngularForm.euclideanRadialUnitSection
+#print axioms IndexTheory.AngularForm.base_euclideanRadialUnitSection
+#print axioms IndexTheory.AngularForm.vec_euclideanRadialUnitSection
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_euclidean
+#print axioms IndexTheory.AngularForm.tautologicalCovariantDerivative_euclideanRadial
+#print axioms IndexTheory.AngularForm.four_euclideanRadialUnitSection
+#print axioms IndexTheory.AngularForm.integral_four_euclideanRadialUnitSection
+#print axioms IndexTheory.metricVolumeForm_roundSphere_three
+#print axioms IndexTheory.pullback_volumeForm_orthogonalSphereProjection
+#print axioms IndexTheory.integralTopForm_volume_orthogonalSphereQuotient
+#print axioms IndexTheory.integralTopForm_normalized_volume_orthogonalSphereQuotient
+#print axioms IndexTheory.pullback_normalizedVolume_orthogonalSphereProjection_eq_euclideanAngular
+#print axioms IndexTheory.tendsto_integralTopForm_of_uniform_eval
+#print axioms IndexTheory.tendsto_integralTopForm_sphere_of_uniform_ambient_eval
+#print axioms IndexTheory.leviCivita_connector_map_localIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.mapLocalIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.base_mapLocalIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.vec_mapLocalIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.inclusion_mapLocalIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.mfderiv_projection_mapLocalIsometry
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative_mapLocalIsometry
+#print axioms IndexTheory.AngularForm.pullback_four_localPullMetric
+#print axioms DifferentialGeometry.MetricUnitTangent.mapLocalIsometry_normalizeAlong
+#print axioms IndexTheory.AngularForm.pullback_four_normalizeAlong_localPullMetric
+#print axioms IndexTheory.mfderiv_exteriorCollarRadius_radial
+#print axioms IndexTheory.levelSetOutwardNormal_inner_exteriorCollar_radial_pos
+#print axioms DifferentialGeometry.Topology.SmoothBoundaryAtlas.boundaryDiffeomorph_preservesOrientation_of_cylinder_radial_pos
+#print axioms IndexTheory.exists_oriented_boundaryDiffeomorph_exteriorCollarTruncation
+#print axioms IndexTheory.iUnion_nat_exteriorCollarTruncation
+#print axioms IndexTheory.sigmaCompactSpace_of_exterior_collar
+#print axioms IndexTheory.tendsto_integral_exteriorCollarTruncation
+#print axioms IndexTheory.orthogonalExteriorCoordinates
+#print axioms IndexTheory.orthogonalExteriorCoordinates_radius
+#print axioms IndexTheory.orthogonalExteriorCoordinates_isLocalDiffeomorph
+#print axioms IndexTheory.orthogonalExteriorCoordinates_smul
+#print axioms IndexTheory.orthogonalExteriorMap
+#print axioms IndexTheory.orthogonalExteriorMap_isLocalDiffeomorph
+#print axioms IndexTheory.orthogonalExteriorMetric
+#print axioms IndexTheory.orthogonalExteriorMetric_inner
+#print axioms IndexTheory.orthogonalExteriorCoordinates_encard_fiber
+#print axioms IndexTheory.orthogonalExteriorEndCover
+#print axioms IndexTheory.orthogonalExteriorEndCover_isLocalDiffeomorph
+#print axioms IndexTheory.orthogonalExteriorEndCover_encard_fiber
+#print axioms IndexTheory.orthogonalExteriorEndCover_radius
+#print axioms IndexTheory.orthogonalExteriorMetric_eq_localPullMetric_end
+#print axioms IndexTheory.integrable_comp_iff_of_finite_localIsometry
+#print axioms IndexTheory.integrableOn_comp_iff_of_finite_localIsometry
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_localPullMetric
+#print axioms IndexTheory.integrable_restrictOpen_iff
+#print axioms IndexTheory.integrableOn_restrictOpen_iff
+#print axioms IndexTheory.exteriorCollar_open_target_eq
+#print axioms IndexTheory.exteriorCollarRadius_eq_end_coordinate
+#print axioms IndexTheory.compl_exteriorCollarTruncation_eq_end_tail
+#print axioms IndexTheory.riemannNormSq_restrictOpen
+#print axioms IndexTheory.exists_end_riemannNormSq_integrable_tail_of_coefficient_decay
+#print axioms IndexTheory.exists_late_inverseGram_bound_of_coefficient_decay
+#print axioms IndexTheory.iteratedFDeriv_succ_sub_const
+#print axioms IndexTheory.partialDeriv_chartGramOnE_eq_coefficient_derivative
+#print axioms IndexTheory.partialDeriv_partialDeriv_chartGramOnE_eq_coefficient_derivative
+#print axioms IndexTheory.exists_coordinate_metric_derivative_decay
+#print axioms IndexTheory.exists_late_chartRiemannTensor_decay_of_coefficient_decay
+#print axioms IndexTheory.tendstoUniformlyOn_metricCoefficientMatrix_twoJet_rescale
+#print axioms IndexTheory.normSq0S_le_of_component_bounds
+#print axioms IndexTheory.normSq_metricRm04At_le_of_coordinate_bounds
+#print axioms IndexTheory.exists_late_normSq_metricRm04At_decay_of_coefficient_decay
+#print axioms IndexTheory.exists_late_connection_decay_of_coefficient_decay
+#print axioms IndexTheory.exists_late_metric_inner_bounds_of_coefficient_decay
+#print axioms IndexTheory.exists_late_volumeMeasure_comparison_of_coefficient_decay
+#print axioms IndexTheory.map_flatVolumeMeasure_tail
+#print axioms IndexTheory.integrableOn_rpow_norm_flatOpen
+#print axioms IndexTheory.integral_rpow_norm_flatOpen_le
+#print axioms IndexTheory.exists_riemannNormSq_integrable_tail_of_coefficient_decay
+#print axioms IndexTheory.exists_metricEulerDensity4_integrable_tail_of_coefficient_decay
+#print axioms IndexTheory.AngularForm.volumeCurvatureTensor_scaleMetric
+#print axioms DifferentialGeometry.MetricUnitTangent.vec_normalizeAlong_scaleMetric
+#print axioms DifferentialGeometry.MetricUnitTangent.tautologicalCovariantDerivative_normalizeAlong_scaleMetric
+#print axioms IndexTheory.AngularForm.pullback_normalizeAlong_scaleMetric
+#print axioms IndexTheory.AngularForm.tautologicalCovariantDerivative_normalizeAlong_onOpen
+#print axioms IndexTheory.metricRm04At_onOpen_eq_sum_chartRiemannTensor
+#print axioms IndexTheory.AngularForm.boundaryCoordinateExpression
+#print axioms IndexTheory.AngularForm.continuous_boundaryCoordinateExpression
+#print axioms IndexTheory.AngularForm.boundaryExpression_eq_boundaryCoordinateExpression
+#print axioms IndexTheory.AngularForm.contMDiff_radialFieldAlong_onOpen
+#print axioms IndexTheory.AngularForm.hasFDerivAt_normalizedRadialField_onOpen
+#print axioms IndexTheory.AngularForm.tautologicalCovariantDerivative_radial_onOpen_firstJet
+#print axioms IndexTheory.AngularForm.radialBoundaryCoordinateExpression
+#print axioms IndexTheory.AngularForm.continuous_radialBoundaryCoordinateExpression
+#print axioms IndexTheory.AngularForm.pullback_normalizedRadial_apply_coordinateExpression
+#print axioms IndexTheory.covariantCurvatureCoordinatesOfTwoJet
+#print axioms IndexTheory.continuousAt_covariantCurvatureCoordinatesOfTwoJet
+#print axioms IndexTheory.metricRm04At_onOpen_eq_covariantCurvatureCoordinatesOfTwoJet
+#print axioms IndexTheory.AngularForm.radialBoundaryTwoJetExpression
+#print axioms IndexTheory.AngularForm.continuous_radialBoundaryTwoJetExpression
+#print axioms IndexTheory.AngularForm.pullback_normalizedRadial_apply_twoJetExpression
+#print axioms IsCompact.comp_tendstoUniformlyOn_of_continuousAt
+#print axioms IndexTheory.AngularForm.tendstoUniformlyOn_radialBoundaryTwoJetExpression
+#print axioms IndexTheory.tendstoUniformlyOn_twoJet_clm_comp
+#print axioms IndexTheory.tendstoUniformlyOn_metricCoefficient_jointJets
+#print axioms IndexTheory.metricCoefficientsOnOpen_eventuallyEq_const
+#print axioms IndexTheory.metricCoefficientsOnOpen_const_twoJet
+#print axioms IndexTheory.AngularForm.uniform_normalizedRadial_pullback_of_metricCoefficient_twoJet_tendsto
+#print axioms IndexTheory.rescaleMetricOnFixedOpen
+#print axioms IndexTheory.rescaleMetricOnFixedOpen_eq
+#print axioms IndexTheory.eventually_rescaleMetricOnFixedOpen_inner
+#print axioms IndexTheory.metricCoefficientsOnFixedOpen_eventuallyEq_rescale
+#print axioms IndexTheory.tendstoUniformlyOn_rescaleMetricOnFixedOpen_twoJet
+
+#print axioms IndexTheory.sphereInclusionToOpen
+#print axioms IndexTheory.coe_sphereInclusionToOpen
+#print axioms IndexTheory.mfderiv_sphereInclusionToOpen
+#print axioms IndexTheory.AngularForm.four_normalizedRadial_flatOpen_sphere
+#print axioms IndexTheory.AngularForm.integral_four_normalizedRadial_flatOpen_sphere
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_sphere_of_metricCoefficient_twoJet
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_rescaleMetricOnFixedOpen
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_rescaleMetricOnFixedOpen_one
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_standardAnnulus_one
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_orthogonalExterior_standardAnnulus_one
+#print axioms IndexTheory.exteriorSphereMap
+#print axioms IndexTheory.exteriorSphereMap_coe
+#print axioms IndexTheory.mfderiv_orthogonalExteriorCoordinates_radialUnit
+#print axioms IndexTheory.mfderiv_orthogonalExteriorCoordinates_radial
+#print axioms IndexTheory.orthogonalExteriorCoordinates_positive
+#print axioms IndexTheory.orthogonalExteriorMap_positive
+#print axioms IndexTheory.orthogonalExteriorMap_exteriorSphereMap
+#print axioms IndexTheory.mfderiv_orthogonalExteriorMap_radial
+#print axioms IndexTheory.AngularForm.integral_four_eq_of_base_eq_inner_pos
+#print axioms IndexTheory.AngularForm.integral_four_finiteCover_of_inner_pos
+#print axioms IndexTheory.AngularForm.integral_four_outwardNormal_exteriorCollarTruncation_eq_lifted_radial
+#print axioms IndexTheory.AngularForm.tendsto_integral_four_outwardNormal_exteriorCollarTruncation
+#print axioms IndexTheory.setIntegral_restrictOpen
+#print axioms IndexTheory.exists_exteriorCollarTruncation_curvature_energy_tail
+#print axioms IndexTheory.AngularForm.pullback_normalizedRadial_rescaleMetricOnFixedOpen
+#print axioms IndexTheory.AngularForm.integral_normalizedRadial_rescaleMetricOnFixedOpen
+#print axioms IndexTheory.AngularForm.integral_exteriorSphere_eq_rescaled_annulus
+#print axioms IndexTheory.AngularForm.tendsto_integral_normalizedRadial_exteriorSphere_one
+#print axioms IndexTheory.exists_exterior_metric_coefficient_decay_of_scalar_components
+#print axioms IndexTheory.integrable_riemannNormSq_of_orthogonal_exterior_decay
+#print axioms IndexTheory.integrable_metricEulerDensity4_and_tendsto_of_orthogonal_exterior_decay
+#print axioms IndexTheory.exists_chernGaussBonnet_exteriorCollarTruncation
+#print axioms IndexTheory.integral_riemannNormSq_pos_iff
+
+#print axioms IndexTheory.chernGaussBonnet_ale
+#print axioms IndexTheory.chernGaussBonnet_ale_curvature
+#print axioms IndexTheory.chernGaussBonnet_ale_of_component_decay
+#print axioms IndexTheory.chernGaussBonnet_ale_of_ricciFlat
+
+#print axioms IndexTheory.integralTopForm_sigma
+#print axioms IndexTheory.exists_exteriorCollarTruncation_euler_tail
+#print axioms IndexTheory.exists_partialDiffeomorph_sigma_component
+#print axioms IndexTheory.exists_partialDiffeomorph_sigma_collar
+#print axioms IndexTheory.AngularForm.integral_four_outwardNormal_orthogonalEnd_eq_lifted_radial
+#print axioms IndexTheory.integrable_riemannNormSq_of_finite_orthogonal_exterior_decay
+#print axioms IndexTheory.integrable_metricEulerDensity4_and_tendsto_of_finite_orthogonal_exterior_decay
+#print axioms LinearMap.IsAdjointPair.orthogonal_range_eq_ker
+#print axioms LinearMap.IsAdjointPair.eq_zero_of_mem_range_of_mem_ker
+#print axioms LinearMap.IsAdjointPair.eq_of_sub_mem_range_of_mem_ker
+
+#print axioms IndexTheory.timeFirstOrientation_orientation_eq_of_eq
+#print axioms IndexTheory.timeFirstOrientation_changeMetric
+#print axioms IndexTheory.timeFirstOrientation_sigma
+#print axioms IndexTheory.sigma_collar_preserves_timeFirstOrientation
+#print axioms IndexTheory.integralTopForm_eq_sum_pullback_of_sigma_diffeomorph
+
+#print axioms IndexTheory.AngularForm.integral_four_outwardNormal_finiteExteriorCollarTruncation_eq_sum_radial
+#print axioms IndexTheory.AngularForm.tendsto_integral_four_outwardNormal_finiteExteriorCollarTruncation
+
+#check @IndexTheory.chernGaussBonnet_ale_finite_ends
+#print axioms IndexTheory.chernGaussBonnet_ale_finite_ends
+#check @IndexTheory.chernGaussBonnet_ale_finite_ends_curvature
+#print axioms IndexTheory.chernGaussBonnet_ale_finite_ends_curvature
+#check @IndexTheory.ale_conclusions_of_finite_ends
+#print axioms IndexTheory.ale_conclusions_of_finite_ends
+#check @IndexTheory.chernGaussBonnet_ale_finite_ends_of_ricciFlat
+#print axioms IndexTheory.chernGaussBonnet_ale_finite_ends_of_ricciFlat
+#check @IndexTheory.chernGaussBonnet_ale_finite_ends_of_component_decay
+#print axioms IndexTheory.chernGaussBonnet_ale_finite_ends_of_component_decay
+
+#check @IndexTheory.MetricCurvature4.curvatureOperatorEndomorphismAt_coordinates
+#print axioms IndexTheory.MetricCurvature4.curvatureOperatorEndomorphismAt_coordinates
+
+#check @Module.Basis.exteriorVolume
+#print axioms Module.Basis.exteriorVolume
+#check @Module.Basis.exteriorVolume_topVector
+#print axioms Module.Basis.exteriorVolume_topVector
+#check @Module.Basis.exteriorVolume_unique
+#print axioms Module.Basis.exteriorVolume_unique
+#check @IndexTheory.twoFormCoordinatesEquiv
+#print axioms IndexTheory.twoFormCoordinatesEquiv
+#check @IndexTheory.twoFormOfCoordinates_coordinates
+#print axioms IndexTheory.twoFormOfCoordinates_coordinates
+#check @IndexTheory.twoFormValue_twoFormCoordinates
+#print axioms IndexTheory.twoFormValue_twoFormCoordinates
+#check @IndexTheory.twoFormCoordinates_inner
+#print axioms IndexTheory.twoFormCoordinates_inner
+#check @IndexTheory.hodgeStar_apply_twice_of_volume_basis
+#print axioms IndexTheory.hodgeStar_apply_twice_of_volume_basis
+#check @IndexTheory.hodgeStar_isometry_of_volume_basis
+#print axioms IndexTheory.hodgeStar_isometry_of_volume_basis
+#check @IndexTheory.hodgeStar_trace_eq_zero_of_volume_basis
+#print axioms IndexTheory.hodgeStar_trace_eq_zero_of_volume_basis
+#check @IndexTheory.hodgeStar_twoFormCoordinates
+#print axioms IndexTheory.hodgeStar_twoFormCoordinates
+#check @IndexTheory.wedge_musical_hodgeStar_eq_inner
+#print axioms IndexTheory.wedge_musical_hodgeStar_eq_inner
+
+/- Signature prerequisites: exact types and axiom closure. -/
+#check @CovariantDerivative.riemannSec_alternating_toMultilinear
+#print axioms CovariantDerivative.riemannSec_alternating_toMultilinear
+#check @DifferentialGeometry.Geometry.Connection.riemannOp_alternating_apply
+#print axioms DifferentialGeometry.Geometry.Connection.riemannOp_alternating_apply
+#check @DifferentialGeometry.Geometry.Connection.riemannOp_alternating_two_apply
+#print axioms DifferentialGeometry.Geometry.Connection.riemannOp_alternating_two_apply
+#check @IndexTheory.CurvatureCoordinates4.hodgeStarMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.hodgeStarMatrix
+#check @IndexTheory.CurvatureCoordinates4.twoFormActionMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.twoFormActionMatrix
+#check @IndexTheory.CurvatureCoordinates4.curvatureTwoFormMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.curvatureTwoFormMatrix
+#check @IndexTheory.CurvatureCoordinates4.negativeWeitzenbockMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.negativeWeitzenbockMatrix
+#check @IndexTheory.CurvatureCoordinates4.hodgeStarMatrix_mulVec
+#print axioms IndexTheory.CurvatureCoordinates4.hodgeStarMatrix_mulVec
+#check @IndexTheory.CurvatureCoordinates4.twoFormActionMatrix_mulVec
+#print axioms IndexTheory.CurvatureCoordinates4.twoFormActionMatrix_mulVec
+#check @IndexTheory.CurvatureCoordinates4.trace_hodgeStarMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.trace_hodgeStarMatrix
+#check @IndexTheory.CurvatureCoordinates4.trace_hodgeStarMatrix_twoFormActionMatrix_sq
+#print axioms IndexTheory.CurvatureCoordinates4.trace_hodgeStarMatrix_twoFormActionMatrix_sq
+#check @IndexTheory.CurvatureCoordinates4.trace_hodgeStarMatrix_negativeWeitzenbockMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.trace_hodgeStarMatrix_negativeWeitzenbockMatrix
+#check @IndexTheory.CurvatureCoordinates4.trace_hodgeStarMatrix_negativeWeitzenbockMatrix_sq
+#print axioms IndexTheory.CurvatureCoordinates4.trace_hodgeStarMatrix_negativeWeitzenbockMatrix_sq
+#check @IndexTheory.CurvatureCoordinates4.sum_twoFormValue_mul
+#print axioms IndexTheory.CurvatureCoordinates4.sum_twoFormValue_mul
+#check @IndexTheory.CurvatureCoordinates4.sum_trace_hodgeStarMatrix_curvatureTwoFormMatrix_sq
+#print axioms IndexTheory.CurvatureCoordinates4.sum_trace_hodgeStarMatrix_curvatureTwoFormMatrix_sq
+#check @IndexTheory.metricExteriorVolume
+#print axioms IndexTheory.metricExteriorVolume
+#check @IndexTheory.metricExteriorVolume_ιMulti
+#print axioms IndexTheory.metricExteriorVolume_ιMulti
+#check @IndexTheory.metricExteriorVolume_topVector
+#print axioms IndexTheory.metricExteriorVolume_topVector
+#check @IndexTheory.metric_hodgeStar_apply_twice
+#print axioms IndexTheory.metric_hodgeStar_apply_twice
+#check @IndexTheory.metric_hodgeStar_trace_eq_zero
+#print axioms IndexTheory.metric_hodgeStar_trace_eq_zero
+#check @IndexTheory.metric_hodgeStar_isometry
+#print axioms IndexTheory.metric_hodgeStar_isometry
+#check @IndexTheory.metric_hodgeStar_twoFormCoordinates
+#print axioms IndexTheory.metric_hodgeStar_twoFormCoordinates
+#check @IndexTheory.metric_wedge_musical_hodgeStar_eq_inner_smul_volume
+#print axioms IndexTheory.metric_wedge_musical_hodgeStar_eq_inner_smul_volume
+#check @IndexTheory.metric_hodgeStar_isSymmetric
+#print axioms IndexTheory.metric_hodgeStar_isSymmetric
+#check @IndexTheory.MetricCurvature4.riemannOp_alternating_coordinates
+#print axioms IndexTheory.MetricCurvature4.riemannOp_alternating_coordinates
+#check @IndexTheory.Analysis.shiftedPotentialForm
+#print axioms IndexTheory.Analysis.shiftedPotentialForm
+#check @IndexTheory.Analysis.shiftedPotentialForm_apply
+#print axioms IndexTheory.Analysis.shiftedPotentialForm_apply
+#check @IndexTheory.Analysis.norm_sq_le_shiftedPotentialForm
+#print axioms IndexTheory.Analysis.norm_sq_le_shiftedPotentialForm
+#check @IndexTheory.Analysis.shiftedPotentialForm_isCoercive
+#print axioms IndexTheory.Analysis.shiftedPotentialForm_isCoercive
+#check @IndexTheory.Analysis.shiftedPotentialForm_symm
+#print axioms IndexTheory.Analysis.shiftedPotentialForm_symm
+#check @IndexTheory.Analysis.shiftedPotentialSolution
+#print axioms IndexTheory.Analysis.shiftedPotentialSolution
+#check @IndexTheory.Analysis.shiftedPotentialSolution_spec
+#print axioms IndexTheory.Analysis.shiftedPotentialSolution_spec
+#check @IndexTheory.Analysis.shiftedPotentialSolution_unique
+#print axioms IndexTheory.Analysis.shiftedPotentialSolution_unique
+#check @IndexTheory.Analysis.shiftedPotentialSolution_zero_one
+#print axioms IndexTheory.Analysis.shiftedPotentialSolution_zero_one
+#check @IndexTheory.Analysis.shiftedPotentialResolvent
+#print axioms IndexTheory.Analysis.shiftedPotentialResolvent
+#check @IndexTheory.Analysis.shiftedPotentialResolvent_isCompactOperator
+#print axioms IndexTheory.Analysis.shiftedPotentialResolvent_isCompactOperator
+#check @IndexTheory.Analysis.shiftedPotentialResolvent_isSelfAdjoint
+#print axioms IndexTheory.Analysis.shiftedPotentialResolvent_isSelfAdjoint
+#check @IndexTheory.Analysis.shiftedPotentialResolvent_inner_nonneg
+#print axioms IndexTheory.Analysis.shiftedPotentialResolvent_inner_nonneg
+#check @IndexTheory.Analysis.shiftedPotentialResolvent_injective
+#print axioms IndexTheory.Analysis.shiftedPotentialResolvent_injective
+
+/- Smooth-star, curvature-block and trace-cancellation prerequisites. -/
+#check @LinearMap.trace_eq_zero_of_anticommute_of_involution
+#print axioms LinearMap.trace_eq_zero_of_anticommute_of_involution
+#check @LinearMap.trace_eq_zero_of_exchange_complementary
+#print axioms LinearMap.trace_eq_zero_of_exchange_complementary
+#check @IndexTheory.CurvatureCoordinates4.hodgeBasisMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.hodgeBasisMatrix
+#check @IndexTheory.CurvatureCoordinates4.hodgeBasisMatrix_transpose_mul
+#print axioms IndexTheory.CurvatureCoordinates4.hodgeBasisMatrix_transpose_mul
+#check @IndexTheory.CurvatureCoordinates4.hodgeBasisMatrix_mul_transpose
+#print axioms IndexTheory.CurvatureCoordinates4.hodgeBasisMatrix_mul_transpose
+#check @IndexTheory.CurvatureCoordinates4.hodgeBasisMatrix_star
+#print axioms IndexTheory.CurvatureCoordinates4.hodgeBasisMatrix_star
+#check @IndexTheory.CurvatureCoordinates4.hodgeCurvatureMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.hodgeCurvatureMatrix
+#check @IndexTheory.CurvatureCoordinates4.selfDualCurvatureBlock
+#print axioms IndexTheory.CurvatureCoordinates4.selfDualCurvatureBlock
+#check @IndexTheory.CurvatureCoordinates4.antiSelfDualCurvatureBlock
+#print axioms IndexTheory.CurvatureCoordinates4.antiSelfDualCurvatureBlock
+#check @IndexTheory.CurvatureCoordinates4.selfDualWeylBlock
+#print axioms IndexTheory.CurvatureCoordinates4.selfDualWeylBlock
+#check @IndexTheory.CurvatureCoordinates4.antiSelfDualWeylBlock
+#print axioms IndexTheory.CurvatureCoordinates4.antiSelfDualWeylBlock
+#check @IndexTheory.CurvatureCoordinates4.trace_selfDualCurvatureBlock
+#print axioms IndexTheory.CurvatureCoordinates4.trace_selfDualCurvatureBlock
+#check @IndexTheory.CurvatureCoordinates4.trace_antiSelfDualCurvatureBlock
+#print axioms IndexTheory.CurvatureCoordinates4.trace_antiSelfDualCurvatureBlock
+#check @IndexTheory.CurvatureCoordinates4.selfDualWeylBlock_isSymm
+#print axioms IndexTheory.CurvatureCoordinates4.selfDualWeylBlock_isSymm
+#check @IndexTheory.CurvatureCoordinates4.antiSelfDualWeylBlock_isSymm
+#print axioms IndexTheory.CurvatureCoordinates4.antiSelfDualWeylBlock_isSymm
+#check @IndexTheory.CurvatureCoordinates4.trace_selfDualWeylBlock
+#print axioms IndexTheory.CurvatureCoordinates4.trace_selfDualWeylBlock
+#check @IndexTheory.CurvatureCoordinates4.trace_antiSelfDualWeylBlock
+#print axioms IndexTheory.CurvatureCoordinates4.trace_antiSelfDualWeylBlock
+#check @IndexTheory.CurvatureCoordinates4.trace_hodgeStar_matrix_sq_eq_weyl_sum
+#print axioms IndexTheory.CurvatureCoordinates4.trace_hodgeStar_matrix_sq_eq_weyl_sum
+#check @IndexTheory.CurvatureCoordinates4.trace_hodgeStar_matrix_sq_eq_weyl_norm
+#print axioms IndexTheory.CurvatureCoordinates4.trace_hodgeStar_matrix_sq_eq_weyl_norm
+#check @IndexTheory.CurvatureCoordinates4.weylMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.weylMatrix
+#check @IndexTheory.CurvatureCoordinates4.negativeWeitzenbockMatrix_eq_weyl
+#print axioms IndexTheory.CurvatureCoordinates4.negativeWeitzenbockMatrix_eq_weyl
+#check @IndexTheory.CurvatureCoordinates4.hodgeBasis_conj_weylMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.hodgeBasis_conj_weylMatrix
+#check @IndexTheory.MetricCurvature4.riemannOp_alternating_conj_coordinates
+#print axioms IndexTheory.MetricCurvature4.riemannOp_alternating_conj_coordinates
+#check @IndexTheory.MetricCurvature4.metric_hodgeStar_conj_coordinates
+#print axioms IndexTheory.MetricCurvature4.metric_hodgeStar_conj_coordinates
+#check @IndexTheory.MetricCurvature4.sum_trace_hodgeStar_riemannOp_alternating_sq
+#print axioms IndexTheory.MetricCurvature4.sum_trace_hodgeStar_riemannOp_alternating_sq
+#check @IndexTheory.metricHodgeStarTwoForm
+#print axioms IndexTheory.metricHodgeStarTwoForm
+#check @IndexTheory.metricHodgeStarTwoForm_apply
+#print axioms IndexTheory.metricHodgeStarTwoForm_apply
+#check @IndexTheory.metricHodgeStarTwoForm_apply_twice
+#print axioms IndexTheory.metricHodgeStarTwoForm_apply_twice
+#check @IndexTheory.metricHodgeStarTwoForm_apply_orthonormal
+#print axioms IndexTheory.metricHodgeStarTwoForm_apply_orthonormal
+#check @IndexTheory.metricHodgeStarTwoForm_covariantDerivative
+#print axioms IndexTheory.metricHodgeStarTwoForm_covariantDerivative
+
+#check @DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorLpFunctionalCLM
+#print axioms DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorLpFunctionalCLM
+#check @DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorLpFunctionalCLM_apply
+#print axioms DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorLpFunctionalCLM_apply
+
+#check @ContinuousLinearMap.isSymmetric_of_isIdempotentElem_of_norm_le
+#print axioms ContinuousLinearMap.isSymmetric_of_isIdempotentElem_of_norm_le
+#check @ContinuousLinearMap.isStarProjection_of_isIdempotentElem_of_norm_le
+#print axioms ContinuousLinearMap.isStarProjection_of_isIdempotentElem_of_norm_le
+#check @IndexTheory.metricHodgeStarOneForm
+#print axioms IndexTheory.metricHodgeStarOneForm
+#check @IndexTheory.metricHodgeStarThreeForm
+#print axioms IndexTheory.metricHodgeStarThreeForm
+#check @IndexTheory.metricHodgeStarThreeForm_oneForm
+#print axioms IndexTheory.metricHodgeStarThreeForm_oneForm
+#check @IndexTheory.metricHodgeStarOneForm_threeForm
+#print axioms IndexTheory.metricHodgeStarOneForm_threeForm
+#check @IndexTheory.metricHodgeStarOneForm_apply
+#print axioms IndexTheory.metricHodgeStarOneForm_apply
+#check @IndexTheory.metricHodgeStarThreeForm_apply
+#print axioms IndexTheory.metricHodgeStarThreeForm_apply
+#check @IndexTheory.metricHodgeStarOneForm_symm_apply
+#print axioms IndexTheory.metricHodgeStarOneForm_symm_apply
+#check @IndexTheory.metricHodgeStarThreeForm_symm_apply
+#print axioms IndexTheory.metricHodgeStarThreeForm_symm_apply
+#check @IndexTheory.metricHodgeStarOneForm_apply_orthonormal
+#print axioms IndexTheory.metricHodgeStarOneForm_apply_orthonormal
+#check @IndexTheory.metricHodgeStarThreeForm_apply_orthonormal
+#print axioms IndexTheory.metricHodgeStarThreeForm_apply_orthonormal
+#check @IndexTheory.metricCodifferentialTwoForm
+#print axioms IndexTheory.metricCodifferentialTwoForm
+#check @IndexTheory.metricCodifferentialThreeForm
+#print axioms IndexTheory.metricCodifferentialThreeForm
+#check @IndexTheory.metricHodgeLaplacianTwoForm
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm
+#check @IndexTheory.metricCodifferentialTwoForm_apply
+#print axioms IndexTheory.metricCodifferentialTwoForm_apply
+#check @IndexTheory.metricCodifferentialThreeForm_apply
+#print axioms IndexTheory.metricCodifferentialThreeForm_apply
+#check @IndexTheory.metricHodgeLaplacianTwoForm_apply
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_apply
+#check @IndexTheory.metricCodifferentialTwoForm_threeForm
+#print axioms IndexTheory.metricCodifferentialTwoForm_threeForm
+#check @IndexTheory.metricCodifferentialTwoForm_hodgeStar
+#print axioms IndexTheory.metricCodifferentialTwoForm_hodgeStar
+#check @IndexTheory.metricCodifferentialThreeForm_hodgeStar
+#print axioms IndexTheory.metricCodifferentialThreeForm_hodgeStar
+#check @IndexTheory.metricHodgeStarOneForm_codifferential
+#print axioms IndexTheory.metricHodgeStarOneForm_codifferential
+#check @IndexTheory.metricHodgeStarTwoForm_codifferential
+#print axioms IndexTheory.metricHodgeStarTwoForm_codifferential
+#check @IndexTheory.metricHodgeLaplacianTwoForm_hodgeStar
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_hodgeStar
+#check @IndexTheory.kulkarniNomizuField
+#print axioms IndexTheory.kulkarniNomizuField
+#check @IndexTheory.kulkarniNomizuField_apply
+#print axioms IndexTheory.kulkarniNomizuField_apply
+#check @IndexTheory.kulkarniNomizuField_comm
+#print axioms IndexTheory.kulkarniNomizuField_comm
+#check @IndexTheory.kulkarniNomizuField_mem_algebraicCurvatureTensorSubmodule
+#print axioms IndexTheory.kulkarniNomizuField_mem_algebraicCurvatureTensorSubmodule
+#check @IndexTheory.metricTwoFormCurvaturePotentialTensor
+#print axioms IndexTheory.metricTwoFormCurvaturePotentialTensor
+#check @IndexTheory.metricTwoFormCurvaturePotentialTensor_mem
+#print axioms IndexTheory.metricTwoFormCurvaturePotentialTensor_mem
+#check @IndexTheory.metricTwoFormCurvaturePotential
+#print axioms IndexTheory.metricTwoFormCurvaturePotential
+#check @IndexTheory.metricTwoFormCurvaturePotential_isSymmetric
+#print axioms IndexTheory.metricTwoFormCurvaturePotential_isSymmetric
+#check @IndexTheory.metricWeylTensor4
+#print axioms IndexTheory.metricWeylTensor4
+#check @IndexTheory.metricWeylTensor4_apply
+#print axioms IndexTheory.metricWeylTensor4_apply
+#check @IndexTheory.metricWeylNormSq4
+#print axioms IndexTheory.metricWeylNormSq4
+#check @IndexTheory.metricWeylNormSq4_contMDiff
+#print axioms IndexTheory.metricWeylNormSq4_contMDiff
+#check @IndexTheory.metricWeylTensor4_mem_algebraicCurvatureTensorSubmodule
+#print axioms IndexTheory.metricWeylTensor4_mem_algebraicCurvatureTensorSubmodule
+#check @IndexTheory.metricWeylTensor4_pair_coordinates
+#print axioms IndexTheory.metricWeylTensor4_pair_coordinates
+#check @IndexTheory.metricWeylOperator4
+#print axioms IndexTheory.metricWeylOperator4
+#check @IndexTheory.metricWeylOperator4_isSymmetric
+#print axioms IndexTheory.metricWeylOperator4_isSymmetric
+#check @IndexTheory.metricWeylOperator4_coordinates
+#print axioms IndexTheory.metricWeylOperator4_coordinates
+#check @IndexTheory.metricWeylTensor4_coordinates
+#print axioms IndexTheory.metricWeylTensor4_coordinates
+#check @IndexTheory.metricWeylNormSq4_eq_matrix_sum
+#print axioms IndexTheory.metricWeylNormSq4_eq_matrix_sum
+#check @IndexTheory.Analysis.smoothFormToTensor
+#print axioms IndexTheory.Analysis.smoothFormToTensor
+#check @IndexTheory.Analysis.smoothTensorAlternatingForm
+#print axioms IndexTheory.Analysis.smoothTensorAlternatingForm
+#check @IndexTheory.Analysis.smoothTensorAlternatingForm_smoothFormToTensor
+#print axioms IndexTheory.Analysis.smoothTensorAlternatingForm_smoothFormToTensor
+#check @IndexTheory.Analysis.smoothAlternatingProjection
+#print axioms IndexTheory.Analysis.smoothAlternatingProjection
+#check @IndexTheory.Analysis.smoothAlternatingH1Projection
+#print axioms IndexTheory.Analysis.smoothAlternatingH1Projection
+#check @IndexTheory.Analysis.smoothAlternatingProjection_unitModel
+#print axioms IndexTheory.Analysis.smoothAlternatingProjection_unitModel
+#check @IndexTheory.Analysis.smoothAlternatingProjection_idem
+#print axioms IndexTheory.Analysis.smoothAlternatingProjection_idem
+#check @IndexTheory.Analysis.smoothAlternatingH1Projection_toCcTensor
+#print axioms IndexTheory.Analysis.smoothAlternatingH1Projection_toCcTensor
+#check @IndexTheory.Analysis.smoothAlternatingH1Projection_idem
+#print axioms IndexTheory.Analysis.smoothAlternatingH1Projection_idem
+#check @IndexTheory.Analysis.tensorL2AlternatingProjection
+#print axioms IndexTheory.Analysis.tensorL2AlternatingProjection
+#check @IndexTheory.Analysis.tensorH1AlternatingProjection
+#print axioms IndexTheory.Analysis.tensorH1AlternatingProjection
+#check @IndexTheory.Analysis.tensorL2AlternatingProjection_coe
+#print axioms IndexTheory.Analysis.tensorL2AlternatingProjection_coe
+#check @IndexTheory.Analysis.tensorH1AlternatingProjection_coe
+#print axioms IndexTheory.Analysis.tensorH1AlternatingProjection_coe
+#check @IndexTheory.Analysis.tensorL2AlternatingProjection_norm_le
+#print axioms IndexTheory.Analysis.tensorL2AlternatingProjection_norm_le
+#check @IndexTheory.Analysis.tensorH1AlternatingProjection_norm_le
+#print axioms IndexTheory.Analysis.tensorH1AlternatingProjection_norm_le
+#check @IndexTheory.Analysis.tensorL2AlternatingProjection_idem
+#print axioms IndexTheory.Analysis.tensorL2AlternatingProjection_idem
+#check @IndexTheory.Analysis.tensorH1AlternatingProjection_idem
+#print axioms IndexTheory.Analysis.tensorH1AlternatingProjection_idem
+#check @IndexTheory.Analysis.tensorAlternatingProjection_inclusion
+#print axioms IndexTheory.Analysis.tensorAlternatingProjection_inclusion
+#check @IndexTheory.Analysis.tensorL2AlternatingProjection_opNorm_le_one
+#print axioms IndexTheory.Analysis.tensorL2AlternatingProjection_opNorm_le_one
+#check @IndexTheory.Analysis.tensorH1AlternatingProjection_opNorm_le_one
+#print axioms IndexTheory.Analysis.tensorH1AlternatingProjection_opNorm_le_one
+#check @IndexTheory.Analysis.tensorL2AlternatingProjection_isStarProjection
+#print axioms IndexTheory.Analysis.tensorL2AlternatingProjection_isStarProjection
+#check @IndexTheory.Analysis.tensorH1AlternatingProjection_isStarProjection
+#print axioms IndexTheory.Analysis.tensorH1AlternatingProjection_isStarProjection
+#check @IndexTheory.Analysis.smoothFormToTensor_smoothTensorAlternatingForm
+#print axioms IndexTheory.Analysis.smoothFormToTensor_smoothTensorAlternatingForm
+#check @IndexTheory.Analysis.smoothAlternatingProjection_smoothFormToTensor
+#print axioms IndexTheory.Analysis.smoothAlternatingProjection_smoothFormToTensor
+#check @IndexTheory.Analysis.tensorL2AlternatingProjection_range
+#print axioms IndexTheory.Analysis.tensorL2AlternatingProjection_range
+#check @IndexTheory.Analysis.tensorH1AlternatingProjection_range
+#print axioms IndexTheory.Analysis.tensorH1AlternatingProjection_range
+
+#check @IndexTheory.CurvatureCoordinates4.weylMatrix_hodgeStarMatrix
+#print axioms IndexTheory.CurvatureCoordinates4.weylMatrix_hodgeStarMatrix
+#check @IndexTheory.metricWeylTwoForm
+#print axioms IndexTheory.metricWeylTwoForm
+#check @IndexTheory.metricWeylTwoForm_apply
+#print axioms IndexTheory.metricWeylTwoForm_apply
+#check @IndexTheory.metricWeylTwoForm_hodgeStar
+#print axioms IndexTheory.metricWeylTwoForm_hodgeStar
+#check @IndexTheory.metricTwoFormCurvaturePotential_eq_scalar_sub_weyl
+#print axioms IndexTheory.metricTwoFormCurvaturePotential_eq_scalar_sub_weyl
+#check @IndexTheory.smoothTwoFormCurvaturePotential
+#print axioms IndexTheory.smoothTwoFormCurvaturePotential
+#check @IndexTheory.smoothTwoFormCurvaturePotential_apply
+#print axioms IndexTheory.smoothTwoFormCurvaturePotential_apply
+#check @exteriorPower.hodgeStar_inner
+#print axioms exteriorPower.hodgeStar_inner
+#check @exteriorPower.norm_volume_eq_norm_apply_topVector
+#print axioms exteriorPower.norm_volume_eq_norm_apply_topVector
+#check @exteriorPower.hodgeStar_inner_map
+#print axioms exteriorPower.hodgeStar_inner_map
+#check @IndexTheory.Analysis.tensorL2TwoFormCurvaturePotential
+#print axioms IndexTheory.Analysis.tensorL2TwoFormCurvaturePotential
+#check @IndexTheory.Analysis.tensorL2TwoFormCurvaturePotential_smoothFormToTensor
+#print axioms IndexTheory.Analysis.tensorL2TwoFormCurvaturePotential_smoothFormToTensor
+#check @IndexTheory.Analysis.tensorL2TwoFormCurvaturePotential_projection_left
+#print axioms IndexTheory.Analysis.tensorL2TwoFormCurvaturePotential_projection_left
+#check @IndexTheory.Analysis.tensorL2TwoFormCurvaturePotential_projection_right
+#print axioms IndexTheory.Analysis.tensorL2TwoFormCurvaturePotential_projection_right
+#check @IndexTheory.Analysis.tensorL2TwoFormCurvaturePotential_isSymmetric
+#print axioms IndexTheory.Analysis.tensorL2TwoFormCurvaturePotential_isSymmetric
+#check @IndexTheory.Analysis.alternatingL2TwoFormCurvaturePotential
+#print axioms IndexTheory.Analysis.alternatingL2TwoFormCurvaturePotential
+#check @IndexTheory.Analysis.alternatingL2TwoFormCurvaturePotential_coe
+#print axioms IndexTheory.Analysis.alternatingL2TwoFormCurvaturePotential_coe
+#check @IndexTheory.Analysis.alternatingL2TwoFormCurvaturePotential_subtypeL
+#print axioms IndexTheory.Analysis.alternatingL2TwoFormCurvaturePotential_subtypeL
+#check @IndexTheory.Analysis.alternatingL2TwoFormCurvaturePotential_isSymmetric
+#print axioms IndexTheory.Analysis.alternatingL2TwoFormCurvaturePotential_isSymmetric
+#check @IndexTheory.metricWeylNormSq4_eq_hodge_blocks
+#print axioms IndexTheory.metricWeylNormSq4_eq_hodge_blocks
+
+#check @IndexTheory.Analysis.alternatingTensorInclusion
+#print axioms IndexTheory.Analysis.alternatingTensorInclusion
+#check @IndexTheory.Analysis.alternatingTensorInclusion_coe
+#print axioms IndexTheory.Analysis.alternatingTensorInclusion_coe
+#check @IndexTheory.Analysis.alternatingTensorInclusion_subtypeL
+#print axioms IndexTheory.Analysis.alternatingTensorInclusion_subtypeL
+#check @IndexTheory.Analysis.alternatingTensorL2_completeSpace
+#print axioms IndexTheory.Analysis.alternatingTensorL2_completeSpace
+#check @IndexTheory.Analysis.alternatingTensorH1_completeSpace
+#print axioms IndexTheory.Analysis.alternatingTensorH1_completeSpace
+#check @IndexTheory.Analysis.alternatingTensorInclusion_denseRange
+#print axioms IndexTheory.Analysis.alternatingTensorInclusion_denseRange
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedSolution
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedSolution
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedSolution_spec
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedSolution_spec
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedSolution_unique
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedSolution_unique
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedSolution_tensor_spec
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedSolution_tensor_spec
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedSolution_eq_tensorResolvent
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedSolution_eq_tensorResolvent
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_eq
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_eq
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_isSelfAdjoint
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_isSelfAdjoint
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_inner_nonneg
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_inner_nonneg
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_injective
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_injective
+#check @DifferentialGeometry.DifferentialForm.exteriorDerivative_two_eq_covariant_of_torsion_eq_zero
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_two_eq_covariant_of_torsion_eq_zero
+#check @DifferentialGeometry.DifferentialForm.exteriorDerivative_two_eq_leviCivita
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_two_eq_leviCivita
+#check @Bundle.alternatingRiemannianMetric
+#print axioms Bundle.alternatingRiemannianMetric
+#check @Bundle.alternatingRiemannianMetric_inner
+#print axioms Bundle.alternatingRiemannianMetric_inner
+#check @Bundle.alternatingRiemannianMetric_inner_eq_sum
+#print axioms Bundle.alternatingRiemannianMetric_inner_eq_sum
+#check @Bundle.alternatingRiemannianMetric_inner_eq_factorial_mul_exterior_inner
+#print axioms Bundle.alternatingRiemannianMetric_inner_eq_factorial_mul_exterior_inner
+#check @Bundle.contMDiff_alternatingRiemannianMetric_inner
+#print axioms Bundle.contMDiff_alternatingRiemannianMetric_inner
+#check @Bundle.alternatingContMDiffRiemannianMetric
+#print axioms Bundle.alternatingContMDiffRiemannianMetric
+#check @Bundle.alternatingContMDiffRiemannianMetric_toRiemannianMetric
+#print axioms Bundle.alternatingContMDiffRiemannianMetric_toRiemannianMetric
+
+#check @IndexTheory.metricExteriorInnerAt
+#print axioms IndexTheory.metricExteriorInnerAt
+#check @IndexTheory.metricExteriorInnerAt_symm
+#print axioms IndexTheory.metricExteriorInnerAt_symm
+#check @IndexTheory.metricExteriorInnerAt_neg_neg
+#print axioms IndexTheory.metricExteriorInnerAt_neg_neg
+#check @IndexTheory.metricExteriorInnerAt_add_left
+#print axioms IndexTheory.metricExteriorInnerAt_add_left
+#check @IndexTheory.metricExteriorInnerAt_smul_left
+#print axioms IndexTheory.metricExteriorInnerAt_smul_left
+#check @IndexTheory.metricExteriorInnerAt_zero_left
+#print axioms IndexTheory.metricExteriorInnerAt_zero_left
+#check @IndexTheory.metricExteriorInnerAt_self_nonneg
+#print axioms IndexTheory.metricExteriorInnerAt_self_nonneg
+#check @IndexTheory.metricExteriorInnerAt_self_eq_zero
+#print axioms IndexTheory.metricExteriorInnerAt_self_eq_zero
+#check @IndexTheory.factorial_mul_metricExteriorInnerAt
+#print axioms IndexTheory.factorial_mul_metricExteriorInnerAt
+#check @IndexTheory.wedge_metricHodgeStarOneForm_apply
+#print axioms IndexTheory.wedge_metricHodgeStarOneForm_apply
+#check @IndexTheory.metricExteriorInnerAt_hodgeStarOneForm
+#print axioms IndexTheory.metricExteriorInnerAt_hodgeStarOneForm
+#check @IndexTheory.wedge_metricHodgeStarTwoForm_apply
+#print axioms IndexTheory.wedge_metricHodgeStarTwoForm_apply
+#check @IndexTheory.metricExteriorInnerAt_hodgeStarTwoForm
+#print axioms IndexTheory.metricExteriorInnerAt_hodgeStarTwoForm
+#check @IndexTheory.metricExteriorInnerAt_hodgeStarThreeForm
+#print axioms IndexTheory.metricExteriorInnerAt_hodgeStarThreeForm
+#check @IndexTheory.wedge_metricHodgeStarThreeForm_apply
+#print axioms IndexTheory.wedge_metricHodgeStarThreeForm_apply
+#check @IndexTheory.metricExteriorInnerAt_eq_inv_factorial_alternatingInner
+#print axioms IndexTheory.metricExteriorInnerAt_eq_inv_factorial_alternatingInner
+#check @IndexTheory.contMDiff_metricExteriorInnerAt
+#print axioms IndexTheory.contMDiff_metricExteriorInnerAt
+#check @IndexTheory.metricFormL2Inner
+#print axioms IndexTheory.metricFormL2Inner
+#check @IndexTheory.metricFormL2Inner_symm
+#print axioms IndexTheory.metricFormL2Inner_symm
+#check @IndexTheory.metricFormL2Inner_zero_left
+#print axioms IndexTheory.metricFormL2Inner_zero_left
+#check @IndexTheory.metricFormL2Inner_zero_right
+#print axioms IndexTheory.metricFormL2Inner_zero_right
+#check @IndexTheory.metricFormL2Inner_self_nonneg
+#print axioms IndexTheory.metricFormL2Inner_self_nonneg
+#check @IndexTheory.metricFormL2Inner_smul_left
+#print axioms IndexTheory.metricFormL2Inner_smul_left
+#check @IndexTheory.metricFormL2Inner_smul_right
+#print axioms IndexTheory.metricFormL2Inner_smul_right
+#check @IndexTheory.integrable_metricExteriorInnerAt
+#print axioms IndexTheory.integrable_metricExteriorInnerAt
+#check @IndexTheory.metricFormL2Inner_add_left
+#print axioms IndexTheory.metricFormL2Inner_add_left
+#check @IndexTheory.metricFormL2Inner_add_right
+#print axioms IndexTheory.metricFormL2Inner_add_right
+#check @IndexTheory.metricFormL2Inner_self_eq_zero
+#print axioms IndexTheory.metricFormL2Inner_self_eq_zero
+#check @IndexTheory.metricFormL2Inner_hodgeStarOneForm
+#print axioms IndexTheory.metricFormL2Inner_hodgeStarOneForm
+#check @IndexTheory.metricFormL2Inner_hodgeStarTwoForm
+#print axioms IndexTheory.metricFormL2Inner_hodgeStarTwoForm
+#check @IndexTheory.metricFormL2Inner_hodgeStarThreeForm
+#print axioms IndexTheory.metricFormL2Inner_hodgeStarThreeForm
+#check @IndexTheory.integralTopForm_wedge_metricHodgeStarOneForm
+#print axioms IndexTheory.integralTopForm_wedge_metricHodgeStarOneForm
+#check @IndexTheory.integralTopForm_wedge_metricHodgeStarTwoForm
+#print axioms IndexTheory.integralTopForm_wedge_metricHodgeStarTwoForm
+#check @IndexTheory.integralTopForm_wedge_metricHodgeStarThreeForm
+#print axioms IndexTheory.integralTopForm_wedge_metricHodgeStarThreeForm
+#check @IndexTheory.integralTopForm_wedge_twoForm
+#print axioms IndexTheory.integralTopForm_wedge_twoForm
+#check @IndexTheory.metricCodifferentialTwoForm_formalAdjoint
+#print axioms IndexTheory.metricCodifferentialTwoForm_formalAdjoint
+#check @IndexTheory.metricCodifferentialThreeForm_formalAdjoint
+#print axioms IndexTheory.metricCodifferentialThreeForm_formalAdjoint
+#check @IndexTheory.metricFormL2Inner_exteriorDerivative_codifferential_eq_zero
+#print axioms IndexTheory.metricFormL2Inner_exteriorDerivative_codifferential_eq_zero
+#check @IndexTheory.metricHodgeLaplacianTwoForm_pairing
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_pairing
+#check @IndexTheory.metricHodgeLaplacianTwoForm_energy
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_energy
+#check @IndexTheory.metricHodgeLaplacianTwoForm_symmetric
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_symmetric
+#check @IndexTheory.metricHodgeLaplacianTwoForm_eq_zero_iff
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_eq_zero_iff
+#check @DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal
+#print axioms DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal
+#check @DifferentialGeometry.Tensor.RSTensor.nabla_metricTraceFirstTwo0S_orthonormal
+#print axioms DifferentialGeometry.Tensor.RSTensor.nabla_metricTraceFirstTwo0S_orthonormal
+#check @IndexTheory.metricHodgeStarOneForm_covariantDerivative
+#print axioms IndexTheory.metricHodgeStarOneForm_covariantDerivative
+#check @IndexTheory.metricHodgeStarThreeForm_covariantDerivative
+#print axioms IndexTheory.metricHodgeStarThreeForm_covariantDerivative
+#check @DifferentialGeometry.Tensor0SBundle.totalNabla0SFun_toMultilinearSection_apply
+#print axioms DifferentialGeometry.Tensor0SBundle.totalNabla0SFun_toMultilinearSection_apply
+#check @IndexTheory.metricTensorTwoFormCurvaturePotential
+#print axioms IndexTheory.metricTensorTwoFormCurvaturePotential
+#check @IndexTheory.metricTensorTwoFormCurvaturePotential_apply
+#print axioms IndexTheory.metricTensorTwoFormCurvaturePotential_apply
+#check @IndexTheory.Analysis.injectiveCompactSelfAdjointEigenbasis
+#print axioms IndexTheory.Analysis.injectiveCompactSelfAdjointEigenbasis
+#check @IndexTheory.Analysis.injectiveCompactSelfAdjointEigenbasis_apply
+#print axioms IndexTheory.Analysis.injectiveCompactSelfAdjointEigenbasis_apply
+#check @IndexTheory.metricCodifferentialTwoForm_eq_neg_trace
+#print axioms IndexTheory.metricCodifferentialTwoForm_eq_neg_trace
+#check @IndexTheory.metricCodifferentialTwoForm_apply_orthonormal
+#print axioms IndexTheory.metricCodifferentialTwoForm_apply_orthonormal
+#check @IndexTheory.metricCodifferentialThreeForm_eq_neg_trace
+#print axioms IndexTheory.metricCodifferentialThreeForm_eq_neg_trace
+#check @IndexTheory.metricCodifferentialThreeForm_apply_orthonormal
+#print axioms IndexTheory.metricCodifferentialThreeForm_apply_orthonormal
+#check @DifferentialGeometry.DifferentialForm.exteriorDerivative_one_eq_covariant_of_torsion_eq_zero
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_one_eq_covariant_of_torsion_eq_zero
+#check @DifferentialGeometry.DifferentialForm.exteriorDerivative_one_eq_leviCivita
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_one_eq_leviCivita
+
+#check @IndexTheory.metricNabla0S_commutator
+#print axioms IndexTheory.metricNabla0S_commutator
+#check @DifferentialGeometry.DifferentialForm.exteriorDerivative_two_covariantDerivative
+#print axioms DifferentialGeometry.DifferentialForm.exteriorDerivative_two_covariantDerivative
+#check @IndexTheory.metricCodifferentialTwoForm_covariantDerivative_apply_orthonormal
+#print axioms IndexTheory.metricCodifferentialTwoForm_covariantDerivative_apply_orthonormal
+#check @IndexTheory.metricHodgeLaplacianTwoForm_covariant_expansion
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_covariant_expansion
+#check @IndexTheory.Analysis.smoothFormToAlternatingL2
+#print axioms IndexTheory.Analysis.smoothFormToAlternatingL2
+#check @IndexTheory.Analysis.smoothFormToAlternatingL2_coe
+#print axioms IndexTheory.Analysis.smoothFormToAlternatingL2_coe
+#check @IndexTheory.metricTwoFormCurvaturePotential_apply_basis
+#print axioms IndexTheory.metricTwoFormCurvaturePotential_apply_basis
+#check @IndexTheory.Analysis.compactSelfAdjointReducedResolvent
+#print axioms IndexTheory.Analysis.compactSelfAdjointReducedResolvent
+#check @IndexTheory.Analysis.compactSelfAdjointReducedResolvent_isSelfAdjoint
+#print axioms IndexTheory.Analysis.compactSelfAdjointReducedResolvent_isSelfAdjoint
+#check @IndexTheory.Analysis.compactSelfAdjointReducedResolvent_left
+#print axioms IndexTheory.Analysis.compactSelfAdjointReducedResolvent_left
+#check @IndexTheory.Analysis.compactSelfAdjointReducedResolvent_right
+#print axioms IndexTheory.Analysis.compactSelfAdjointReducedResolvent_right
+#check @IndexTheory.Analysis.compactSelfAdjointReducedResolvent_projection_left
+#print axioms IndexTheory.Analysis.compactSelfAdjointReducedResolvent_projection_left
+#check @IndexTheory.Analysis.compactSelfAdjointReducedResolvent_projection_right
+#print axioms IndexTheory.Analysis.compactSelfAdjointReducedResolvent_projection_right
+#check @IndexTheory.Analysis.smoothFormToTensor_inner
+#print axioms IndexTheory.Analysis.smoothFormToTensor_inner
+#check @IndexTheory.Analysis.smoothFormToAlternatingL2_inner
+#print axioms IndexTheory.Analysis.smoothFormToAlternatingL2_inner
+#check @IndexTheory.Analysis.smoothFormToAlternatingL2_injective
+#print axioms IndexTheory.Analysis.smoothFormToAlternatingL2_injective
+#check @IndexTheory.metricHodgeLaplacianTwoForm_weitzenbock
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_weitzenbock
+#check @DifferentialGeometry.Analysis.Laplacian.lpFunctionalCLM
+#print axioms DifferentialGeometry.Analysis.Laplacian.lpFunctionalCLM
+#check @DifferentialGeometry.Analysis.Laplacian.lpFunctionalCLM_apply
+#print axioms DifferentialGeometry.Analysis.Laplacian.lpFunctionalCLM_apply
+
+#check @DifferentialGeometry.Geometry.Connection.rawTensorConnLap_toRS0_eq_roughLap0SField
+#print axioms DifferentialGeometry.Geometry.Connection.rawTensorConnLap_toRS0_eq_roughLap0SField
+#check @IndexTheory.Analysis.tensorL2AlternatingProjection_eq_zero_of_finrank_lt
+#print axioms IndexTheory.Analysis.tensorL2AlternatingProjection_eq_zero_of_finrank_lt
+#check @IndexTheory.Analysis.tensorH1AlternatingProjection_eq_zero_of_finrank_lt
+#print axioms IndexTheory.Analysis.tensorH1AlternatingProjection_eq_zero_of_finrank_lt
+#check @DifferentialGeometry.DifferentialForm.closedFormToDeRham
+#print axioms DifferentialGeometry.DifferentialForm.closedFormToDeRham
+#check @DifferentialGeometry.DifferentialForm.closedFormToDeRham_surjective
+#print axioms DifferentialGeometry.DifferentialForm.closedFormToDeRham_surjective
+#check @DifferentialGeometry.DifferentialForm.closedFormToDeRham_eq_iff
+#print axioms DifferentialGeometry.DifferentialForm.closedFormToDeRham_eq_iff
+#check @IndexTheory.harmonicTwoFormToDeRham
+#print axioms IndexTheory.harmonicTwoFormToDeRham
+#check @IndexTheory.harmonicTwoFormToDeRham_injective
+#print axioms IndexTheory.harmonicTwoFormToDeRham_injective
+
+#check @IndexTheory.metricHodgeLaplacianTwoForm_hodgeStar_eq_zero_iff
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_hodgeStar_eq_zero_iff
+#check @IndexTheory.metricHodgeStarHarmonicTwoForm
+#print axioms IndexTheory.metricHodgeStarHarmonicTwoForm
+#check @IndexTheory.metricHodgeStarHarmonicTwoForm_coe
+#print axioms IndexTheory.metricHodgeStarHarmonicTwoForm_coe
+#check @IndexTheory.metricHodgeStarHarmonicTwoForm_apply_twice
+#print axioms IndexTheory.metricHodgeStarHarmonicTwoForm_apply_twice
+#check @IndexTheory.metricHodgeStarHarmonicTwoForm_symm
+#print axioms IndexTheory.metricHodgeStarHarmonicTwoForm_symm
+#check @IndexTheory.metricFormL2Inner_hodgeStarHarmonicTwoForm
+#print axioms IndexTheory.metricFormL2Inner_hodgeStarHarmonicTwoForm
+#check @IndexTheory.deRhamTwoFormPairing
+#print axioms IndexTheory.deRhamTwoFormPairing
+#check @IndexTheory.deRhamTwoFormPairing_closed
+#print axioms IndexTheory.deRhamTwoFormPairing_closed
+#check @IndexTheory.deRhamTwoFormPairing_symm
+#print axioms IndexTheory.deRhamTwoFormPairing_symm
+
+#check @IndexTheory.deRhamTwoFormPairing_harmonic
+#print axioms IndexTheory.deRhamTwoFormPairing_harmonic
+#check @IndexTheory.deRhamTwoFormPairing_harmonic_star
+#print axioms IndexTheory.deRhamTwoFormPairing_harmonic_star
+#check @IndexTheory.deRhamTwoFormPairing_harmonic_nondegenerate
+#print axioms IndexTheory.deRhamTwoFormPairing_harmonic_nondegenerate
+#check @IndexTheory.deRhamTwoFormPairing_pos_of_selfDual
+#print axioms IndexTheory.deRhamTwoFormPairing_pos_of_selfDual
+#check @IndexTheory.deRhamTwoFormPairing_neg_of_antiSelfDual
+#print axioms IndexTheory.deRhamTwoFormPairing_neg_of_antiSelfDual
+
+#check @LinearMap.trace_of_involutive
+#print axioms LinearMap.trace_of_involutive
+#check @LinearMap.sigPos_bilin_comp_of_involutive
+#print axioms LinearMap.sigPos_bilin_comp_of_involutive
+#check @LinearMap.sigNeg_bilin_comp_of_involutive
+#print axioms LinearMap.sigNeg_bilin_comp_of_involutive
+#check @IndexTheory.Analysis.metricHodgeLaplacianTwoForm_tensorH1_pairing
+#print axioms IndexTheory.Analysis.metricHodgeLaplacianTwoForm_tensorH1_pairing
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_smoothForm
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_smoothForm
+#check @IndexTheory.metricHodgeStarEigenspaceTwoForm
+#print axioms IndexTheory.metricHodgeStarEigenspaceTwoForm
+#check @IndexTheory.metricHodgeStarEigenspaceTwoForm_coe
+#print axioms IndexTheory.metricHodgeStarEigenspaceTwoForm_coe
+#check @IndexTheory.metricHodgeStarEigenspaceTwoForm_apply_twice
+#print axioms IndexTheory.metricHodgeStarEigenspaceTwoForm_apply_twice
+#check @IndexTheory.metricHodgeStarEigenspaceTwoForm_symm
+#print axioms IndexTheory.metricHodgeStarEigenspaceTwoForm_symm
+#check @IndexTheory.metricHodgeStarEigenspaceTwoForm_trace_eq_zero
+#print axioms IndexTheory.metricHodgeStarEigenspaceTwoForm_trace_eq_zero
+
+#check @IndexTheory.MetricCurvature4.negative_twoFormCurvaturePotential_conj_coordinates
+#print axioms IndexTheory.MetricCurvature4.negative_twoFormCurvaturePotential_conj_coordinates
+#check @IndexTheory.MetricCurvature4.trace_hodgeStar_negative_twoFormCurvaturePotential
+#print axioms IndexTheory.MetricCurvature4.trace_hodgeStar_negative_twoFormCurvaturePotential
+#check @IndexTheory.MetricCurvature4.trace_hodgeStar_negative_twoFormCurvaturePotential_sq
+#print axioms IndexTheory.MetricCurvature4.trace_hodgeStar_negative_twoFormCurvaturePotential_sq
+#check @IndexTheory.MetricCurvature4.sum_trace_hodgeStar_riemannOp_alternating_sq_eq_weyl_norm
+#print axioms IndexTheory.MetricCurvature4.sum_trace_hodgeStar_riemannOp_alternating_sq_eq_weyl_norm
+#check @IndexTheory.harmonicTwoForm_normSq_split
+#print axioms IndexTheory.harmonicTwoForm_normSq_split
+#check @IndexTheory.harmonicTwoForm_normSq_le
+#print axioms IndexTheory.harmonicTwoForm_normSq_le
+#check @IndexTheory.harmonicTwoForm_normSq_eq_iff
+#print axioms IndexTheory.harmonicTwoForm_normSq_eq_iff
+#check @IndexTheory.deRhamTwoFormPairing_changeMetric
+#print axioms IndexTheory.deRhamTwoFormPairing_changeMetric
+#check @IndexTheory.deRhamTwoFormPairing_opposite
+#print axioms IndexTheory.deRhamTwoFormPairing_opposite
+
+#check @IndexTheory.metricHodgeStarTwoFormEndomorphism
+#print axioms IndexTheory.metricHodgeStarTwoFormEndomorphism
+#check @IndexTheory.metricHodgeStarTwoFormEndomorphism_apply
+#print axioms IndexTheory.metricHodgeStarTwoFormEndomorphism_apply
+#check @IndexTheory.metricHodgeStarTwoFormEndomorphism_apply_section
+#print axioms IndexTheory.metricHodgeStarTwoFormEndomorphism_apply_section
+#check @IndexTheory.metricHodgeStarTwoFormEndomorphism_covariantDerivative
+#print axioms IndexTheory.metricHodgeStarTwoFormEndomorphism_covariantDerivative
+#check @IndexTheory.metricHodgeLaplacianTwoForm_eigenvalue_nonneg
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_eigenvalue_nonneg
+#check @IndexTheory.metricHodgeLaplacianTwoForm_eigenspace_eq_bot_of_neg
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_eigenspace_eq_bot_of_neg
+#check @IndexTheory.metricHodgeLaplacianTwoForm_eigenspaces_orthogonal
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_eigenspaces_orthogonal
+
+#check @IndexTheory.Analysis.alternatingTensorH1_hodgeEnergy_nonneg
+#print axioms IndexTheory.Analysis.alternatingTensorH1_hodgeEnergy_nonneg
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_hodge_bound
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_hodge_bound
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_inv_eigenvalue_sub_shift_nonneg
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_inv_eigenvalue_sub_shift_nonneg
+
+#check @IndexTheory.Analysis.alternatingTensorInclusion_isCompactOperator
+#print axioms IndexTheory.Analysis.alternatingTensorInclusion_isCompactOperator
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_isCompactOperator
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_isCompactOperator
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_eigenvalue_pos
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_eigenvalue_pos
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_eigenspace_finiteDimensional
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_eigenspace_finiteDimensional
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolventEigenbasis
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolventEigenbasis
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolventEigenbasis_apply
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolventEigenbasis_apply
+#check @IndexTheory.metricHodgeLaplacianTwoForm_eigenspace_finiteDimensional
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_eigenspace_finiteDimensional
+#check @IndexTheory.metricHodgeLaplacianTwoForm_ker_finiteDimensional
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_ker_finiteDimensional
+#check @IndexTheory.Analysis.twoFormCurvatureGreen
+#print axioms IndexTheory.Analysis.twoFormCurvatureGreen
+#check @IndexTheory.Analysis.twoFormCurvatureGreen_isSelfAdjoint
+#print axioms IndexTheory.Analysis.twoFormCurvatureGreen_isSelfAdjoint
+#check @IndexTheory.Analysis.twoFormCurvatureGreen_resolvent
+#print axioms IndexTheory.Analysis.twoFormCurvatureGreen_resolvent
+#check @IndexTheory.Analysis.twoFormCurvatureGreen_projection_left
+#print axioms IndexTheory.Analysis.twoFormCurvatureGreen_projection_left
+#check @IndexTheory.Analysis.twoFormCurvatureGreen_projection_right
+#print axioms IndexTheory.Analysis.twoFormCurvatureGreen_projection_right
+#check @IndexTheory.Analysis.twoFormCurvatureGreenSolution
+#print axioms IndexTheory.Analysis.twoFormCurvatureGreenSolution
+#check @IndexTheory.Analysis.twoFormCurvatureGreenSolution_inclusion
+#print axioms IndexTheory.Analysis.twoFormCurvatureGreenSolution_inclusion
+#check @IndexTheory.Analysis.twoFormCurvatureGreenSolution_spec
+#print axioms IndexTheory.Analysis.twoFormCurvatureGreenSolution_spec
+#check @IndexTheory.Analysis.exists_homTensorRSFieldApply_jet_bound
+#print axioms IndexTheory.Analysis.exists_homTensorRSFieldApply_jet_bound
+#check @IndexTheory.harmonic_exact_coexact_twoForm_normSq
+#print axioms IndexTheory.harmonic_exact_coexact_twoForm_normSq
+#check @IndexTheory.harmonic_exact_coexact_twoForm_sum_eq_zero_iff
+#print axioms IndexTheory.harmonic_exact_coexact_twoForm_sum_eq_zero_iff
+#check @IndexTheory.harmonic_exact_coexact_twoForm_unique
+#print axioms IndexTheory.harmonic_exact_coexact_twoForm_unique
+
+#check @IndexTheory.Analysis.tensorResolventToH2
+#print axioms IndexTheory.Analysis.tensorResolventToH2
+#check @IndexTheory.Analysis.tensorResolventToH2_toL2_apply
+#print axioms IndexTheory.Analysis.tensorResolventToH2_toL2_apply
+#check @IndexTheory.Analysis.tensorResolventToH2_toL2
+#print axioms IndexTheory.Analysis.tensorResolventToH2_toL2
+#check @IndexTheory.Analysis.tensorResolventToH2_norm
+#print axioms IndexTheory.Analysis.tensorResolventToH2_norm
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedSolutionH2
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedSolutionH2
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedSolutionH2_toL2_apply
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedSolutionH2_toL2_apply
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedSolutionH2_toL2
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedSolutionH2_toL2
+#check @IndexTheory.harmonicTwoFormPairing_sigPos
+#print axioms IndexTheory.harmonicTwoFormPairing_sigPos
+#check @IndexTheory.harmonicTwoFormPairing_sigNeg
+#print axioms IndexTheory.harmonicTwoFormPairing_sigNeg
+#check @IndexTheory.harmonicTwoFormPairing_signature_eq_trace
+#print axioms IndexTheory.harmonicTwoFormPairing_signature_eq_trace
+
+#check @DifferentialGeometry.Geometry.Connection.rawBundleEndomorphismConnLap_parallel_comp
+#print axioms DifferentialGeometry.Geometry.Connection.rawBundleEndomorphismConnLap_parallel_comp
+#check @IndexTheory.MetricCurvature4.trace_hodgeStar_rawConnLap_negative_twoFormCurvaturePotential
+#print axioms IndexTheory.MetricCurvature4.trace_hodgeStar_rawConnLap_negative_twoFormCurvaturePotential
+#check @IndexTheory.Analysis.twoFormHeatSemigroup
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_repr_apply
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_repr_apply
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_apply_basis
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_apply_basis
+
+#check @IndexTheory.Analysis.isSelfAdjoint_vadd_inverse
+#print axioms IndexTheory.Analysis.isSelfAdjoint_vadd_inverse
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_domain
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_domain
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_apply_resolvent
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_apply_resolvent
+
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_hodgeLaplacianTwoFormL2
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_hodgeLaplacianTwoFormL2
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_isSelfAdjoint
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_isSelfAdjoint
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_dense_domain
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_dense_domain
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_isClosed
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_isClosed
+
+#check @IndexTheory.Analysis.smoothFormToAlternatingL2_mem_hodgeLaplacianTwoFormL2_domain
+#print axioms IndexTheory.Analysis.smoothFormToAlternatingL2_mem_hodgeLaplacianTwoFormL2_domain
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_smoothFormToAlternatingL2
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_smoothFormToAlternatingL2
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_inner_nonneg
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_inner_nonneg
+
+#check @HilbertBasis.isSelfAdjoint_of_repr_apply
+#print axioms HilbertBasis.isSelfAdjoint_of_repr_apply
+
+#check @HilbertBasis.inner_nonneg_of_repr_apply
+#print axioms HilbertBasis.inner_nonneg_of_repr_apply
+
+#check @HilbertBasis.injective_of_repr_apply
+#print axioms HilbertBasis.injective_of_repr_apply
+
+#check @HilbertBasis.repr_apply_of_isSymmetric
+#print axioms HilbertBasis.repr_apply_of_isSymmetric
+
+#check @HilbertBasis.commute_of_repr_apply
+#print axioms HilbertBasis.commute_of_repr_apply
+
+#check @HilbertBasis.apply_eigenvector_of_repr_apply
+#print axioms HilbertBasis.apply_eigenvector_of_repr_apply
+
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_repr_apply
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_repr_apply
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_isSelfAdjoint
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_isSelfAdjoint
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_inner_nonneg
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_inner_nonneg
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_injective
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_injective
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_commute_resolvent
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_commute_resolvent
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_apply_of_resolvent_eigenvector
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_apply_of_resolvent_eigenvector
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_apply_smooth_eigenform
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_apply_smooth_eigenform
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_apply_harmonic
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_apply_harmonic
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_ker
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_ker
+
+#check @IndexTheory.Analysis.twoFormCurvatureGreen_mem_hodgeLaplacianTwoFormL2_domain
+#print axioms IndexTheory.Analysis.twoFormCurvatureGreen_mem_hodgeLaplacianTwoFormL2_domain
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_twoFormCurvatureGreen
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_twoFormCurvatureGreen
+
+#check @IndexTheory.Analysis.twoFormCurvatureGreen_hodgeLaplacianTwoFormL2
+#print axioms IndexTheory.Analysis.twoFormCurvatureGreen_hodgeLaplacianTwoFormL2
+
+#check @IndexTheory.metricHodgeStarTwoFormEndomorphism_radialTransport
+#print axioms IndexTheory.metricHodgeStarTwoFormEndomorphism_radialTransport
+
+#check @IndexTheory.metricHodgeStarTwoFormEndomorphism_parallelTransport
+#print axioms IndexTheory.metricHodgeStarTwoFormEndomorphism_parallelTransport
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportSection_hessian_center_eq_half_curvature
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportSection_hessian_center_eq_half_curvature
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroupDeriv
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroupDeriv
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_mem_hodgeLaplacianTwoFormL2_domain
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_mem_hodgeLaplacianTwoFormL2_domain
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_heatSemigroup
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_heatSemigroup
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_hasDerivAt
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_hasDerivAt
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroupDeriv_opNorm_le
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroupDeriv_opNorm_le
+
+#check @IndexTheory.Analysis.exists_hodgeLaplacianTwoFormL2_spectralGap
+#print axioms IndexTheory.Analysis.exists_hodgeLaplacianTwoFormL2_spectralGap
+
+#check @IndexTheory.Analysis.exists_twoFormHeatSemigroup_exponentialDecay
+#print axioms IndexTheory.Analysis.exists_twoFormHeatSemigroup_exponentialDecay
+
+
+#check @Real.pow_mul_exp_neg_mul_le_halfTime
+#print axioms Real.pow_mul_exp_neg_mul_le_halfTime
+
+#check @Real.summable_pow_mul_exp_neg_mul_of_halfTime
+#print axioms Real.summable_pow_mul_exp_neg_mul_of_halfTime
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_contMDiffOn
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_contMDiffOn
+
+#check @IndexTheory.radialHeatLeadingSection_contMDiffOn
+#print axioms IndexTheory.radialHeatLeadingSection_contMDiffOn
+
+#check @IndexTheory.Analysis.homTensorRSFieldHs
+#print axioms IndexTheory.Analysis.homTensorRSFieldHs
+
+#check @IndexTheory.Analysis.homTensorRSFieldHs_ccTensorToHs
+#print axioms IndexTheory.Analysis.homTensorRSFieldHs_ccTensorToHs
+
+#check @IndexTheory.Analysis.tensorHsInclusion_homTensorRSFieldHs
+#print axioms IndexTheory.Analysis.tensorHsInclusion_homTensorRSFieldHs
+
+#check @IndexTheory.Analysis.tensorHsTwoFormCurvaturePotential
+#print axioms IndexTheory.Analysis.tensorHsTwoFormCurvaturePotential
+
+#check @IndexTheory.Analysis.tensorHsTwoFormCurvaturePotential_smoothFormToTensor
+#print axioms IndexTheory.Analysis.tensorHsTwoFormCurvaturePotential_smoothFormToTensor
+
+#check @IndexTheory.Analysis.tensorHsTwoFormCurvaturePotential_toL2
+#print axioms IndexTheory.Analysis.tensorHsTwoFormCurvaturePotential_toL2
+
+#check @IndexTheory.Analysis.tensorHsInclusion_twoFormCurvaturePotential
+#print axioms IndexTheory.Analysis.tensorHsInclusion_twoFormCurvaturePotential
+
+#check @IndexTheory.Analysis.exists_smooth_of_twoFormCurvatureShiftedResolvent_eq
+#print axioms IndexTheory.Analysis.exists_smooth_of_twoFormCurvatureShiftedResolvent_eq
+
+#check @IndexTheory.Analysis.exists_smooth_twoFormCurvatureShiftedResolvent
+#print axioms IndexTheory.Analysis.exists_smooth_twoFormCurvatureShiftedResolvent
+
+#check @IndexTheory.Analysis.exists_smooth_twoFormCurvatureShiftedResolvent_eigenvector
+#print axioms IndexTheory.Analysis.exists_smooth_twoFormCurvatureShiftedResolvent_eigenvector
+
+#check @IndexTheory.Analysis.exists_smooth_twoFormCurvatureShiftedResolvent_projection
+#print axioms IndexTheory.Analysis.exists_smooth_twoFormCurvatureShiftedResolvent_projection
+
+#check @IndexTheory.Analysis.exists_smooth_twoFormCurvatureGreen
+#print axioms IndexTheory.Analysis.exists_smooth_twoFormCurvatureGreen
+
+#check @IndexTheory.Analysis.smoothTwoFormCurvatureGreen
+#print axioms IndexTheory.Analysis.smoothTwoFormCurvatureGreen
+
+#check @IndexTheory.Analysis.smoothTwoFormCurvatureGreen_toL2
+#print axioms IndexTheory.Analysis.smoothTwoFormCurvatureGreen_toL2
+
+#check @IndexTheory.Analysis.smoothTwoFormCurvatureKernelProjection
+#print axioms IndexTheory.Analysis.smoothTwoFormCurvatureKernelProjection
+
+#check @IndexTheory.Analysis.smoothTwoFormCurvatureKernelProjection_toL2
+#print axioms IndexTheory.Analysis.smoothTwoFormCurvatureKernelProjection_toL2
+
+#check @IndexTheory.Analysis.smoothTwoFormCurvatureKernelProjection_idem
+#print axioms IndexTheory.Analysis.smoothTwoFormCurvatureKernelProjection_idem
+
+#check @IndexTheory.Analysis.smoothTwoFormCurvatureGreen_projection
+#print axioms IndexTheory.Analysis.smoothTwoFormCurvatureGreen_projection
+
+#check @IndexTheory.Analysis.smoothTwoFormCurvatureKernelProjection_green
+#print axioms IndexTheory.Analysis.smoothTwoFormCurvatureKernelProjection_green
+
+#check @IndexTheory.metricHodgeLaplacianTwoForm_smoothProjection
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_smoothProjection
+
+#check @IndexTheory.metricHodgeLaplacianTwoForm_smoothGreen
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_smoothGreen
+
+#check @IndexTheory.smoothTwoFormCurvatureGreen_hodgeLaplacian
+#print axioms IndexTheory.smoothTwoFormCurvatureGreen_hodgeLaplacian
+
+
+#check @DifferentialGeometry.Geometry.Connection.contMDiffOn_rawBundleConnLap
+#print axioms DifferentialGeometry.Geometry.Connection.contMDiffOn_rawBundleConnLap
+
+#check @IndexTheory.radialHeatLeadingSection_laplacian_sub_potential_contMDiffOn
+#print axioms IndexTheory.radialHeatLeadingSection_laplacian_sub_potential_contMDiffOn
+
+
+#check @IndexTheory.Analysis.exists_twoFormEigenmodes_polynomial_count
+#print axioms IndexTheory.Analysis.exists_twoFormEigenmodes_polynomial_count
+
+#check @IndexTheory.Analysis.summable_twoFormHeat_weights
+#print axioms IndexTheory.Analysis.summable_twoFormHeat_weights
+
+#check @IndexTheory.Analysis.summable_twoFormHeat_moments
+#print axioms IndexTheory.Analysis.summable_twoFormHeat_moments
+
+#check @IndexTheory.Analysis.summable_twoFormStarHeat_diagonal
+#print axioms IndexTheory.Analysis.summable_twoFormStarHeat_diagonal
+
+#check @IndexTheory.Analysis.norm_tsum_twoFormStarHeat_diagonal_le
+#print axioms IndexTheory.Analysis.norm_tsum_twoFormStarHeat_diagonal_le
+
+#check @IndexTheory.Analysis.tendstoUniformlyOn_twoFormStarHeat_diagonal
+#print axioms IndexTheory.Analysis.tendstoUniformlyOn_twoFormStarHeat_diagonal
+
+
+#check @IndexTheory.smooth_twoForm_hodge_decomposition
+#print axioms IndexTheory.smooth_twoForm_hodge_decomposition
+
+#check @IndexTheory.smoothTwoFormCurvatureKernelProjection_eq_self_of_harmonic
+#print axioms IndexTheory.smoothTwoFormCurvatureKernelProjection_eq_self_of_harmonic
+
+#check @IndexTheory.smoothTwoFormCurvatureKernelProjection_residual_orthogonal
+#print axioms IndexTheory.smoothTwoFormCurvatureKernelProjection_residual_orthogonal
+
+#check @IndexTheory.smoothTwoFormCurvatureKernelProjection_exteriorDerivative
+#print axioms IndexTheory.smoothTwoFormCurvatureKernelProjection_exteriorDerivative
+
+#check @IndexTheory.smoothTwoFormCurvatureKernelProjection_codifferential
+#print axioms IndexTheory.smoothTwoFormCurvatureKernelProjection_codifferential
+
+#check @IndexTheory.closed_twoForm_sub_projection_eq_exteriorDerivative
+#print axioms IndexTheory.closed_twoForm_sub_projection_eq_exteriorDerivative
+
+#check @IndexTheory.harmonicTwoFormToDeRham_surjective
+#print axioms IndexTheory.harmonicTwoFormToDeRham_surjective
+
+#check @IndexTheory.harmonicTwoFormDeRhamEquiv
+#print axioms IndexTheory.harmonicTwoFormDeRhamEquiv
+
+#check @IndexTheory.harmonicTwoFormDeRhamEquiv_apply
+#print axioms IndexTheory.harmonicTwoFormDeRhamEquiv_apply
+
+#check @IndexTheory.harmonicTwoFormDeRhamEquiv_symm_closedFormToDeRham
+#print axioms IndexTheory.harmonicTwoFormDeRhamEquiv_symm_closedFormToDeRham
+
+#check @IndexTheory.deRhamCohomology_two_finiteDimensional
+#print axioms IndexTheory.deRhamCohomology_two_finiteDimensional
+
+#check @IndexTheory.deRhamTwoFormPairing_nondegenerate
+#print axioms IndexTheory.deRhamTwoFormPairing_nondegenerate
+
+#check @IndexTheory.deRhamTwoFormPairing_sigPos
+#print axioms IndexTheory.deRhamTwoFormPairing_sigPos
+
+#check @IndexTheory.deRhamTwoFormPairing_sigNeg
+#print axioms IndexTheory.deRhamTwoFormPairing_sigNeg
+
+#check @IndexTheory.deRhamTwoFormPairing_signature_eq_trace
+#print axioms IndexTheory.deRhamTwoFormPairing_signature_eq_trace
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportLinearMapAt_contMDiffOn
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportLinearMapAt_contMDiffOn
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingPullback_contMDiffOn
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingPullback_contMDiffOn
+
+
+#check @IndexTheory.smoothTwoFormCurvatureKernelProjection_hodgeStar
+#print axioms IndexTheory.smoothTwoFormCurvatureKernelProjection_hodgeStar
+
+#check @IndexTheory.smoothTwoFormCurvatureGreen_hodgeStar
+#print axioms IndexTheory.smoothTwoFormCurvatureGreen_hodgeStar
+
+#check @IndexTheory.Analysis.smoothFormToAlternatingL2_denseRange
+#print axioms IndexTheory.Analysis.smoothFormToAlternatingL2_denseRange
+
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_commute_hodgeStar
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_commute_hodgeStar
+
+#check @IndexTheory.Analysis.twoFormCurvatureKernelProjection_commute_hodgeStar
+#print axioms IndexTheory.Analysis.twoFormCurvatureKernelProjection_commute_hodgeStar
+
+#check @IndexTheory.Analysis.twoFormCurvatureGreen_commute_hodgeStar
+#print axioms IndexTheory.Analysis.twoFormCurvatureGreen_commute_hodgeStar
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_commute_hodgeStar
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_commute_hodgeStar
+
+#check @IndexTheory.Analysis.metricHodgeStarTwoFormL2_mem_hodgeLaplacianTwoFormL2_domain_iff
+#print axioms IndexTheory.Analysis.metricHodgeStarTwoFormL2_mem_hodgeLaplacianTwoFormL2_domain_iff
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_hodgeStar
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_hodgeStar
+
+#check @IndexTheory.Analysis.exists_smooth_hodge_eigenform_of_resolvent_eigenvector
+#print axioms IndexTheory.Analysis.exists_smooth_hodge_eigenform_of_resolvent_eigenvector
+
+#check @IndexTheory.Analysis.hodgeTwoFormResolventEigenspaceEquiv
+#print axioms IndexTheory.Analysis.hodgeTwoFormResolventEigenspaceEquiv
+
+#check @IndexTheory.Analysis.hodgeTwoFormResolventEigenspaceEquiv_apply_coe
+#print axioms IndexTheory.Analysis.hodgeTwoFormResolventEigenspaceEquiv_apply_coe
+
+#check @IndexTheory.Analysis.hodgeTwoFormResolventEigenspaceEquiv_symm_toL2
+#print axioms IndexTheory.Analysis.hodgeTwoFormResolventEigenspaceEquiv_symm_toL2
+
+#check @IndexTheory.Analysis.metricHodgeStarResolventEigenspaceTwoForm
+#print axioms IndexTheory.Analysis.metricHodgeStarResolventEigenspaceTwoForm
+
+#check @IndexTheory.Analysis.metricHodgeStarResolventEigenspaceTwoForm_coe
+#print axioms IndexTheory.Analysis.metricHodgeStarResolventEigenspaceTwoForm_coe
+
+#check @IndexTheory.Analysis.metricHodgeStarResolventEigenspaceTwoForm_trace
+#print axioms IndexTheory.Analysis.metricHodgeStarResolventEigenspaceTwoForm_trace
+
+#check @IndexTheory.Analysis.metricHodgeStarResolventEigenspaceTwoForm_trace_eq_zero
+#print axioms IndexTheory.Analysis.metricHodgeStarResolventEigenspaceTwoForm_trace_eq_zero
+
+#check @HilbertBasis.sum_inner_eq_trace_on_subspace
+#print axioms HilbertBasis.sum_inner_eq_trace_on_subspace
+
+#check @IndexTheory.radialHeatLeadingSection_weighted_source_contDiffOn
+#print axioms IndexTheory.radialHeatLeadingSection_weighted_source_contDiffOn
+
+
+#check @IndexTheory.Analysis.exists_smooth_twoFormHeatSemigroup
+#print axioms IndexTheory.Analysis.exists_smooth_twoFormHeatSemigroup
+
+#check @IndexTheory.Analysis.smoothTwoFormHeatSemigroup
+#print axioms IndexTheory.Analysis.smoothTwoFormHeatSemigroup
+
+#check @IndexTheory.Analysis.smoothTwoFormHeatSemigroup_toL2
+#print axioms IndexTheory.Analysis.smoothTwoFormHeatSemigroup_toL2
+
+#check @IndexTheory.Analysis.smoothTwoFormHeatSemigroup_apply_add
+#print axioms IndexTheory.Analysis.smoothTwoFormHeatSemigroup_apply_add
+
+
+#check @IndexTheory.Analysis.sum_twoFormStar_eigenbasis_eq_trace
+#print axioms IndexTheory.Analysis.sum_twoFormStar_eigenbasis_eq_trace
+
+#check @IndexTheory.Analysis.sum_twoFormStarHeat_eigenbasis_eq_weight_mul_trace
+#print axioms IndexTheory.Analysis.sum_twoFormStarHeat_eigenbasis_eq_weight_mul_trace
+
+#check @IndexTheory.Analysis.tsum_twoFormStarHeat_diagonal_eq_harmonic_trace
+#print axioms IndexTheory.Analysis.tsum_twoFormStarHeat_diagonal_eq_harmonic_trace
+
+#check @IndexTheory.Analysis.tsum_twoFormStarHeat_diagonal_eq_deRham_signature
+#print axioms IndexTheory.Analysis.tsum_twoFormStarHeat_diagonal_eq_deRham_signature
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_mdifferentiableWithinAt_variable
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_mdifferentiableWithinAt_variable
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_contMDiffOn_variable
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_contMDiffOn_variable
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_derivAlongWithin_variable
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_derivAlongWithin_variable
+
+#check @DifferentialGeometry.Integral.smul_deriv_radialIntegral_smul_add
+#print axioms DifferentialGeometry.Integral.smul_deriv_radialIntegral_smul_add
+
+#check @IndexTheory.radialHeatFirstSection
+#print axioms IndexTheory.radialHeatFirstSection
+
+#check @IndexTheory.radialHeatFirstSection_center
+#print axioms IndexTheory.radialHeatFirstSection_center
+
+#check @IndexTheory.radialHeatFirstSection_contMDiffOn
+#print axioms IndexTheory.radialHeatFirstSection_contMDiffOn
+
+#check @IndexTheory.radialHeatFirstSection_transport
+#print axioms IndexTheory.radialHeatFirstSection_transport
+
+#check @IndexTheory.Analysis.exists_uniform_twoFormHeat_evaluation_bound
+#print axioms IndexTheory.Analysis.exists_uniform_twoFormHeat_evaluation_bound
+#check @IndexTheory.Analysis.twoFormHeatEvaluation
+#print axioms IndexTheory.Analysis.twoFormHeatEvaluation
+#check @IndexTheory.Analysis.twoFormHeatEvaluation_apply
+#print axioms IndexTheory.Analysis.twoFormHeatEvaluation_apply
+#check @IndexTheory.Analysis.exists_uniform_twoFormHeat_evaluation_bound_Ici
+#print axioms IndexTheory.Analysis.exists_uniform_twoFormHeat_evaluation_bound_Ici
+#check @IndexTheory.Analysis.hodgeTwoFormEigenform
+#print axioms IndexTheory.Analysis.hodgeTwoFormEigenform
+#check @IndexTheory.Analysis.hodgeTwoFormEigenform_toL2
+#print axioms IndexTheory.Analysis.hodgeTwoFormEigenform_toL2
+#check @IndexTheory.Analysis.metricHodgeLaplacianTwoForm_eigenform
+#print axioms IndexTheory.Analysis.metricHodgeLaplacianTwoForm_eigenform
+#check @IndexTheory.Analysis.metricFormL2Inner_hodgeTwoFormEigenform
+#print axioms IndexTheory.Analysis.metricFormL2Inner_hodgeTwoFormEigenform
+#check @IndexTheory.Analysis.smoothTwoFormHeatSemigroup_eigenbasis
+#print axioms IndexTheory.Analysis.smoothTwoFormHeatSemigroup_eigenbasis
+#check @IndexTheory.metricExteriorInnerAt_sq_le
+#print axioms IndexTheory.metricExteriorInnerAt_sq_le
+#check @IndexTheory.abs_metricExteriorInnerAt_hodgeStarTwoForm_le
+#print axioms IndexTheory.abs_metricExteriorInnerAt_hodgeStarTwoForm_le
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_add
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_add
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_smul
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_smul
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_derivAlongWithin_jacobianWeight
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_derivAlongWithin_jacobianWeight
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingPullback_weighted_contDiffOn
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingPullback_weighted_contDiffOn
+#check @IndexTheory.radialHeatFirstSection_laplacian_sub_potential_contMDiffOn
+#print axioms IndexTheory.radialHeatFirstSection_laplacian_sub_potential_contMDiffOn
+#check @IndexTheory.radialHeatFirstSection_weighted_source_contDiffOn
+#print axioms IndexTheory.radialHeatFirstSection_weighted_source_contDiffOn
+#check @IndexTheory.radialHeatSecondSection
+#print axioms IndexTheory.radialHeatSecondSection
+#check @IndexTheory.radialHeatSecondSection_center
+#print axioms IndexTheory.radialHeatSecondSection_center
+#check @IndexTheory.radialHeatSecondSection_contMDiffOn
+#print axioms IndexTheory.radialHeatSecondSection_contMDiffOn
+#check @IndexTheory.radialHeatSecondSection_transport
+#print axioms IndexTheory.radialHeatSecondSection_transport
+
+#check @IndexTheory.Analysis.twoFormHeatEvaluationAdjoint
+#print axioms IndexTheory.Analysis.twoFormHeatEvaluationAdjoint
+#check @IndexTheory.Analysis.twoFormHeatEvaluationAdjoint_inner
+#print axioms IndexTheory.Analysis.twoFormHeatEvaluationAdjoint_inner
+#check @IndexTheory.Analysis.twoFormHeatKernel
+#print axioms IndexTheory.Analysis.twoFormHeatKernel
+#check @IndexTheory.Analysis.twoFormHeatKernel_inner
+#print axioms IndexTheory.Analysis.twoFormHeatKernel_inner
+#check @IndexTheory.Analysis.twoFormHeatKernel_adjoint
+#print axioms IndexTheory.Analysis.twoFormHeatKernel_adjoint
+#check @IndexTheory.Analysis.twoFormHeatKernel_inner_self_nonneg
+#print axioms IndexTheory.Analysis.twoFormHeatKernel_inner_self_nonneg
+#check @IndexTheory.Analysis.integrable_twoFormHeatKernel_apply
+#print axioms IndexTheory.Analysis.integrable_twoFormHeatKernel_apply
+#check @IndexTheory.Analysis.twoFormHeatKernel_integral
+#print axioms IndexTheory.Analysis.twoFormHeatKernel_integral
+
+#check @IndexTheory.Analysis.twoFormStarHeatDensity
+#print axioms IndexTheory.Analysis.twoFormStarHeatDensity
+#check @IndexTheory.Analysis.continuous_twoFormStarHeatDensity
+#print axioms IndexTheory.Analysis.continuous_twoFormStarHeatDensity
+#check @IndexTheory.Analysis.integrable_twoFormStarHeatDensity
+#print axioms IndexTheory.Analysis.integrable_twoFormStarHeatDensity
+#check @IndexTheory.Analysis.integral_twoFormStarHeatDensity_eq_deRham_signature
+#print axioms IndexTheory.Analysis.integral_twoFormStarHeatDensity_eq_deRham_signature
+
+#check @IndexTheory.Analysis.exists_twoFormCurvatureShiftedResolvent_sobolev
+#print axioms IndexTheory.Analysis.exists_twoFormCurvatureShiftedResolvent_sobolev
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolventPowerHs
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolventPowerHs
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolventPowerHs_toL2
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolventPowerHs_toL2
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolventPowerHs_toL2_comp
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolventPowerHs_toL2_comp
+#check @IndexTheory.Analysis.hasSum_twoFormHeatKernel_starTrace
+#print axioms IndexTheory.Analysis.hasSum_twoFormHeatKernel_starTrace
+#check @IndexTheory.Analysis.twoFormHeatKernel_starTrace_eq_tsum
+#print axioms IndexTheory.Analysis.twoFormHeatKernel_starTrace_eq_tsum
+#check @IndexTheory.Analysis.exists_uniform_twoFormHeat_covariantDerivative_bound
+#print axioms IndexTheory.Analysis.exists_uniform_twoFormHeat_covariantDerivative_bound
+#check @IndexTheory.Analysis.exists_twoFormHeat_chartDerivative_bound
+#print axioms IndexTheory.Analysis.exists_twoFormHeat_chartDerivative_bound
+#check @IndexTheory.Analysis.hasSum_twoFormHeatKernel_inner
+#print axioms IndexTheory.Analysis.hasSum_twoFormHeatKernel_inner
+#check @IndexTheory.Analysis.twoFormHeatKernelSection
+#print axioms IndexTheory.Analysis.twoFormHeatKernelSection
+#check @IndexTheory.Analysis.twoFormHeatKernelSection_apply
+#print axioms IndexTheory.Analysis.twoFormHeatKernelSection_apply
+#check @IndexTheory.metricHodgeStar_radialTwoForm_trace_eq_zero
+#print axioms IndexTheory.metricHodgeStar_radialTwoForm_trace_eq_zero
+#check @IndexTheory.metricHodgeStar_radialTwoFormConnection_trace_eq_zero
+#print axioms IndexTheory.metricHodgeStar_radialTwoFormConnection_trace_eq_zero
+#check @IndexTheory.metricHodgeStar_radialTwoFormHessian_trace
+#print axioms IndexTheory.metricHodgeStar_radialTwoFormHessian_trace
+#check @DifferentialGeometry.Integral.fderiv_fderiv_radialIntegral
+#print axioms DifferentialGeometry.Integral.fderiv_fderiv_radialIntegral
+#check @DifferentialGeometry.Integral.fderiv_fderiv_radialIntegral_zero
+#print axioms DifferentialGeometry.Integral.fderiv_fderiv_radialIntegral_zero
+#check @IndexTheory.radialHeatLeadingSection_hodgeStar_hessian_trace
+#print axioms IndexTheory.radialHeatLeadingSection_hodgeStar_hessian_trace
+#check @IndexTheory.radialHeatLeadingSection_hodgeStar_laplacian_trace
+#print axioms IndexTheory.radialHeatLeadingSection_hodgeStar_laplacian_trace
+#check @IndexTheory.metricHodgeStar_radialTwoFormConnectionProduct_hessian_center
+#print axioms IndexTheory.metricHodgeStar_radialTwoFormConnectionProduct_hessian_center
+#check @IndexTheory.metricHodgeStar_twoForm_curvature_slot_trace
+#print axioms IndexTheory.metricHodgeStar_twoForm_curvature_slot_trace
+#check @DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.abstractHessian_eq_fderiv_fderiv_expMap
+#print axioms DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.abstractHessian_eq_fderiv_fderiv_expMap
+
+#check @IndexTheory.Analysis.continuous_twoFormHeatKernel_starTrace
+#print axioms IndexTheory.Analysis.continuous_twoFormHeatKernel_starTrace
+#check @IndexTheory.Analysis.integrable_twoFormHeatKernel_starTrace
+#print axioms IndexTheory.Analysis.integrable_twoFormHeatKernel_starTrace
+#check @IndexTheory.Analysis.integral_twoFormHeatKernel_starTrace_eq_deRham_signature
+#print axioms IndexTheory.Analysis.integral_twoFormHeatKernel_starTrace_eq_deRham_signature
+#check @IndexTheory.metricHodgeStar_radialTwoFormLaplacian_trace_hessian_center
+#print axioms IndexTheory.metricHodgeStar_radialTwoFormLaplacian_trace_hessian_center
+
+#check @IndexTheory.Analysis.hasDerivAt_smoothTwoFormHeatSemigroup
+#print axioms IndexTheory.Analysis.hasDerivAt_smoothTwoFormHeatSemigroup
+#check @IndexTheory.Analysis.twoFormHeatKernel_add
+#print axioms IndexTheory.Analysis.twoFormHeatKernel_add
+#check @IndexTheory.Analysis.twoFormHeatKernelColumn
+#print axioms IndexTheory.Analysis.twoFormHeatKernelColumn
+#check @IndexTheory.Analysis.twoFormHeatKernelColumn_apply
+#print axioms IndexTheory.Analysis.twoFormHeatKernelColumn_apply
+#check @IndexTheory.Analysis.hasDerivAt_twoFormHeatKernel
+#print axioms IndexTheory.Analysis.hasDerivAt_twoFormHeatKernel
+#check @IndexTheory.Analysis.integrable_twoFormHeatKernel_convolution
+#print axioms IndexTheory.Analysis.integrable_twoFormHeatKernel_convolution
+#check @IndexTheory.Analysis.integral_twoFormHeatKernel_convolution
+#print axioms IndexTheory.Analysis.integral_twoFormHeatKernel_convolution
+
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_pow_smoothForm
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolvent_pow_smoothForm
+#check @IndexTheory.Analysis.exists_twoFormHeatSemigroup_smoothInput_sobolev_bound
+#print axioms IndexTheory.Analysis.exists_twoFormHeatSemigroup_smoothInput_sobolev_bound
+#check @IndexTheory.Analysis.tendsto_smoothTwoFormHeatSemigroup_toHs_zero
+#print axioms IndexTheory.Analysis.tendsto_smoothTwoFormHeatSemigroup_toHs_zero
+#check @IndexTheory.Analysis.tendstoUniformly_twoFormHeat_covariantDerivative_zero
+#print axioms IndexTheory.Analysis.tendstoUniformly_twoFormHeat_covariantDerivative_zero
+#check @IndexTheory.Analysis.exists_twoFormHeatSemigroup_sobolev_bound
+#print axioms IndexTheory.Analysis.exists_twoFormHeatSemigroup_sobolev_bound
+#check @IndexTheory.Analysis.exists_uniform_twoFormHeat_smallTime_fiberNormSq_bound
+#print axioms IndexTheory.Analysis.exists_uniform_twoFormHeat_smallTime_fiberNormSq_bound
+#check @IndexTheory.Analysis.exists_uniform_twoFormHeat_smoothInput_fiberNormSq_bound
+#print axioms IndexTheory.Analysis.exists_uniform_twoFormHeat_smoothInput_fiberNormSq_bound
+#check @IndexTheory.Analysis.exists_twoFormHeat_duhamel_fiberNormSq_bound
+#print axioms IndexTheory.Analysis.exists_twoFormHeat_duhamel_fiberNormSq_bound
+#check @IndexTheory.Analysis.eq_twoFormHeatSemigroup_add_integral_of_hasDerivAt
+#print axioms IndexTheory.Analysis.eq_twoFormHeatSemigroup_add_integral_of_hasDerivAt
+#check @IndexTheory.Analysis.twoFormHeatEquation_unique
+#print axioms IndexTheory.Analysis.twoFormHeatEquation_unique
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_sub_smoothTrajectory_eq_integral
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_sub_smoothTrajectory_eq_integral
+#check @IndexTheory.metricHodgeStar_radialTwoForm_curvaturePotential_trace_eq_zero
+#print axioms IndexTheory.metricHodgeStar_radialTwoForm_curvaturePotential_trace_eq_zero
+#check @IndexTheory.radialHeatLeadingSection_weighted_source_hodgeStar_trace
+#print axioms IndexTheory.radialHeatLeadingSection_weighted_source_hodgeStar_trace
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.alternating_hessian_apply_radial_center
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.alternating_hessian_apply_radial_center
+#check @IndexTheory.metricHodgeStarTwoFormEndomorphism_hessian
+#print axioms IndexTheory.metricHodgeStarTwoFormEndomorphism_hessian
+#check @DifferentialGeometry.Integral.map_radialIntegral
+#print axioms DifferentialGeometry.Integral.map_radialIntegral
+#check @DifferentialGeometry.Integral.radialIntegral_sum
+#print axioms DifferentialGeometry.Integral.radialIntegral_sum
+#check @DifferentialGeometry.Integral.radialIntegral_eventuallyEq
+#print axioms DifferentialGeometry.Integral.radialIntegral_eventuallyEq
+#check @DifferentialGeometry.Integral.fderiv_fderiv_mul_radialIntegral_zero
+#print axioms DifferentialGeometry.Integral.fderiv_fderiv_mul_radialIntegral_zero
+#check @IndexTheory.radialHeatCoefficientSection
+#print axioms IndexTheory.radialHeatCoefficientSection
+#check @IndexTheory.radialHeatCoefficientSection_zero
+#print axioms IndexTheory.radialHeatCoefficientSection_zero
+#check @IndexTheory.radialHeatCoefficientSection_one
+#print axioms IndexTheory.radialHeatCoefficientSection_one
+#check @IndexTheory.radialHeatCoefficientSection_two
+#print axioms IndexTheory.radialHeatCoefficientSection_two
+#check @IndexTheory.radialHeatCoefficientSection_succ_center
+#print axioms IndexTheory.radialHeatCoefficientSection_succ_center
+#check @IndexTheory.radialHeatCoefficientSection_contMDiffOn
+#print axioms IndexTheory.radialHeatCoefficientSection_contMDiffOn
+#check @IndexTheory.radialHeatCoefficientSection_transport
+#print axioms IndexTheory.radialHeatCoefficientSection_transport
+#check @DifferentialGeometry.Geometry.Connection.rawBundleConnLap_smul
+#print axioms DifferentialGeometry.Geometry.Connection.rawBundleConnLap_smul
+
+#check @DifferentialGeometry.Geometry.Connection.contMDiffOn_rawBundleConnLap_partial
+#print axioms DifferentialGeometry.Geometry.Connection.contMDiffOn_rawBundleConnLap_partial
+
+set_option pp.deepTerms true in
+#check @IndexTheory.radialHeatFirstSection_hodgeStar_trace_center
+#print axioms IndexTheory.radialHeatFirstSection_hodgeStar_trace_center
+set_option pp.deepTerms true in
+#check @IndexTheory.radialHeatFirstSection_hodgeStar_trace_radialIntegral
+#print axioms IndexTheory.radialHeatFirstSection_hodgeStar_trace_radialIntegral
+set_option pp.deepTerms true in
+#check @IndexTheory.radialHeatFirstSection_hodgeStar_trace_hessian_center
+#print axioms IndexTheory.radialHeatFirstSection_hodgeStar_trace_hessian_center
+set_option pp.deepTerms true in
+#check @IndexTheory.radialHeatSecondSection_hodgeStar_trace_center
+#print axioms IndexTheory.radialHeatSecondSection_hodgeStar_trace_center
+set_option pp.deepTerms true in
+#check @IndexTheory.radialHeatSecondSection_hodgeStar_trace_eq_weyl_norm
+#print axioms IndexTheory.radialHeatSecondSection_hodgeStar_trace_eq_weyl_norm
+set_option pp.deepTerms true in
+#check @IndexTheory.radialHeatSecondSection_hodgeStar_trace_gaussian_normalization
+#print axioms IndexTheory.radialHeatSecondSection_hodgeStar_trace_gaussian_normalization
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.bundleHeatCoefficientInCoordinates
+#print axioms DifferentialGeometry.Analysis.HeatEquation.bundleHeatCoefficientInCoordinates
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.contMDiffOn_bundleHeatCoefficientInCoordinates_partial
+#print axioms DifferentialGeometry.Analysis.HeatEquation.contMDiffOn_bundleHeatCoefficientInCoordinates_partial
+
+#lint- only unusedArguments simpNF checkType synTaut in IndexTheory
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Topology.Manifold.Sigma
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Topology.Manifold.OpenTarget
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Geometry.Metric.ExteriorPower
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Defs
+
+
+
+#lint- only unusedArguments simpNF checkType synTaut in IndexTheory.Algebra.ExteriorHodgeIsometry
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Geometry.Metric.BundleAlternating
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Analysis.Elliptic.Operator.Variational
+
+#check @DifferentialGeometry.Analysis.Sobolev.HebeyBlock.chartTrivInv_opNorm_isBounded_on_compact
+#print axioms DifferentialGeometry.Analysis.Sobolev.HebeyBlock.chartTrivInv_opNorm_isBounded_on_compact
+
+#check @DifferentialGeometry.Analysis.Sobolev.HebeyBlock.christoffelCorrection_opNorm_isBounded_on_pouTsupport
+#print axioms DifferentialGeometry.Analysis.Sobolev.HebeyBlock.christoffelCorrection_opNorm_isBounded_on_pouTsupport
+
+#check @DifferentialGeometry.Analysis.Sobolev.HebeyBlock.chartLeviCivitaParallelCLM_opNorm_isBounded_on_pouTsupport
+#print axioms DifferentialGeometry.Analysis.Sobolev.HebeyBlock.chartLeviCivitaParallelCLM_opNorm_isBounded_on_pouTsupport
+
+#lint- only unusedArguments simpNF checkType synTaut in DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
+
+#check @IndexTheory.Analysis.metricHodgeStarTwoFormL2
+#print axioms IndexTheory.Analysis.metricHodgeStarTwoFormL2
+
+#check @IndexTheory.Analysis.metricHodgeStarTwoFormL2_smoothForm
+#print axioms IndexTheory.Analysis.metricHodgeStarTwoFormL2_smoothForm
+
+#check @IndexTheory.Analysis.metricHodgeStarTwoFormL2_apply_twice
+#print axioms IndexTheory.Analysis.metricHodgeStarTwoFormL2_apply_twice
+
+#check @IndexTheory.Analysis.metricHodgeStarTwoFormL2_isSelfAdjoint
+#print axioms IndexTheory.Analysis.metricHodgeStarTwoFormL2_isSelfAdjoint
+
+#check @IndexTheory.Analysis.tensorHsEquivOfFractionalPower_addTwo_toL2_apply
+#print axioms IndexTheory.Analysis.tensorHsEquivOfFractionalPower_addTwo_toL2_apply
+
+#check @IndexTheory.Analysis.tensorHsEquivOfFractionalPower_addTwo_toL2
+#print axioms IndexTheory.Analysis.tensorHsEquivOfFractionalPower_addTwo_toL2
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_apply_radial
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_apply_radial
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_center
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_center
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_contMDiffAt
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_contMDiffAt
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_nabla_center_zero
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_nabla_center_zero
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_hessian_center_eq_half_curvature
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_hessian_center_eq_half_curvature
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_isCompactOperator
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_isCompactOperator
+
+#check @IndexTheory.Analysis.twoFormHeatSemigroup_denseRange
+#print axioms IndexTheory.Analysis.twoFormHeatSemigroup_denseRange
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_domain_eq_roughResolventRange
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_domain_eq_roughResolventRange
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_domain_eq_spectralH2
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_domain_eq_spectralH2
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_spectralH2_estimate
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_spectralH2_estimate
+
+#check @HilbertBasis.restrict_repr_injective_of_weighted_bound
+#print axioms HilbertBasis.restrict_repr_injective_of_weighted_bound
+
+#check @HilbertBasis.finiteDimensional_of_weighted_bound
+#print axioms HilbertBasis.finiteDimensional_of_weighted_bound
+
+#check @HilbertBasis.finrank_le_card_of_weighted_bound
+#print axioms HilbertBasis.finrank_le_card_of_weighted_bound
+
+#check @CovariantDerivative.hessian_smul
+#print axioms CovariantDerivative.hessian_smul
+
+#check @IndexTheory.radialHeatLeadingSection
+#print axioms IndexTheory.radialHeatLeadingSection
+
+#check @IndexTheory.radialHeatLeadingSection_center
+#print axioms IndexTheory.radialHeatLeadingSection_center
+
+#check @IndexTheory.radialHeatLeadingSection_contMDiffAt
+#print axioms IndexTheory.radialHeatLeadingSection_contMDiffAt
+
+#check @IndexTheory.radialHeatLeadingSection_hessian_center
+#print axioms IndexTheory.radialHeatLeadingSection_hessian_center
+
+#check @IndexTheory.rawBundleConnLap_radialHeatLeadingSection_center
+#print axioms IndexTheory.rawBundleConnLap_radialHeatLeadingSection_center
+
+#check @IndexTheory.twoFormLaplacian_radialHeatLeadingSection_center
+#print axioms IndexTheory.twoFormLaplacian_radialHeatLeadingSection_center
+
+
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_repr_apply
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_repr_apply
+
+#check @IndexTheory.Analysis.twoFormCurvatureShiftedResolventEigenbasis_mem_hodgeLaplacianTwoFormL2_domain
+#print axioms IndexTheory.Analysis.twoFormCurvatureShiftedResolventEigenbasis_mem_hodgeLaplacianTwoFormL2_domain
+
+#check @IndexTheory.Analysis.twoFormSpectralSubspace
+#print axioms IndexTheory.Analysis.twoFormSpectralSubspace
+
+#check @IndexTheory.Analysis.twoFormSpectralSubspace_le_hodgeLaplacianTwoFormL2_domain
+#print axioms IndexTheory.Analysis.twoFormSpectralSubspace_le_hodgeLaplacianTwoFormL2_domain
+
+#check @IndexTheory.Analysis.norm_hodgeLaplacianTwoFormL2_le_of_mem_spectralSubspace
+#print axioms IndexTheory.Analysis.norm_hodgeLaplacianTwoFormL2_le_of_mem_spectralSubspace
+
+#check @IndexTheory.Analysis.twoFormSpectralSubspace_finrank_le_roughModeCount
+#print axioms IndexTheory.Analysis.twoFormSpectralSubspace_finrank_le_roughModeCount
+
+#check @IndexTheory.Analysis.twoFormSpectralSubspace_finiteDimensional
+#print axioms IndexTheory.Analysis.twoFormSpectralSubspace_finiteDimensional
+
+#check @IndexTheory.Analysis.twoFormEigenmodes_le_finite
+#print axioms IndexTheory.Analysis.twoFormEigenmodes_le_finite
+
+#check @IndexTheory.Analysis.twoFormEigenmodes_count_le_roughModeCount
+#print axioms IndexTheory.Analysis.twoFormEigenmodes_count_le_roughModeCount
+
+#check @CovariantDerivative.derivAlongWithin_smul
+#print axioms CovariantDerivative.derivAlongWithin_smul
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_mdifferentiableOn_radial
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_mdifferentiableOn_radial
+
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_derivAlongWithin_radial
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radialTransportAlternatingSection_derivAlongWithin_radial
+
+#check @IndexTheory.radialHeatLeadingSection_weighted_parallel
+#print axioms IndexTheory.radialHeatLeadingSection_weighted_parallel
+
+#check @IndexTheory.radialHeatLeadingSection_transport
+#print axioms IndexTheory.radialHeatLeadingSection_transport
+
+#check @Real.summable_exp_neg_mul_of_polynomial_count
+#print axioms Real.summable_exp_neg_mul_of_polynomial_count
+
+set_option pp.deepTerms true in
+#check @IndexTheory.metricSignatureDensity4
+#print axioms IndexTheory.metricSignatureDensity4
+
+set_option pp.deepTerms true in
+#check @IndexTheory.metricSignatureDensity4_contMDiff
+#print axioms IndexTheory.metricSignatureDensity4_contMDiff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.metricSignatureDensity4_eq_weyl_norm
+#print axioms IndexTheory.metricSignatureDensity4_eq_weyl_norm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.integrableOn_metricSignatureDensity4_of_isCompact
+#print axioms IndexTheory.integrableOn_metricSignatureDensity4_of_isCompact
+
+set_option pp.deepTerms true in
+#check @IndexTheory.integrable_metricSignatureDensity4
+#print axioms IndexTheory.integrable_metricSignatureDensity4
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.rawBundleConnLap_congr_of_eventuallyEq
+#print axioms DifferentialGeometry.Geometry.Connection.rawBundleConnLap_congr_of_eventuallyEq
+
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.exists_smooth_radial_alternating_transport
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.exists_smooth_radial_alternating_transport
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.exists_smooth_alternating_transport_on_diagonal_branch
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.exists_smooth_alternating_transport_on_diagonal_branch
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.bundleHeatCoefficientInCoordinates_comp_linearEquiv
+#print axioms DifferentialGeometry.Analysis.HeatEquation.bundleHeatCoefficientInCoordinates_comp_linearEquiv
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.bundleHeatCoefficientInCoordinates_change_initial_frame
+#print axioms DifferentialGeometry.Analysis.HeatEquation.bundleHeatCoefficientInCoordinates_change_initial_frame
+
+set_option pp.deepTerms true in
+#check @IndexTheory.bundleHeatCoefficientInCoordinates_eventuallyEq_radialHeatCoefficient
+#print axioms IndexTheory.bundleHeatCoefficientInCoordinates_eventuallyEq_radialHeatCoefficient
+
+set_option pp.deepTerms true in
+#check @IndexTheory.radialHeatSecondSection_hodgeStar_trace_eq_metricSignatureDensity4
+#print axioms IndexTheory.radialHeatSecondSection_hodgeStar_trace_eq_metricSignatureDensity4
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.rawBundleConnLap_exp_smul
+#print axioms DifferentialGeometry.Geometry.Connection.rawBundleConnLap_exp_smul
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.rawBundleConnLap_add_at
+#print axioms DifferentialGeometry.Geometry.Connection.rawBundleConnLap_add_at
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.rawBundleConnLap_const_smul_at
+#print axioms DifferentialGeometry.Geometry.Connection.rawBundleConnLap_const_smul_at
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.rawBundleConnLap_finset_sum_at
+#print axioms DifferentialGeometry.Geometry.Connection.rawBundleConnLap_finset_sum_at
+
+set_option pp.deepTerms true in
+#check @CovariantDerivative.derivAlongWithin_comp
+#print axioms CovariantDerivative.derivAlongWithin_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.contMDiffOn_metricExteriorInnerAt_partial
+#print axioms IndexTheory.contMDiffOn_metricExteriorInnerAt_partial
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.contMDiffOn_iterate_rawBundleConnLap_sub_partial
+#print axioms DifferentialGeometry.Geometry.Connection.contMDiffOn_iterate_rawBundleConnLap_sub_partial
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_compact_bound_iterate_twoFormHeatOperator
+#print axioms IndexTheory.exists_compact_bound_iterate_twoFormHeatOperator
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.bundleGaussianPolynomial
+#print axioms DifferentialGeometry.Analysis.HeatEquation.bundleGaussianPolynomial
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.hasDerivAt_bundleGaussianPolynomial
+#print axioms DifferentialGeometry.Analysis.HeatEquation.hasDerivAt_bundleGaussianPolynomial
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.bundleGaussianPolynomial_residual_of_transport
+#print axioms DifferentialGeometry.Analysis.HeatEquation.bundleGaussianPolynomial_residual_of_transport
+
+set_option pp.deepTerms true in
+#check @IndexTheory.bundleHeatCoefficientInCoordinates_branch_eventuallyEq
+#print axioms IndexTheory.bundleHeatCoefficientInCoordinates_branch_eventuallyEq
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radial_alternating_transport_rescale
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radial_alternating_transport_rescale
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.radial_alternating_frame_parallel
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.radial_alternating_frame_parallel
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.derivAlongWithin_intrinsicGeodesic_one
+#print axioms DifferentialGeometry.Geometry.Connection.derivAlongWithin_intrinsicGeodesic_one
+
+set_option pp.deepTerms true in
+#check @IndexTheory.radialHeatCoefficientSection_gradient_transport
+#print axioms IndexTheory.radialHeatCoefficientSection_gradient_transport
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.gaussianConjugatedConnLap
+#print axioms DifferentialGeometry.Geometry.Connection.gaussianConjugatedConnLap
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.gaussianConjugatedConnLap_eq
+#print axioms DifferentialGeometry.Geometry.Connection.gaussianConjugatedConnLap_eq
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.contMDiffOn_gaussianConjugatedConnLap_partial
+#print axioms DifferentialGeometry.Geometry.Connection.contMDiffOn_gaussianConjugatedConnLap_partial
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.contMDiffOn_iterate_gaussianConjugatedConnLap_partial
+#print axioms DifferentialGeometry.Geometry.Connection.contMDiffOn_iterate_gaussianConjugatedConnLap_partial
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.gaussianConjugatedConnLap_iterate_eq
+#print axioms DifferentialGeometry.Geometry.Connection.gaussianConjugatedConnLap_iterate_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.radialHeatCoefficientSection_finite_parametrix_residual
+#print axioms IndexTheory.radialHeatCoefficientSection_finite_parametrix_residual
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.contMDiffAt_bundleGaussianPolynomial
+#print axioms DifferentialGeometry.Analysis.HeatEquation.contMDiffAt_bundleGaussianPolynomial
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.bundleGaussianPolynomial_cutoff_residual
+#print axioms DifferentialGeometry.Analysis.HeatEquation.bundleGaussianPolynomial_cutoff_residual
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_compact_gaussian_bound_iterate_twoFormHeatOperator
+#print axioms IndexTheory.exists_compact_gaussian_bound_iterate_twoFormHeatOperator
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_compact_bound_iterate_twoFormHeatOperator_gaussian
+#print axioms IndexTheory.exists_compact_bound_iterate_twoFormHeatOperator_gaussian
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_compact_bound_iterate_twoFormHeatOperator_gaussian_offDiagonal
+#print axioms IndexTheory.exists_compact_bound_iterate_twoFormHeatOperator_gaussian_offDiagonal
+
+set_option pp.deepTerms true in
+#check @CovariantDerivative.mdifferentiableWithinAt_linear_family_apply
+#print axioms CovariantDerivative.mdifferentiableWithinAt_linear_family_apply
+
+set_option pp.deepTerms true in
+#check @CovariantDerivative.derivAlongWithin_parallel_family_apply
+#print axioms CovariantDerivative.derivAlongWithin_parallel_family_apply
+
+set_option pp.deepTerms true in
+#check @CovariantDerivative.derivAlongWithin_parallel_family_inv_sqrt
+#print axioms CovariantDerivative.derivAlongWithin_parallel_family_inv_sqrt
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.bundleHeatCoefficientInCoordinates_transport
+#print axioms DifferentialGeometry.Analysis.HeatEquation.bundleHeatCoefficientInCoordinates_transport
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.exists_smooth_radial_alternating_frame_on_diagonal_branch
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.exists_smooth_radial_alternating_frame_on_diagonal_branch
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.exists_contMDiffOn_radial_alternating_heat_coefficients_joint
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.exists_contMDiffOn_radial_alternating_heat_coefficients_joint
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.rawBundleConnLap_gaussian_cutoff_commutator
+#print axioms DifferentialGeometry.Geometry.Connection.rawBundleConnLap_gaussian_cutoff_commutator
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.rawBundleConnLap_eq_zero_of_eventuallyEq_zero
+#print axioms DifferentialGeometry.Geometry.Connection.rawBundleConnLap_eq_zero_of_eventuallyEq_zero
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.cutoffSection_heat_residual_eq_zero_of_notMem_tsupport
+#print axioms DifferentialGeometry.Analysis.HeatEquation.cutoffSection_heat_residual_eq_zero_of_notMem_tsupport
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.iterate_rawBundleConnLap_sub_const_smul
+#print axioms DifferentialGeometry.Geometry.Connection.iterate_rawBundleConnLap_sub_const_smul
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.exists_contMDiff_cutoff_radial_alternating_heat_coefficients_joint
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.exists_contMDiff_cutoff_radial_alternating_heat_coefficients_joint
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.smoothFormToAlternatingL2_norm_sq_le_of_pointwise
+#print axioms IndexTheory.Analysis.smoothFormToAlternatingL2_norm_sq_le_of_pointwise
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_smoothFormToAlternatingL2_of_dominated_exterior_normSq
+#print axioms IndexTheory.Analysis.tendsto_smoothFormToAlternatingL2_of_dominated_exterior_normSq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.continuous_twoFormHeatKernel_apply
+#print axioms IndexTheory.Analysis.continuous_twoFormHeatKernel_apply
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.tendsto_integral_framed_gaussian_smul_polynomial
+#print axioms DifferentialGeometry.Analysis.HeatEquation.tendsto_integral_framed_gaussian_smul_polynomial
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.tendsto_integral_manifold_gaussian_smul_polynomial
+#print axioms DifferentialGeometry.Analysis.HeatEquation.tendsto_integral_manifold_gaussian_smul_polynomial
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_tendsto_integral_twoFormHeatKernel_radial_gaussian
+#print axioms IndexTheory.Analysis.exists_tendsto_integral_twoFormHeatKernel_radial_gaussian
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.deRham_signature_eq_integral_of_tendsto_twoFormHeatKernel_starTrace
+#print axioms IndexTheory.Analysis.deRham_signature_eq_integral_of_tendsto_twoFormHeatKernel_starTrace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.eventually_twoFormHeatKernel_pairing_sub_le
+#print axioms IndexTheory.Analysis.eventually_twoFormHeatKernel_pairing_sub_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.eventually_twoFormHeatKernel_sub_norm_le
+#print axioms IndexTheory.Analysis.eventually_twoFormHeatKernel_sub_norm_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.eventually_twoFormHeat_sub_norm_le_integral
+#print axioms IndexTheory.Analysis.eventually_twoFormHeat_sub_norm_le_integral
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_twoFormHeat_moving_time
+#print axioms IndexTheory.Analysis.tendsto_twoFormHeat_moving_time
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_twoFormHeat_shifted_column
+#print axioms IndexTheory.Analysis.tendsto_twoFormHeat_shifted_column
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.hodgeLaplacianTwoFormL2_isFormalAdjoint
+#print axioms IndexTheory.Analysis.hodgeLaplacianTwoFormL2_isFormalAdjoint
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.twoFormHeatEvaluationAdjoint_eq_heatSemigroup
+#print axioms IndexTheory.Analysis.twoFormHeatEvaluationAdjoint_eq_heatSemigroup
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.twoFormHeatEvaluationAdjoint_mem_hodgeLaplacianTwoFormL2_domain
+#print axioms IndexTheory.Analysis.twoFormHeatEvaluationAdjoint_mem_hodgeLaplacianTwoFormL2_domain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.hasDerivAt_twoFormHeatEvaluationAdjoint
+#print axioms IndexTheory.Analysis.hasDerivAt_twoFormHeatEvaluationAdjoint
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.hasDerivAt_twoFormHeat_pairing
+#print axioms IndexTheory.Analysis.hasDerivAt_twoFormHeat_pairing
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_twoFormHeat_terminal
+#print axioms IndexTheory.Analysis.tendsto_twoFormHeat_terminal
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_twoFormHeat_column_remainder_bound
+#print axioms IndexTheory.Analysis.exists_twoFormHeat_column_remainder_bound
+
+set_option pp.deepTerms true in
+#check @IndexTheory.metricExteriorInnerAt_hodgeStarTwoFormEndomorphism
+#print axioms IndexTheory.metricExteriorInnerAt_hodgeStarTwoFormEndomorphism
+
+set_option pp.deepTerms true in
+#check @IndexTheory.twoFormMetricData_inner_hodgeStarTwoFormEndomorphism
+#print axioms IndexTheory.twoFormMetricData_inner_hodgeStarTwoFormEndomorphism
+
+set_option pp.deepTerms true in
+#check @IndexTheory.abs_trace_hodgeStar_comp_le_of_fiber_bound
+#print axioms IndexTheory.abs_trace_hodgeStar_comp_le_of_fiber_bound
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.eventually_forall_metricExteriorInnerAt_sub_le_of_contMDiffOn
+#print axioms IndexTheory.Analysis.eventually_forall_metricExteriorInnerAt_sub_le_of_contMDiffOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_smoothFormToAlternatingL2_of_uniform_exterior_normSq
+#print axioms IndexTheory.Analysis.tendsto_smoothFormToAlternatingL2_of_uniform_exterior_normSq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.continuousAt_smoothFormToAlternatingL2_of_uniform_exterior_normSq
+#print axioms IndexTheory.Analysis.continuousAt_smoothFormToAlternatingL2_of_uniform_exterior_normSq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.hasDerivAt_smoothFormToAlternatingL2_of_uniform_remainder
+#print axioms IndexTheory.Analysis.hasDerivAt_smoothFormToAlternatingL2_of_uniform_remainder
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.hasDerivAt_smoothFormToAlternatingL2_of_uniform_deriv
+#print axioms IndexTheory.Analysis.hasDerivAt_smoothFormToAlternatingL2_of_uniform_deriv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_of_contMDiffOn
+#print axioms IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_of_contMDiffOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.hasDerivAt_smoothFormToAlternatingL2_of_contMDiffOn
+#print axioms IndexTheory.Analysis.hasDerivAt_smoothFormToAlternatingL2_of_contMDiffOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.deRham_signature_eq_integral_of_local_starTrace_expansion
+#print axioms IndexTheory.Analysis.deRham_signature_eq_integral_of_local_starTrace_expansion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_radial_gaussian_column_weak_limit_and_integral_bound
+#print axioms IndexTheory.Analysis.exists_radial_gaussian_column_weak_limit_and_integral_bound
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_radial_gaussian_column_shifted_initial_limit
+#print axioms IndexTheory.Analysis.exists_radial_gaussian_column_shifted_initial_limit
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Connection.rawBundleConnLap_alternating_toContinuousMultilinearMap
+#print axioms DifferentialGeometry.Geometry.Connection.rawBundleConnLap_alternating_toContinuousMultilinearMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.metricHodgeLaplacianTwoForm_apply_eq_neg_rawBundleConnLap_sub
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_apply_eq_neg_rawBundleConnLap_sub
+
+set_option pp.deepTerms true in
+#check @IndexTheory.rawBundleConnLap_sub_potential_eq_neg_metricHodgeLaplacianTwoForm
+#print axioms IndexTheory.rawBundleConnLap_sub_potential_eq_neg_metricHodgeLaplacianTwoForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.metricHodgeLaplacianTwoForm_add_smul_pow_coe
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_add_smul_pow_coe
+
+set_option pp.deepTerms true in
+#check @IndexTheory.metricHodgeLaplacianTwoForm_add_smul_pow_apply
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_add_smul_pow_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.iterate_rawBundleConnLap_sub_potential_coe
+#print axioms IndexTheory.iterate_rawBundleConnLap_sub_potential_coe
+
+set_option pp.deepTerms true in
+#check @IndexTheory.metricHodgeLaplacianTwoForm_pow_apply
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_pow_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.metricHodgeLaplacianTwoForm_add_smul_sq_apply
+#print axioms IndexTheory.metricHodgeLaplacianTwoForm_add_smul_sq_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_integral_twoFormHeatKernel_framed_gaussian_column
+#print axioms IndexTheory.Analysis.tendsto_integral_twoFormHeatKernel_framed_gaussian_column
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_eventually_integral_fiberNorm_framed_gaussian_column_le
+#print axioms IndexTheory.Analysis.exists_eventually_integral_fiberNorm_framed_gaussian_column_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_twoFormHeat_framed_gaussian_column_shifted
+#print axioms IndexTheory.Analysis.tendsto_twoFormHeat_framed_gaussian_column_shifted
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.bundleGaussianPolynomial_eq_framed_gaussian_column
+#print axioms IndexTheory.Analysis.bundleGaussianPolynomial_eq_framed_gaussian_column
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_twoFormHeat_gaussian_column_shifted
+#print axioms IndexTheory.Analysis.tendsto_twoFormHeat_gaussian_column_shifted
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnForm
+#print axioms IndexTheory.Analysis.gaussianColumnForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnForm_apply
+#print axioms IndexTheory.Analysis.gaussianColumnForm_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnDerivForm
+#print axioms IndexTheory.Analysis.gaussianColumnDerivForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnDerivForm_apply
+#print axioms IndexTheory.Analysis.gaussianColumnDerivForm_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.hasDerivAt_gaussianColumnForm
+#print axioms IndexTheory.Analysis.hasDerivAt_gaussianColumnForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.contMDiffOn_gaussianColumnForm
+#print axioms IndexTheory.Analysis.contMDiffOn_gaussianColumnForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.contMDiffOn_gaussianColumnDerivForm
+#print axioms IndexTheory.Analysis.contMDiffOn_gaussianColumnDerivForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.hasDerivAt_smoothFormToAlternatingL2_gaussianColumnForm
+#print axioms IndexTheory.Analysis.hasDerivAt_smoothFormToAlternatingL2_gaussianColumnForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_gaussianColumnForm
+#print axioms IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_gaussianColumnForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_gaussianColumnDerivForm
+#print axioms IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_gaussianColumnDerivForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.contMDiffOn_metricHodgeLaplacianTwoForm_partial
+#print axioms IndexTheory.Analysis.contMDiffOn_metricHodgeLaplacianTwoForm_partial
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.contMDiffOn_metricHodgeLaplacianTwoForm_add_smul_pow_partial
+#print axioms IndexTheory.Analysis.contMDiffOn_metricHodgeLaplacianTwoForm_add_smul_pow_partial
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnResidualForm
+#print axioms IndexTheory.Analysis.gaussianColumnResidualForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.contMDiffOn_gaussianColumnResidualForm
+#print axioms IndexTheory.Analysis.contMDiffOn_gaussianColumnResidualForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.hasDerivAt_smoothFormToAlternatingL2_gaussianColumnForm_sub_hodge
+#print axioms IndexTheory.Analysis.hasDerivAt_smoothFormToAlternatingL2_gaussianColumnForm_sub_hodge
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_metricHodgeLaplacianTwoForm_add_smul_pow
+#print axioms IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_metricHodgeLaplacianTwoForm_add_smul_pow
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_shiftedHodge_pow_gaussianColumnForm
+#print axioms IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_shiftedHodge_pow_gaussianColumnForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_shiftedHodge_pow_gaussianColumnResidualForm
+#print axioms IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_shiftedHodge_pow_gaussianColumnResidualForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_gaussianColumnResidualForm
+#print axioms IndexTheory.Analysis.continuousOn_smoothFormToAlternatingL2_gaussianColumnResidualForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.continuousWithinAt_smoothFormToAlternatingL2_shiftedHodge_sq_gaussianColumnForm
+#print axioms IndexTheory.Analysis.continuousWithinAt_smoothFormToAlternatingL2_shiftedHodge_sq_gaussianColumnForm
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.bundleGaussianPolynomial_eventuallyEq
+#print axioms DifferentialGeometry.Analysis.HeatEquation.bundleGaussianPolynomial_eventuallyEq
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Analysis.HeatEquation.bundleGaussianPolynomial_residual_of_eventuallyEq
+#print axioms DifferentialGeometry.Analysis.HeatEquation.bundleGaussianPolynomial_residual_of_eventuallyEq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.radialHeatCoefficientSection_finite_parametrix_residual_on_branch
+#print axioms IndexTheory.radialHeatCoefficientSection_finite_parametrix_residual_on_branch
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_radialGaussianColumnData
+#print axioms IndexTheory.exists_radialGaussianColumnData
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnResidualForm_apply
+#print axioms IndexTheory.Analysis.gaussianColumnResidualForm_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnResidualForm_apply_eq_heatResidual
+#print axioms IndexTheory.Analysis.gaussianColumnResidualForm_apply_eq_heatResidual
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.contMDiffOn_shiftedHodge_pow_gaussianColumnForm
+#print axioms IndexTheory.Analysis.contMDiffOn_shiftedHodge_pow_gaussianColumnForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.contMDiffOn_shiftedHodge_pow_gaussianColumnResidualForm
+#print axioms IndexTheory.Analysis.contMDiffOn_shiftedHodge_pow_gaussianColumnResidualForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_twoFormHeat_gaussianColumn_remainder_bound
+#print axioms IndexTheory.Analysis.exists_twoFormHeat_gaussianColumn_remainder_bound
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_jointGaussianColumnData
+#print axioms IndexTheory.exists_jointGaussianColumnData
+
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.exists_radial_alternating_heat_coefficients_joint_transport
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.exists_radial_alternating_heat_coefficients_joint_transport
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_integral_branch_gaussian_smul_polynomial_of_zero_mem
+#print axioms IndexTheory.Analysis.tendsto_integral_branch_gaussian_smul_polynomial_of_zero_mem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_integral_branch_gaussian_smul_polynomial
+#print axioms IndexTheory.Analysis.tendsto_integral_branch_gaussian_smul_polynomial
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.eventually_integral_abs_cutoff_branch_gaussian_le_two
+#print axioms IndexTheory.Analysis.eventually_integral_abs_cutoff_branch_gaussian_le_two
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_integral_twoFormHeatKernel_branch_gaussian_column
+#print axioms IndexTheory.Analysis.tendsto_integral_twoFormHeatKernel_branch_gaussian_column
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_eventually_integral_fiberNorm_branch_gaussian_column_le
+#print axioms IndexTheory.Analysis.exists_eventually_integral_fiberNorm_branch_gaussian_column_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_twoFormHeat_shifted_branch_gaussian_column
+#print axioms IndexTheory.Analysis.tendsto_twoFormHeat_shifted_branch_gaussian_column
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnDerivForm_apply_eq_deriv
+#print axioms IndexTheory.Analysis.gaussianColumnDerivForm_apply_eq_deriv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnResidualForm_apply_eq_raw
+#print axioms IndexTheory.Analysis.gaussianColumnResidualForm_apply_eq_raw
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnResidualForm_coe_eq_raw
+#print axioms IndexTheory.Analysis.gaussianColumnResidualForm_coe_eq_raw
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnResidualForm_coe_eq_heatResidual
+#print axioms IndexTheory.Analysis.gaussianColumnResidualForm_coe_eq_heatResidual
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.smoothFormToAlternatingL2_hodge_pow_norm_sq_le_of_pointwise
+#print axioms IndexTheory.Analysis.smoothFormToAlternatingL2_hodge_pow_norm_sq_le_of_pointwise
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnResidualForm_L2_bounds_of_pointwise
+#print axioms IndexTheory.Analysis.gaussianColumnResidualForm_L2_bounds_of_pointwise
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.gaussianColumnResidualForm_L2_bounds_of_pointwise_iterates
+#print axioms IndexTheory.Analysis.gaussianColumnResidualForm_L2_bounds_of_pointwise_iterates
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_compact_bound_iterate_twoFormHeatOperator_gaussian_source
+#print axioms IndexTheory.exists_compact_bound_iterate_twoFormHeatOperator_gaussian_source
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_compact_bound_iterate_twoFormHeatOperator_gaussian_column_offDiagonal
+#print axioms IndexTheory.exists_compact_bound_iterate_twoFormHeatOperator_gaussian_column_offDiagonal
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_bound_iterate_gaussianColumn_heatResidual
+#print axioms IndexTheory.exists_bound_iterate_gaussianColumn_heatResidual
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_bound_gaussianColumn_heatResidual_of_sections
+#print axioms IndexTheory.exists_bound_gaussianColumn_heatResidual_of_sections
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_bound_gaussianColumn_heatResidual
+#print axioms IndexTheory.exists_bound_gaussianColumn_heatResidual
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.smoothFormToAlternatingL2_shiftedHodge_pow_norm_sq_le_of_pointwise
+#print axioms IndexTheory.Analysis.smoothFormToAlternatingL2_shiftedHodge_pow_norm_sq_le_of_pointwise
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.smoothFormToAlternatingL2_shiftedHodge_sq_norm_le_of_pointwise_iterates
+#print axioms IndexTheory.Analysis.smoothFormToAlternatingL2_shiftedHodge_sq_norm_le_of_pointwise_iterates
+
+set_option pp.deepTerms true in
+#check @IndexTheory.metricHodgeStarTwoFormEndomorphism_trace_eq_zero
+#print axioms IndexTheory.metricHodgeStarTwoFormEndomorphism_trace_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.sq_apply_orthonormal_pair_le_metricExteriorInnerAt
+#print axioms IndexTheory.sq_apply_orthonormal_pair_le_metricExteriorInnerAt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.abs_metricHodgeStarTwoFormEndomorphism_apply_orthonormal_pair_le
+#print axioms IndexTheory.abs_metricHodgeStarTwoFormEndomorphism_apply_orthonormal_pair_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.abs_metricHodgeStarTwoFormEndomorphism_apply_sub_scaled_sum_le
+#print axioms IndexTheory.abs_metricHodgeStarTwoFormEndomorphism_apply_sub_scaled_sum_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.twoFormHeatKernel_starTrace_eq_remainder_add_coefficients
+#print axioms IndexTheory.twoFormHeatKernel_starTrace_eq_remainder_add_coefficients
+
+set_option pp.deepTerms true in
+#check @IndexTheory.abs_twoFormHeatKernel_starTrace_sub_metricSignatureDensity4_le
+#print axioms IndexTheory.abs_twoFormHeatKernel_starTrace_sub_metricSignatureDensity4_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_abs_twoFormHeatKernel_starTrace_sub_metricSignatureDensity4_le
+#print axioms IndexTheory.exists_abs_twoFormHeatKernel_starTrace_sub_metricSignatureDensity4_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.tendsto_twoFormHeatKernel_starTrace_metricSignatureDensity4
+#print axioms IndexTheory.tendsto_twoFormHeatKernel_starTrace_metricSignatureDensity4
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_twoFormHeatKernel_gaussianColumn_remainder_bound
+#print axioms IndexTheory.Analysis.exists_twoFormHeatKernel_gaussianColumn_remainder_bound
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_twoFormHeatKernel_branch_gaussianColumn_remainder_bound
+#print axioms IndexTheory.Analysis.exists_twoFormHeatKernel_branch_gaussianColumn_remainder_bound
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_jointCutoffCoefficientForms
+#print axioms IndexTheory.Analysis.exists_jointCutoffCoefficientForms
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_twoFormHeatKernel_diagonal_column_expansion_of_residual_bound
+#print axioms IndexTheory.Analysis.exists_twoFormHeatKernel_diagonal_column_expansion_of_residual_bound
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_twoFormHeatKernel_diagonal_column_expansion
+#print axioms IndexTheory.Analysis.exists_twoFormHeatKernel_diagonal_column_expansion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.gaussianColumn_cutoff_rawResidual_of_eventuallyEq
+#print axioms IndexTheory.gaussianColumn_cutoff_rawResidual_of_eventuallyEq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.jointGaussianColumn_cutoff_rawResidual
+#print axioms IndexTheory.jointGaussianColumn_cutoff_rawResidual
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_abs_twoFormHeatKernel_diagonal_starTrace_sub_metricSignatureDensity4_le
+#print axioms IndexTheory.Analysis.exists_abs_twoFormHeatKernel_diagonal_starTrace_sub_metricSignatureDensity4_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.tendsto_twoFormHeatKernel_diagonal_starTrace
+#print axioms IndexTheory.Analysis.tendsto_twoFormHeatKernel_diagonal_starTrace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.bundleHeatCoefficientInCoordinates_diagonalBranch_eventuallyEq
+#print axioms IndexTheory.bundleHeatCoefficientInCoordinates_diagonalBranch_eventuallyEq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_norm_sq_le_metricExteriorInnerAt_symmL
+#print axioms IndexTheory.exists_norm_sq_le_metricExteriorInnerAt_symmL
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_twoFormHeatKernel_branch_gaussianColumn_remainder_bound_of_raw_residual
+#print axioms IndexTheory.Analysis.exists_twoFormHeatKernel_branch_gaussianColumn_remainder_bound_of_raw_residual
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_twoFormHeatKernel_branch_diagonal_column_expansion
+#print axioms IndexTheory.Analysis.exists_twoFormHeatKernel_branch_diagonal_column_expansion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_near_bound_iterate_gaussianColumn_heatResidual_parameter
+#print axioms IndexTheory.exists_near_bound_iterate_gaussianColumn_heatResidual_parameter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_far_bound_iterate_gaussianColumn_heatResidual_parameter
+#print axioms IndexTheory.exists_far_bound_iterate_gaussianColumn_heatResidual_parameter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_bound_iterate_gaussianColumn_heatResidual_parameter
+#print axioms IndexTheory.exists_bound_iterate_gaussianColumn_heatResidual_parameter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.exists_bound_gaussianColumn_heatResidual_parameter
+#print axioms IndexTheory.exists_bound_gaussianColumn_heatResidual_parameter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.twoFormMetricData_inner_elementaryCovector_pair
+#print axioms IndexTheory.twoFormMetricData_inner_elementaryCovector_pair
+
+set_option pp.deepTerms true in
+#check @IndexTheory.abs_twoFormHeatKernel_starTrace_sub_metricSignatureDensity4_le_of_column_bound
+#print axioms IndexTheory.abs_twoFormHeatKernel_starTrace_sub_metricSignatureDensity4_le_of_column_bound
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.deRham_signature_eq_integral_metricSignatureDensity4_of_uniform_column_expansion
+#print axioms IndexTheory.Analysis.deRham_signature_eq_integral_metricSignatureDensity4_of_uniform_column_expansion
+set_option pp.deepTerms true in
+#check @DifferentialGeometry.Geometry.Riemannian.Variation.exists_radial_alternating_heat_coefficients_joint_residual
+#print axioms DifferentialGeometry.Geometry.Riemannian.Variation.exists_radial_alternating_heat_coefficients_joint_residual
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_uniform_twoFormHeatKernel_diagonal_column_expansion
+#print axioms IndexTheory.Analysis.exists_uniform_twoFormHeatKernel_diagonal_column_expansion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_norm_continuousLinearMapAt_le_of_twoFormMetricData_inner_le_two
+#print axioms IndexTheory.Analysis.exists_norm_continuousLinearMapAt_le_of_twoFormMetricData_inner_le_two
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_metricExteriorInnerAt_centre_le_of_contMDiffOn
+#print axioms IndexTheory.Analysis.exists_metricExteriorInnerAt_centre_le_of_contMDiffOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_uniform_radial_column_expansion_of_joint_column_expansion
+#print axioms IndexTheory.Analysis.exists_uniform_radial_column_expansion_of_joint_column_expansion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_uniform_twoFormHeatKernel_diagonal_radial_column_expansion
+#print axioms IndexTheory.Analysis.exists_uniform_twoFormHeatKernel_diagonal_radial_column_expansion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_uniform_twoFormHeatKernel_radial_column_expansion_of_isMetricNorm
+#print axioms IndexTheory.Analysis.exists_uniform_twoFormHeatKernel_radial_column_expansion_of_isMetricNorm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_uniform_twoFormHeatKernel_radial_column_expansion
+#print axioms IndexTheory.Analysis.exists_uniform_twoFormHeatKernel_radial_column_expansion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.deRham_signature_eq_integral_metricSignatureDensity4
+#print axioms IndexTheory.Analysis.deRham_signature_eq_integral_metricSignatureDensity4
+
+set_option pp.deepTerms true in
+#check @IndexTheory.pontryaginFormAt
+#print axioms IndexTheory.pontryaginFormAt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.pontryaginFormAt_apply
+#print axioms IndexTheory.pontryaginFormAt_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.pontryaginFormAt_apply_frame
+#print axioms IndexTheory.pontryaginFormAt_apply_frame
+
+set_option pp.deepTerms true in
+#check @IndexTheory.trace_riemannOp_comp_eq_tensor_sum
+#print axioms IndexTheory.trace_riemannOp_comp_eq_tensor_sum
+
+set_option pp.deepTerms true in
+#check @IndexTheory.pontryaginFormAt_eq_smul_metricVolumeFormAt
+#print axioms IndexTheory.pontryaginFormAt_eq_smul_metricVolumeFormAt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.formOfEqSmulVolume
+#print axioms IndexTheory.Analysis.formOfEqSmulVolume
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.formOfEqSmulVolume_apply
+#print axioms IndexTheory.Analysis.formOfEqSmulVolume_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_differentialForm_eq_of_eq_smul_volume
+#print axioms IndexTheory.Analysis.exists_differentialForm_eq_of_eq_smul_volume
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.topFormDensity_formOfEqSmulVolume
+#print axioms IndexTheory.Analysis.topFormDensity_formOfEqSmulVolume
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.pontryaginForm
+#print axioms IndexTheory.Analysis.pontryaginForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.pontryaginForm_apply
+#print axioms IndexTheory.Analysis.pontryaginForm_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.pontryaginForm_eq_of_orientation
+#print axioms IndexTheory.Analysis.pontryaginForm_eq_of_orientation
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.integralTopForm_formOfEqSmulVolume
+#print axioms IndexTheory.Analysis.integralTopForm_formOfEqSmulVolume
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.exists_differentialForm_integralTopForm_of_eq_smul_volume
+#print axioms IndexTheory.Analysis.exists_differentialForm_integralTopForm_of_eq_smul_volume
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.integralTopForm_pontryaginForm
+#print axioms IndexTheory.Analysis.integralTopForm_pontryaginForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.deRham_signature_eq_inv_mul_integralTopForm_of_eq_smul_volume
+#print axioms IndexTheory.Analysis.deRham_signature_eq_inv_mul_integralTopForm_of_eq_smul_volume
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.deRham_signature_eq_third_integral_pontryaginForm
+#print axioms IndexTheory.Analysis.deRham_signature_eq_third_integral_pontryaginForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.metricSignatureDensity4_opposite
+#print axioms IndexTheory.Analysis.metricSignatureDensity4_opposite
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.integralTopForm_pontryaginForm_changeMetric
+#print axioms IndexTheory.Analysis.integralTopForm_pontryaginForm_changeMetric
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.abs_weyl_sub_le_two_pfaffianCoefficient
+#print axioms IndexTheory.Analysis.abs_weyl_sub_le_two_pfaffianCoefficient
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.IsEinsteinMetric
+#print axioms IndexTheory.Analysis.IsEinsteinMetric
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.three_mul_abs_metricSignatureDensity4_le
+#print axioms IndexTheory.Analysis.three_mul_abs_metricSignatureDensity4_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.Analysis.hitchinThorpe_inequality
+#print axioms IndexTheory.Analysis.hitchinThorpe_inequality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.faceMap_zero
+#print axioms IndexTheory.DeRham.faceMap_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.faceMap_succ
+#print axioms IndexTheory.DeRham.faceMap_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isClosed_stdSimplexAff
+#print axioms IndexTheory.DeRham.isClosed_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.stdSimplexAff_subset_Icc
+#print axioms IndexTheory.DeRham.stdSimplexAff_subset_Icc
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isCompact_stdSimplexAff
+#print axioms IndexTheory.DeRham.isCompact_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.measurableSet_stdSimplexAff
+#print axioms IndexTheory.DeRham.measurableSet_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.insertNth_mem_stdSimplexAff_iff
+#print axioms IndexTheory.DeRham.insertNth_mem_stdSimplexAff_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasDerivAt_insertNth
+#print axioms IndexTheory.DeRham.hasDerivAt_insertNth
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integral_Icc_fderiv_insertNth
+#print axioms IndexTheory.DeRham.integral_Icc_fderiv_insertNth
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.slantCoord_mem_stdSimplexAff
+#print axioms IndexTheory.DeRham.slantCoord_mem_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.zeroCoord_mem_stdSimplexAff
+#print axioms IndexTheory.DeRham.zeroCoord_mem_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.continuous_slantCoord
+#print axioms IndexTheory.DeRham.continuous_slantCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.continuous_zeroCoord
+#print axioms IndexTheory.DeRham.continuous_zeroCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integral_indicator_insertNth
+#print axioms IndexTheory.DeRham.integral_indicator_insertNth
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integral_stdSimplexAff_fderiv_coord
+#print axioms IndexTheory.DeRham.integral_stdSimplexAff_fderiv_coord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.setIntegral_stdSimplexAff_comp
+#print axioms IndexTheory.DeRham.setIntegral_stdSimplexAff_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.slantShear
+#print axioms IndexTheory.DeRham.slantShear
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.slantShear_zero
+#print axioms IndexTheory.DeRham.slantShear_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.slantShear_succ
+#print axioms IndexTheory.DeRham.slantShear_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tail_slantShear
+#print axioms IndexTheory.DeRham.tail_slantShear
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sum_slantShear
+#print axioms IndexTheory.DeRham.sum_slantShear
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.slantShear_slantShear
+#print axioms IndexTheory.DeRham.slantShear_slantShear
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.slantShear_mem_stdSimplexAff_iff
+#print axioms IndexTheory.DeRham.slantShear_mem_stdSimplexAff_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.measurePreserving_slantShear
+#print axioms IndexTheory.DeRham.measurePreserving_slantShear
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.slantShearEquiv
+#print axioms IndexTheory.DeRham.slantShearEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.slantShearEquiv_apply
+#print axioms IndexTheory.DeRham.slantShearEquiv_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.measurePreserving_slantShearEquiv
+#print axioms IndexTheory.DeRham.measurePreserving_slantShearEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.preimage_slantShearEquiv_stdSimplexAff
+#print axioms IndexTheory.DeRham.preimage_slantShearEquiv_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.insertTailEquiv
+#print axioms IndexTheory.DeRham.insertTailEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.insertTailEquiv_apply
+#print axioms IndexTheory.DeRham.insertTailEquiv_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.measurePreserving_insertTailEquiv
+#print axioms IndexTheory.DeRham.measurePreserving_insertTailEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.preimage_insertTailEquiv_stdSimplexAff
+#print axioms IndexTheory.DeRham.preimage_insertTailEquiv_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.slantCoord_succ_eq
+#print axioms IndexTheory.DeRham.slantCoord_succ_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integral_slantCoord_succ
+#print axioms IndexTheory.DeRham.integral_slantCoord_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integral_slantCoord_eq_slantCoord_zero
+#print axioms IndexTheory.DeRham.integral_slantCoord_eq_slantCoord_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_modelSpaceForm
+#print axioms IndexTheory.DeRham.contDiff_modelSpaceForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_modelSpace_apply
+#print axioms IndexTheory.DeRham.exteriorDerivative_modelSpace_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel
+#print axioms IndexTheory.DeRham.pullbackModel
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel_eq_pullback
+#print axioms IndexTheory.DeRham.pullbackModel_eq_pullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_pullbackModel
+#print axioms IndexTheory.DeRham.contDiff_pullbackModel
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extDeriv_pullbackModel
+#print axioms IndexTheory.DeRham.extDeriv_pullbackModel
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel_comp
+#print axioms IndexTheory.DeRham.pullbackModel_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_slantCoord
+#print axioms IndexTheory.DeRham.contDiff_slantCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_zeroCoord
+#print axioms IndexTheory.DeRham.contDiff_zeroCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_faceMap
+#print axioms IndexTheory.DeRham.contDiff_faceMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.facePullback_pullbackModel
+#print axioms IndexTheory.DeRham.facePullback_pullbackModel
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiff_comp_faceMap
+#print axioms IndexTheory.DeRham.contMDiff_comp_faceMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel_add
+#print axioms IndexTheory.DeRham.pullbackModel_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel_smul
+#print axioms IndexTheory.DeRham.pullbackModel_smul
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.insertNthLM
+#print axioms IndexTheory.DeRham.insertNthLM
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.coordSumLM
+#print axioms IndexTheory.DeRham.coordSumLM
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.zeroCoord_eq_insertNthLM
+#print axioms IndexTheory.DeRham.zeroCoord_eq_insertNthLM
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.slantCoord_eq_add
+#print axioms IndexTheory.DeRham.slantCoord_eq_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasFDerivAt_zeroCoord
+#print axioms IndexTheory.DeRham.hasFDerivAt_zeroCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasFDerivAt_slantCoord
+#print axioms IndexTheory.DeRham.hasFDerivAt_slantCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.fderiv_zeroCoord_apply
+#print axioms IndexTheory.DeRham.fderiv_zeroCoord_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.fderiv_slantCoord_apply
+#print axioms IndexTheory.DeRham.fderiv_slantCoord_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.insertNth_zero_single
+#print axioms IndexTheory.DeRham.insertNth_zero_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.insertNth_slant_single
+#print axioms IndexTheory.DeRham.insertNth_slant_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.alternating_apply_single_succ_sub_single_zero
+#print axioms IndexTheory.DeRham.alternating_apply_single_succ_sub_single_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.facePullback_succ_apply_stdBasis
+#print axioms IndexTheory.DeRham.facePullback_succ_apply_stdBasis
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.facePullback_zero_apply_stdBasis
+#print axioms IndexTheory.DeRham.facePullback_zero_apply_stdBasis
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extDeriv_apply_stdBasis
+#print axioms IndexTheory.DeRham.extDeriv_apply_stdBasis
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralStd_extDeriv_of_fubini_slantChange
+#print axioms IndexTheory.DeRham.integralStd_extDeriv_of_fubini_slantChange
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralStd_extDeriv
+#print axioms IndexTheory.DeRham.integralStd_extDeriv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.succAbove_succ_succAbove
+#print axioms IndexTheory.DeRham.succAbove_succ_succAbove
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.insertNth_succ_insertNth
+#print axioms IndexTheory.DeRham.insertNth_succ_insertNth
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.faceMap_succ_comp_faceMap
+#print axioms IndexTheory.DeRham.faceMap_succ_comp_faceMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex
+#print axioms IndexTheory.DeRham.SmoothSimplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.face
+#print axioms IndexTheory.DeRham.SmoothSimplex.face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.face_val
+#print axioms IndexTheory.DeRham.SmoothSimplex.face_val
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.face_face
+#print axioms IndexTheory.DeRham.SmoothSimplex.face_face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothCochain
+#print axioms IndexTheory.DeRham.SmoothCochain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary
+#print axioms IndexTheory.DeRham.smoothCoboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_apply
+#print axioms IndexTheory.DeRham.smoothCoboundary_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_smoothCoboundary
+#print axioms IndexTheory.DeRham.smoothCoboundary_smoothCoboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_comp_smoothCoboundary
+#print axioms IndexTheory.DeRham.smoothCoboundary_comp_smoothCoboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCochainComplex
+#print axioms IndexTheory.DeRham.smoothCochainComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCochainComplex_X
+#print axioms IndexTheory.DeRham.smoothCochainComplex_X
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCochainComplex_d
+#print axioms IndexTheory.DeRham.smoothCochainComplex_d
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSingularCohomology
+#print axioms IndexTheory.DeRham.smoothSingularCohomology
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass
+#print axioms IndexTheory.DeRham.smoothCocycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass_surjective
+#print axioms IndexTheory.DeRham.smoothCocycleClass_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass_eq_iff
+#print axioms IndexTheory.DeRham.smoothCocycleClass_eq_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass_coboundary
+#print axioms IndexTheory.DeRham.smoothCocycleClass_coboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCocycleMap
+#print axioms IndexTheory.DeRham.deRhamCocycleMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCocycleMap_apply
+#print axioms IndexTheory.DeRham.deRhamCocycleMap_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamToSmoothCohomology
+#print axioms IndexTheory.DeRham.deRhamToSmoothCohomology
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamToSmoothCohomology_closedFormToDeRham
+#print axioms IndexTheory.DeRham.deRhamToSmoothCohomology_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamToSmoothCohomology_mk
+#print axioms IndexTheory.DeRham.deRhamToSmoothCohomology_mk
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.removeNth_succ_vecCons
+#print axioms IndexTheory.DeRham.removeNth_succ_vecCons
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.insertLeftCLM
+#print axioms IndexTheory.DeRham.insertLeftCLM
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.insertLeftCLM_apply
+#print axioms IndexTheory.DeRham.insertLeftCLM_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.alternatizeUncurryFin_insertLeft_comp_add
+#print axioms IndexTheory.DeRham.alternatizeUncurryFin_insertLeft_comp_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cone_integrand_identity
+#print axioms IndexTheory.DeRham.cone_integrand_identity
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.fderiv_partial_fst_eq
+#print axioms IndexTheory.DeRham.fderiv_partial_fst_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiffOn_fderiv_partial_fst
+#print axioms IndexTheory.DeRham.contDiffOn_fderiv_partial_fst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.continuousOn_fderiv_partial_fst
+#print axioms IndexTheory.DeRham.continuousOn_fderiv_partial_fst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.intervalIntegrable_fderiv_partial_of_tube
+#print axioms IndexTheory.DeRham.intervalIntegrable_fderiv_partial_of_tube
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasFDerivAt_intervalIntegral_of_tube
+#print axioms IndexTheory.DeRham.hasFDerivAt_intervalIntegral_of_tube
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiffOn_intervalIntegral_of_tube_nat
+#print axioms IndexTheory.DeRham.contDiffOn_intervalIntegral_of_tube_nat
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiffOn_intervalIntegral_of_tube
+#print axioms IndexTheory.DeRham.contDiffOn_intervalIntegral_of_tube
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.coneIntegrand
+#print axioms IndexTheory.DeRham.coneIntegrand
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.coneOp
+#print axioms IndexTheory.DeRham.coneOp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.coneOp_apply
+#print axioms IndexTheory.DeRham.coneOp_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_coneLine
+#print axioms IndexTheory.DeRham.contDiff_coneLine
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiffOn_coneIntegrand
+#print axioms IndexTheory.DeRham.contDiffOn_coneIntegrand
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiffOn_coneOp
+#print axioms IndexTheory.DeRham.contDiffOn_coneOp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasFDerivAt_coneIntegrand
+#print axioms IndexTheory.DeRham.hasFDerivAt_coneIntegrand
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.fderiv_coneIntegrand_eqOn
+#print axioms IndexTheory.DeRham.fderiv_coneIntegrand_eqOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasFDerivAt_coneOp
+#print axioms IndexTheory.DeRham.hasFDerivAt_coneOp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasDerivAt_conePath
+#print axioms IndexTheory.DeRham.hasDerivAt_conePath
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extDeriv_coneOp_add_coneOp_extDeriv
+#print axioms IndexTheory.DeRham.extDeriv_coneOp_add_coneOp_extDeriv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_extDeriv_eq_of_starConvex
+#print axioms IndexTheory.DeRham.exists_extDeriv_eq_of_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_extDeriv_eq_of_convex
+#print axioms IndexTheory.DeRham.exists_extDeriv_eq_of_convex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integrableOn_stdSimplexAff_of_continuous
+#print axioms IndexTheory.DeRham.integrableOn_stdSimplexAff_of_continuous
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralStd_add
+#print axioms IndexTheory.DeRham.integralStd_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralStd_smul
+#print axioms IndexTheory.DeRham.integralStd_smul
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex
+#print axioms IndexTheory.DeRham.integralSimplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_add
+#print axioms IndexTheory.DeRham.integralSimplex_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_smul
+#print axioms IndexTheory.DeRham.integralSimplex_smul
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_exteriorDerivative
+#print axioms IndexTheory.DeRham.integralSimplex_exteriorDerivative
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCochainMap
+#print axioms IndexTheory.DeRham.deRhamCochainMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCochainMap_apply
+#print axioms IndexTheory.DeRham.deRhamCochainMap_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCochainMap_exteriorDerivative
+#print axioms IndexTheory.DeRham.deRhamCochainMap_exteriorDerivative
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom
+#print axioms IndexTheory.DeRham.deRhamHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom_mk
+#print axioms IndexTheory.DeRham.deRhamHom_mk
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.formCoord
+#print axioms IndexTheory.DeRham.formCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiffAt_section_iff_formCoord
+#print axioms IndexTheory.DeRham.contMDiffAt_section_iff_formCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiffAt_opens_section_iff
+#print axioms IndexTheory.DeRham.contMDiffAt_opens_section_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.formCoord_smul
+#print axioms IndexTheory.DeRham.formCoord_smul
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extendByZero
+#print axioms IndexTheory.DeRham.extendByZero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extendByZero_of_mem
+#print axioms IndexTheory.DeRham.extendByZero_of_mem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extendByZero_val
+#print axioms IndexTheory.DeRham.extendByZero_val
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiffAt_formCoord_extendByZero
+#print axioms IndexTheory.DeRham.contMDiffAt_formCoord_extendByZero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.formOfCoord
+#print axioms IndexTheory.DeRham.formOfCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.formOfCoord_apply
+#print axioms IndexTheory.DeRham.formOfCoord_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.formOnOpensOfCoord
+#print axioms IndexTheory.DeRham.formOnOpensOfCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.formOnOpensOfCoord_apply
+#print axioms IndexTheory.DeRham.formOnOpensOfCoord_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullback_subtype_val_apply
+#print axioms IndexTheory.DeRham.pullback_subtype_val_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullback_inclusion_apply
+#print axioms IndexTheory.DeRham.pullback_inclusion_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.formCoord_apply_congr
+#print axioms IndexTheory.DeRham.formCoord_apply_congr
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiffAt_formCoord_smul_extendByZero
+#print axioms IndexTheory.DeRham.contMDiffAt_formCoord_smul_extendByZero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_or_mem_of_sup_eq_top
+#print axioms IndexTheory.DeRham.mem_or_mem_of_sup_eq_top
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.eq_of_add_neg_one_smul_eq_zero
+#print axioms IndexTheory.DeRham.eq_of_add_neg_one_smul_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.add_neg_one_smul_self
+#print axioms IndexTheory.DeRham.add_neg_one_smul_self
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smul_add_neg_one_smul_neg_one_smul
+#print axioms IndexTheory.DeRham.smul_add_neg_one_smul_neg_one_smul
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.restrictOpens
+#print axioms IndexTheory.DeRham.restrictOpens
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.restrictIncl
+#print axioms IndexTheory.DeRham.restrictIncl
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.restrictOpens_apply
+#print axioms IndexTheory.DeRham.restrictOpens_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.restrictIncl_apply
+#print axioms IndexTheory.DeRham.restrictIncl_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvRestrict
+#print axioms IndexTheory.DeRham.mvRestrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvDifference
+#print axioms IndexTheory.DeRham.mvDifference
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvDifference_apply
+#print axioms IndexTheory.DeRham.mvDifference_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvDifference_mvRestrict
+#print axioms IndexTheory.DeRham.mvDifference_mvRestrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvRestrict_injective
+#print axioms IndexTheory.DeRham.mvRestrict_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.glueRaw
+#print axioms IndexTheory.DeRham.glueRaw
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.glueRaw_of_mem_left
+#print axioms IndexTheory.DeRham.glueRaw_of_mem_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.glueRaw_of_mem_right
+#print axioms IndexTheory.DeRham.glueRaw_of_mem_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_mvRestrict_eq
+#print axioms IndexTheory.DeRham.exists_mvRestrict_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvDifference_surjective
+#print axioms IndexTheory.DeRham.mvDifference_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_restrictOpens
+#print axioms IndexTheory.DeRham.exteriorDerivative_restrictOpens
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_restrictIncl
+#print axioms IndexTheory.DeRham.exteriorDerivative_restrictIncl
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.restrictIncl_restrictOpens
+#print axioms IndexTheory.DeRham.restrictIncl_restrictOpens
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_mvDifference
+#print axioms IndexTheory.DeRham.exteriorDerivative_mvDifference
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvMiddleComplex
+#print axioms IndexTheory.DeRham.mvMiddleComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvMiddleComplex_d
+#print axioms IndexTheory.DeRham.mvMiddleComplex_d
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvRestrictHom
+#print axioms IndexTheory.DeRham.mvRestrictHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvDifferenceHom
+#print axioms IndexTheory.DeRham.mvDifferenceHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvRestrictHom_comp_mvDifferenceHom
+#print axioms IndexTheory.DeRham.mvRestrictHom_comp_mvDifferenceHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvShortComplex
+#print axioms IndexTheory.DeRham.mvShortComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvShortComplex_shortExact
+#print axioms IndexTheory.DeRham.mvShortComplex_shortExact
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvConnecting
+#print axioms IndexTheory.DeRham.mvConnecting
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mayerVietoris_exact_middle
+#print axioms IndexTheory.DeRham.mayerVietoris_exact_middle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mayerVietoris_exact_connecting_right
+#print axioms IndexTheory.DeRham.mayerVietoris_exact_connecting_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mayerVietoris_exact_connecting_left
+#print axioms IndexTheory.DeRham.mayerVietoris_exact_connecting_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.zero_mem_stdSimplexAff
+#print axioms IndexTheory.DeRham.zero_mem_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.faceMap_mem_stdSimplexAff
+#print axioms IndexTheory.DeRham.faceMap_mem_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mapsTo_faceMap
+#print axioms IndexTheory.DeRham.mapsTo_faceMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.IsSmoothSimplex
+#print axioms IndexTheory.DeRham.IsSmoothSimplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.ext
+#print axioms IndexTheory.DeRham.SmoothSimplex.ext
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.extension
+#print axioms IndexTheory.DeRham.SmoothSimplex.extension
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.extensionDomain
+#print axioms IndexTheory.DeRham.SmoothSimplex.extensionDomain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.isOpen_extensionDomain
+#print axioms IndexTheory.DeRham.SmoothSimplex.isOpen_extensionDomain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.stdSimplexAff_subset_extensionDomain
+#print axioms IndexTheory.DeRham.SmoothSimplex.stdSimplexAff_subset_extensionDomain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.contMDiffOn_extension
+#print axioms IndexTheory.DeRham.SmoothSimplex.contMDiffOn_extension
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.extension_apply
+#print axioms IndexTheory.DeRham.SmoothSimplex.extension_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.ofContMDiffOn
+#print axioms IndexTheory.DeRham.SmoothSimplex.ofContMDiffOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.ofContMDiffOn_apply
+#print axioms IndexTheory.DeRham.SmoothSimplex.ofContMDiffOn_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.ofContMDiff
+#print axioms IndexTheory.DeRham.SmoothSimplex.ofContMDiff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.ofContMDiff_apply
+#print axioms IndexTheory.DeRham.SmoothSimplex.ofContMDiff_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.comp
+#print axioms IndexTheory.DeRham.SmoothSimplex.comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.comp_apply
+#print axioms IndexTheory.DeRham.SmoothSimplex.comp_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.comp_congr
+#print axioms IndexTheory.DeRham.SmoothSimplex.comp_congr
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.comp_comp
+#print axioms IndexTheory.DeRham.SmoothSimplex.comp_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.comp_id
+#print axioms IndexTheory.DeRham.SmoothSimplex.comp_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.ofContMDiff_comp
+#print axioms IndexTheory.DeRham.SmoothSimplex.ofContMDiff_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.compAffine
+#print axioms IndexTheory.DeRham.SmoothSimplex.compAffine
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.compAffine_apply
+#print axioms IndexTheory.DeRham.SmoothSimplex.compAffine_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.face_apply
+#print axioms IndexTheory.DeRham.SmoothSimplex.face_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.ofContMDiff_face
+#print axioms IndexTheory.DeRham.SmoothSimplex.ofContMDiff_face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.pushforward
+#print axioms IndexTheory.DeRham.SmoothSimplex.pushforward
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.pushforward_apply
+#print axioms IndexTheory.DeRham.SmoothSimplex.pushforward_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.pushforward_comp
+#print axioms IndexTheory.DeRham.SmoothSimplex.pushforward_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.pushforward_face
+#print axioms IndexTheory.DeRham.SmoothSimplex.pushforward_face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.pushforward_id
+#print axioms IndexTheory.DeRham.SmoothSimplex.pushforward_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.restrict
+#print axioms IndexTheory.DeRham.SmoothSimplex.restrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.restrict_apply
+#print axioms IndexTheory.DeRham.SmoothSimplex.restrict_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.restrict_comp
+#print axioms IndexTheory.DeRham.SmoothSimplex.restrict_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.restrict_face
+#print axioms IndexTheory.DeRham.SmoothSimplex.restrict_face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.val_succAbove
+#print axioms IndexTheory.DeRham.val_succAbove
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.insertNth_apply_eq
+#print axioms IndexTheory.DeRham.insertNth_apply_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_injective
+#print axioms IndexTheory.DeRham.baryCoord_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sum_baryCoord
+#print axioms IndexTheory.DeRham.sum_baryCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_eq_of
+#print axioms IndexTheory.DeRham.baryCoord_eq_of
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_faceMap
+#print axioms IndexTheory.DeRham.baryCoord_faceMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_contDiff_mem_eventuallyEq_id
+#print axioms IndexTheory.DeRham.exists_contDiff_mem_eventuallyEq_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_contMDiff_eventuallyEq
+#print axioms IndexTheory.DeRham.exists_contMDiff_eventuallyEq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel_eventuallyEq
+#print axioms IndexTheory.DeRham.pullbackModel_eventuallyEq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel_comp_of_mdifferentiableAt
+#print axioms IndexTheory.DeRham.pullbackModel_comp_of_mdifferentiableAt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiffOn_pullbackModel
+#print axioms IndexTheory.DeRham.contDiffOn_pullbackModel
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extDeriv_pullbackModel_of_contMDiffOn
+#print axioms IndexTheory.DeRham.extDeriv_pullbackModel_of_contMDiffOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.facePullback_pullbackModel_apply
+#print axioms IndexTheory.DeRham.facePullback_pullbackModel_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.convex_stdSimplexAff
+#print axioms IndexTheory.DeRham.convex_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralStd_congr
+#print axioms IndexTheory.DeRham.integralStd_congr
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralStd_congr_interior
+#print axioms IndexTheory.DeRham.integralStd_congr_interior
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integrableOn_stdSimplexAff_of_continuousOn
+#print axioms IndexTheory.DeRham.integrableOn_stdSimplexAff_of_continuousOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralStd_add_of_continuousOn
+#print axioms IndexTheory.DeRham.integralStd_add_of_continuousOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralStd_pullbackModel_eq_integralSimplex
+#print axioms IndexTheory.DeRham.integralStd_pullbackModel_eq_integralSimplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_ofContMDiffOn
+#print axioms IndexTheory.DeRham.integralSimplex_ofContMDiffOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_ofContMDiff
+#print axioms IndexTheory.DeRham.integralSimplex_ofContMDiff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.continuousOn_pullbackModel_extension
+#print axioms IndexTheory.DeRham.continuousOn_pullbackModel_extension
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.curryLeftCLM
+#print axioms IndexTheory.DeRham.curryLeftCLM
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvFst
+#print axioms IndexTheory.DeRham.mvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvSnd
+#print axioms IndexTheory.DeRham.mvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvInl
+#print axioms IndexTheory.DeRham.mvInl
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvInr
+#print axioms IndexTheory.DeRham.mvInr
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvInl_mvFst
+#print axioms IndexTheory.DeRham.mvInl_mvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvInr_mvSnd
+#print axioms IndexTheory.DeRham.mvInr_mvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvInl_mvSnd
+#print axioms IndexTheory.DeRham.mvInl_mvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvInr_mvFst
+#print axioms IndexTheory.DeRham.mvInr_mvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvFst_mvInl_add_mvSnd_mvInr
+#print axioms IndexTheory.DeRham.mvFst_mvInl_add_mvSnd_mvInr
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_mvInl_mvFst
+#print axioms IndexTheory.DeRham.homologyMap_mvInl_mvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_mvInr_mvSnd
+#print axioms IndexTheory.DeRham.homologyMap_mvInr_mvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_mvInl_mvSnd
+#print axioms IndexTheory.DeRham.homologyMap_mvInl_mvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_mvInr_mvFst
+#print axioms IndexTheory.DeRham.homologyMap_mvInr_mvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_mvFst_mvInl_add
+#print axioms IndexTheory.DeRham.homologyMap_mvFst_mvInl_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvMiddleHomologyEquiv
+#print axioms IndexTheory.DeRham.mvMiddleHomologyEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvMiddleHomologyEquiv_apply
+#print axioms IndexTheory.DeRham.mvMiddleHomologyEquiv_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvMiddleHomologyEquiv_symm_apply
+#print axioms IndexTheory.DeRham.mvMiddleHomologyEquiv_symm_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvRestrictCoh
+#print axioms IndexTheory.DeRham.mvRestrictCoh
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvDifferenceCoh
+#print axioms IndexTheory.DeRham.mvDifferenceCoh
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvRestrictHom_mvFst
+#print axioms IndexTheory.DeRham.mvRestrictHom_mvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvRestrictHom_mvSnd
+#print axioms IndexTheory.DeRham.mvRestrictHom_mvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvInl_mvDifferenceHom
+#print axioms IndexTheory.DeRham.mvInl_mvDifferenceHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvInr_mvDifferenceHom
+#print axioms IndexTheory.DeRham.mvInr_mvDifferenceHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvMiddleHomologyEquiv_comp_homologyMap_mvRestrictHom
+#print axioms IndexTheory.DeRham.mvMiddleHomologyEquiv_comp_homologyMap_mvRestrictHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_mvDifferenceHom_comp_symm
+#print axioms IndexTheory.DeRham.homologyMap_mvDifferenceHom_comp_symm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvRestrictCoh_apply_eq
+#print axioms IndexTheory.DeRham.mvRestrictCoh_apply_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvDifferenceCoh_apply_eq
+#print axioms IndexTheory.DeRham.mvDifferenceCoh_apply_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.range_mvRestrictCoh_eq_ker
+#print axioms IndexTheory.DeRham.range_mvRestrictCoh_eq_ker
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.range_mvDifferenceCoh_eq_ker
+#print axioms IndexTheory.DeRham.range_mvDifferenceCoh_eq_ker
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.range_mvConnecting_eq_ker
+#print axioms IndexTheory.DeRham.range_mvConnecting_eq_ker
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.restrictMap
+#print axioms IndexTheory.DeRham.restrictMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiff_restrictMap
+#print axioms IndexTheory.DeRham.contMDiff_restrictMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullback_subtype_val_pullback
+#print axioms IndexTheory.DeRham.pullback_subtype_val_pullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullback_inclusion_pullback_restrictMap
+#print axioms IndexTheory.DeRham.pullback_inclusion_pullback_restrictMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mapsTo_inf_of_mapsTo
+#print axioms IndexTheory.DeRham.mapsTo_inf_of_mapsTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvMiddleMap
+#print axioms IndexTheory.DeRham.mvMiddleMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvShortComplexMap
+#print axioms IndexTheory.DeRham.mvShortComplexMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvRestrictHom_naturality
+#print axioms IndexTheory.DeRham.mvRestrictHom_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvDifferenceHom_naturality
+#print axioms IndexTheory.DeRham.mvDifferenceHom_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvRestrictCoh_naturality
+#print axioms IndexTheory.DeRham.mvRestrictCoh_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackCohomologyMap_inclusion_restrictMap
+#print axioms IndexTheory.DeRham.pullbackCohomologyMap_inclusion_restrictMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvDifferenceCoh_naturality
+#print axioms IndexTheory.DeRham.mvDifferenceCoh_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvConnecting_naturality
+#print axioms IndexTheory.DeRham.mvConnecting_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sigmaCompactSpace_opens
+#print axioms IndexTheory.DeRham.sigmaCompactSpace_opens
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.opensIn
+#print axioms IndexTheory.DeRham.opensIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.opensIn_sup_eq_top
+#print axioms IndexTheory.DeRham.opensIn_sup_eq_top
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.opensInMap
+#print axioms IndexTheory.DeRham.opensInMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.opensInInv
+#print axioms IndexTheory.DeRham.opensInInv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiff_opensInMap
+#print axioms IndexTheory.DeRham.contMDiff_opensInMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiff_opensInInv
+#print axioms IndexTheory.DeRham.contMDiff_opensInInv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackCohomologyMap_eq_id
+#print axioms IndexTheory.DeRham.pullbackCohomologyMap_eq_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.opensInCohomologyEquiv
+#print axioms IndexTheory.DeRham.opensInCohomologyEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.opensInCohomologyEquiv_apply
+#print axioms IndexTheory.DeRham.opensInCohomologyEquiv_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_opensIn_inf_iff
+#print axioms IndexTheory.DeRham.mem_opensIn_inf_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvGenEquivLeft
+#print axioms IndexTheory.DeRham.mvGenEquivLeft
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvGenEquivRight
+#print axioms IndexTheory.DeRham.mvGenEquivRight
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvGenEquivInter
+#print axioms IndexTheory.DeRham.mvGenEquivInter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvGenRestrictCoh
+#print axioms IndexTheory.DeRham.mvGenRestrictCoh
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvGenRestrictCoh_apply
+#print axioms IndexTheory.DeRham.mvGenRestrictCoh_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvDifferenceCoh_mvGenEquiv
+#print axioms IndexTheory.DeRham.mvDifferenceCoh_mvGenEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvGenConnecting
+#print axioms IndexTheory.DeRham.mvGenConnecting
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.range_mvGenRestrictCoh_eq_ker
+#print axioms IndexTheory.DeRham.range_mvGenRestrictCoh_eq_ker
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.range_mvDifferenceCoh_eq_ker_mvGenConnecting
+#print axioms IndexTheory.DeRham.range_mvDifferenceCoh_eq_ker_mvGenConnecting
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.range_mvGenConnecting_eq_ker
+#print axioms IndexTheory.DeRham.range_mvGenConnecting_eq_ker
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.formCoord_modelSpace
+#print axioms IndexTheory.DeRham.formCoord_modelSpace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_chartAt_source_opens_modelSpace
+#print axioms IndexTheory.DeRham.mem_chartAt_source_opens_modelSpace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.symmL_opens_modelSpace
+#print axioms IndexTheory.DeRham.symmL_opens_modelSpace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.trivializationAt_opens_modelSpace_apply
+#print axioms IndexTheory.DeRham.trivializationAt_opens_modelSpace_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extChartAt_opens_modelSpace_apply
+#print axioms IndexTheory.DeRham.extChartAt_opens_modelSpace_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extChartAt_opens_modelSpace_symm
+#print axioms IndexTheory.DeRham.extChartAt_opens_modelSpace_symm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_opens_modelSpace_apply
+#print axioms IndexTheory.DeRham.exteriorDerivative_opens_modelSpace_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiffOn_extendByZero_modelSpace
+#print axioms IndexTheory.DeRham.contDiffOn_extendByZero_modelSpace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.ofModelForm
+#print axioms IndexTheory.DeRham.ofModelForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.ofModelForm_apply
+#print axioms IndexTheory.DeRham.ofModelForm_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_ofModelForm_apply
+#print axioms IndexTheory.DeRham.exteriorDerivative_ofModelForm_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extendByZero_exteriorDerivative_modelSpace
+#print axioms IndexTheory.DeRham.extendByZero_exteriorDerivative_modelSpace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.ofModelForm_extendByZero
+#print axioms IndexTheory.DeRham.ofModelForm_extendByZero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extendByZero_ofModelForm
+#print axioms IndexTheory.DeRham.extendByZero_ofModelForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extDeriv_extendByZero_eq_zero
+#print axioms IndexTheory.DeRham.extDeriv_extendByZero_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_exteriorDerivative_eq_of_starConvex
+#print axioms IndexTheory.DeRham.exists_exteriorDerivative_eq_of_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.subsingleton_deRhamCohomology_succ_of_exact
+#print axioms IndexTheory.DeRham.subsingleton_deRhamCohomology_succ_of_exact
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedFormToDeRham_homologyι'
+#print axioms IndexTheory.DeRham.closedFormToDeRham_homologyι'
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedFormToDeRham_zero_injective
+#print axioms IndexTheory.DeRham.closedFormToDeRham_zero_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyZeroEquivClosed
+#print axioms IndexTheory.DeRham.deRhamCohomologyZeroEquivClosed
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyZeroEquivClosed_closedFormToDeRham
+#print axioms IndexTheory.DeRham.deRhamCohomologyZeroEquivClosed_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedZeroFormEval
+#print axioms IndexTheory.DeRham.closedZeroFormEval
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.fderiv_eq_zero_of_extDeriv_eq_zero
+#print axioms IndexTheory.DeRham.fderiv_eq_zero_of_extDeriv_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.toFunction_eq_of_starConvex
+#print axioms IndexTheory.DeRham.toFunction_eq_of_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedZeroFormEval_injective_of_starConvex
+#print axioms IndexTheory.DeRham.closedZeroFormEval_injective_of_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.constZeroForm
+#print axioms IndexTheory.DeRham.constZeroForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_constZeroForm
+#print axioms IndexTheory.DeRham.exteriorDerivative_constZeroForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.toFunction_constZeroForm
+#print axioms IndexTheory.DeRham.toFunction_constZeroForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedZeroFormsEquivOfStarConvex
+#print axioms IndexTheory.DeRham.closedZeroFormsEquivOfStarConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyZeroEquivOfStarConvex
+#print axioms IndexTheory.DeRham.deRhamCohomologyZeroEquivOfStarConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyZeroEquivOfStarConvex_closedFormToDeRham
+#print axioms IndexTheory.DeRham.deRhamCohomologyZeroEquivOfStarConvex_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.subsingleton_deRhamCohomology_succ_of_starConvex
+#print axioms IndexTheory.DeRham.subsingleton_deRhamCohomology_succ_of_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isZero_deRhamCohomology_succ_of_starConvex
+#print axioms IndexTheory.DeRham.isZero_deRhamCohomology_succ_of_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullback_congr_fun
+#print axioms IndexTheory.DeRham.pullback_congr_fun
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullback_diffeomorph_pullback_symm
+#print axioms IndexTheory.DeRham.pullback_diffeomorph_pullback_symm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullback_diffeomorph_symm_pullback
+#print axioms IndexTheory.DeRham.pullback_diffeomorph_symm_pullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_exteriorDerivative_eq_of_diffeomorph
+#print axioms IndexTheory.DeRham.exists_exteriorDerivative_eq_of_diffeomorph
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedFormsEquivOfDiffeomorph
+#print axioms IndexTheory.DeRham.closedFormsEquivOfDiffeomorph
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.subsingleton_deRhamCohomology_succ_of_diffeomorph_starConvex
+#print axioms IndexTheory.DeRham.subsingleton_deRhamCohomology_succ_of_diffeomorph_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyZeroEquivOfDiffeomorphStarConvex
+#print axioms IndexTheory.DeRham.deRhamCohomologyZeroEquivOfDiffeomorphStarConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.subsingleton_deRhamCohomology_succ_of_opens_diffeomorph_starConvex
+#print axioms IndexTheory.DeRham.subsingleton_deRhamCohomology_succ_of_opens_diffeomorph_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyZeroEquivOfOpensDiffeomorphStarConvex
+#print axioms IndexTheory.DeRham.deRhamCohomologyZeroEquivOfOpensDiffeomorphStarConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackCohomologyMap_congr_fun
+#print axioms IndexTheory.DeRham.pullbackCohomologyMap_congr_fun
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyIsoOfDiffeomorph
+#print axioms IndexTheory.DeRham.deRhamCohomologyIsoOfDiffeomorph
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyEquivOfDiffeomorph
+#print axioms IndexTheory.DeRham.deRhamCohomologyEquivOfDiffeomorph
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel_pullback_apply
+#print axioms IndexTheory.DeRham.pullbackModel_pullback_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_pullback
+#print axioms IndexTheory.DeRham.integralSimplex_pullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCochainMap_pullback
+#print axioms IndexTheory.DeRham.deRhamCochainMap_pullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.restrict_pushforward_val
+#print axioms IndexTheory.DeRham.SmoothSimplex.restrict_pushforward_val
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_restrictOpens
+#print axioms IndexTheory.DeRham.integralSimplex_restrictOpens
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCochainPullback
+#print axioms IndexTheory.DeRham.smoothCochainPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCochainPullback_apply
+#print axioms IndexTheory.DeRham.smoothCochainPullback_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_smoothCochainPullback
+#print axioms IndexTheory.DeRham.smoothCoboundary_smoothCochainPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCochainPullbackHom
+#print axioms IndexTheory.DeRham.smoothCochainPullbackHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyPullback
+#print axioms IndexTheory.DeRham.smoothCohomologyPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocyclePullback
+#print axioms IndexTheory.DeRham.smoothCocyclePullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocyclePullback_apply
+#print axioms IndexTheory.DeRham.smoothCocyclePullback_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyPullback_smoothCocycleClass
+#print axioms IndexTheory.DeRham.smoothCohomologyPullback_smoothCocycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedFormPullback
+#print axioms IndexTheory.DeRham.closedFormPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedFormPullback_apply
+#print axioms IndexTheory.DeRham.closedFormPullback_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackCohomologyMap_closedFormToDeRham
+#print axioms IndexTheory.DeRham.pullbackCohomologyMap_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom_naturality
+#print axioms IndexTheory.DeRham.deRhamHom_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom_comp_pullbackCohomologyMap
+#print axioms IndexTheory.DeRham.deRhamHom_comp_pullbackCohomologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prism_double_sum
+#print axioms IndexTheory.DeRham.prism_double_sum
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mergeCoord
+#print axioms IndexTheory.DeRham.mergeCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mergeCoord_insertNth_succ
+#print axioms IndexTheory.DeRham.mergeCoord_insertNth_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mergeCoord_insertNth_castSucc
+#print axioms IndexTheory.DeRham.mergeCoord_insertNth_castSucc
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mergeCoord_insertNth_low
+#print axioms IndexTheory.DeRham.mergeCoord_insertNth_low
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mergeCoord_insertNth_high
+#print axioms IndexTheory.DeRham.mergeCoord_insertNth_high
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_tail
+#print axioms IndexTheory.DeRham.baryCoord_tail
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sum_mergeCoord
+#print axioms IndexTheory.DeRham.sum_mergeCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.upperSum
+#print axioms IndexTheory.DeRham.upperSum
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.upperSum_insertNth
+#print axioms IndexTheory.DeRham.upperSum_insertNth
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.upperSum_insertNth_low
+#print axioms IndexTheory.DeRham.upperSum_insertNth_low
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.upperSum_insertNth_high
+#print axioms IndexTheory.DeRham.upperSum_insertNth_high
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.upperSum_insertNth_diag
+#print axioms IndexTheory.DeRham.upperSum_insertNth_diag
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.upperSum_zero_insertNth_zero
+#print axioms IndexTheory.DeRham.upperSum_zero_insertNth_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.upperSum_last_insertNth_last
+#print axioms IndexTheory.DeRham.upperSum_last_insertNth_last
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismTime
+#print axioms IndexTheory.DeRham.prismTime
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSpace
+#print axioms IndexTheory.DeRham.prismSpace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_prismSpace
+#print axioms IndexTheory.DeRham.baryCoord_prismSpace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismTime_faceMap_low
+#print axioms IndexTheory.DeRham.prismTime_faceMap_low
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSpace_faceMap_low
+#print axioms IndexTheory.DeRham.prismSpace_faceMap_low
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismTime_faceMap_high
+#print axioms IndexTheory.DeRham.prismTime_faceMap_high
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSpace_faceMap_high
+#print axioms IndexTheory.DeRham.prismSpace_faceMap_high
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismTime_faceMap_diag
+#print axioms IndexTheory.DeRham.prismTime_faceMap_diag
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSpace_faceMap_diag
+#print axioms IndexTheory.DeRham.prismSpace_faceMap_diag
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismTime_zero_faceMap_zero
+#print axioms IndexTheory.DeRham.prismTime_zero_faceMap_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSpace_zero_faceMap_zero
+#print axioms IndexTheory.DeRham.prismSpace_zero_faceMap_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismTime_last_faceMap_last
+#print axioms IndexTheory.DeRham.prismTime_last_faceMap_last
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSpace_last_faceMap_last
+#print axioms IndexTheory.DeRham.prismSpace_last_faceMap_last
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismTime_mem_Icc
+#print axioms IndexTheory.DeRham.prismTime_mem_Icc
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSpace_mem_stdSimplexAff
+#print axioms IndexTheory.DeRham.prismSpace_mem_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_upperSum
+#print axioms IndexTheory.DeRham.contDiff_upperSum
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_mergeCoord
+#print axioms IndexTheory.DeRham.contDiff_mergeCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_prismTime
+#print axioms IndexTheory.DeRham.contDiff_prismTime
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_prismSpace
+#print axioms IndexTheory.DeRham.contDiff_prismSpace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothPullback
+#print axioms IndexTheory.DeRham.smoothPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothPullback_apply
+#print axioms IndexTheory.DeRham.smoothPullback_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_smoothPullback
+#print axioms IndexTheory.DeRham.smoothCoboundary_smoothPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothPullback_comp
+#print axioms IndexTheory.DeRham.smoothPullback_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothPullback_id
+#print axioms IndexTheory.DeRham.smoothPullback_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiff_slice
+#print axioms IndexTheory.DeRham.contMDiff_slice
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSimplex
+#print axioms IndexTheory.DeRham.prismSimplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSimplex_apply
+#print axioms IndexTheory.DeRham.prismSimplex_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSimplex_face_low
+#print axioms IndexTheory.DeRham.prismSimplex_face_low
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSimplex_face_high
+#print axioms IndexTheory.DeRham.prismSimplex_face_high
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSimplex_face_diag
+#print axioms IndexTheory.DeRham.prismSimplex_face_diag
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSimplex_face_zero
+#print axioms IndexTheory.DeRham.prismSimplex_face_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismSimplex_face_last
+#print axioms IndexTheory.DeRham.prismSimplex_face_last
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismOperator
+#print axioms IndexTheory.DeRham.prismOperator
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismOperator_apply
+#print axioms IndexTheory.DeRham.prismOperator_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prismOperator_smoothCoboundary_zero
+#print axioms IndexTheory.DeRham.prismOperator_smoothCoboundary_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_prismOperator_add
+#print axioms IndexTheory.DeRham.smoothCoboundary_prismOperator_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass_zero_injective
+#print axioms IndexTheory.DeRham.smoothCocycleClass_zero_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothPullbackCocycle
+#print axioms IndexTheory.DeRham.smoothPullbackCocycle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothPullbackCocycle_apply
+#print axioms IndexTheory.DeRham.smoothPullbackCocycle_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyMap
+#print axioms IndexTheory.DeRham.smoothCohomologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyMap_smoothCocycleClass
+#print axioms IndexTheory.DeRham.smoothCohomologyMap_smoothCocycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass_smoothPullbackCocycle_slice
+#print axioms IndexTheory.DeRham.smoothCocycleClass_smoothPullbackCocycle_slice
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyMap_slice_one_eq_slice_zero
+#print axioms IndexTheory.DeRham.smoothCohomologyMap_slice_one_eq_slice_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyMap_eq_of_homotopy
+#print axioms IndexTheory.DeRham.smoothCohomologyMap_eq_of_homotopy
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.const
+#print axioms IndexTheory.DeRham.SmoothSimplex.const
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.const_face
+#print axioms IndexTheory.DeRham.SmoothSimplex.const_face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_zero_const
+#print axioms IndexTheory.DeRham.smoothCoboundary_zero_const
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothPullback_slice_of_eq_id
+#print axioms IndexTheory.DeRham.smoothPullback_slice_of_eq_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothPullback_slice_of_eq_const
+#print axioms IndexTheory.DeRham.smoothPullback_slice_of_eq_const
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_smoothCoboundary_eq_of_contraction
+#print axioms IndexTheory.DeRham.exists_smoothCoboundary_eq_of_contraction
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycle_zero_eq_const_of_contraction
+#print axioms IndexTheory.DeRham.smoothCocycle_zero_eq_const_of_contraction
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.subsingleton_smoothSingularCohomology_of_contraction
+#print axioms IndexTheory.DeRham.subsingleton_smoothSingularCohomology_of_contraction
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleZeroEquivOfContraction
+#print axioms IndexTheory.DeRham.smoothCocycleZeroEquivOfContraction
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSingularCohomologyZeroEquivOfContraction
+#print axioms IndexTheory.DeRham.smoothSingularCohomologyZeroEquivOfContraction
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSingularCohomologyZeroEquivOfContraction_smoothCocycleClass
+#print axioms IndexTheory.DeRham.smoothSingularCohomologyZeroEquivOfContraction_smoothCocycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.starContraction
+#print axioms IndexTheory.DeRham.starContraction
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiff_starContraction
+#print axioms IndexTheory.DeRham.contMDiff_starContraction
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.starContraction_zero
+#print axioms IndexTheory.DeRham.starContraction_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.starContraction_one
+#print axioms IndexTheory.DeRham.starContraction_one
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_smoothCoboundary_eq_of_starConvex
+#print axioms IndexTheory.DeRham.exists_smoothCoboundary_eq_of_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.subsingleton_smoothSingularCohomology_of_starConvex
+#print axioms IndexTheory.DeRham.subsingleton_smoothSingularCohomology_of_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycle_zero_eq_const_of_starConvex
+#print axioms IndexTheory.DeRham.smoothCocycle_zero_eq_const_of_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSingularCohomologyZeroEquivOfStarConvex
+#print axioms IndexTheory.DeRham.smoothSingularCohomologyZeroEquivOfStarConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cons_apply_val
+#print axioms IndexTheory.DeRham.cons_apply_val
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_apply
+#print axioms IndexTheory.DeRham.baryCoord_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.shiftTo
+#print axioms IndexTheory.DeRham.shiftTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sum_shiftTo
+#print axioms IndexTheory.DeRham.sum_shiftTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vertexShift
+#print axioms IndexTheory.DeRham.vertexShift
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_vertexShift
+#print axioms IndexTheory.DeRham.baryCoord_vertexShift
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_baryCoord
+#print axioms IndexTheory.DeRham.contDiff_baryCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_vertexShift
+#print axioms IndexTheory.DeRham.contDiff_vertexShift
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.faceMap_comp_vertexShift_of_eq
+#print axioms IndexTheory.DeRham.faceMap_comp_vertexShift_of_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.faceMap_comp_vertexShift_of_le
+#print axioms IndexTheory.DeRham.faceMap_comp_vertexShift_of_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.faceMap_comp_vertexShift_of_lt
+#print axioms IndexTheory.DeRham.faceMap_comp_vertexShift_of_lt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vertexShift_comp_faceMap_last
+#print axioms IndexTheory.DeRham.vertexShift_comp_faceMap_last
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vertexShift_comp_faceMap_zero
+#print axioms IndexTheory.DeRham.vertexShift_comp_faceMap_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vertexShift_comp_vertexShift
+#print axioms IndexTheory.DeRham.vertexShift_comp_vertexShift
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vertexShift_zero_self
+#print axioms IndexTheory.DeRham.vertexShift_zero_self
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_stdSimplexAff_iff_baryCoord
+#print axioms IndexTheory.DeRham.mem_stdSimplexAff_iff_baryCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vertexShift_mapsTo
+#print axioms IndexTheory.DeRham.vertexShift_mapsTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.frontFace
+#print axioms IndexTheory.DeRham.frontFace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.backFace
+#print axioms IndexTheory.DeRham.backFace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vertexShift_apply
+#print axioms IndexTheory.DeRham.vertexShift_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.frontFace_apply
+#print axioms IndexTheory.DeRham.frontFace_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.backFace_apply
+#print axioms IndexTheory.DeRham.backFace_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_frontFace
+#print axioms IndexTheory.DeRham.contDiff_frontFace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_backFace
+#print axioms IndexTheory.DeRham.contDiff_backFace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.frontFace_mapsTo
+#print axioms IndexTheory.DeRham.frontFace_mapsTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.backFace_mapsTo
+#print axioms IndexTheory.DeRham.backFace_mapsTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.faceMap_comp_frontFace
+#print axioms IndexTheory.DeRham.faceMap_comp_frontFace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.sub
+#print axioms IndexTheory.DeRham.SmoothSimplex.sub
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.sub_apply
+#print axioms IndexTheory.DeRham.SmoothSimplex.sub_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.face_sub_of_eq
+#print axioms IndexTheory.DeRham.SmoothSimplex.face_sub_of_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.face_sub_of_le
+#print axioms IndexTheory.DeRham.SmoothSimplex.face_sub_of_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.face_sub_of_lt
+#print axioms IndexTheory.DeRham.SmoothSimplex.face_sub_of_lt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.sub_face_last
+#print axioms IndexTheory.DeRham.SmoothSimplex.sub_face_last
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.sub_face_zero
+#print axioms IndexTheory.DeRham.SmoothSimplex.sub_face_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.sub_sub
+#print axioms IndexTheory.DeRham.SmoothSimplex.sub_sub
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.sub_zero_self
+#print axioms IndexTheory.DeRham.SmoothSimplex.sub_zero_self
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupTo
+#print axioms IndexTheory.DeRham.cupTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupTo_apply
+#print axioms IndexTheory.DeRham.cupTo_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cup
+#print axioms IndexTheory.DeRham.cup
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cup_apply
+#print axioms IndexTheory.DeRham.cup_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sum_fin_split
+#print axioms IndexTheory.DeRham.sum_fin_split
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_cupTo
+#print axioms IndexTheory.DeRham.smoothCoboundary_cupTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_cup
+#print axioms IndexTheory.DeRham.smoothCoboundary_cup
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupTo_cocycle
+#print axioms IndexTheory.DeRham.cupTo_cocycle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupTo_coboundary_left
+#print axioms IndexTheory.DeRham.cupTo_coboundary_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupTo_coboundary_right
+#print axioms IndexTheory.DeRham.cupTo_coboundary_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupTo_assoc
+#print axioms IndexTheory.DeRham.cupTo_assoc
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cup_assoc
+#print axioms IndexTheory.DeRham.cup_assoc
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCochainOne
+#print axioms IndexTheory.DeRham.smoothCochainOne
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_one
+#print axioms IndexTheory.DeRham.smoothCoboundary_one
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupTo_one_left
+#print axioms IndexTheory.DeRham.cupTo_one_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupTo_one_right
+#print axioms IndexTheory.DeRham.cupTo_one_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cup_one_right
+#print axioms IndexTheory.DeRham.cup_one_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cocycleCup
+#print axioms IndexTheory.DeRham.cocycleCup
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cocycleCup_coe
+#print axioms IndexTheory.DeRham.cocycleCup_coe
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass_zero_eq_zero
+#print axioms IndexTheory.DeRham.smoothCocycleClass_zero_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyCup
+#print axioms IndexTheory.DeRham.smoothCohomologyCup
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyCup_smoothCocycleClass
+#print axioms IndexTheory.DeRham.smoothCohomologyCup_smoothCocycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyCup_assoc
+#print axioms IndexTheory.DeRham.smoothCohomologyCup_assoc
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyOne
+#print axioms IndexTheory.DeRham.smoothCohomologyOne
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyCup_one_left
+#print axioms IndexTheory.DeRham.smoothCohomologyCup_one_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyCup_one_right
+#print axioms IndexTheory.DeRham.smoothCohomologyCup_one_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyCupTwoTwo
+#print axioms IndexTheory.DeRham.smoothCohomologyCupTwoTwo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djClosedFormToDeRham_homologyι
+#print axioms IndexTheory.DeRham.djClosedFormToDeRham_homologyι
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedFormToDeRham_zero_eq_zero'
+#print axioms IndexTheory.DeRham.closedFormToDeRham_zero_eq_zero'
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullback_mem_ker_exteriorDerivative
+#print axioms IndexTheory.DeRham.pullback_mem_ker_exteriorDerivative
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djPullbackCohomologyMap_closedFormToDeRham
+#print axioms IndexTheory.DeRham.djPullbackCohomologyMap_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.eq_of_mem_of_mem_of_pairwiseDisjoint
+#print axioms IndexTheory.DeRham.eq_of_mem_of_mem_of_pairwiseDisjoint
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrict
+#print axioms IndexTheory.DeRham.djRestrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrict_apply
+#print axioms IndexTheory.DeRham.djRestrict_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djGlueRaw
+#print axioms IndexTheory.DeRham.djGlueRaw
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djGlueRaw_of_mem
+#print axioms IndexTheory.DeRham.djGlueRaw_of_mem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiffAt_formCoord_djGlueRaw
+#print axioms IndexTheory.DeRham.contMDiffAt_formCoord_djGlueRaw
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djGlue
+#print axioms IndexTheory.DeRham.djGlue
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.restrictIncl_djGlue
+#print axioms IndexTheory.DeRham.restrictIncl_djGlue
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrict_djGlue
+#print axioms IndexTheory.DeRham.djRestrict_djGlue
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrict_injective
+#print axioms IndexTheory.DeRham.djRestrict_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrict_surjective
+#print axioms IndexTheory.DeRham.djRestrict_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrictEquiv
+#print axioms IndexTheory.DeRham.djRestrictEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrictEquiv_apply
+#print axioms IndexTheory.DeRham.djRestrictEquiv_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrict_exteriorDerivative
+#print axioms IndexTheory.DeRham.djRestrict_exteriorDerivative
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrictCoh
+#print axioms IndexTheory.DeRham.djRestrictCoh
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrictCoh_apply
+#print axioms IndexTheory.DeRham.djRestrictCoh_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrictCoh_closedFormToDeRham
+#print axioms IndexTheory.DeRham.djRestrictCoh_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrictCoh_surjective
+#print axioms IndexTheory.DeRham.djRestrictCoh_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrictCoh_injective
+#print axioms IndexTheory.DeRham.djRestrictCoh_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djCohomologyEquiv
+#print axioms IndexTheory.DeRham.djCohomologyEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djCohomologyEquiv_apply
+#print axioms IndexTheory.DeRham.djCohomologyEquiv_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djRestrictCoh_naturality
+#print axioms IndexTheory.DeRham.djRestrictCoh_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djCohomologyEquiv_naturality
+#print axioms IndexTheory.DeRham.djCohomologyEquiv_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackCohomologyMap_eq_id'
+#print axioms IndexTheory.DeRham.pullbackCohomologyMap_eq_id'
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cohomologyEquivOfInverse
+#print axioms IndexTheory.DeRham.cohomologyEquivOfInverse
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.topCohomologyEquiv
+#print axioms IndexTheory.DeRham.topCohomologyEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.opensEqCohomologyEquiv
+#print axioms IndexTheory.DeRham.opensEqCohomologyEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djCohomologyEquivOfCover
+#print axioms IndexTheory.DeRham.djCohomologyEquivOfCover
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.djCohomologyEquivOfCover_apply
+#print axioms IndexTheory.DeRham.djCohomologyEquivOfCover_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralStd_zero
+#print axioms IndexTheory.DeRham.integralStd_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_zero
+#print axioms IndexTheory.DeRham.integralSimplex_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCochainMap_zero_apply
+#print axioms IndexTheory.DeRham.deRhamCochainMap_zero_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom_zero_comm_of_equiv
+#print axioms IndexTheory.DeRham.deRhamHom_zero_comm_of_equiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom_zero_bijective_of_equiv
+#print axioms IndexTheory.DeRham.deRhamHom_zero_bijective_of_equiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom_succ_bijective_of_subsingleton
+#print axioms IndexTheory.DeRham.deRhamHom_succ_bijective_of_subsingleton
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSingularCohomologyZeroEquivOfStarConvex_deRhamHom
+#print axioms IndexTheory.DeRham.smoothSingularCohomologyZeroEquivOfStarConvex_deRhamHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom_bijective_of_starConvex
+#print axioms IndexTheory.DeRham.deRhamHom_bijective_of_starConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHomEquivOfStarConvex
+#print axioms IndexTheory.DeRham.deRhamHomEquivOfStarConvex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHomEquivOfStarConvex_apply
+#print axioms IndexTheory.DeRham.deRhamHomEquivOfStarConvex_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.alternating_double_sum_smul
+#print axioms IndexTheory.DeRham.alternating_double_sum_smul
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.AffChain
+#print axioms IndexTheory.DeRham.AffChain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affChain_ext
+#print axioms IndexTheory.DeRham.affChain_ext
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBoundary
+#print axioms IndexTheory.DeRham.affBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBoundary_single
+#print axioms IndexTheory.DeRham.affBoundary_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affCone
+#print axioms IndexTheory.DeRham.affCone
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affCone_single
+#print axioms IndexTheory.DeRham.affCone_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cons_comp_succAbove_zero
+#print axioms IndexTheory.DeRham.cons_comp_succAbove_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cons_comp_succAbove_succ
+#print axioms IndexTheory.DeRham.cons_comp_succAbove_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBoundary_affCone_single
+#print axioms IndexTheory.DeRham.affBoundary_affCone_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBoundary_affCone
+#print axioms IndexTheory.DeRham.affBoundary_affCone
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affAug
+#print axioms IndexTheory.DeRham.affAug
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affAug_single
+#print axioms IndexTheory.DeRham.affAug_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affAug_affBoundary
+#print axioms IndexTheory.DeRham.affAug_affBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBoundary_affCone_zero
+#print axioms IndexTheory.DeRham.affBoundary_affCone_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBoundary_affBoundary
+#print axioms IndexTheory.DeRham.affBoundary_affBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affMap
+#print axioms IndexTheory.DeRham.affMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affMap_single
+#print axioms IndexTheory.DeRham.affMap_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affMap_affBoundary
+#print axioms IndexTheory.DeRham.affMap_affBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affMap_affCone
+#print axioms IndexTheory.DeRham.affMap_affCone
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBary
+#print axioms IndexTheory.DeRham.affBary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSd
+#print axioms IndexTheory.DeRham.affSd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSd_zero
+#print axioms IndexTheory.DeRham.affSd_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSd_succ_single
+#print axioms IndexTheory.DeRham.affSd_succ_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBoundary_affSd
+#print axioms IndexTheory.DeRham.affBoundary_affSd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affHt
+#print axioms IndexTheory.DeRham.affHt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affHt_zero
+#print axioms IndexTheory.DeRham.affHt_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affHt_succ_single
+#print axioms IndexTheory.DeRham.affHt_succ_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBoundary_affHt
+#print axioms IndexTheory.DeRham.affBoundary_affHt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affMap_affSd
+#print axioms IndexTheory.DeRham.affMap_affSd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affMap_affHt
+#print axioms IndexTheory.DeRham.affMap_affHt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_affComb
+#print axioms IndexTheory.DeRham.baryCoord_affComb
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affVert
+#print axioms IndexTheory.DeRham.affVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affVert_affComb
+#print axioms IndexTheory.DeRham.affVert_affComb
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affVert_affBary
+#print axioms IndexTheory.DeRham.affVert_affBary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affVert_affVert
+#print axioms IndexTheory.DeRham.affVert_affVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affVert_faceMap
+#print axioms IndexTheory.DeRham.affVert_faceMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.stdVert
+#print axioms IndexTheory.DeRham.stdVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affVert_stdVert
+#print axioms IndexTheory.DeRham.affVert_stdVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.faceMap_eq_affVert
+#print axioms IndexTheory.DeRham.faceMap_eq_affVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.faceMap_affBary
+#print axioms IndexTheory.DeRham.faceMap_affBary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_stdVert
+#print axioms IndexTheory.DeRham.baryCoord_stdVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affVert_stdVert_apply
+#print axioms IndexTheory.DeRham.affVert_stdVert_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.faceMap_comp_stdVert
+#print axioms IndexTheory.DeRham.faceMap_comp_stdVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_affVert
+#print axioms IndexTheory.DeRham.contDiff_affVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.stdVert_mem_stdSimplexAff
+#print axioms IndexTheory.DeRham.stdVert_mem_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_nonneg
+#print axioms IndexTheory.DeRham.baryCoord_nonneg
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affVert_mem_convexHull
+#print axioms IndexTheory.DeRham.affVert_mem_convexHull
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mapsTo_affVert
+#print axioms IndexTheory.DeRham.mapsTo_affVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSdIter
+#print axioms IndexTheory.DeRham.affSdIter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.map_mem_of_mem_supported
+#print axioms IndexTheory.DeRham.map_mem_of_mem_supported
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.div_succ_le_div_succ
+#print axioms IndexTheory.DeRham.div_succ_le_div_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.meshSet
+#print axioms IndexTheory.DeRham.meshSet
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.meshSet_mono
+#print axioms IndexTheory.DeRham.meshSet_mono
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBary_eq_affineSimplexBarycenter
+#print axioms IndexTheory.DeRham.affBary_eq_affineSimplexBarycenter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSd_single_mem_supported
+#print axioms IndexTheory.DeRham.affSd_single_mem_supported
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSd_mem_supported
+#print axioms IndexTheory.DeRham.affSd_mem_supported
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSdIter_mem_supported
+#print axioms IndexTheory.DeRham.affSdIter_mem_supported
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryTail
+#print axioms IndexTheory.DeRham.baryTail
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tail_baryCoord
+#print axioms IndexTheory.DeRham.tail_baryCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.continuous_baryTail
+#print axioms IndexTheory.DeRham.continuous_baryTail
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_affBary
+#print axioms IndexTheory.DeRham.baryCoord_affBary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_affVert
+#print axioms IndexTheory.DeRham.baryCoord_affVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affMap_affSdIter
+#print axioms IndexTheory.DeRham.affMap_affSdIter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.image_convexHull_subset
+#print axioms IndexTheory.DeRham.image_convexHull_subset
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affVert_two
+#print axioms IndexTheory.DeRham.affVert_two
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_two
+#print axioms IndexTheory.DeRham.baryCoord_two
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.stdBary
+#print axioms IndexTheory.DeRham.stdBary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.convex_stdBary
+#print axioms IndexTheory.DeRham.convex_stdBary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.le_one_of_mem_stdBary
+#print axioms IndexTheory.DeRham.le_one_of_mem_stdBary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isCompact_stdBary
+#print axioms IndexTheory.DeRham.isCompact_stdBary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.single_mem_stdBary
+#print axioms IndexTheory.DeRham.single_mem_stdBary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.dist_le_one_of_mem_stdBary
+#print axioms IndexTheory.DeRham.dist_le_one_of_mem_stdBary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.diam_range_le_one
+#print axioms IndexTheory.DeRham.diam_range_le_one
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.insertNth_zero_mem_stdBary
+#print axioms IndexTheory.DeRham.insertNth_zero_mem_stdBary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isometry_insertNth_zero
+#print axioms IndexTheory.DeRham.isometry_insertNth_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_mem_meshSet_of_mem_support
+#print axioms IndexTheory.DeRham.baryCoord_mem_meshSet_of_mem_support
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.carrierSet
+#print axioms IndexTheory.DeRham.carrierSet
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSd_single_mem_carrier
+#print axioms IndexTheory.DeRham.affSd_single_mem_carrier
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affHt_single_mem_carrier
+#print axioms IndexTheory.DeRham.affHt_single_mem_carrier
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSd_affSdIter
+#print axioms IndexTheory.DeRham.affSd_affSdIter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBoundary_affSdIter
+#print axioms IndexTheory.DeRham.affBoundary_affSdIter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affD
+#print axioms IndexTheory.DeRham.affD
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affD_apply
+#print axioms IndexTheory.DeRham.affD_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affD_zero_right
+#print axioms IndexTheory.DeRham.affD_zero_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBoundary_affD
+#print axioms IndexTheory.DeRham.affBoundary_affD
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affD_sub
+#print axioms IndexTheory.DeRham.affD_sub
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affMap_affD
+#print axioms IndexTheory.DeRham.affMap_affD
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affChain_eq_of_supported
+#print axioms IndexTheory.DeRham.affChain_eq_of_supported
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affBoundary_mem_carrier
+#print axioms IndexTheory.DeRham.affBoundary_mem_carrier
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affMap_mem_carrier
+#print axioms IndexTheory.DeRham.affMap_mem_carrier
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSd_mem_carrier
+#print axioms IndexTheory.DeRham.affSd_mem_carrier
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSdIter_mem_carrier
+#print axioms IndexTheory.DeRham.affSdIter_mem_carrier
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affHt_mem_carrier
+#print axioms IndexTheory.DeRham.affHt_mem_carrier
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affD_mem_carrier
+#print axioms IndexTheory.DeRham.affD_mem_carrier
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.stdVert_single_mem_carrier
+#print axioms IndexTheory.DeRham.stdVert_single_mem_carrier
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affSd_stdVert_mem
+#print axioms IndexTheory.DeRham.affSd_stdVert_mem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affHt_stdVert_mem
+#print axioms IndexTheory.DeRham.affHt_stdVert_mem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affD_stdVert_mem
+#print axioms IndexTheory.DeRham.affD_stdVert_mem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affVert_comp_stdVert
+#print axioms IndexTheory.DeRham.affVert_comp_stdVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affMap_faceMap_stdVert
+#print axioms IndexTheory.DeRham.affMap_faceMap_stdVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.affComp
+#print axioms IndexTheory.DeRham.SmoothSimplex.affComp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.affComp_apply
+#print axioms IndexTheory.DeRham.SmoothSimplex.affComp_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.affComp_face
+#print axioms IndexTheory.DeRham.SmoothSimplex.affComp_face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.face_affComp
+#print axioms IndexTheory.DeRham.SmoothSimplex.face_affComp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.affComp_stdVert
+#print axioms IndexTheory.DeRham.SmoothSimplex.affComp_stdVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.affComp_affComp
+#print axioms IndexTheory.DeRham.SmoothSimplex.affComp_affComp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval
+#print axioms IndexTheory.DeRham.chainEval
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_single
+#print axioms IndexTheory.DeRham.chainEval_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_add
+#print axioms IndexTheory.DeRham.chainEval_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_smul
+#print axioms IndexTheory.DeRham.chainEval_smul
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_coboundary
+#print axioms IndexTheory.DeRham.chainEval_coboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_face
+#print axioms IndexTheory.DeRham.chainEval_face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_affComp
+#print axioms IndexTheory.DeRham.chainEval_affComp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_stdVert
+#print axioms IndexTheory.DeRham.chainEval_stdVert
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSd
+#print axioms IndexTheory.DeRham.smoothSd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSd_apply
+#print axioms IndexTheory.DeRham.smoothSd_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSd_zero
+#print axioms IndexTheory.DeRham.smoothSd_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_smoothSd
+#print axioms IndexTheory.DeRham.smoothCoboundary_smoothSd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothHt
+#print axioms IndexTheory.DeRham.smoothHt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothHt_apply
+#print axioms IndexTheory.DeRham.smoothHt_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothHt_smoothCoboundary_zero
+#print axioms IndexTheory.DeRham.smoothHt_smoothCoboundary_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_smoothHt_add
+#print axioms IndexTheory.DeRham.smoothCoboundary_smoothHt_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_smoothSd
+#print axioms IndexTheory.DeRham.chainEval_smoothSd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSdIter
+#print axioms IndexTheory.DeRham.smoothSdIter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_smoothSdIter
+#print axioms IndexTheory.DeRham.chainEval_smoothSdIter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSdIter_apply
+#print axioms IndexTheory.DeRham.smoothSdIter_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_smoothSdIter
+#print axioms IndexTheory.DeRham.smoothCoboundary_smoothSdIter
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSdCocycle
+#print axioms IndexTheory.DeRham.smoothSdCocycle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSdCocycle_apply
+#print axioms IndexTheory.DeRham.smoothSdCocycle_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass_smoothSdCocycle
+#print axioms IndexTheory.DeRham.smoothCocycleClass_smoothSdCocycle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_stdSimplexAff_of_baryCoord
+#print axioms IndexTheory.DeRham.mem_stdSimplexAff_of_baryCoord
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tail_mem_stdSimplexAff
+#print axioms IndexTheory.DeRham.tail_mem_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.convexHull_subset_stdSimplexAff
+#print axioms IndexTheory.DeRham.convexHull_subset_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.IsSmall
+#print axioms IndexTheory.DeRham.SmoothSimplex.IsSmall
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.FineSmall
+#print axioms IndexTheory.DeRham.SmoothSimplex.FineSmall
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.affComp_isSmall_of_hull
+#print axioms IndexTheory.DeRham.SmoothSimplex.affComp_isSmall_of_hull
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.exists_fineSmall
+#print axioms IndexTheory.DeRham.SmoothSimplex.exists_fineSmall
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.FineSmall.mono
+#print axioms IndexTheory.DeRham.SmoothSimplex.FineSmall.mono
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.FineSmall.face
+#print axioms IndexTheory.DeRham.SmoothSimplex.FineSmall.face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.FineSmall.isSmall_of_mem_support
+#print axioms IndexTheory.DeRham.SmoothSimplex.FineSmall.isSmall_of_mem_support
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_affSdIter_isSmall
+#print axioms IndexTheory.DeRham.exists_affSdIter_isSmall
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.IsSmall.fineSmall_zero
+#print axioms IndexTheory.DeRham.SmoothSimplex.IsSmall.fineSmall_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.isSmall_zero
+#print axioms IndexTheory.DeRham.SmoothSimplex.isSmall_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_eq_zero_of_supported
+#print axioms IndexTheory.DeRham.chainEval_eq_zero_of_supported
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_affSdIter_eq_zero
+#print axioms IndexTheory.DeRham.chainEval_affSdIter_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_affHt_affSdIter_eq_zero
+#print axioms IndexTheory.DeRham.chainEval_affHt_affSdIter_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.sdDepth
+#print axioms IndexTheory.DeRham.SmoothSimplex.sdDepth
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.fineSmall_sdDepth
+#print axioms IndexTheory.DeRham.SmoothSimplex.fineSmall_sdDepth
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.sdDepth_le
+#print axioms IndexTheory.DeRham.SmoothSimplex.sdDepth_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallHt
+#print axioms IndexTheory.DeRham.smallHt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallHt_apply
+#print axioms IndexTheory.DeRham.smallHt_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallHt_eq_zero_of_isSmall
+#print axioms IndexTheory.DeRham.smallHt_eq_zero_of_isSmall
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_affD_face
+#print axioms IndexTheory.DeRham.chainEval_affD_face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.eq_smallHt_of_vanish
+#print axioms IndexTheory.DeRham.eq_smallHt_of_vanish
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_vanish_coboundary_eq
+#print axioms IndexTheory.DeRham.exists_vanish_coboundary_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.eq_zero_of_vanish_zero
+#print axioms IndexTheory.DeRham.eq_zero_of_vanish_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_coboundary_of_small
+#print axioms IndexTheory.DeRham.exists_coboundary_of_small
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_cocycle_of_small
+#print axioms IndexTheory.DeRham.exists_cocycle_of_small
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prop_iSup_of_disjoint_of_two_le
+#print axioms IndexTheory.DeRham.prop_iSup_of_disjoint_of_two_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.IsFinConvexUnion
+#print axioms IndexTheory.DeRham.IsFinConvexUnion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.IsFinConvexUnion.inf
+#print axioms IndexTheory.DeRham.IsFinConvexUnion.inf
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prop_finset_sup_of_convex
+#print axioms IndexTheory.DeRham.prop_finset_sup_of_convex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prop_of_isFinConvexUnion
+#print axioms IndexTheory.DeRham.prop_of_isFinConvexUnion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_isFinConvexUnion_of_isCompact
+#print axioms IndexTheory.DeRham.exists_isFinConvexUnion_of_isCompact
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exhaustFun
+#print axioms IndexTheory.DeRham.exhaustFun
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exhaustFun_nonneg
+#print axioms IndexTheory.DeRham.exhaustFun_nonneg
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.infDist_compl_pos
+#print axioms IndexTheory.DeRham.infDist_compl_pos
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.continuousOn_exhaustFun
+#print axioms IndexTheory.DeRham.continuousOn_exhaustFun
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_of_inv_le_infDist
+#print axioms IndexTheory.DeRham.mem_of_inv_le_infDist
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exhaustPiece
+#print axioms IndexTheory.DeRham.exhaustPiece
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isCompact_exhaustPiece
+#print axioms IndexTheory.DeRham.isCompact_exhaustPiece
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exhaustPiece_subset
+#print axioms IndexTheory.DeRham.exhaustPiece_subset
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_exhaustPiece_floor
+#print axioms IndexTheory.DeRham.mem_exhaustPiece_floor
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_seq_isFinConvexUnion
+#print axioms IndexTheory.DeRham.exists_seq_isFinConvexUnion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.bredon_induction
+#print axioms IndexTheory.DeRham.bredon_induction
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.baryCoord_contDiff
+#print axioms IndexTheory.DeRham.baryCoord_contDiff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.stdSimplexAff_convex
+#print axioms IndexTheory.DeRham.stdSimplexAff_convex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyMap_comp
+#print axioms IndexTheory.DeRham.smoothCohomologyMap_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyMap_id
+#print axioms IndexTheory.DeRham.smoothCohomologyMap_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyMap_congr
+#print axioms IndexTheory.DeRham.smoothCohomologyMap_congr
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyEquivOfInverse
+#print axioms IndexTheory.DeRham.smoothCohomologyEquivOfInverse
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyEquivOfInverse_apply
+#print axioms IndexTheory.DeRham.smoothCohomologyEquivOfInverse_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyEquivOfDiffeomorph
+#print axioms IndexTheory.DeRham.smoothCohomologyEquivOfDiffeomorph
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyEquivOfDiffeomorph_apply
+#print axioms IndexTheory.DeRham.smoothCohomologyEquivOfDiffeomorph_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyEquivOfDiffeomorph_refl
+#print axioms IndexTheory.DeRham.smoothCohomologyEquivOfDiffeomorph_refl
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyEquivOfDiffeomorph_trans
+#print axioms IndexTheory.DeRham.smoothCohomologyEquivOfDiffeomorph_trans
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjRestrict
+#print axioms IndexTheory.DeRham.sdjRestrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjRestrict_apply
+#print axioms IndexTheory.DeRham.sdjRestrict_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjRestrict_smoothCoboundary
+#print axioms IndexTheory.DeRham.sdjRestrict_smoothCoboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_forall_mem_of_smoothSimplex
+#print axioms IndexTheory.DeRham.exists_forall_mem_of_smoothSimplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjLift
+#print axioms IndexTheory.DeRham.sdjLift
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjLift_pushforward
+#print axioms IndexTheory.DeRham.sdjLift_pushforward
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjLift_of_pushforward
+#print axioms IndexTheory.DeRham.sdjLift_of_pushforward
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjIndex
+#print axioms IndexTheory.DeRham.sdjIndex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjIndex_spec
+#print axioms IndexTheory.DeRham.sdjIndex_spec
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjIndex_eq
+#print axioms IndexTheory.DeRham.sdjIndex_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjGlue
+#print axioms IndexTheory.DeRham.sdjGlue
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjGlue_apply_of_forall_mem
+#print axioms IndexTheory.DeRham.sdjGlue_apply_of_forall_mem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjRestrict_sdjGlue
+#print axioms IndexTheory.DeRham.sdjRestrict_sdjGlue
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjGlue_sdjRestrict
+#print axioms IndexTheory.DeRham.sdjGlue_sdjRestrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjRestrict_injective
+#print axioms IndexTheory.DeRham.sdjRestrict_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjCochainEquiv
+#print axioms IndexTheory.DeRham.sdjCochainEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjCochainEquiv_apply
+#print axioms IndexTheory.DeRham.sdjCochainEquiv_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjRestrictCoh
+#print axioms IndexTheory.DeRham.sdjRestrictCoh
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjRestrictCoh_apply
+#print axioms IndexTheory.DeRham.sdjRestrictCoh_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjRestrictCoh_smoothCocycleClass
+#print axioms IndexTheory.DeRham.sdjRestrictCoh_smoothCocycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjRestrictCoh_surjective
+#print axioms IndexTheory.DeRham.sdjRestrictCoh_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjRestrictCoh_injective
+#print axioms IndexTheory.DeRham.sdjRestrictCoh_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjCohomologyEquiv
+#print axioms IndexTheory.DeRham.sdjCohomologyEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjCohomologyEquiv_apply
+#print axioms IndexTheory.DeRham.sdjCohomologyEquiv_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjRestrictCoh_naturality
+#print axioms IndexTheory.DeRham.sdjRestrictCoh_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjCohomologyEquiv_naturality
+#print axioms IndexTheory.DeRham.sdjCohomologyEquiv_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sTopCohomologyEquiv
+#print axioms IndexTheory.DeRham.sTopCohomologyEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sOpensEqCohomologyEquiv
+#print axioms IndexTheory.DeRham.sOpensEqCohomologyEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjCohomologyEquivOfCover
+#print axioms IndexTheory.DeRham.sdjCohomologyEquivOfCover
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjCohomologyEquivOfCover_apply
+#print axioms IndexTheory.DeRham.sdjCohomologyEquivOfCover_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyPullback_eq_smoothCohomologyMap
+#print axioms IndexTheory.DeRham.smoothCohomologyPullback_eq_smoothCohomologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom_pullbackCohomologyMap
+#print axioms IndexTheory.DeRham.deRhamHom_pullbackCohomologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjCohomologyEquiv_deRhamHom
+#print axioms IndexTheory.DeRham.sdjCohomologyEquiv_deRhamHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjCohomologyEquiv_comp_deRhamHom
+#print axioms IndexTheory.DeRham.sdjCohomologyEquiv_comp_deRhamHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sdjCohomologyEquivOfCover_deRhamHom
+#print axioms IndexTheory.DeRham.sdjCohomologyEquivOfCover_deRhamHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.IsDeRhamIso
+#print axioms IndexTheory.DeRham.IsDeRhamIso
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.MayerVietorisStep
+#print axioms IndexTheory.DeRham.MayerVietorisStep
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.DisjointUnionStep
+#print axioms IndexTheory.DeRham.DisjointUnionStep
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.subsingleton_deRhamCohomology_of_isEmpty
+#print axioms IndexTheory.DeRham.subsingleton_deRhamCohomology_of_isEmpty
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.subsingleton_smoothSingularCohomology_of_isEmpty
+#print axioms IndexTheory.DeRham.subsingleton_smoothSingularCohomology_of_isEmpty
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamIso_of_isEmpty
+#print axioms IndexTheory.DeRham.isDeRhamIso_of_isEmpty
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.IsDeRhamIso.of_opens_eq
+#print axioms IndexTheory.DeRham.IsDeRhamIso.of_opens_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCochainPullbackHom_comp
+#print axioms IndexTheory.DeRham.smoothCochainPullbackHom_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCochainPullbackHom_id
+#print axioms IndexTheory.DeRham.smoothCochainPullbackHom_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyPullback_comp_apply
+#print axioms IndexTheory.DeRham.smoothCohomologyPullback_comp_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCohomologyPullback_eq_self_of_eq_id
+#print axioms IndexTheory.DeRham.smoothCohomologyPullback_eq_self_of_eq_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.bijective_smoothCohomologyPullback_diffeomorph
+#print axioms IndexTheory.DeRham.bijective_smoothCohomologyPullback_diffeomorph
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.IsDeRhamIso.of_diffeomorph
+#print axioms IndexTheory.DeRham.IsDeRhamIso.of_diffeomorph
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamIso_diffeomorph_iff
+#print axioms IndexTheory.DeRham.isDeRhamIso_diffeomorph_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamIso_of_convex
+#print axioms IndexTheory.DeRham.isDeRhamIso_of_convex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamIso_opens_normedSpace
+#print axioms IndexTheory.DeRham.isDeRhamIso_opens_normedSpace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chartImage
+#print axioms IndexTheory.DeRham.chartImage
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_extChartAt_source_of_subset
+#print axioms IndexTheory.DeRham.mem_extChartAt_source_of_subset
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chartEquiv
+#print axioms IndexTheory.DeRham.chartEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chartDiffeomorph
+#print axioms IndexTheory.DeRham.chartDiffeomorph
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamIso_of_subset_chartAt
+#print axioms IndexTheory.DeRham.isDeRhamIso_of_subset_chartAt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamIso_biSup_of_subset_chartAt
+#print axioms IndexTheory.DeRham.isDeRhamIso_biSup_of_subset_chartAt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.topDiffeomorph
+#print axioms IndexTheory.DeRham.topDiffeomorph
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamIso_of_compactSpace
+#print axioms IndexTheory.DeRham.isDeRhamIso_of_compactSpace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamTheorem_of_compactSpace
+#print axioms IndexTheory.DeRham.deRhamTheorem_of_compactSpace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothChain
+#print axioms IndexTheory.DeRham.SmoothChain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.simplexBoundary
+#print axioms IndexTheory.DeRham.simplexBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothBoundary
+#print axioms IndexTheory.DeRham.smoothBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothBoundary_single
+#print axioms IndexTheory.DeRham.smoothBoundary_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain
+#print axioms IndexTheory.DeRham.kroneckerChain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_apply
+#print axioms IndexTheory.DeRham.kroneckerChain_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_single
+#print axioms IndexTheory.DeRham.kroneckerChain_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_injective
+#print axioms IndexTheory.DeRham.kroneckerChain_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_surjective
+#print axioms IndexTheory.DeRham.kroneckerChain_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_smoothCoboundary
+#print axioms IndexTheory.DeRham.kroneckerChain_smoothCoboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothBoundary_smoothBoundary
+#print axioms IndexTheory.DeRham.smoothBoundary_smoothBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothBoundary_comp_smoothBoundary
+#print axioms IndexTheory.DeRham.smoothBoundary_comp_smoothBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainComplex
+#print axioms IndexTheory.DeRham.smoothChainComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainComplex_X
+#print axioms IndexTheory.DeRham.smoothChainComplex_X
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainComplex_d
+#print axioms IndexTheory.DeRham.smoothChainComplex_d
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothSingularHomology
+#print axioms IndexTheory.DeRham.smoothSingularHomology
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCycles
+#print axioms IndexTheory.DeRham.smoothCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCycles_zero
+#print axioms IndexTheory.DeRham.smoothCycles_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_smoothCycles_succ
+#print axioms IndexTheory.DeRham.mem_smoothCycles_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothBoundary_mem_smoothCycles
+#print axioms IndexTheory.DeRham.smoothBoundary_mem_smoothCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCycleClass
+#print axioms IndexTheory.DeRham.smoothCycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCycleClass_homologyι
+#print axioms IndexTheory.DeRham.smoothCycleClass_homologyι
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCycleClass_surjective
+#print axioms IndexTheory.DeRham.smoothCycleClass_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCycleClass_eq_iff
+#print axioms IndexTheory.DeRham.smoothCycleClass_eq_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCycleClass_eq_zero_iff
+#print axioms IndexTheory.DeRham.smoothCycleClass_eq_zero_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.descSurjective
+#print axioms IndexTheory.DeRham.descSurjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.descSurjective_apply
+#print axioms IndexTheory.DeRham.descSurjective_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass_homologyι'
+#print axioms IndexTheory.DeRham.smoothCocycleClass_homologyι'
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_smoothCoboundary_of_mem_smoothCycles
+#print axioms IndexTheory.DeRham.kroneckerChain_smoothCoboundary_of_mem_smoothCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_smoothBoundary_of_cocycle
+#print axioms IndexTheory.DeRham.kroneckerChain_smoothBoundary_of_cocycle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_eq_zero_of_smoothCocycleClass_eq_zero
+#print axioms IndexTheory.DeRham.kroneckerChain_eq_zero_of_smoothCocycleClass_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerCocycle
+#print axioms IndexTheory.DeRham.kroneckerCocycle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerCocycle_apply
+#print axioms IndexTheory.DeRham.kroneckerCocycle_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerCocycle_eq_zero_of_smoothCycleClass_eq_zero
+#print axioms IndexTheory.DeRham.kroneckerCocycle_eq_zero_of_smoothCycleClass_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerHomology
+#print axioms IndexTheory.DeRham.kroneckerHomology
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerHomology_apply
+#print axioms IndexTheory.DeRham.kroneckerHomology_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerHomologyLinear
+#print axioms IndexTheory.DeRham.kroneckerHomologyLinear
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerHomologyLinear_eq_zero_of_smoothCocycleClass_eq_zero
+#print axioms IndexTheory.DeRham.kroneckerHomologyLinear_eq_zero_of_smoothCocycleClass_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerPairing
+#print axioms IndexTheory.DeRham.kroneckerPairing
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerPairing_apply
+#print axioms IndexTheory.DeRham.kroneckerPairing_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_smoothCoboundary_eq_of_forall_cycles
+#print axioms IndexTheory.DeRham.exists_smoothCoboundary_eq_of_forall_cycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.eq_zero_of_forall_cycles_zero
+#print axioms IndexTheory.DeRham.eq_zero_of_forall_cycles_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass_eq_zero_iff_forall_cycles
+#print axioms IndexTheory.DeRham.smoothCocycleClass_eq_zero_iff_forall_cycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerPairing_injective
+#print axioms IndexTheory.DeRham.kroneckerPairing_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerPairing_surjective
+#print axioms IndexTheory.DeRham.kroneckerPairing_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerPairingEquiv
+#print axioms IndexTheory.DeRham.kroneckerPairingEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.eq_zero_iff_kroneckerPairing_eq_zero
+#print axioms IndexTheory.DeRham.eq_zero_iff_kroneckerPairing_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainMap
+#print axioms IndexTheory.DeRham.smoothChainMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainMap_single
+#print axioms IndexTheory.DeRham.smoothChainMap_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothBoundary_smoothChainMap
+#print axioms IndexTheory.DeRham.smoothBoundary_smoothChainMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainMap_mem_smoothCycles
+#print axioms IndexTheory.DeRham.smoothChainMap_mem_smoothCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCyclesMap
+#print axioms IndexTheory.DeRham.smoothCyclesMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCyclesMap_coe
+#print axioms IndexTheory.DeRham.smoothCyclesMap_coe
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCycleClass_smoothCyclesMap_eq_zero
+#print axioms IndexTheory.DeRham.smoothCycleClass_smoothCyclesMap_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothHomologyMap
+#print axioms IndexTheory.DeRham.smoothHomologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothHomologyMap_smoothCycleClass
+#print axioms IndexTheory.DeRham.smoothHomologyMap_smoothCycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_smoothCochainPullback
+#print axioms IndexTheory.DeRham.kroneckerChain_smoothCochainPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocyclesPullback
+#print axioms IndexTheory.DeRham.smoothCocyclesPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass_smoothCocyclesPullback_eq_zero
+#print axioms IndexTheory.DeRham.smoothCocycleClass_smoothCocyclesPullback_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerPairing_smoothCohomologyMap
+#print axioms IndexTheory.DeRham.kroneckerPairing_smoothCohomologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainMap_id
+#print axioms IndexTheory.DeRham.smoothChainMap_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothHomologyMap_id
+#print axioms IndexTheory.DeRham.smoothHomologyMap_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pushforward_pushforward
+#print axioms IndexTheory.DeRham.pushforward_pushforward
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainMap_comp
+#print axioms IndexTheory.DeRham.smoothChainMap_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothHomologyMap_comp
+#print axioms IndexTheory.DeRham.smoothHomologyMap_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamIso_iSup_of_pairwiseDisjoint
+#print axioms IndexTheory.DeRham.isDeRhamIso_iSup_of_pairwiseDisjoint
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.disjointUnionStep
+#print axioms IndexTheory.DeRham.disjointUnionStep
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamTheorem_of_compactSpace'
+#print axioms IndexTheory.DeRham.deRhamTheorem_of_compactSpace'
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homCocycleClass_zero_injective
+#print axioms IndexTheory.DeRham.homCocycleClass_zero_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homCochainPullback
+#print axioms IndexTheory.DeRham.homCochainPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homCochainPullback_apply
+#print axioms IndexTheory.DeRham.homCochainPullback_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_homCochainPullback
+#print axioms IndexTheory.DeRham.smoothCoboundary_homCochainPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homCohomologyMap
+#print axioms IndexTheory.DeRham.homCohomologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homCohomologyMap_smoothCocycleClass
+#print axioms IndexTheory.DeRham.homCohomologyMap_smoothCocycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homCohomologyMap_id
+#print axioms IndexTheory.DeRham.homCohomologyMap_id
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homCohomologyMap_comp
+#print axioms IndexTheory.DeRham.homCohomologyMap_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.IsSmall.face
+#print axioms IndexTheory.DeRham.SmoothSimplex.IsSmall.face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmallSimplex
+#print axioms IndexTheory.DeRham.SmallSimplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmallSimplex.face
+#print axioms IndexTheory.DeRham.SmallSimplex.face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmallSimplex.face_face
+#print axioms IndexTheory.DeRham.SmallSimplex.face_face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmallCochain
+#print axioms IndexTheory.DeRham.SmallCochain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallCoboundary
+#print axioms IndexTheory.DeRham.smallCoboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallCoboundary_apply
+#print axioms IndexTheory.DeRham.smallCoboundary_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallCoboundary_smallCoboundary
+#print axioms IndexTheory.DeRham.smallCoboundary_smallCoboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallCoboundary_comp_smallCoboundary
+#print axioms IndexTheory.DeRham.smallCoboundary_comp_smallCoboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallCochainComplex
+#print axioms IndexTheory.DeRham.smallCochainComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallCochainComplex_d
+#print axioms IndexTheory.DeRham.smallCochainComplex_d
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallRestrict
+#print axioms IndexTheory.DeRham.smallRestrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallRestrict_apply
+#print axioms IndexTheory.DeRham.smallRestrict_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallCoboundary_smallRestrict
+#print axioms IndexTheory.DeRham.smallCoboundary_smallRestrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallRestrictHom
+#print axioms IndexTheory.DeRham.smallRestrictHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallRestrict_surjective
+#print axioms IndexTheory.DeRham.smallRestrict_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_mem_ker_smallRestrict
+#print axioms IndexTheory.DeRham.smoothCoboundary_mem_ker_smallRestrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vanishCochainComplex
+#print axioms IndexTheory.DeRham.vanishCochainComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vanishCochainComplex_d
+#print axioms IndexTheory.DeRham.vanishCochainComplex_d
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vanishInclusion
+#print axioms IndexTheory.DeRham.vanishInclusion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vanishInclusion_comp_smallRestrictHom
+#print axioms IndexTheory.DeRham.vanishInclusion_comp_smallRestrictHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vanishShortComplex
+#print axioms IndexTheory.DeRham.vanishShortComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vanishShortComplex_shortExact
+#print axioms IndexTheory.DeRham.vanishShortComplex_shortExact
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.vanishCochainComplex_exactAt
+#print axioms IndexTheory.DeRham.vanishCochainComplex_exactAt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isIso_homologyMap_smallRestrictHom
+#print axioms IndexTheory.DeRham.isIso_homologyMap_smallRestrictHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallRestrictCohomologyIso
+#print axioms IndexTheory.DeRham.smallRestrictCohomologyIso
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exact_mk_of_iso₁
+#print axioms IndexTheory.DeRham.exact_mk_of_iso₁
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exact_mk_of_iso₃
+#print axioms IndexTheory.DeRham.exact_mk_of_iso₃
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exact_mk_of_iso₂
+#print axioms IndexTheory.DeRham.exact_mk_of_iso₂
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.toAmbient
+#print axioms IndexTheory.DeRham.SmoothSimplex.toAmbient
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.toAmbient_apply
+#print axioms IndexTheory.DeRham.SmoothSimplex.toAmbient_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.toAmbient_face
+#print axioms IndexTheory.DeRham.SmoothSimplex.toAmbient_face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.toAmbient_mem
+#print axioms IndexTheory.DeRham.SmoothSimplex.toAmbient_mem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.toAmbient_injective
+#print axioms IndexTheory.DeRham.SmoothSimplex.toAmbient_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.toAmbient_restrict
+#print axioms IndexTheory.DeRham.SmoothSimplex.toAmbient_restrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.restrict_toAmbient
+#print axioms IndexTheory.DeRham.SmoothSimplex.restrict_toAmbient
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.toLarger
+#print axioms IndexTheory.DeRham.SmoothSimplex.toLarger
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.toLarger_face
+#print axioms IndexTheory.DeRham.SmoothSimplex.toLarger_face
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.toAmbient_toLarger
+#print axioms IndexTheory.DeRham.SmoothSimplex.toAmbient_toLarger
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvFamily
+#print axioms IndexTheory.DeRham.smvFamily
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isSmall_smvFamily_iff
+#print axioms IndexTheory.DeRham.isSmall_smvFamily_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictLeft
+#print axioms IndexTheory.DeRham.smvRestrictLeft
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictRight
+#print axioms IndexTheory.DeRham.smvRestrictRight
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictLeft_apply
+#print axioms IndexTheory.DeRham.smvRestrictLeft_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictRight_apply
+#print axioms IndexTheory.DeRham.smvRestrictRight_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrict
+#print axioms IndexTheory.DeRham.smvRestrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvDifference
+#print axioms IndexTheory.DeRham.smvDifference
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvDifference_apply
+#print axioms IndexTheory.DeRham.smvDifference_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_smvRestrictLeft
+#print axioms IndexTheory.DeRham.smoothCoboundary_smvRestrictLeft
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_smvRestrictRight
+#print axioms IndexTheory.DeRham.smoothCoboundary_smvRestrictRight
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_smvDifference
+#print axioms IndexTheory.DeRham.smoothCoboundary_smvDifference
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvDifference_smvRestrict
+#print axioms IndexTheory.DeRham.smvDifference_smvRestrict
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrict_injective
+#print axioms IndexTheory.DeRham.smvRestrict_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_smvRestrict_eq
+#print axioms IndexTheory.DeRham.exists_smvRestrict_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvDifference_surjective
+#print axioms IndexTheory.DeRham.smvDifference_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvMiddleComplex
+#print axioms IndexTheory.DeRham.smvMiddleComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvMiddleComplex_d
+#print axioms IndexTheory.DeRham.smvMiddleComplex_d
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictHom
+#print axioms IndexTheory.DeRham.smvRestrictHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvDifferenceHom
+#print axioms IndexTheory.DeRham.smvDifferenceHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictHom_comp_smvDifferenceHom
+#print axioms IndexTheory.DeRham.smvRestrictHom_comp_smvDifferenceHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvShortComplex
+#print axioms IndexTheory.DeRham.smvShortComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvShortComplex_shortExact
+#print axioms IndexTheory.DeRham.smvShortComplex_shortExact
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvFamily_isOpen
+#print axioms IndexTheory.DeRham.smvFamily_isOpen
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvFamily_cover
+#print axioms IndexTheory.DeRham.smvFamily_cover
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvCohomologyIso
+#print axioms IndexTheory.DeRham.smvCohomologyIso
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvCohomologyIso_hom
+#print axioms IndexTheory.DeRham.smvCohomologyIso_hom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictTotal
+#print axioms IndexTheory.DeRham.smvRestrictTotal
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRel
+#print axioms IndexTheory.DeRham.smvRel
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvConnecting
+#print axioms IndexTheory.DeRham.smvConnecting
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictTotal_comp_smvDifferenceHom
+#print axioms IndexTheory.DeRham.smvRestrictTotal_comp_smvDifferenceHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_smvRestrictTotal
+#print axioms IndexTheory.DeRham.homologyMap_smvRestrictTotal
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_smvDifferenceHom_comp_smvConnecting
+#print axioms IndexTheory.DeRham.homologyMap_smvDifferenceHom_comp_smvConnecting
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvConnecting_comp_homologyMap_smvRestrictTotal
+#print axioms IndexTheory.DeRham.smvConnecting_comp_homologyMap_smvRestrictTotal
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smv_exact_middle
+#print axioms IndexTheory.DeRham.smv_exact_middle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smv_exact_connecting_right
+#print axioms IndexTheory.DeRham.smv_exact_connecting_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smv_exact_connecting_left
+#print axioms IndexTheory.DeRham.smv_exact_connecting_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvCochainPullback
+#print axioms IndexTheory.DeRham.smvCochainPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvCochainPullback_apply
+#print axioms IndexTheory.DeRham.smvCochainPullback_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_smvCochainPullback
+#print axioms IndexTheory.DeRham.smoothCoboundary_smvCochainPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvCochainPullbackHom
+#print axioms IndexTheory.DeRham.smvCochainPullbackHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictMap
+#print axioms IndexTheory.DeRham.smvRestrictMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiff_smvRestrictMap
+#print axioms IndexTheory.DeRham.contMDiff_smvRestrictMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvMapsTo_inf
+#print axioms IndexTheory.DeRham.smvMapsTo_inf
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isSmall_smvFamily_pushforward
+#print axioms IndexTheory.DeRham.isSmall_smvFamily_pushforward
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvSmallPullback
+#print axioms IndexTheory.DeRham.smvSmallPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvSmallPullbackHom
+#print axioms IndexTheory.DeRham.smvSmallPullbackHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvMiddlePullbackHom
+#print axioms IndexTheory.DeRham.smvMiddlePullbackHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvSmallPullbackHom_comp_smvRestrictHom
+#print axioms IndexTheory.DeRham.smvSmallPullbackHom_comp_smvRestrictHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvMiddlePullbackHom_comp_smvDifferenceHom
+#print axioms IndexTheory.DeRham.smvMiddlePullbackHom_comp_smvDifferenceHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvCochainPullbackHom_comp_smallRestrictHom
+#print axioms IndexTheory.DeRham.smvCochainPullbackHom_comp_smallRestrictHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvShortComplexMap
+#print axioms IndexTheory.DeRham.smvShortComplexMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvConnecting_naturality
+#print axioms IndexTheory.DeRham.smvConnecting_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvFst
+#print axioms IndexTheory.DeRham.smvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvSnd
+#print axioms IndexTheory.DeRham.smvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvInl
+#print axioms IndexTheory.DeRham.smvInl
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvInr
+#print axioms IndexTheory.DeRham.smvInr
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvInl_smvFst
+#print axioms IndexTheory.DeRham.smvInl_smvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvInr_smvSnd
+#print axioms IndexTheory.DeRham.smvInr_smvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvInl_smvSnd
+#print axioms IndexTheory.DeRham.smvInl_smvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvInr_smvFst
+#print axioms IndexTheory.DeRham.smvInr_smvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvFst_smvInl_add_smvSnd_smvInr
+#print axioms IndexTheory.DeRham.smvFst_smvInl_add_smvSnd_smvInr
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_smvInl_smvFst
+#print axioms IndexTheory.DeRham.homologyMap_smvInl_smvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_smvInr_smvSnd
+#print axioms IndexTheory.DeRham.homologyMap_smvInr_smvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_smvInl_smvSnd
+#print axioms IndexTheory.DeRham.homologyMap_smvInl_smvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_smvInr_smvFst
+#print axioms IndexTheory.DeRham.homologyMap_smvInr_smvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_smvFst_smvInl_add
+#print axioms IndexTheory.DeRham.homologyMap_smvFst_smvInl_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvMiddleHomologyEquiv
+#print axioms IndexTheory.DeRham.smvMiddleHomologyEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvMiddleHomologyEquiv_apply
+#print axioms IndexTheory.DeRham.smvMiddleHomologyEquiv_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvMiddleHomologyEquiv_symm_apply
+#print axioms IndexTheory.DeRham.smvMiddleHomologyEquiv_symm_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictCoh
+#print axioms IndexTheory.DeRham.smvRestrictCoh
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvDifferenceCoh
+#print axioms IndexTheory.DeRham.smvDifferenceCoh
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictTotal_smvFst
+#print axioms IndexTheory.DeRham.smvRestrictTotal_smvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictTotal_smvSnd
+#print axioms IndexTheory.DeRham.smvRestrictTotal_smvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvInl_smvDifferenceHom
+#print axioms IndexTheory.DeRham.smvInl_smvDifferenceHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvInr_smvDifferenceHom
+#print axioms IndexTheory.DeRham.smvInr_smvDifferenceHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvMiddleHomologyEquiv_comp_homologyMap_smvRestrictTotal
+#print axioms IndexTheory.DeRham.smvMiddleHomologyEquiv_comp_homologyMap_smvRestrictTotal
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_smvDifferenceHom_comp_symm
+#print axioms IndexTheory.DeRham.homologyMap_smvDifferenceHom_comp_symm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvRestrictCoh_apply_eq
+#print axioms IndexTheory.DeRham.smvRestrictCoh_apply_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smvDifferenceCoh_apply_eq
+#print axioms IndexTheory.DeRham.smvDifferenceCoh_apply_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.range_smvRestrictCoh_eq_ker
+#print axioms IndexTheory.DeRham.range_smvRestrictCoh_eq_ker
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.range_smvDifferenceCoh_eq_ker
+#print axioms IndexTheory.DeRham.range_smvDifferenceCoh_eq_ker
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.range_smvConnecting_eq_ker
+#print axioms IndexTheory.DeRham.range_smvConnecting_eq_ker
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.MF
+#print axioms IndexTheory.DeRham.MF
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pb
+#print axioms IndexTheory.DeRham.pb
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_pb
+#print axioms IndexTheory.DeRham.contDiff_pb
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pb_comp
+#print axioms IndexTheory.DeRham.pb_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pb_add
+#print axioms IndexTheory.DeRham.pb_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pb_sub
+#print axioms IndexTheory.DeRham.pb_sub
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pb_zero
+#print axioms IndexTheory.DeRham.pb_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extDeriv_pb
+#print axioms IndexTheory.DeRham.extDeriv_pb
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pb_eqOn
+#print axioms IndexTheory.DeRham.pb_eqOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedgeTo
+#print axioms IndexTheory.DeRham.wedgeTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.domDomCongr_finCongr_rfl
+#print axioms IndexTheory.DeRham.domDomCongr_finCongr_rfl
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.domDomCongr_finCongr_finCongr
+#print axioms IndexTheory.DeRham.domDomCongr_finCongr_finCongr
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_wedgeTo
+#print axioms IndexTheory.DeRham.contDiff_wedgeTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pb_wedgeTo
+#print axioms IndexTheory.DeRham.pb_wedgeTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedgeTo_add_left
+#print axioms IndexTheory.DeRham.wedgeTo_add_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedgeTo_add_right
+#print axioms IndexTheory.DeRham.wedgeTo_add_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedgeTo_eqOn
+#print axioms IndexTheory.DeRham.wedgeTo_eqOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extDeriv_wedgeTo
+#print axioms IndexTheory.DeRham.extDeriv_wedgeTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_extDeriv_model
+#print axioms IndexTheory.DeRham.contDiff_extDeriv_model
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Fop
+#print axioms IndexTheory.DeRham.Fop
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Gop
+#print axioms IndexTheory.DeRham.Gop
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Fop_add_left
+#print axioms IndexTheory.DeRham.Fop_add_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Fop_add_right
+#print axioms IndexTheory.DeRham.Fop_add_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Gop_add_left
+#print axioms IndexTheory.DeRham.Gop_add_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Gop_add_right
+#print axioms IndexTheory.DeRham.Gop_add_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Fop_congr
+#print axioms IndexTheory.DeRham.Fop_congr
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Gop_congr
+#print axioms IndexTheory.DeRham.Gop_congr
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Fop_D
+#print axioms IndexTheory.DeRham.Fop_D
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel_ofContDiff
+#print axioms IndexTheory.DeRham.pullbackModel_ofContDiff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCochainMap_ofContDiff
+#print axioms IndexTheory.DeRham.deRhamCochainMap_ofContDiff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.ofContDiff_extDeriv
+#print axioms IndexTheory.DeRham.ofContDiff_extDeriv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Gop_eq_cupTo
+#print axioms IndexTheory.DeRham.Gop_eq_cupTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Gop_D
+#print axioms IndexTheory.DeRham.Gop_D
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_coneOp_zero
+#print axioms IndexTheory.DeRham.contDiff_coneOp_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extDeriv_coneOp_zero
+#print axioms IndexTheory.DeRham.extDeriv_coneOp_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extDeriv_const_zero_form
+#print axioms IndexTheory.DeRham.extDeriv_const_zero_form
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.coneOp_extDeriv_zero_form
+#print axioms IndexTheory.DeRham.coneOp_extDeriv_zero_form
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.coneOp_zero_add
+#print axioms IndexTheory.DeRham.coneOp_zero_add
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.coneOp_zero_eqOn
+#print axioms IndexTheory.DeRham.coneOp_zero_eqOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedge_zero_zero_apply
+#print axioms IndexTheory.DeRham.wedge_zero_zero_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Fam
+#print axioms IndexTheory.DeRham.Fam
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.FamGood.sub_left
+#print axioms IndexTheory.DeRham.FamGood.sub_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.FamGood.sub_right
+#print axioms IndexTheory.DeRham.FamGood.sub_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.FamGood.zero_left
+#print axioms IndexTheory.DeRham.FamGood.zero_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.FamGood.sub
+#print axioms IndexTheory.DeRham.FamGood.sub
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cob
+#print axioms IndexTheory.DeRham.cob
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Dc
+#print axioms IndexTheory.DeRham.Dc
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.coneExt
+#print axioms IndexTheory.DeRham.coneExt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.FamGood.cob
+#print axioms IndexTheory.DeRham.FamGood.cob
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.FamGood.coneExt
+#print axioms IndexTheory.DeRham.FamGood.coneExt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cob_cob
+#print axioms IndexTheory.DeRham.cob_cob
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Dc_cob
+#print axioms IndexTheory.DeRham.Dc_cob
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.phi
+#print axioms IndexTheory.DeRham.phi
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.famGood_phi
+#print axioms IndexTheory.DeRham.famGood_phi
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Dc_phi
+#print axioms IndexTheory.DeRham.Dc_phi
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Dc_coneExt
+#print axioms IndexTheory.DeRham.Dc_coneExt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hfam
+#print axioms IndexTheory.DeRham.hfam
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.prevFam
+#print axioms IndexTheory.DeRham.prevFam
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hfam_spec
+#print axioms IndexTheory.DeRham.hfam_spec
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_cutoff_stdSimplexAff
+#print axioms IndexTheory.DeRham.exists_cutoff_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_smul_of_tsupport
+#print axioms IndexTheory.DeRham.contDiff_smul_of_tsupport
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.nonempty_interior_stdSimplexAff
+#print axioms IndexTheory.DeRham.nonempty_interior_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.stdSimplexAff_subset_closure_interior
+#print axioms IndexTheory.DeRham.stdSimplexAff_subset_closure_interior
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.cutoff
+#print axioms IndexTheory.DeRham.SmoothSimplex.cutoff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.cutoffSet
+#print axioms IndexTheory.DeRham.SmoothSimplex.cutoffSet
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.contDiff_cutoff
+#print axioms IndexTheory.DeRham.SmoothSimplex.contDiff_cutoff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.tsupport_cutoff_subset
+#print axioms IndexTheory.DeRham.SmoothSimplex.tsupport_cutoff_subset
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.isOpen_cutoffSet
+#print axioms IndexTheory.DeRham.SmoothSimplex.isOpen_cutoffSet
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.stdSimplexAff_subset_cutoffSet
+#print axioms IndexTheory.DeRham.SmoothSimplex.stdSimplexAff_subset_cutoffSet
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.SmoothSimplex.cutoff_eq_one
+#print axioms IndexTheory.DeRham.SmoothSimplex.cutoff_eq_one
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pbCut
+#print axioms IndexTheory.DeRham.pbCut
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_pbCut
+#print axioms IndexTheory.DeRham.contDiff_pbCut
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pbCut_eq
+#print axioms IndexTheory.DeRham.pbCut_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pbCut_eqOn
+#print axioms IndexTheory.DeRham.pbCut_eqOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pbCut_zero
+#print axioms IndexTheory.DeRham.pbCut_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_eq_pbCut
+#print axioms IndexTheory.DeRham.integralSimplex_eq_pbCut
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel_eqOn_stdSimplexAff
+#print axioms IndexTheory.DeRham.pullbackModel_eqOn_stdSimplexAff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pbCut_comp_eqOn
+#print axioms IndexTheory.DeRham.pbCut_comp_eqOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pbCut_face_eqOn
+#print axioms IndexTheory.DeRham.pbCut_face_eqOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pbCut_extDeriv_eqOn
+#print axioms IndexTheory.DeRham.pbCut_extDeriv_eqOn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedgeForm
+#print axioms IndexTheory.DeRham.wedgeForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedgeForm_rfl
+#print axioms IndexTheory.DeRham.wedgeForm_rfl
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel_wedgeForm
+#print axioms IndexTheory.DeRham.pullbackModel_wedgeForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_wedgeForm
+#print axioms IndexTheory.DeRham.integralSimplex_wedgeForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupTo_deRhamCochainMap
+#print axioms IndexTheory.DeRham.cupTo_deRhamCochainMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homotopyCochain
+#print axioms IndexTheory.DeRham.homotopyCochain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homotopyCochain_zero_left
+#print axioms IndexTheory.DeRham.homotopyCochain_zero_left
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homotopyCochain_zero_right
+#print axioms IndexTheory.DeRham.homotopyCochain_zero_right
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCochainMap_wedgeForm_sub_cupTo
+#print axioms IndexTheory.DeRham.deRhamCochainMap_wedgeForm_sub_cupTo
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.Dc_hfam_pbCut
+#print axioms IndexTheory.DeRham.Dc_hfam_pbCut
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCochainMap_wedgeForm_sub_cupTo_zero
+#print axioms IndexTheory.DeRham.deRhamCochainMap_wedgeForm_sub_cupTo_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCochainMap_wedgeForm_sub_cupTo_succ
+#print axioms IndexTheory.DeRham.deRhamCochainMap_wedgeForm_sub_cupTo_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedge_zero_left_form
+#print axioms IndexTheory.DeRham.wedge_zero_left_form
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedge_zero_right_form
+#print axioms IndexTheory.DeRham.wedge_zero_right_form
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.reindex_zero_form
+#print axioms IndexTheory.DeRham.reindex_zero_form
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_wedge_eq_zero
+#print axioms IndexTheory.DeRham.exteriorDerivative_wedge_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCocycleClass_wedgeForm_eq
+#print axioms IndexTheory.DeRham.smoothCocycleClass_wedgeForm_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom_wedge
+#print axioms IndexTheory.DeRham.deRhamHom_wedge
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom_wedge_two_two
+#print axioms IndexTheory.DeRham.deRhamHom_wedge_two_two
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCochainHom
+#print axioms IndexTheory.DeRham.deRhamCochainHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamHom_eq_homologyMap
+#print axioms IndexTheory.DeRham.deRhamHom_eq_homologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvIntegrationMiddle
+#print axioms IndexTheory.DeRham.mvIntegrationMiddle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvIntegrationShort
+#print axioms IndexTheory.DeRham.mvIntegrationShort
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvIntegrationShort_τ₁
+#print axioms IndexTheory.DeRham.mvIntegrationShort_τ₁
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvIntegrationShort_τ₂
+#print axioms IndexTheory.DeRham.mvIntegrationShort_τ₂
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvIntegrationShort_τ₃
+#print axioms IndexTheory.DeRham.mvIntegrationShort_τ₃
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvIntegrationMiddle_smvFst
+#print axioms IndexTheory.DeRham.mvIntegrationMiddle_smvFst
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvIntegrationMiddle_smvSnd
+#print axioms IndexTheory.DeRham.mvIntegrationMiddle_smvSnd
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvInl_mvIntegrationMiddle
+#print axioms IndexTheory.DeRham.mvInl_mvIntegrationMiddle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mvInr_mvIntegrationMiddle
+#print axioms IndexTheory.DeRham.mvInr_mvIntegrationMiddle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.bijective_homologyMap_mvIntegrationMiddle
+#print axioms IndexTheory.DeRham.bijective_homologyMap_mvIntegrationMiddle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isIso_homologyMap_τ₁_of_shortExact
+#print axioms IndexTheory.DeRham.isIso_homologyMap_τ₁_of_shortExact
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isIso_homologyMap_deRhamCochainHom
+#print axioms IndexTheory.DeRham.isIso_homologyMap_deRhamCochainHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamIso_of_isIso_homologyMap
+#print axioms IndexTheory.DeRham.isDeRhamIso_of_isIso_homologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isIso_homologyMap_mvIntegrationMiddle
+#print axioms IndexTheory.DeRham.isIso_homologyMap_mvIntegrationMiddle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isIso_homologyMap_mvIntegrationShort_τ₁
+#print axioms IndexTheory.DeRham.isIso_homologyMap_mvIntegrationShort_τ₁
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamIso_of_sup_eq_top
+#print axioms IndexTheory.DeRham.isDeRhamIso_of_sup_eq_top
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.opensInDiffeomorph
+#print axioms IndexTheory.DeRham.opensInDiffeomorph
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mayerVietorisStep
+#print axioms IndexTheory.DeRham.mayerVietorisStep
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isometryEquivOfBilin
+#print axioms IndexTheory.DeRham.isometryEquivOfBilin
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sigPos_sub_sigNeg_eq_of_linearEquiv
+#print axioms IndexTheory.DeRham.sigPos_sub_sigNeg_eq_of_linearEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerEval
+#print axioms IndexTheory.DeRham.kroneckerEval
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerEval_apply
+#print axioms IndexTheory.DeRham.kroneckerEval_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupPairing
+#print axioms IndexTheory.DeRham.cupPairing
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupPairing_apply
+#print axioms IndexTheory.DeRham.cupPairing_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedge_zero_left'
+#print axioms IndexTheory.DeRham.wedge_zero_left'
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedge_zero_right'
+#print axioms IndexTheory.DeRham.wedge_zero_right'
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.reindex_zero'
+#print axioms IndexTheory.DeRham.reindex_zero'
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.wedge_mem_ker_exteriorDerivative
+#print axioms IndexTheory.DeRham.wedge_mem_ker_exteriorDerivative
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedWedge
+#print axioms IndexTheory.DeRham.closedWedge
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.DeRhamCupCompatible
+#print axioms IndexTheory.DeRham.DeRhamCupCompatible
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.IsDeRhamFundamentalClass
+#print axioms IndexTheory.DeRham.IsDeRhamFundamentalClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupPairing_signature_eq_deRhamTwoFormPairing
+#print axioms IndexTheory.DeRham.cupPairing_signature_eq_deRhamTwoFormPairing
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupPairing_signature_eq_third_integral_pontryaginForm
+#print axioms IndexTheory.DeRham.cupPairing_signature_eq_third_integral_pontryaginForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedIntegral
+#print axioms IndexTheory.DeRham.closedIntegral
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.closedIntegral_eq_zero_of_closedFormToDeRham_eq_zero
+#print axioms IndexTheory.DeRham.closedIntegral_eq_zero_of_closedFormToDeRham_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamIntegral
+#print axioms IndexTheory.DeRham.deRhamIntegral
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamIntegral_closedFormToDeRham
+#print axioms IndexTheory.DeRham.deRhamIntegral_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.finiteDimensional_smoothSingularHomology_four
+#print axioms IndexTheory.DeRham.finiteDimensional_smoothSingularHomology_four
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamFundamentalClass
+#print axioms IndexTheory.DeRham.deRhamFundamentalClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerPairing_deRhamFundamentalClass
+#print axioms IndexTheory.DeRham.kroneckerPairing_deRhamFundamentalClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamFundamentalClass_deRhamFundamentalClass
+#print axioms IndexTheory.DeRham.isDeRhamFundamentalClass_deRhamFundamentalClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupPairing_deRhamFundamentalClass_signature_eq_third_integral_pontryaginForm
+#print axioms IndexTheory.DeRham.cupPairing_deRhamFundamentalClass_signature_eq_third_integral_pontryaginForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupPairing_signature_eq_integral_metricSignatureDensity4
+#print axioms IndexTheory.DeRham.cupPairing_signature_eq_integral_metricSignatureDensity4
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasFDerivAt_setIntegral_Icc
+#print axioms IndexTheory.DeRham.hasFDerivAt_setIntegral_Icc
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_setIntegral_Icc
+#print axioms IndexTheory.DeRham.contDiff_setIntegral_Icc
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_parametric_primitive
+#print axioms IndexTheory.DeRham.contDiff_parametric_primitive
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integral_fin_succ_cons
+#print axioms IndexTheory.DeRham.integral_fin_succ_cons
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasDerivAt_line
+#print axioms IndexTheory.DeRham.hasDerivAt_line
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_finCons
+#print axioms IndexTheory.DeRham.contDiff_finCons
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_finTail
+#print axioms IndexTheory.DeRham.contDiff_finTail
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.openBox
+#print axioms IndexTheory.DeRham.openBox
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.HasCompactDivergenceRep
+#print axioms IndexTheory.DeRham.HasCompactDivergenceRep
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasCompactDivergenceRep_zero_dim
+#print axioms IndexTheory.DeRham.hasCompactDivergenceRep_zero_dim
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasCompactDivergenceRep_succ
+#print axioms IndexTheory.DeRham.hasCompactDivergenceRep_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasCompactDivergenceRep_of_integral_eq_zero
+#print axioms IndexTheory.DeRham.hasCompactDivergenceRep_of_integral_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.coordFaceForm
+#print axioms IndexTheory.DeRham.coordFaceForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.coordFaceForm_apply_removeNth
+#print axioms IndexTheory.DeRham.coordFaceForm_apply_removeNth
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.eq_of_apply_stdBasis
+#print axioms IndexTheory.DeRham.eq_of_apply_stdBasis
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_extDeriv_eq_of_integral_eq_zero
+#print axioms IndexTheory.DeRham.exists_extDeriv_eq_of_integral_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.PiecesOverlap
+#print axioms IndexTheory.DeRham.PiecesOverlap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sub_mem_range_of_reflTransGen
+#print axioms IndexTheory.DeRham.sub_mem_range_of_reflTransGen
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_range_of_integral_eq_zero_of_cover
+#print axioms IndexTheory.DeRham.mem_range_of_integral_eq_zero_of_cover
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiff_smoothScale_section
+#print axioms IndexTheory.DeRham.contMDiff_smoothScale_section
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothScaleForm
+#print axioms IndexTheory.DeRham.smoothScaleForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothScaleForm_apply
+#print axioms IndexTheory.DeRham.smoothScaleForm_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.formTSupport
+#print axioms IndexTheory.DeRham.formTSupport
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.formTSupport_smoothScaleForm_subset
+#print axioms IndexTheory.DeRham.formTSupport_smoothScaleForm_subset
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_form_formTSupport_subset_integral_pos
+#print axioms IndexTheory.DeRham.exists_form_formTSupport_subset_integral_pos
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.formsSupportedIn
+#print axioms IndexTheory.DeRham.formsSupportedIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_formsSupportedIn
+#print axioms IndexTheory.DeRham.mem_formsSupportedIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.differentialForm_finset_sum_apply
+#print axioms IndexTheory.DeRham.differentialForm_finset_sum_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.iSup_formsSupportedIn_eq_top
+#print axioms IndexTheory.DeRham.iSup_formsSupportedIn_eq_top
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.reflTransGen_of_openCover
+#print axioms IndexTheory.DeRham.reflTransGen_of_openCover
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_eq_zero_of_top
+#print axioms IndexTheory.DeRham.exteriorDerivative_eq_zero_of_top
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralTopFormLinear
+#print axioms IndexTheory.DeRham.integralTopFormLinear
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralTopFormLinear_apply
+#print axioms IndexTheory.DeRham.integralTopFormLinear_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralTopForm_eq_zero_of_closedFormToDeRham_eq_zero
+#print axioms IndexTheory.DeRham.integralTopForm_eq_zero_of_closedFormToDeRham_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralDeRham
+#print axioms IndexTheory.DeRham.integralDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralDeRham_closedFormToDeRham
+#print axioms IndexTheory.DeRham.integralDeRham_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralTopForm_metricVolumeForm
+#print axioms IndexTheory.DeRham.integralTopForm_metricVolumeForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralTopForm_metricVolumeForm_pos
+#print axioms IndexTheory.DeRham.integralTopForm_metricVolumeForm_pos
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralDeRham_surjective
+#print axioms IndexTheory.DeRham.integralDeRham_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralDeRham_injective_iff
+#print axioms IndexTheory.DeRham.integralDeRham_injective_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyTopEquivOfExact
+#print axioms IndexTheory.DeRham.deRhamCohomologyTopEquivOfExact
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyTopEquivOfExact_closedFormToDeRham
+#print axioms IndexTheory.DeRham.deRhamCohomologyTopEquivOfExact_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralDeRham_injective_of_cover
+#print axioms IndexTheory.DeRham.integralDeRham_injective_of_cover
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyTopEquivOfCover
+#print axioms IndexTheory.DeRham.deRhamCohomologyTopEquivOfCover
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyTopEquivOfCover_closedFormToDeRham
+#print axioms IndexTheory.DeRham.deRhamCohomologyTopEquivOfCover_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralDeRham_injective_of_openCover
+#print axioms IndexTheory.DeRham.integralDeRham_injective_of_openCover
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyTopEquivOfOpenCover
+#print axioms IndexTheory.DeRham.deRhamCohomologyTopEquivOfOpenCover
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyTopEquivOfOpenCover_closedFormToDeRham
+#print axioms IndexTheory.DeRham.deRhamCohomologyTopEquivOfOpenCover_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamIso_of_compactSpace_of_finiteDimensional
+#print axioms IndexTheory.DeRham.isDeRhamIso_of_compactSpace_of_finiteDimensional
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamTheorem
+#print axioms IndexTheory.DeRham.deRhamTheorem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamEquiv
+#print axioms IndexTheory.DeRham.deRhamEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamEquiv_apply
+#print axioms IndexTheory.DeRham.deRhamEquiv_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamEquiv_wedge
+#print axioms IndexTheory.DeRham.deRhamEquiv_wedge
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCupCompatible
+#print axioms IndexTheory.DeRham.deRhamCupCompatible
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupPairing_signature_eq_deRhamTwoFormPairing_of_isDeRhamFundamentalClass
+#print axioms IndexTheory.DeRham.cupPairing_signature_eq_deRhamTwoFormPairing_of_isDeRhamFundamentalClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupPairing_signature_eq_third_integral_pontryaginForm_of_isDeRhamFundamentalClass
+#print axioms IndexTheory.DeRham.cupPairing_signature_eq_third_integral_pontryaginForm_of_isDeRhamFundamentalClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamFundamentalClass'
+#print axioms IndexTheory.DeRham.deRhamFundamentalClass'
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isDeRhamFundamentalClass_deRhamFundamentalClass'
+#print axioms IndexTheory.DeRham.isDeRhamFundamentalClass_deRhamFundamentalClass'
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupPairing_deRhamFundamentalClass_signature
+#print axioms IndexTheory.DeRham.cupPairing_deRhamFundamentalClass_signature
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cupPairing_signature_eq_integral_metricSignatureDensity4_of_isDeRhamFundamentalClass
+#print axioms IndexTheory.DeRham.cupPairing_signature_eq_integral_metricSignatureDensity4_of_isDeRhamFundamentalClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.complexCycles
+#print axioms IndexTheory.DeRham.complexCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.complexCycles_zero
+#print axioms IndexTheory.DeRham.complexCycles_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_complexCycles_succ
+#print axioms IndexTheory.DeRham.mem_complexCycles_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.d_mem_complexCycles
+#print axioms IndexTheory.DeRham.d_mem_complexCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.complexCycleClass
+#print axioms IndexTheory.DeRham.complexCycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.complexCycleClass_homologyι
+#print axioms IndexTheory.DeRham.complexCycleClass_homologyι
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.complexCycleClass_surjective
+#print axioms IndexTheory.DeRham.complexCycleClass_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.complexCycleClass_eq_iff
+#print axioms IndexTheory.DeRham.complexCycleClass_eq_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.complexCycleClass_eq_zero_iff
+#print axioms IndexTheory.DeRham.complexCycleClass_eq_zero_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.complexCycles_map
+#print axioms IndexTheory.DeRham.complexCycles_map
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_complexCycleClass
+#print axioms IndexTheory.DeRham.homologyMap_complexCycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_bijective_of
+#print axioms IndexTheory.DeRham.homologyMap_bijective_of
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainsIn
+#print axioms IndexTheory.DeRham.chainsIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.single_mem_chainsIn
+#print axioms IndexTheory.DeRham.single_mem_chainsIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainsIn_le_comap_smoothBoundary
+#print axioms IndexTheory.DeRham.chainsIn_le_comap_smoothBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothBoundary_mem_chainsIn
+#print axioms IndexTheory.DeRham.smoothBoundary_mem_chainsIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.RelChain
+#print axioms IndexTheory.DeRham.RelChain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relBoundary
+#print axioms IndexTheory.DeRham.relBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relBoundary_mk
+#print axioms IndexTheory.DeRham.relBoundary_mk
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relBoundary_relBoundary
+#print axioms IndexTheory.DeRham.relBoundary_relBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relBoundary_comp_relBoundary
+#print axioms IndexTheory.DeRham.relBoundary_comp_relBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relChainComplex
+#print axioms IndexTheory.DeRham.relChainComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relChainComplex_d
+#print axioms IndexTheory.DeRham.relChainComplex_d
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relHomology
+#print axioms IndexTheory.DeRham.relHomology
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainsInComplex
+#print axioms IndexTheory.DeRham.chainsInComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainsInComplex_d
+#print axioms IndexTheory.DeRham.chainsInComplex_d
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainsInInclusion
+#print axioms IndexTheory.DeRham.chainsInInclusion
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relProjection
+#print axioms IndexTheory.DeRham.relProjection
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainsInInclusion_comp_relProjection
+#print axioms IndexTheory.DeRham.chainsInInclusion_comp_relProjection
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relShortComplex
+#print axioms IndexTheory.DeRham.relShortComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relShortComplex_shortExact
+#print axioms IndexTheory.DeRham.relShortComplex_shortExact
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relConnecting
+#print axioms IndexTheory.DeRham.relConnecting
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relHomology_exact_connecting
+#print axioms IndexTheory.DeRham.relHomology_exact_connecting
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relHomology_exact_middle
+#print axioms IndexTheory.DeRham.relHomology_exact_middle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relHomology_exact_relative
+#print axioms IndexTheory.DeRham.relHomology_exact_relative
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainMap_mem_chainsIn
+#print axioms IndexTheory.DeRham.smoothChainMap_mem_chainsIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relChainMap
+#print axioms IndexTheory.DeRham.relChainMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relChainMap_mk
+#print axioms IndexTheory.DeRham.relChainMap_mk
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relBoundary_relChainMap
+#print axioms IndexTheory.DeRham.relBoundary_relChainMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainHom
+#print axioms IndexTheory.DeRham.smoothChainHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relChainHom
+#print axioms IndexTheory.DeRham.relChainHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainsInHom
+#print axioms IndexTheory.DeRham.chainsInHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relShortComplexHom
+#print axioms IndexTheory.DeRham.relShortComplexHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relHomologyMap
+#print axioms IndexTheory.DeRham.relHomologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relConnecting_naturality
+#print axioms IndexTheory.DeRham.relConnecting_naturality
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affPush
+#print axioms IndexTheory.DeRham.affPush
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.affPush_single
+#print axioms IndexTheory.DeRham.affPush_single
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chainEval_eq_kroneckerChain
+#print axioms IndexTheory.DeRham.chainEval_eq_kroneckerChain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallChainHt
+#print axioms IndexTheory.DeRham.smallChainHt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_smallHt
+#print axioms IndexTheory.DeRham.kroneckerChain_smallHt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallChains
+#print axioms IndexTheory.DeRham.smallChains
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sub_smallChainHt_mem_smallChains
+#print axioms IndexTheory.DeRham.sub_smallChainHt_mem_smallChains
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smallChainHt_mem_chainsIn
+#print axioms IndexTheory.DeRham.smallChainHt_mem_chainsIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mk_mem_relCycles_succ
+#print axioms IndexTheory.DeRham.mk_mem_relCycles_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mk_mem_range_relBoundary
+#print axioms IndexTheory.DeRham.mk_mem_range_relBoundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_split_smallChains
+#print axioms IndexTheory.DeRham.exists_split_smallChains
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_smallChains_zero
+#print axioms IndexTheory.DeRham.mem_smallChains_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_smoothChainMap_val_eq
+#print axioms IndexTheory.DeRham.exists_smoothChainMap_val_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainMap_val_mem_chainsIn
+#print axioms IndexTheory.DeRham.smoothChainMap_val_mem_chainsIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainMap_val_mem_chainsIn_iff
+#print axioms IndexTheory.DeRham.smoothChainMap_val_mem_chainsIn_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relHomologyMap_excision_bijective
+#print axioms IndexTheory.DeRham.relHomologyMap_excision_bijective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cocomplexCycles
+#print axioms IndexTheory.DeRham.cocomplexCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cocomplexCycleClass
+#print axioms IndexTheory.DeRham.cocomplexCycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cocomplexCycleClass_homologyι
+#print axioms IndexTheory.DeRham.cocomplexCycleClass_homologyι
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cocomplexCycleClass_surjective
+#print axioms IndexTheory.DeRham.cocomplexCycleClass_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cocomplexCycleClass_eq_zero_iff_succ
+#print axioms IndexTheory.DeRham.cocomplexCycleClass_eq_zero_iff_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.cocomplexCycleClass_zero_injective
+#print axioms IndexTheory.DeRham.cocomplexCycleClass_zero_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCochains
+#print axioms IndexTheory.DeRham.relCochains
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_mem_relCochains
+#print axioms IndexTheory.DeRham.smoothCoboundary_mem_relCochains
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCoboundary
+#print axioms IndexTheory.DeRham.relCoboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCochainComplex
+#print axioms IndexTheory.DeRham.relCochainComplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCochainComplex_d
+#print axioms IndexTheory.DeRham.relCochainComplex_d
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCohomology
+#print axioms IndexTheory.DeRham.relCohomology
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCocycles
+#print axioms IndexTheory.DeRham.relCocycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCycles
+#print axioms IndexTheory.DeRham.relCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCocycleClass
+#print axioms IndexTheory.DeRham.relCocycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCycleClass
+#print axioms IndexTheory.DeRham.relCycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCocycleClass_surjective
+#print axioms IndexTheory.DeRham.relCocycleClass_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCycleClass_surjective
+#print axioms IndexTheory.DeRham.relCycleClass_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_relCocycles
+#print axioms IndexTheory.DeRham.mem_relCocycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_relCycles_succ
+#print axioms IndexTheory.DeRham.mem_relCycles_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCycleClass_eq_zero_iff
+#print axioms IndexTheory.DeRham.relCycleClass_eq_zero_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCocycleClass_eq_zero_iff_succ
+#print axioms IndexTheory.DeRham.relCocycleClass_eq_zero_iff_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCocycleClass_zero_injective
+#print axioms IndexTheory.DeRham.relCocycleClass_zero_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_eq_zero_of_mem_relCochains
+#print axioms IndexTheory.DeRham.kroneckerChain_eq_zero_of_mem_relCochains
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerChain
+#print axioms IndexTheory.DeRham.relKroneckerChain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerChain_mk
+#print axioms IndexTheory.DeRham.relKroneckerChain_mk
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerChain_relCoboundary
+#print axioms IndexTheory.DeRham.relKroneckerChain_relCoboundary
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerCocycle
+#print axioms IndexTheory.DeRham.relKroneckerCocycle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerCocycle_apply
+#print axioms IndexTheory.DeRham.relKroneckerCocycle_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerCocycle_eq_zero_of_class_eq_zero
+#print axioms IndexTheory.DeRham.relKroneckerCocycle_eq_zero_of_class_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerHomology
+#print axioms IndexTheory.DeRham.relKroneckerHomology
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerHomology_apply
+#print axioms IndexTheory.DeRham.relKroneckerHomology_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerHomologyLinear
+#print axioms IndexTheory.DeRham.relKroneckerHomologyLinear
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerHomologyLinear_eq_zero_of_class_eq_zero
+#print axioms IndexTheory.DeRham.relKroneckerHomologyLinear_eq_zero_of_class_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerPairing
+#print axioms IndexTheory.DeRham.relKroneckerPairing
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerPairing_apply
+#print axioms IndexTheory.DeRham.relKroneckerPairing_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothChainMap_val_injective
+#print axioms IndexTheory.DeRham.smoothChainMap_val_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.openChainsEquiv
+#print axioms IndexTheory.DeRham.openChainsEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.openChainsEquiv_apply
+#print axioms IndexTheory.DeRham.openChainsEquiv_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.openChainsIso
+#print axioms IndexTheory.DeRham.openChainsIso
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.openHomologyIso
+#print axioms IndexTheory.DeRham.openHomologyIso
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.openInclusionHom
+#print axioms IndexTheory.DeRham.openInclusionHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relConnectingOpen
+#print axioms IndexTheory.DeRham.relConnectingOpen
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_openInclusionHom
+#print axioms IndexTheory.DeRham.homologyMap_openInclusionHom
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relConnectingOpen_comp
+#print axioms IndexTheory.DeRham.relConnectingOpen_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_openInclusionHom_comp
+#print axioms IndexTheory.DeRham.homologyMap_openInclusionHom_comp
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homologyMap_relProjection_comp_relConnectingOpen
+#print axioms IndexTheory.DeRham.homologyMap_relProjection_comp_relConnectingOpen
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.openPair_exact_connecting
+#print axioms IndexTheory.DeRham.openPair_exact_connecting
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.openPair_exact_middle
+#print axioms IndexTheory.DeRham.openPair_exact_middle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.openPair_exact_relative
+#print axioms IndexTheory.DeRham.openPair_exact_relative
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerChain_surjective
+#print axioms IndexTheory.DeRham.relKroneckerChain_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerChain_injective
+#print axioms IndexTheory.DeRham.relKroneckerChain_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCycles_zero_mem
+#print axioms IndexTheory.DeRham.relCycles_zero_mem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relBoundary_mem_relCycles
+#print axioms IndexTheory.DeRham.relBoundary_mem_relCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerPairing_injective
+#print axioms IndexTheory.DeRham.relKroneckerPairing_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerPairing_surjective
+#print axioms IndexTheory.DeRham.relKroneckerPairing_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerPairingEquiv
+#print axioms IndexTheory.DeRham.relKroneckerPairingEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.homCochainPullback_mem_relCochains
+#print axioms IndexTheory.DeRham.homCochainPullback_mem_relCochains
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCochainPullback
+#print axioms IndexTheory.DeRham.relCochainPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCoboundary_relCochainPullback
+#print axioms IndexTheory.DeRham.relCoboundary_relCochainPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerChain_relCochainPullback
+#print axioms IndexTheory.DeRham.relKroneckerChain_relCochainPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCocyclesPullback
+#print axioms IndexTheory.DeRham.relCocyclesPullback
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relChainMap_mem_relCycles
+#print axioms IndexTheory.DeRham.relChainMap_mem_relCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relHomologyMap_relCycleClass
+#print axioms IndexTheory.DeRham.relHomologyMap_relCycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCocycleClass_relCocyclesPullback_eq_zero
+#print axioms IndexTheory.DeRham.relCocycleClass_relCocyclesPullback_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCohomologyMap
+#print axioms IndexTheory.DeRham.relCohomologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCohomologyMap_relCocycleClass
+#print axioms IndexTheory.DeRham.relCohomologyMap_relCocycleClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relKroneckerPairing_relCohomologyMap
+#print axioms IndexTheory.DeRham.relKroneckerPairing_relCohomologyMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.relCohomologyMap_excision_bijective
+#print axioms IndexTheory.DeRham.relCohomologyMap_excision_bijective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.openBox_neg_eq_ball
+#print axioms IndexTheory.DeRham.openBox_neg_eq_ball
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_extDeriv_eq_of_integral_eq_zero_linear
+#print axioms IndexTheory.DeRham.exists_extDeriv_eq_of_integral_eq_zero_linear
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.extendByZero_of_not_mem'
+#print axioms IndexTheory.DeRham.extendByZero_of_not_mem'
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.compContinuousLinearMap_add_neg_one_smul
+#print axioms IndexTheory.DeRham.compContinuousLinearMap_add_neg_one_smul
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chartTransport
+#print axioms IndexTheory.DeRham.chartTransport
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chartTransport_of_mem
+#print axioms IndexTheory.DeRham.chartTransport_of_mem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chartTransport_sub_smul
+#print axioms IndexTheory.DeRham.chartTransport_sub_smul
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.support_chartTransport_subset
+#print axioms IndexTheory.DeRham.support_chartTransport_subset
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.image_formTSupport_subset_chartImage
+#print axioms IndexTheory.DeRham.image_formTSupport_subset_chartImage
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.isCompact_image_formTSupport
+#print axioms IndexTheory.DeRham.isCompact_image_formTSupport
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_chartTransport
+#print axioms IndexTheory.DeRham.contDiff_chartTransport
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_exteriorDerivative_eq_of_chartTransport
+#print axioms IndexTheory.DeRham.exists_exteriorDerivative_eq_of_chartTransport
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.coordEquiv
+#print axioms IndexTheory.DeRham.coordEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chartBallSet
+#print axioms IndexTheory.DeRham.chartBallSet
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.chartBallSet_subset_source
+#print axioms IndexTheory.DeRham.chartBallSet_subset_source
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_chartBallSet_self
+#print axioms IndexTheory.DeRham.mem_chartBallSet_self
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_ball_subset_target
+#print axioms IndexTheory.DeRham.exists_ball_subset_target
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exact_of_chartBall_integral_zero
+#print axioms IndexTheory.DeRham.exact_of_chartBall_integral_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integrable_chartTransport
+#print axioms IndexTheory.DeRham.integrable_chartTransport
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_exteriorDerivative_eq_of_chartBall
+#print axioms IndexTheory.DeRham.exists_exteriorDerivative_eq_of_chartBall
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralDeRham_injective
+#print axioms IndexTheory.DeRham.integralDeRham_injective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyTopEquiv
+#print axioms IndexTheory.DeRham.deRhamCohomologyTopEquiv
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.deRhamCohomologyTopEquiv_closedFormToDeRham
+#print axioms IndexTheory.DeRham.deRhamCohomologyTopEquiv_closedFormToDeRham
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.finiteDimensional_deRhamCohomology_top
+#print axioms IndexTheory.DeRham.finiteDimensional_deRhamCohomology_top
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.finrank_deRhamCohomology_top
+#print axioms IndexTheory.DeRham.finrank_deRhamCohomology_top
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.finsupp_map_mem_of_mem_supported
+#print axioms IndexTheory.DeRham.finsupp_map_mem_of_mem_supported
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locChainsIn
+#print axioms IndexTheory.DeRham.locChainsIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.single_mem_locChainsIn
+#print axioms IndexTheory.DeRham.single_mem_locChainsIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothBoundary_mem_locChainsIn
+#print axioms IndexTheory.DeRham.smoothBoundary_mem_locChainsIn
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locRelCycles
+#print axioms IndexTheory.DeRham.locRelCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_locRelCycles_succ
+#print axioms IndexTheory.DeRham.mem_locRelCycles_succ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locRelBoundaries
+#print axioms IndexTheory.DeRham.locRelBoundaries
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.mem_locRelBoundaries_iff
+#print axioms IndexTheory.DeRham.mem_locRelBoundaries_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locChainsIn_le_locRelCycles
+#print axioms IndexTheory.DeRham.locChainsIn_le_locRelCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locRelBoundaries_le_locRelCycles
+#print axioms IndexTheory.DeRham.locRelBoundaries_le_locRelCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locRelHomology
+#print axioms IndexTheory.DeRham.locRelHomology
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locRelClass
+#print axioms IndexTheory.DeRham.locRelClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locRelClass_surjective
+#print axioms IndexTheory.DeRham.locRelClass_surjective
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locRelClass_eq_zero_iff
+#print axioms IndexTheory.DeRham.locRelClass_eq_zero_iff
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_eq_zero_of_mem_locRelBoundaries
+#print axioms IndexTheory.DeRham.kroneckerChain_eq_zero_of_mem_locRelBoundaries
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locRelClass_ne_zero_of_kroneckerChain_ne_zero
+#print axioms IndexTheory.DeRham.locRelClass_ne_zero_of_kroneckerChain_ne_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.detAux_eq
+#print axioms IndexTheory.DeRham.detAux_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.continuous_detAux
+#print axioms IndexTheory.DeRham.continuous_detAux
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.detForm
+#print axioms IndexTheory.DeRham.detForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.detForm_apply
+#print axioms IndexTheory.DeRham.detForm_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.detForm_smul_stdBasis
+#print axioms IndexTheory.DeRham.detForm_smul_stdBasis
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tauMap
+#print axioms IndexTheory.DeRham.tauMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_tauMap
+#print axioms IndexTheory.DeRham.contDiff_tauMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.hasFDerivAt_tauMap
+#print axioms IndexTheory.DeRham.hasFDerivAt_tauMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tauSimplex
+#print axioms IndexTheory.DeRham.tauSimplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.bumpForm
+#print axioms IndexTheory.DeRham.bumpForm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.bumpForm_apply
+#print axioms IndexTheory.DeRham.bumpForm_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pullbackModel_bumpForm_tauMap
+#print axioms IndexTheory.DeRham.pullbackModel_bumpForm_tauMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_bumpForm_tau
+#print axioms IndexTheory.DeRham.integralSimplex_bumpForm_tau
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.differentialForm_eq_zero_of_degree
+#print axioms IndexTheory.DeRham.differentialForm_eq_zero_of_degree
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_top
+#print axioms IndexTheory.DeRham.exteriorDerivative_top
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tauMap_faceMap_far
+#print axioms IndexTheory.DeRham.tauMap_faceMap_far
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tauMap_faceMap_norm
+#print axioms IndexTheory.DeRham.tauMap_faceMap_norm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tauSimplex_face_apply
+#print axioms IndexTheory.DeRham.tauSimplex_face_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tau_mem_locRelCycles
+#print axioms IndexTheory.DeRham.tau_mem_locRelCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tauRelCycle
+#print axioms IndexTheory.DeRham.tauRelCycle
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.bumpCochain
+#print axioms IndexTheory.DeRham.bumpCochain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_bumpCochain
+#print axioms IndexTheory.DeRham.smoothCoboundary_bumpCochain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.bumpCochain_eq_zero
+#print axioms IndexTheory.DeRham.bumpCochain_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_bumpCochain_tau
+#print axioms IndexTheory.DeRham.kroneckerChain_bumpCochain_tau
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locRelClass_tau_ne_zero_of_bump
+#print axioms IndexTheory.DeRham.locRelClass_tau_ne_zero_of_bump
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sqNorm
+#print axioms IndexTheory.DeRham.sqNorm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sq_le_sqNorm
+#print axioms IndexTheory.DeRham.sq_le_sqNorm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sqNorm_pos
+#print axioms IndexTheory.DeRham.sqNorm_pos
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sqNorm_le
+#print axioms IndexTheory.DeRham.sqNorm_le
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sqNorm_smul
+#print axioms IndexTheory.DeRham.sqNorm_smul
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_sqNorm
+#print axioms IndexTheory.DeRham.contDiff_sqNorm
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pushS0
+#print axioms IndexTheory.DeRham.pushS0
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pushS0_pos
+#print axioms IndexTheory.DeRham.pushS0_pos
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.pushFactor
+#print axioms IndexTheory.DeRham.pushFactor
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.radialPush
+#print axioms IndexTheory.DeRham.radialPush
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.radialPush_eq_self
+#print axioms IndexTheory.DeRham.radialPush_eq_self
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.one_le_pushFactor
+#print axioms IndexTheory.DeRham.one_le_pushFactor
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.sqNorm_radialPush
+#print axioms IndexTheory.DeRham.sqNorm_radialPush
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiffOn_radialPush
+#print axioms IndexTheory.DeRham.contDiffOn_radialPush
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.bumpRadius
+#print axioms IndexTheory.DeRham.bumpRadius
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.bumpRadius_pos
+#print axioms IndexTheory.DeRham.bumpRadius_pos
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.bumpRadius_lt
+#print axioms IndexTheory.DeRham.bumpRadius_lt
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.bumpRadius_lt_norm_radialPush
+#print axioms IndexTheory.DeRham.bumpRadius_lt_norm_radialPush
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.puncturedOpen
+#print axioms IndexTheory.DeRham.puncturedOpen
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.radialPushMap
+#print axioms IndexTheory.DeRham.radialPushMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contMDiff_radialPushMap
+#print axioms IndexTheory.DeRham.contMDiff_radialPushMap
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.puncBump
+#print axioms IndexTheory.DeRham.puncBump
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.puncφ
+#print axioms IndexTheory.DeRham.puncφ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.contDiff_puncφ
+#print axioms IndexTheory.DeRham.contDiff_puncφ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.puncφ_support
+#print axioms IndexTheory.DeRham.puncφ_support
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integral_puncφ
+#print axioms IndexTheory.DeRham.integral_puncφ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.puncω
+#print axioms IndexTheory.DeRham.puncω
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.puncω_eq_zero
+#print axioms IndexTheory.DeRham.puncω_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exists_puncPrimitive
+#print axioms IndexTheory.DeRham.exists_puncPrimitive
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.puncβ
+#print axioms IndexTheory.DeRham.puncβ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_puncβ
+#print axioms IndexTheory.DeRham.exteriorDerivative_puncβ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.puncζ
+#print axioms IndexTheory.DeRham.puncζ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.exteriorDerivative_puncζ
+#print axioms IndexTheory.DeRham.exteriorDerivative_puncζ
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.puncCochain
+#print axioms IndexTheory.DeRham.puncCochain
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_zero_form
+#print axioms IndexTheory.DeRham.integralSimplex_zero_form
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCoboundary_puncCochain_eq_zero
+#print axioms IndexTheory.DeRham.smoothCoboundary_puncCochain_eq_zero
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tauFace_mem_punctured
+#print axioms IndexTheory.DeRham.tauFace_mem_punctured
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.tau_mem_top
+#print axioms IndexTheory.DeRham.tau_mem_top
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.puncCochain_tauFace
+#print axioms IndexTheory.DeRham.puncCochain_tauFace
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.locRelClass_tau_ne_zero_punctured
+#print axioms IndexTheory.DeRham.locRelClass_tau_ne_zero_punctured
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.smoothCycles_le_locRelCycles
+#print axioms IndexTheory.DeRham.smoothCycles_le_locRelCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerChain_eq_of_locRelClass_eq
+#print axioms IndexTheory.DeRham.kroneckerChain_eq_of_locRelClass_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.integralSimplex_eq_zero_of_forall
+#print axioms IndexTheory.DeRham.integralSimplex_eq_zero_of_forall
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.eq_zero_of_not_mem_formTSupport
+#print axioms IndexTheory.DeRham.eq_zero_of_not_mem_formTSupport
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.OrientedBallParam
+#print axioms IndexTheory.DeRham.OrientedBallParam
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.OrientedBallParam.simplex
+#print axioms IndexTheory.DeRham.OrientedBallParam.simplex
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.OrientedBallParam.simplex_apply
+#print axioms IndexTheory.DeRham.OrientedBallParam.simplex_apply
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.OrientedBallParam.ballImage
+#print axioms IndexTheory.DeRham.OrientedBallParam.ballImage
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.OrientedBallParam.simplex_face_not_mem
+#print axioms IndexTheory.DeRham.OrientedBallParam.simplex_face_not_mem
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.OrientedBallParam.simplex_mem_locRelCycles
+#print axioms IndexTheory.DeRham.OrientedBallParam.simplex_mem_locRelCycles
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.IsSmoothFundamentalClass
+#print axioms IndexTheory.DeRham.IsSmoothFundamentalClass
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.linearMap_eq_of_injective_of_eq
+#print axioms IndexTheory.DeRham.linearMap_eq_of_injective_of_eq
+
+set_option pp.deepTerms true in
+#check @IndexTheory.DeRham.kroneckerPairing_deRhamHom_eq_integralTopForm
+#print axioms IndexTheory.DeRham.kroneckerPairing_deRhamHom_eq_integralTopForm

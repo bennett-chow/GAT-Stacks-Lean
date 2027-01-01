@@ -1,0 +1,36 @@
+/-
+Copyright (c) 2026 Bennett Chow. All rights reserved.
+No license is granted by this file.
+Authors: Bennett Chow (Claude-assisted)
+-/
+import RicciFlow.Checks.ClaudeC.UnitSurfaceAreaBoundApplication004
+
+/-! # PaperLean audit of receiver application 004
+
+Full types, definitions and transitive axioms for the one-sided surface route
+and its receiving application. PaperLean evidence only; the official stages
+were not run, at the user's direction.
+-/
+
+set_option linter.style.setOption false
+set_option linter.style.longLine false
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000000
+
+#check @RicciFlow.VolumeDichotomy.eventually_closed_curvature_of_compact_model_tests
+#print RicciFlow.VolumeDichotomy.BamlerUnitSplitStaticStatement
+#check @RicciFlow.VolumeDichotomy.bamlerUnitSplitStaticStatement_of_oriented_surface_bound_production
+#check @RicciFlow.VolumeDichotomy.eventually_closed_curvature_of_compact_model_tests_of_oriented_surface_bound_production
+#print RicciFlow.Bamler.Structure.UnitOneSplitStaticOrientedSurfaceBoundProduction
+#print RicciFlow.Bamler.Structure.OrientedUnitSurfaceEntropyBound
+#check @RicciFlow.Bamler.Structure.unitOneSplitStaticOrientedSurfaceBoundProduction_of_surfaceProduction
+#check @RicciFlow.Bamler.Structure.unitOneSplitStaticRadiusBound_of_oriented_surface_bound_production
+#check @RicciFlow.Bamler.Structure.exists_actual_unit_curvature_cylinders_of_oriented_surface_bound_production
+#check @RicciFlow.Bamler.Structure.not_negative_entropy_area_le_of_orientable_unit_link
+#print axioms RicciFlow.VolumeDichotomy.bamlerUnitSplitStaticStatement_of_oriented_surface_bound_production
+#print axioms RicciFlow.VolumeDichotomy.eventually_closed_curvature_of_compact_model_tests_of_oriented_surface_bound_production
+#print axioms RicciFlow.Bamler.Structure.unitOneSplitStaticOrientedSurfaceBoundProduction_of_surfaceProduction
+#print axioms RicciFlow.Bamler.Structure.unitOneSplitStaticRadiusBound_of_oriented_surface_bound_production
+#print axioms RicciFlow.Bamler.Structure.exists_actual_unit_curvature_cylinders_of_oriented_surface_bound_production
+#print axioms RicciFlow.Bamler.Structure.not_negative_entropy_area_le_of_orientable_unit_link

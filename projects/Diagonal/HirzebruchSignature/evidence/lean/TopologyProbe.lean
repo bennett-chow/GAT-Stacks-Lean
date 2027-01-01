@@ -1,0 +1,10 @@
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapHomology
+
+#check DifferentialGeometry.Topology.integralSingularCohomology
+#print axioms DifferentialGeometry.Topology.integralSingularCohomology
+#check DifferentialGeometry.Topology.integralSingularCapProduct
+#print axioms DifferentialGeometry.Topology.integralSingularCapProduct
+#check DifferentialGeometry.Topology.integralSingularCohomologyCapProduct
+#print axioms DifferentialGeometry.Topology.integralSingularCohomologyCapProduct
+#check DifferentialGeometry.Topology.integralSingularCohomologyCapProduct_natural
+#print axioms DifferentialGeometry.Topology.integralSingularCohomologyCapProduct_natural

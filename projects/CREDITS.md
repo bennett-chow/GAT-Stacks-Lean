@@ -1,0 +1,25 @@
+# Source credits and editions
+
+Each directory contains a separate source selection. Versions can share modules. Their imports and dependency revisions belong together. The theorem links in the subject guides refer to the individual editions. The original authors retain their rights. Inclusion here grants no new license.
+
+## Mathematics and formalization
+
+Bennett Chow, Peng Lu, Ayush Khaitan and Yuan Liao contributed to the RicciFlow and related developments. The project guides distinguish authors of mathematical arguments from contributors of Lean code. Many source headers credit a project collectively. Names on a group of files need not describe every individual contribution. The source notices retain credits for assistance from Claude and Codex.
+
+- **Harmonic maps.** The mathematical source is Bennett Chow, Wenshuai Jiang and Aaron Naber, *Singular Sets of Harmonic Maps and Quantitative Stratification*. The Lean files credit the HarmonicMaps contributors. They include work adapted from [DeGiorgi](https://github.com/scottnarmstrong/DeGiorgi) by Scott Armstrong and Julia Kempe and code by Sébastien Gouëzel. See the [licenses and notices](HarmonicMaps/LICENSES).
+- **Heat flow and compactness.** The mathematical sources include Perelman’s pseudolocality theorem, Peng Lu’s compactness theorem for heat kernels and Richard Bamler’s entropy, compactness and structure papers. The [entropy project](BamlerI) also uses the good-scale argument of Chow and Koirala. [Jonathan Ho’s isoperimetric code](https://github.com/hojonathanho/isoperimetric) and the [adaptation notice](BamlerI/licenses/isoperimetric/NOTICE.txt) accompany this work. [Scott Armstrong’s MarkovProcess](https://github.com/scottnarmstrong/MarkovProcess/tree/666cda029098a1106914fc9fa7abd1727573284a) supplies code used in the heat-tensor library.
+- **Gauge theory and smoothability.** Ayush Khaitan contributed the smooth Gårding estimate and worked on the index formulas with Bennett Chow. Bennett Chow and Peng Lu worked on the smoothability criterion. The code includes contributions by Jack McCarthy, Yury Kudryashov and Yuan Liao, and work from [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and [the sphere-packing project](https://github.com/math-inc/Sphere-Packing-Lean/tree/1e98fb493088948ca7bbf47d7faed49cc5b39fc4). Only the analytic lemmas needed by the project were ported from that library. See the individual notices, including those crediting Sidharth Hariharan, Chris Birkbeck and Joseph Tooby-Smith.
+- **Riemannian geometry.** The almost flat manifold sources include work by Hongzhou Lin and Sébastien Gouëzel. The Ricci limit developments credit the RicciFlow and CheegerColdingNaber contributors. The mathematical arguments include those of Cheeger, Colding, Jiang and Naber. The original Lean sources distinguish partial results and statements.
+- **Readings and figures.** The names Differential Geometry Stacks Project and Ricci Flow Stacks Project in the headers refer to earlier project names. The earlier sources credit those teams, the DifferentialGeometry contributors, authors named in individual files and their software assistants. The [source notice](Readings/foundations/shi-estimates/lean/NOTICE) also credits Álvaro Begué, Ayush Khaitan, the classification of surfaces project, Steven Sivek, Kai Lam and other contributors.
+
+## Libraries and licensing
+
+[Ziyang Qin’s DifferentialGeometry project](https://github.com/qinz1yang/differential-geometry) supplies the geometric foundations. Its [citation file](https://github.com/qinz1yang/differential-geometry/blob/fd2f07fba4c6c102ba626c59153ad98da8f0d442/CITATION.cff) credits Yuan Liao, Ziyang Qin, Jui-Hui Chung, Ayush Khaitan, Zhengyang Zhang, Hongzhou Lin, Zijian Zhang, Ligeng Zhu, Peng Lu and Bennett Chow. The [source notices](HarmonicMaps/LICENSES/DifferentialGeometry-NOTICE.txt) and the [compactness adaptations](Compactness/NOTICE) give more detail.
+
+We thank the contributors to [Lean](https://github.com/leanprover/lean4), [Mathlib](https://github.com/leanprover-community/mathlib4), Batteries, Aesop, Qq, ProofWidgets, Plausible, LeanSearchClient, ImportGraph and Cli. Each included Lake manifest records the dependency revisions. The supplied [Apache License 2.0](LICENSES/Apache-2.0.txt) applies to files whose original licenses specify it. Other copyright and license statements remain in force.
+
+## Scope of this edition
+
+These are reading copies. An import list can include unfinished work. A statement or a proof from explicit hypotheses leaves those hypotheses to the application. No new Lean build, axiom check or mathematical certification accompanies this publication. Use the dated checks in the individual mathematical guides for their stated versions only.
+
+The SHA256SUMS in each directory covers the published sources, configuration and notices. From that directory, run `shasum -a 256 -c SHA256SUMS` to compare the bytes. Where internal references were removed, COMMENT-CHANGES.tsv records the original and published hashes. Changes to Lean files are confined to comments. Project notes mentioned in comments are outside this edition.

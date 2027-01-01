@@ -1,0 +1,29 @@
+import RicciFlow.Bamler.Structure.CentredLimitCentreClaimGenProof
+import RicciFlow.Bamler.Structure.CentredLimitCentreSmoothNbhdGenProof
+import RicciFlow.Bamler.Structure.CentredLimitCentreForwardSurvivalGenProof
+
+/-! Axiom check (J137): decay child (2) `CentredLimitCentreClaimStatementGen` and decay child (4)
+`CentredLimitPastRicciFlatStatementGen`, proved for every `n`. -/
+
+open RicciFlow.Bamler.Structure
+
+#print axioms centredLimitCentreClaimGen
+#print axioms centredLimitPastRicciFlatGen
+#print axioms CentredSplitRowsGen.pastCentre_scalar_le
+#print axioms CentredSplitRowsGen.pastLimitRow_centre_radius
+#print axioms CentredSplitRowsGen.pastLimitRow_centre_potential
+#print axioms CentredSplitRowsGen.pastLimitRow_centre_floor
+#print axioms CentredSplitRowsGen.pastCurvatureRadius_le_limitRow_shift
+#print axioms CentredSplitRowsGen.pastCurvatureRadius_le_limitRow_at
+#print axioms CentredSplitRowsGen.pastLimitRow_centre_kernel_floor
+#print axioms centredLimitCentreSubconvergeGen
+#print axioms centredLimitCentreDimGen
+#print axioms centredLimitCentreClaimGen_of_children
+#print axioms centredLimitPastRicciFlatGen_of_centreChildren
+#print axioms centredLimitSmoothNbhdGen
+#print axioms centredLimitCentreSmoothNbhdGen
+#print axioms centredLimitCentreClaimGen_of_forwardSurvival
+#print axioms centredLimitPastRicciFlatGen_of_forwardSurvival
+#print axioms centredLimitForwardDeathDensityGen
+#print axioms centredLimitCentreForwardSurvivalGen'
+#print axioms centredLimitCentreForwardSurvivalGen
