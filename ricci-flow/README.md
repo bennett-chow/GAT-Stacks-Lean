@@ -58,7 +58,7 @@ The research readings ask, among other questions, when the geometry at one time 
 
 ---
 
-The first links on surfaces, existence, compactness and uniqueness use DifferentialGeometry. The [theorem guides](theorems.md#contributors) also credit the authors of other formalizations, including those in PoincareLib, PaperLib and Tau Ceti. See the [library’s contributors](checking.md#surfaces) and the individual project pages for credits. The metric flow project has [separate credits and source notices](../projects/BamlerCompactness/README.md#credits).
+DifferentialGeometry supplies the results on short-time existence, smooth compactness, uniqueness and the approach to round curvature. The [theorem guides](theorems.md#contributors) also credit the authors of other formalizations, including those in PoincareLib, PaperLib and Tau Ceti. See the [library’s contributors](checking.md#surfaces) and the individual project pages for credits. The metric flow project has [separate credits and source notices](../projects/BamlerCompactness/README.md#credits).
 
 [Find a declaration by Lean name](../declarations.md) · [Source versions and local checks](checking.md)
 

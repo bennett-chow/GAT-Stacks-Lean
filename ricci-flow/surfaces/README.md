@@ -22,9 +22,13 @@ Ziyang Qin and the [DifferentialGeometry contributors](../checking.md#surfaces)
 
 For positive initial curvature, the estimate below gives uniform convergence of the rescaled curvature to a constant. The written theorem also gives smooth convergence of the metrics and covers arbitrary initial curvature.
 
-[GitHub repository](https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f) · [Results in Lean](https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Flow/RicciFlow/DimensionTwo) · [Proof guide](#evolution-of-area) · [Proof guide](#evolution-of-area) · [Proof guide](#evolution-of-area) · [Verify locally](../checking.md#surfaces)
+[GitHub repository](https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f) · [Results in Lean](https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Flow/RicciFlow/DimensionTwo) · [Proof guide](#evolution-of-area) · [Verify locally](../checking.md#surfaces)
 
-[Normalizing the flow](../theorems.md#normalized-clock) · [Scalar curvature estimates for all three signs of the average](../theorems.md#surface-bounds)
+[Normalizing the flow](../theorems.md#normalized-clock)
+
+For a given smooth normalized flow, the [Formal Papers Authors](../theorems.md#credits-paperlib) prove [scalar curvature estimates for all three signs of the average](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlow/SurfaceRicciFlow.lean#L717). When the average is positive, their lower bound can become more negative as time increases. Proving that the curvature eventually becomes positive takes another argument. PaperLib [assumes a convergence statement](https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Geometry/GeometricFlow/SurfaceRicciFlow.lean#L859).
+
+[Proof guide](../theorems.md#surface-bounds) · [Verify locally](../theorems.md#check-paperlib)
 
 ## Evolution of area
 
@@ -71,4 +75,4 @@ If a closed connected surface carries a metric of strictly positive curvature, i
 
 ---
 
-The source links point to Ziyang Qin’s DifferentialGeometry library. For the written convergence proof see Bennett Chow and Dan Knopf, *The Ricci Flow: An Introduction*, Chapter 5 (`chapter5.tex`, `MainSurfaceTheorem`, `NegativeEulerTheorem`, `ZeroEulerTheorem`, `ConvergeForr>0` and §`MixedSignSphere`).
+For the results on area, lifetime, entropy and roundness, see [DifferentialGeometry and its contributors](../theorems.md#credits-differentialgeometry). The guides above also draw on [Tau Ceti, PaperLib and RiemannDynamics](../theorems.md#contributors). For the written convergence proof see Bennett Chow and Dan Knopf, *The Ricci Flow: An Introduction*, Chapter 5 (`chapter5.tex`, `MainSurfaceTheorem`, `NegativeEulerTheorem`, `ZeroEulerTheorem`, `ConvergeForr>0` and §`MixedSignSphere`).
